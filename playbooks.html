@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="hero-lock">
+
+
+    /* ─── HERO ───────────────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding-block: calc(var(--space-xl) + 4rem) var(--space-xl);
+      overflow: hidden;
+    }
+
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero-revenue-research.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      z-index: 0;
+    }
+
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(250,250,249,0.97) 0%, rgba(250,250,249,0.88) 40%, rgba(250,250,249,0.6) 70%, rgba(250,250,249,0.35) 100%);
+      z-index: 1;
+    }
+
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+
+    .page-hero-inner {
+      max-width: 680px;
+    }
+
+
+    .page-hero-inner h1 {
+      margin-bottom: 1.5rem;
+    }
+
+
+    .page-hero-inner h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+
+    .page-hero-inner .hero-body {
+      margin-bottom: 2rem;
+      max-width: 60ch;
+    }
+
+
+    .page-hero-inner .hero-body p + p {
+      margin-top: 1rem;
+    }
+
+
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding: 0.35rem 0.75rem;
+      background: var(--accent-subtle);
+      border: 1px solid var(--accent-border);
+      border-radius: 2px;
+    }
+
+
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+</style>
+
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revenue Playbooks — RevXForge</title>
+  <meta name="description" content="Evidence-led playbooks for B2B pipeline generation, GTM decisions, account strategy and revenue-engine improvement. Each playbook shows its assumptions, grounds its guidance in research, and is explicit about what the evidence does and does not support.">
+  <meta property="og:title" content="Revenue Playbooks — RevXForge">
+  <meta property="og:description" content="Evidence-led playbooks for B2B pipeline generation, GTM decisions, account strategy and revenue-engine improvement.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: set og:url and og:image to absolute live URL -->
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── BRAND TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #cd3e2d;
+      --brand-accent-2: #942d20;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --canvas: #f7f6f4;
+      --panel: #ffffff;
+      --panel-alt: #f0ede9;
+      --border: rgba(17,17,17,0.10);
+      --border-strong: rgba(17,17,17,0.18);
+      --text-secondary: #5a5a5a;
+      --text-tertiary: #888;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+      --container-max: 1200px;
+      --container-pad: clamp(1.25rem, 5vw, 3rem);
+      --section-gap: clamp(4rem, 8vw, 7rem);
+      --radius: 4px;
+      --radius-lg: 8px;
+    }
+
+    /* ─── RESET ────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      overflow-x: clip;
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    ul, ol { list-style: none; }
+
+    /* ─── SKIP LINK ─────────────────────────────────────────────────── */
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      background: var(--brand-accent); color: #fff;
+      padding: 0.5rem 1rem; border-radius: var(--radius);
+      font-size: 0.875rem; font-weight: 600; z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ─── CONTAINER ──────────────────────────────────────────────────── */
+    .container {
+      width: 100%; max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-pad);
+    }
+
+    /* ─── BUTTONS ────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.5rem; font-family: var(--font-body); font-weight: 600;
+      border-radius: var(--radius); transition: background 0.22s var(--ease-out),
+        color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out),
+        transform 0.18s var(--ease-out);
+      text-align: center; white-space: nowrap;
+      text-shadow: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn--primary {
+      background: var(--brand-accent); color: #fff;
+      padding: 0.75rem 1.75rem; font-size: 0.9375rem;
+    }
+    .btn--primary:hover { background: var(--brand-accent-2); box-shadow: 0 4px 20px rgba(205,62,45,0.28); }
+    .btn--ghost {
+      background: transparent; color: var(--brand-fg);
+      border: 1.5px solid var(--border-strong);
+      padding: 0.75rem 1.75rem; font-size: 0.9375rem;
+    }
+    .btn--ghost:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+    .btn--lg { padding: 0.875rem 2.25rem; font-size: 1rem; }
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+    :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+
+    /* ─── SECTION LABELS / KICKERS ───────────────────────────────────── */
+    .kicker {
+      font-family: var(--font-body); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--brand-accent); margin-bottom: 1rem;
+    }
+
+    /* ─── REVEAL ANIMATIONS ──────────────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.32s; }
+    .reveal-delay-4 { transition-delay: 0.44s; }
+    .reveal-delay-5 { transition-delay: 0.56s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal.in { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ─── ENVIRONMENT BACKGROUND LAYER ──────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(205,62,45,0.035) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 10% 90%, rgba(205,62,45,0.025) 0%, transparent 70%);
+      animation: envDrift 60s ease-in-out infinite alternate;
+    }
+    @keyframes envDrift {
+      from { opacity: 0.8; }
+      to { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before { animation: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════════════════ */
+    .page-hero {
+      position: relative; overflow: hidden;
+      min-height: 88vh;
+      display: flex; align-items: center;
+      padding-top: clamp(6rem, 14vw, 9rem);
+      padding-bottom: clamp(4rem, 8vw, 6rem);
+      background: #111111;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('assets/playbooks-hero-bg.jpg');
+      background-size: cover; background-position: center;
+      opacity: 0.35;
+    }
+    .page-hero-scrim {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        rgba(10,10,10,0.82) 0%,
+        rgba(10,10,10,0.55) 50%,
+        rgba(10,10,10,0.72) 100%
+      );
+    }
+    /* left accent line */
+    .page-hero::after {
+      content: '';
+      position: absolute; left: 0; top: 15%; bottom: 15%;
+      width: 3px; background: var(--brand-accent);
+      opacity: 0.7; z-index: 2;
+    }
+    .page-hero-content {
+      position: relative; z-index: 3;
+      display: flex; align-items: center;
+    }
+    .page-hero-inner { max-width: 780px; }
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent); margin-bottom: 1.25rem;
+    }
+    .page-hero-inner h1 {
+      font-family: var(--font-display); font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+      color: #ffffff; margin-bottom: 1.5rem;
+    }
+    .page-hero-inner h1 em {
+      font-style: normal; color: var(--brand-accent);
+    }
+    .hero-body { margin-bottom: 2.25rem; }
+    .hero-body p {
+      font-size: clamp(1rem, 1.3vw, 1.125rem); color: rgba(255,255,255,0.80);
+      max-width: 64ch; line-height: 1.7;
+    }
+    .hero-body p + p { margin-top: 1rem; }
+    .page-hero-actions {
+      display: flex; flex-wrap: wrap; gap: 0.875rem; align-items: center;
+    }
+    /* scroll hint */
+    .hero-scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%); z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+      color: rgba(255,255,255,0.45); font-size: 0.6875rem; letter-spacing: 0.1em;
+      text-transform: uppercase; font-family: var(--font-body);
+      animation: hintBob 2.4s ease-in-out infinite;
+    }
+    .hero-scroll-hint svg { width: 18px; height: 18px; }
+    @keyframes hintBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.45; }
+      50% { transform: translateX(-50%) translateY(5px); opacity: 0.65; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll-hint { animation: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       MARQUEE (services strip)
+    ═══════════════════════════════════════════════════════════════════ */
+    .marquee-band {
+      background: var(--canvas); border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 0; overflow: hidden; position: relative; z-index: 1;
+    }
+    .marquee-track {
+      display: flex; gap: 2.5rem;
+      animation: marqueeScroll 30s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      display: flex; align-items: center; gap: 0.75rem; white-space: nowrap;
+      font-family: var(--font-body); font-size: 0.8125rem; font-weight: 500;
+      color: var(--text-secondary); letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .marquee-item .dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--brand-accent); flex-shrink: 0; opacity: 0.7;
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       EDITORIAL SECTION (philosophy)
+    ═══════════════════════════════════════════════════════════════════ */
+    .section-philosophy {
+      padding-block: var(--section-gap);
+      background: var(--brand-bg);
+      position: relative; z-index: 1;
+    }
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .philosophy-image-col { position: relative; }
+    .philosophy-img-wrap {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    }
+    .philosophy-img-wrap img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    /* accent corner */
+    .philosophy-img-wrap::after {
+      content: '';
+      position: absolute; bottom: -8px; right: -8px;
+      width: 40%; height: 40%;
+      border-bottom: 3px solid var(--brand-accent);
+      border-right: 3px solid var(--brand-accent);
+      border-radius: 0 0 var(--radius-lg) 0;
+      z-index: 2; pointer-events: none;
+    }
+    .philosophy-meta {
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--canvas);
+      border-left: 3px solid var(--brand-accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .philosophy-meta p {
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--brand-fg); line-height: 1.5;
+    }
+    .philosophy-meta span {
+      display: block; font-size: 0.75rem; font-weight: 400;
+      color: var(--text-secondary); margin-top: 0.25rem;
+    }
+    .philosophy-content h2 {
+      font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+      color: var(--brand-fg); margin-bottom: 1.5rem;
+    }
+    .philosophy-content h2 em {
+      font-style: normal; color: var(--brand-accent);
+    }
+    .philosophy-content .prose p {
+      font-size: 1rem; color: var(--text-secondary); line-height: 1.75;
+      max-width: 62ch;
+    }
+    .philosophy-content .prose p + p { margin-top: 1.1rem; }
+    .philosophy-pillars {
+      margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .pillar-item {
+      display: flex; align-items: flex-start; gap: 0.875rem;
+      padding: 0.875rem 1rem;
+      background: var(--canvas); border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s var(--ease-out);
+    }
+    .pillar-item:hover { border-color: var(--brand-accent); }
+    .pillar-icon {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--brand-accent); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 0.1rem;
+    }
+    .pillar-icon svg { width: 14px; height: 14px; color: #fff; }
+    .pillar-text { font-size: 0.9rem; color: var(--brand-fg); font-weight: 500; line-height: 1.5; }
+    .pillar-text span { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--text-secondary); margin-top: 0.15rem; }
+    @media (max-width: 900px) {
+      .philosophy-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ─── SPLIT BAND (reusable pattern) ──────────────────────────────── */
+    .split-band {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: stretch;
+    }
+    .split-image-col {
+      display: flex; flex-direction: column;
+    }
+    .split-image-col img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+    .split-content-col {
+      display: flex; flex-direction: column;
+    }
+    @media (max-width: 900px) {
+      .split-band { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       PLAYBOOK LISTING (feature grid)
+    ═══════════════════════════════════════════════════════════════════ */
+    .section-playbooks {
+      padding-block: var(--section-gap);
+      background: var(--canvas);
+      position: relative; z-index: 1;
+    }
+    .playbooks-intro {
+      max-width: 700px; margin-bottom: 3.5rem;
+    }
+    .playbooks-intro h2 {
+      font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700; line-height: 1.12; letter-spacing: -0.02em;
+      color: var(--brand-fg); margin-bottom: 1rem;
+    }
+    .playbooks-intro h2 em {
+      font-style: normal; color: var(--brand-accent);
+    }
+    .playbooks-intro p {
+      font-size: 1rem; color: var(--text-secondary); max-width: 60ch; line-height: 1.7;
+    }
+    .playbooks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1.5rem;
+    }
+    .playbook-card {
+      background: var(--panel); border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      position: relative; overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out),
+        transform 0.22s var(--ease-out);
+    }
+    .playbook-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--brand-accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .playbook-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+      border-color: rgba(205,62,45,0.25);
+      transform: translateY(-2px);
+    }
+    .playbook-card:hover::before { transform: scaleX(1); }
+    .playbook-card-num {
+      font-family: var(--font-display); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--brand-accent); opacity: 0.65;
+    }
+    .playbook-card h3 {
+      font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
+      line-height: 1.25; color: var(--brand-fg);
+    }
+    .playbook-card p {
+      font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; flex-grow: 1;
+    }
+    /* highlight the "Built for" sentence */
+    .playbook-card .built-for {
+      font-size: 0.8125rem; font-weight: 600; color: var(--brand-fg);
+      padding: 0.625rem 0.875rem;
+      background: var(--canvas); border-radius: var(--radius);
+      border-left: 2px solid var(--brand-accent);
+    }
+    /* featured (full-width) card */
+    .playbook-card--featured {
+      grid-column: 1 / -1;
+      flex-direction: row; align-items: flex-start; gap: 2.5rem;
+    }
+    .playbook-card--featured .card-left { flex: 0 0 auto; max-width: 220px; }
+    .playbook-card--featured .card-right { flex: 1; }
+    .playbook-card--featured h3 { font-size: 1.3rem; }
+    @media (max-width: 720px) {
+      .playbook-card--featured { flex-direction: column; }
+      .playbook-card--featured .card-left { max-width: 100%; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       CTA BAND
+    ═══════════════════════════════════════════════════════════════════ */
+    .section-cta-band {
+      padding-block: clamp(4rem, 7vw, 6rem);
+      background: #111111;
+      position: relative; z-index: 1; overflow: hidden;
+    }
+    .section-cta-band::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 80% at 100% 50%, rgba(205,62,45,0.15) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 60% at 0% 50%, rgba(205,62,45,0.08) 0%, transparent 65%);
+    }
+    /* decorative lines */
+    .section-cta-band::after {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--brand-accent); opacity: 0.5;
+    }
+    .cta-band-inner {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 1.5rem; max-width: 720px; margin-inline: auto;
+    }
+    .cta-band-inner h2 {
+      font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.6rem);
+      font-weight: 700; line-height: 1.12; letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .cta-band-inner h2 em { font-style: normal; color: var(--brand-accent); }
+    .cta-band-inner p {
+      font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); color: rgba(255,255,255,0.72);
+      max-width: 58ch; line-height: 1.75;
+    }
+    .cta-band-inner p + p { margin-top: 0.75rem; }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       CONTACT FORM SECTION
+    ═══════════════════════════════════════════════════════════════════ */
+    .section-contact {
+      padding-block: var(--section-gap);
+      background: var(--brand-bg);
+      position: relative; z-index: 1;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-info h2 {
+      font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+      color: var(--brand-fg); margin-bottom: 1rem;
+    }
+    .contact-info h2 em { font-style: normal; color: var(--brand-accent); }
+    .contact-info p {
+      font-size: 1rem; color: var(--text-secondary); max-width: 42ch;
+      line-height: 1.7; margin-bottom: 2rem;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-detail {
+      display: flex; align-items: baseline; gap: 0.75rem;
+      font-size: 0.9375rem;
+    }
+    .contact-detail strong {
+      font-weight: 600; color: var(--brand-fg); min-width: 56px; flex-shrink: 0;
+    }
+    .contact-detail a { color: var(--brand-accent); transition: color 0.18s; }
+    .contact-detail a:hover { color: var(--brand-accent-2); }
+
+    /* form */
+    .contact-form-wrap {
+      background: var(--canvas); border-radius: var(--radius-lg);
+      border: 1px solid var(--border); padding: 2.5rem;
+    }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.375rem; }
+    .form-group label {
+      font-size: 0.8125rem; font-weight: 600; color: var(--brand-fg);
+      letter-spacing: 0.02em;
+    }
+    .form-group input,
+    .form-group textarea {
+      font-family: var(--font-body); font-size: 0.9375rem;
+      background: var(--panel); color: var(--brand-fg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius); padding: 0.7rem 0.875rem;
+      width: 100%; transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none; border-color: var(--brand-accent);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-group--full { margin-bottom: 1rem; }
+    .form-submit-row { margin-top: 1.25rem; }
+    .form-message {
+      margin-top: 1rem; font-size: 0.9rem; padding: 0.75rem 1rem;
+      border-radius: var(--radius); display: none;
+    }
+    .form-message.success {
+      display: block; background: rgba(34,139,34,0.08);
+      border: 1px solid rgba(34,139,34,0.3); color: #1a6e1a;
+    }
+    .form-message.error {
+      display: block; background: rgba(205,62,45,0.08);
+      border: 1px solid rgba(205,62,45,0.3); color: var(--brand-accent-2);
+    }
+    @media (max-width: 840px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .contact-form-wrap { padding: 1.5rem; }
+    }
+
+    /* ─── SECTION DIVIDERS ───────────────────────────────────────────── */
+    .divider {
+      height: 1px; background: var(--border);
+      margin: 0; border: none;
+    }
+
+    /* ─── UTILITY ────────────────────────────────────────────────────── */
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+    }
+
+    /* ─── RESPONSIVE PADDING ─────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .page-hero { min-height: 70vh; }
+      .page-hero::after { display: none; }
+      .playbooks-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    #nav.scrolled {
+      border-color: rgba(0,0,0,0.08);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.06);
+    }
+
+    #nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    #nav-wordmark {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    #nav-wordmark span {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+    }
+
+    #nav-links > li {
+      position: relative;
+    }
+
+    #nav-links > li > a,
+    #nav-links > li > button.nav-parent {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease;
+      line-height: 1;
+    }
+
+    #nav-links > li > a:hover,
+    #nav-links > li > button.nav-parent:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205, 62, 45, 0.06);
+    }
+
+    #nav-links > li > a.nav-active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    .nav-chevron {
+      width: 14px;
+      height: 14px;
+      opacity: 0.5;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-dropdown-wrap:hover .nav-chevron,
+    .nav-dropdown-wrap.open .nav-chevron {
+      transform: rotate(180deg);
+      opacity: 0.8;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      min-width: 180px;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid rgba(0,0,0,0.09);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+      padding: 0.5rem;
+      list-style: none;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .nav-dropdown-wrap:hover .nav-dropdown,
+    .nav-dropdown-wrap.open .nav-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .nav-dropdown li a {
+      display: block;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.855rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    .nav-dropdown li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205, 62, 45, 0.06);
+    }
+
+    .nav-dropdown li a.nav-active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.855rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--brand-accent, #cd3e2d);
+      border-radius: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+      box-shadow: 0 2px 10px rgba(205, 62, 45, 0.25);
+      margin-left: auto;
+    }
+
+    #nav-cta:hover {
+      background: var(--brand-accent-2, #942d20);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(205, 62, 45, 0.35);
+    }
+
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      margin-left: auto;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    #nav-hamburger:hover {
+      background: rgba(0,0,0,0.05);
+    }
+
+    #nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    #nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    #nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--brand-bg, #ffffff);
+      overflow-y: auto;
+      padding: 1.5rem 1.5rem 2rem;
+      flex-direction: column;
+      gap: 0.25rem;
+      border-top: 1px solid rgba(0,0,0,0.07);
+    }
+
+    #nav-mobile-panel.open {
+      display: flex;
+    }
+
+    .nav-mobile-link,
+    .nav-mobile-parent {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.75rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 8px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-mobile-link:hover,
+    .nav-mobile-parent:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205, 62, 45, 0.06);
+    }
+
+    .nav-mobile-link.nav-active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    .nav-mobile-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-mobile-parent {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-mobile-children {
+      display: none;
+      flex-direction: column;
+      padding-left: 1rem;
+      border-left: 2px solid rgba(205, 62, 45, 0.15);
+      margin-left: 0.75rem;
+      margin-top: 0.25rem;
+      margin-bottom: 0.25rem;
+      gap: 0;
+    }
+
+    .nav-mobile-children.open {
+      display: flex;
+    }
+
+    .nav-mobile-children a {
+      display: block;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-mobile-children a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205, 62, 45, 0.06);
+    }
+
+    .nav-mobile-children a.nav-active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav-mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--brand-accent, #cd3e2d);
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 1rem;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: background 0.18s ease;
+    }
+
+    #nav-mobile-cta:hover {
+      background: var(--brand-accent-2, #942d20);
+    }
+
+    @media (max-width: 960px) {
+      #nav-links,
+      #nav-cta {
+        display: none;
+      }
+
+      #nav-hamburger {
+        display: flex;
+      }
+    }
+
+    @media (min-width: 961px) {
+      #nav-mobile-panel {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a id="nav-wordmark" href="/">RevX<span>Forge</span></a>
+
+    <ul id="nav-links">
+      <li><a href="/research">Research</a></li>
+      <li><a href="/benchmarks">Benchmarks</a></li>
+      <li><a href="/tools">Tools</a></li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="/frameworks" role="menuitem">Frameworks</a></li>
+          <li><a href="/playbooks" role="menuitem">Playbooks</a></li>
+          <li><a href="/for-founders" role="menuitem">For Founders</a></li>
+          <li><a href="/insights" role="menuitem">Insights</a></li>
+        </ul>
+      </li>
+      <li><a href="/about">About</a></li>
+    </ul>
+
+    <a id="nav-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+
+    <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
+    <a class="nav-mobile-link" href="/research">Research</a>
+    <a class="nav-mobile-link" href="/benchmarks">Benchmarks</a>
+    <a class="nav-mobile-link" href="/tools">Tools</a>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-resources">
+        Resources
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;">
+          <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-resources">
+        <a href="/frameworks">Frameworks</a>
+        <a href="/playbooks">Playbooks</a>
+        <a href="/for-founders">For Founders</a>
+        <a href="/insights">Insights</a>
+      </div>
+    </div>
+
+    <a class="nav-mobile-link" href="/about">About</a>
+    <a id="nav-mobile-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+  </div>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      var hamburger = document.getElementById('nav-hamburger');
+      var mobilePanel = document.getElementById('nav-mobile-panel');
+
+      // Scrolled state
+      function checkScroll() {
+        if (window.scrollY > 12) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', checkScroll, { passive: true });
+      checkScroll();
+
+      // Hamburger toggle
+      hamburger.addEventListener('click', function () {
+        var isOpen = mobilePanel.classList.toggle('open');
+        hamburger.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      // Desktop dropdown keyboard/click support
+      var dropdownWraps = document.querySelectorAll('#nav-links .nav-dropdown-wrap');
+      dropdownWraps.forEach(function (wrap) {
+        var btn = wrap.querySelector('button.nav-parent');
+        var dropdown = wrap.querySelector('.nav-dropdown');
+        if (!btn || !dropdown) return;
+
+        btn.addEventListener('click', function () {
+          var isOpen = wrap.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        // Close on outside click
+        document.addEventListener('click', function (e) {
+          if (!wrap.contains(e.target)) {
+            wrap.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Close on Escape
+        wrap.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            wrap.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.focus();
+          }
+        });
+      });
+
+      // Mobile dropdown toggles
+      var mobileParents = document.querySelectorAll('#nav-mobile-panel .nav-mobile-parent');
+      mobileParents.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var controlsId = btn.getAttribute('aria-controls');
+          var children = document.getElementById(controlsId);
+          var chevron = btn.querySelector('svg');
+          if (!children) return;
+          var isOpen = children.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (chevron) chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
+        });
+      });
+
+      // Active link detection
+      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      var allLinks = document.querySelectorAll('#nav-links a, #nav-mobile-panel a, .nav-dropdown a');
+      allLinks.forEach(function (a) {
+        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
+        if (href === path) {
+          a.classList.add('nav-active');
+        }
+      });
+
+      // Close mobile menu when a link is clicked
+      var mobileLinks = mobilePanel.querySelectorAll('a');
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobilePanel.classList.remove('open');
+          hamburger.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
+</nav>
+
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ══════════════════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════════════════ -->
+    <section class="page-hero" aria-label="Hero">
+      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content container">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker reveal">Revenue Playbooks</p>
+          <h1 class="reveal reveal-delay-1">
+            Revenue Playbooks Built on<br>
+            <em>Evidence, Not Assertion.</em>
+          </h1>
+          <div class="hero-body reveal reveal-delay-2">
+            <p>Most playbooks tell you what to do. They rarely tell you why, under what conditions the guidance holds, or where the evidence runs out. RevXForge Playbooks are different in one specific way: every recommendation is grounded in research, every assumption is stated, and every limit on the evidence is acknowledged.</p>
+            <p>The suite covers the decisions that matter most to founders and revenue leaders building repeatable B2B revenue engines. These are not motivational frameworks. They are applied, step-by-step guides that start with your actual constraints.</p>
+          </div>
+          <div class="page-hero-actions reveal reveal-delay-3">
+            <a href="#playbook-listing" class="btn btn--primary btn--lg">Explore the Playbooks</a>
+            <a href="/diagnostic" class="btn btn--ghost btn--lg">Run the Diagnostic First</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="5 8 10 13 15 8"></polyline>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         MARQUEE
+    ═══════════════════════════════════════════════════════ -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <!-- first set -->
+        <span class="marquee-item"><span class="dot"></span>B2B GTM Playbook</span>
+        <span class="marquee-item"><span class="dot"></span>Pipeline Generation</span>
+        <span class="marquee-item"><span class="dot"></span>Account Strategy</span>
+        <span class="marquee-item"><span class="dot"></span>Revenue Engine Improvement</span>
+        <span class="marquee-item"><span class="dot"></span>New-Market GTM</span>
+        <span class="marquee-item"><span class="dot"></span>Evidence-Led Guidance</span>
+        <span class="marquee-item"><span class="dot"></span>ICP Analysis</span>
+        <span class="marquee-item"><span class="dot"></span>Win Rate Diagnostics</span>
+        <span class="marquee-item"><span class="dot"></span>GTM Motion Selection</span>
+        <span class="marquee-item"><span class="dot"></span>Pipeline Economics</span>
+        <!-- duplicate for loop -->
+        <span class="marquee-item"><span class="dot"></span>B2B GTM Playbook</span>
+        <span class="marquee-item"><span class="dot"></span>Pipeline Generation</span>
+        <span class="marquee-item"><span class="dot"></span>Account Strategy</span>
+        <span class="marquee-item"><span class="dot"></span>Revenue Engine Improvement</span>
+        <span class="marquee-item"><span class="dot"></span>New-Market GTM</span>
+        <span class="marquee-item"><span class="dot"></span>Evidence-Led Guidance</span>
+        <span class="marquee-item"><span class="dot"></span>ICP Analysis</span>
+        <span class="marquee-item"><span class="dot"></span>Win Rate Diagnostics</span>
+        <span class="marquee-item"><span class="dot"></span>GTM Motion Selection</span>
+        <span class="marquee-item"><span class="dot"></span>Pipeline Economics</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         PHILOSOPHY
+    ═══════════════════════════════════════════════════════ -->
+    <section class="section-philosophy" id="playbooks-philosophy" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="philosophy-grid">
+
+          <div class="philosophy-image-col reveal">
+            <div class="philosophy-img-wrap">
+              <img src="assets/playbooks-philosophy.jpg"
+                   alt="Research documents with explicit assumptions and annotated evidence representing evidence-led methodology"
+                   width="1200" height="900" loading="lazy">
+            </div>
+            <div class="philosophy-meta">
+              <p>Evidence before assertion is the operating standard — not a tagline.</p>
+              <span>Every section of every playbook is written to this standard.</span>
+            </div>
+          </div>
+
+          <div class="philosophy-content">
+            <p class="kicker reveal">Our Approach</p>
+            <h2 id="philosophy-heading" class="reveal reveal-delay-1">
+              What Makes an Evidence-Led Playbook Different From <em>Generic Best Practice</em>
+            </h2>
+            <div class="prose reveal reveal-delay-2">
+              <p>Generic best-practice guides collapse conditions that matter. They aggregate across industries, deal sizes, GTM motions and company stages, then present the average as advice. The result is guidance that is directionally plausible but practically thin: it does not tell you whether it applies to your situation, what assumptions it rests on, or where comparable evidence ends and interpretation begins.</p>
+              <p>RevXForge Playbooks are built on a different standard. Each playbook states its assumptions explicitly before drawing on them. Where findings come from third-party research, they are attributed to their original sources. Where the evidence is directional rather than definitive, that distinction is made in the text, not buried in a footnote.</p>
+              <p>The Playbooks are most useful when the Revenue Engine Diagnostic has already identified which constraint is the primary bottleneck. A playbook applied to the wrong constraint will produce activity without progress.</p>
+            </div>
+            <div class="philosophy-pillars reveal reveal-delay-3">
+              <div class="pillar-item">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 8 5 12 15 4"></polyline></svg>
+                </div>
+                <div class="pillar-text">Assumptions stated explicitly
+                  <span>Before any recommendation is drawn on, its conditions are named.</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 8 5 12 15 4"></polyline></svg>
+                </div>
+                <div class="pillar-text">Sources attributed, not restated
+                  <span>Third-party findings are cited to their original sources, not presented as RevXForge conclusions.</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 8 5 12 15 4"></polyline></svg>
+                </div>
+                <div class="pillar-text">Evidence limits acknowledged
+                  <span>Where guidance is directional, the text says so. No overstatement of certainty.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ══════════════════════════════════════════════════════
+         PLAYBOOK LISTING
+    ═══════════════════════════════════════════════════════ -->
+    <section class="section-playbooks" id="playbook-listing" aria-labelledby="playbooks-heading">
+      <div class="container">
+        <div class="playbooks-intro">
+          <p class="kicker reveal">The Playbook Suite</p>
+          <h2 id="playbooks-heading" class="reveal reveal-delay-1">
+            The <em>RevXForge</em> Playbook Suite
+          </h2>
+          <p class="reveal reveal-delay-2">Five playbooks cover the core decisions in a B2B revenue engine. Each is designed to be applied directly by founders and revenue leaders — not summarised into a slide deck or handed to a consultant to interpret.</p>
+        </div>
+
+        <div class="playbooks-grid">
+
+          <!-- Card 1: GTM Playbook (featured) -->
+          <article class="playbook-card playbook-card--featured reveal" aria-label="B2B GTM Playbook">
+            <div class="card-left">
+              <span class="playbook-card-num">01</span>
+              <h3>B2B GTM Playbook</h3>
+            </div>
+            <div class="card-right">
+              <p>Addresses the decision of how to structure and operate a go-to-market motion for a B2B business. Most GTM decisions are made by analogy rather than by analysis of the specific ICP, deal economics and competitive position at hand. This playbook walks through GTM motion selection, channel prioritisation and the conditions under which each approach is supported by evidence.</p>
+              <div class="built-for" role="note">Built for GTM leaders and founders making or revisiting their core go-to-market decisions.</div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="playbook-card reveal reveal-delay-1" aria-label="Pipeline Generation Playbook">
+            <span class="playbook-card-num">02</span>
+            <h3>Pipeline Generation Playbook</h3>
+            <p>Addresses the question of how to build a predictable, repeatable pipeline rather than relying on bursts of outbound activity or inbound luck. Symptoms such as "we need more leads" are frequently mistaken for root causes when the actual constraint is win rate, qualification rigour or sales capacity. This playbook separates pipeline volume from pipeline quality and structures generation activity around the economics of the revenue engine.</p>
+            <div class="built-for" role="note">Built for revenue leaders, VP Sales and founders responsible for pipeline output.</div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="playbook-card reveal reveal-delay-2" aria-label="Account Strategy Playbook">
+            <span class="playbook-card-num">03</span>
+            <h3>Account Strategy Playbook</h3>
+            <p>Addresses the problem of how to allocate selling effort across accounts in a way that reflects actual revenue potential rather than historical relationships or territory convention. Most account prioritisation is informal, inconsistent and disconnected from the ICP and pipeline economics. This playbook provides a structured approach to account tiering, coverage decisions and effort allocation.</p>
+            <div class="built-for" role="note">Built for B2B sales leaders, revenue operations leaders and GTM leaders managing named account or territory models.</div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="playbook-card reveal reveal-delay-1" aria-label="Revenue Engine Improvement Playbook">
+            <span class="playbook-card-num">04</span>
+            <h3>Revenue Engine Improvement Playbook</h3>
+            <p>Addresses the question of how to improve a B2B revenue engine that is underperforming without defaulting immediately to headcount additions or channel changes. A conversion rate can look weak when the real constraint is capacity; a pipeline number can look healthy until win rate falls; a growth target can look ambitious when the underlying economics make it unrealistic. This playbook works through the structured identification and prioritisation of constraints across pipeline, conversion, capacity and economics.</p>
+            <div class="built-for" role="note">Built for CROs, VP Revenue Operations and founders whose revenue engine is not performing at the level the inputs suggest it should.</div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="playbook-card reveal reveal-delay-2" aria-label="New-Market GTM Playbook">
+            <span class="playbook-card-num">05</span>
+            <h3>New-Market GTM Playbook</h3>
+            <p>Addresses the specific decision of how to enter a new market segment, buyer type or geography with a B2B offer. New-market GTM decisions are frequently made with less evidence than they require, compressing the ICP validation, channel selection and economics testing phases into a single launch motion. This playbook structures the entry decision, the evidence-gathering phase and the go or no-go criteria.</p>
+            <div class="built-for" role="note">Built for founders and GTM leaders expanding beyond their current market without established pipeline data in the new segment.</div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         CTA BAND
+    ═══════════════════════════════════════════════════════ -->
+    <section class="section-cta-band" id="playbooks-cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-band-inner">
+          <h2 id="cta-heading" class="reveal">
+            Before Applying a Playbook, <em>Identify the Right Constraint.</em>
+          </h2>
+          <div class="reveal reveal-delay-1">
+            <p>Applying the Pipeline Generation Playbook when your primary constraint is win rate will generate more pipeline that does not close. Applying the Account Strategy Playbook when the constraint is capacity will produce a prioritised account list that cannot be worked.</p>
+            <p>The Revenue Engine Diagnostic exists to answer the prior question: which part of your revenue engine is actually limiting growth? Run the diagnostic first. Then apply the playbook that addresses what the evidence points to.</p>
+          </div>
+          <div class="reveal reveal-delay-2">
+            <a href="/diagnostic" class="btn btn--primary btn--lg">Diagnose Your Revenue Engine</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         CONTACT FORM
+    ═══════════════════════════════════════════════════════ -->
+    <section class="section-contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="kicker reveal">Get in Touch</p>
+            <h2 id="contact-heading" class="reveal reveal-delay-1">
+              Questions About the <em>Playbooks?</em>
+            </h2>
+            <p class="reveal reveal-delay-2">If you want to discuss which playbook applies to your current constraint, or how to use the diagnostic and a playbook together, reach out directly.</p>
+            <div class="contact-details reveal reveal-delay-3">
+              <div class="contact-detail">
+                <strong>Email</strong>
+                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form-wrap reveal reveal-delay-2">
+            <form id="contactForm" novalidate aria-label="Contact form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name">Name</label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="cf-email">Email</label>
+                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" required autocomplete="email">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-phone">Phone</label>
+                  <input type="tel" id="cf-phone" name="phone" placeholder="Optional" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="cf-company">Company</label>
+                  <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-group form-group--full">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" placeholder="Which playbook are you interested in? What constraint are you trying to address?" required></textarea>
+              </div>
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn--primary btn--lg" id="cf-submit">Send Message</button>
+              </div>
+              <div class="form-message" id="cf-message-feedback" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    'use strict';
+
+    const PROJECT_ID = "revxforge";
+
+    /* ─── REVEAL ON SCROLL ──────────────────────────────────────────── */
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if (!els.length) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
+
+    /* ─── CONTACT FORM ──────────────────────────────────────────────── */
+    (function () {
+      const form = document.getElementById('contactForm');
+      const feedback = document.getElementById('cf-message-feedback');
+      const submitBtn = document.getElementById('cf-submit');
+      if (!form) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        feedback.className = 'form-message';
+        feedback.textContent = '';
+
+        const name    = form.querySelector('#cf-name').value.trim();
+        const email   = form.querySelector('#cf-email').value.trim();
+        const phone   = form.querySelector('#cf-phone').value.trim();
+        const company = form.querySelector('#cf-company').value.trim();
+        const message = form.querySelector('#cf-message').value.trim();
+
+        if (!name || !email || !message) {
+          feedback.className = 'form-message error';
+          feedback.textContent = 'Please fill in your name, email, and message.';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+
+        try {
+          const res = await fetch('https://studio.b2botix.ai/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            feedback.className = 'form-message success';
+            feedback.textContent = 'Message sent. We will be in touch shortly.';
+            form.reset();
+          } else {
+            feedback.className = 'form-message error';
+            feedback.textContent = data.error || 'Something went wrong. Please try again or email us directly.';
+          }
+        } catch (err) {
+          feedback.className = 'form-message error';
+          feedback.textContent = 'Unable to send. Please email us directly at hello@motm.tech.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        }
+      });
+    })();
+
+    /* ─── PAUSE ANIMATIONS ON HIDDEN TAB ───────────────────────────── */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        document.body.classList.add('paused');
+      } else {
+        document.body.classList.remove('paused');
+      }
+    });
+  </script>
+
+  <style>
+    body.paused *, body.paused *::before, body.paused *::after {
+      animation-play-state: paused !important;
+    }
+  </style>
+
+<footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-fg, #111111);
+      color: var(--brand-bg, #ffffff);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 4rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--brand-accent, #cd3e2d);
+    }
+
+    #footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    #footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    #footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #footer-wordmark {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--brand-bg, #ffffff);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: inline-block;
+    }
+
+    #footer-wordmark span {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #footer-tagline {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.55);
+      max-width: 260px;
+      margin: 0;
+    }
+
+    #footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.855rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a.footer-contact-item:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    .footer-contact-item svg {
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin: 0 0 1rem 0;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.15s ease;
+      font-weight: 500;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    #footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      margin: 0;
+    }
+
+    #footer-legal {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 900px) {
+      #footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      #footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      #footer-tagline {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      #footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      #footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-top">
+      <div id="footer-brand">
+        <a id="footer-wordmark" href="/">RevX<span>Forge</span></a>
+        <p id="footer-tagline">Intelligence, frameworks, and diagnostics for founders who want their revenue engine to work harder.</p>
+        <div id="footer-contact">
+          <a class="footer-contact-item" href="mailto:hello@motm.tech">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            hello@motm.tech
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/benchmarks">Benchmarks</a></li>
+          <li><a href="/tools">Tools</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/frameworks">Frameworks</a></li>
+          <li><a href="/playbooks">Playbooks</a></li>
+          <li><a href="/for-founders">For Founders</a></li>
+          <li><a href="/insights">Insights</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get Started</h4>
+        <ul>
+          <li><a href="/diagnostic">Revenue Diagnostic</a></li>
+          <li><a href="/benchmarks">Benchmark Tool</a></li>
+          <li><a href="/for-founders">Founder Guides</a></li>
+          <li><a href="/about">Our Mission</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">&copy; <span id="footer-year"></span> RevXForge. All rights reserved.</p>
+      <span id="footer-legal">For informational purposes only. No investment advice implied.</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</footer>
+</body>
+</html>

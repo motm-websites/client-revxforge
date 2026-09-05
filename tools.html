@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="hero-lock">
+
+
+    /* ─── HERO ───────────────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding-block: calc(var(--space-xl) + 4rem) var(--space-xl);
+      overflow: hidden;
+    }
+
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero-revenue-research.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      z-index: 0;
+    }
+
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(250,250,249,0.97) 0%, rgba(250,250,249,0.88) 40%, rgba(250,250,249,0.6) 70%, rgba(250,250,249,0.35) 100%);
+      z-index: 1;
+    }
+
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+
+    .page-hero-inner {
+      max-width: 680px;
+    }
+
+
+    .page-hero-inner h1 {
+      margin-bottom: 1.5rem;
+    }
+
+
+    .page-hero-inner h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+
+    .page-hero-inner .hero-body {
+      margin-bottom: 2rem;
+      max-width: 60ch;
+    }
+
+
+    .page-hero-inner .hero-body p + p {
+      margin-top: 1rem;
+    }
+
+
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding: 0.35rem 0.75rem;
+      background: var(--accent-subtle);
+      border: 1px solid var(--accent-border);
+      border-radius: 2px;
+    }
+
+
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+</style>
+
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculators & Tools — RevXForge</title>
+  <meta name="description" content="Transparent B2B revenue calculators from RevXForge. Every formula, assumption, interpretation and limitation is shown. Quantify pipeline coverage, conversion gaps, sales capacity and GTM economics — then identify the constraint that actually matters.">
+  <meta property="og:title" content="Calculators & Tools — RevXForge">
+  <meta property="og:description" content="Transparent B2B revenue calculators from RevXForge. Every formula, assumption, interpretation and limitation is shown.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #cd3e2d;
+      --brand-accent-2: #942d20;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --canvas: #f9f8f7;
+      --panel: #ffffff;
+      --panel-border: #e8e5e2;
+      --text-primary: #111111;
+      --text-secondary: #555555;
+      --text-tertiary: #888888;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.75rem;
+      --space-lg: 3rem;
+      --space-xl: 5rem;
+      --space-2xl: 8rem;
+
+      --container-max: 1200px;
+      --header-h: 68px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--brand-bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── SKIP LINK ──────────────────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ─── CONTAINER ──────────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--text-primary);
+    }
+
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); letter-spacing: -0.025em; }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); letter-spacing: -0.015em; }
+    h4 { font-size: 1rem; letter-spacing: -0.01em; }
+
+    p { max-width: 68ch; }
+    p + p { margin-top: 1.1em; }
+
+    em { font-style: normal; color: var(--brand-accent); }
+
+    /* ─── BUTTONS ────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1;
+      border-radius: 6px;
+      padding: 0.8rem 1.6rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.22s var(--ease-out);
+      text-shadow: none;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--brand-accent);
+      outline-offset: 3px;
+    }
+
+    .btn--primary {
+      background: var(--brand-accent);
+      color: #ffffff;
+      border-color: var(--brand-accent);
+    }
+    .btn--primary:hover {
+      background: var(--brand-accent-2);
+      border-color: var(--brand-accent-2);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(205, 62, 45, 0.28);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--panel-border);
+    }
+    .btn--ghost:hover {
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+      transform: translateY(-1px);
+    }
+
+    .btn--lg { padding: 0.95rem 2rem; font-size: 1rem; }
+
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+
+    /* ─── KICKER ─────────────────────────────────────────────── */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* ─── SECTION SPACING ────────────────────────────────────── */
+    .section {
+      padding-block: var(--space-xl);
+    }
+
+    .section--alt {
+      background: var(--canvas);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-header h2 {
+      margin-bottom: 0.6em;
+    }
+
+    .section-header .lede {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 62ch;
+    }
+
+    /* ─── BACKGROUND ENVIRONMENT ─────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 92% 8%, rgba(205,62,45,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 35% at 8% 90%, rgba(205,62,45,0.03) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+      animation: envDrift 60s ease-in-out infinite alternate;
+    }
+
+    @keyframes envDrift {
+      0%   { opacity: 1; transform: scale(1) translateX(0); }
+      100% { opacity: 0.7; transform: scale(1.04) translateX(-1%); }
+    }
+
+    main { position: relative; z-index: 1; }
+
+    /* ─── REVEAL ANIMATIONS ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: calc(88vh - var(--header-h));
+      display: flex;
+      align-items: center;
+      margin-top: var(--header-h);
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/tools-hero-bg.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      transform-origin: center;
+      animation: heroBgDrift 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroBgDrift {
+      0%   { transform: scale(1.04) translateX(0); }
+      100% { transform: scale(1.08) translateX(-1%); }
+    }
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(255,255,255,0.94) 38%, rgba(255,255,255,0.75) 62%, rgba(255,255,255,0.45) 100%),
+        linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-block: var(--space-xl);
+    }
+
+    .page-hero-inner {
+      max-width: 640px;
+    }
+
+    .page-hero-kicker {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    .page-hero-inner h1 {
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-body {
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-body p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+
+    .hero-body p + p {
+      margin-top: 0.85em;
+    }
+
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: var(--space-md);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--text-tertiary);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: scrollHintPulse 2.4s ease-in-out -1.2s infinite;
+    }
+
+    .hero-scroll-hint svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @keyframes scrollHintPulse {
+      0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 0.85; transform: translateX(-50%) translateY(4px); }
+    }
+
+    /* ─── MARQUEE ────────────────────────────────────────────── */
+    .marquee-band {
+      border-top: 1px solid var(--panel-border);
+      border-bottom: 1px solid var(--panel-border);
+      background: var(--canvas);
+      overflow: hidden;
+      padding-block: 0.85rem;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: marqueeScroll 36s linear -18s infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding-inline: 2.2rem;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .marquee-item::before {
+      content: '×';
+      color: var(--brand-accent);
+      font-size: 0.9rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ─── PHILOSOPHY SECTION ─────────────────────────────────── */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .philosophy-text h2 {
+      margin-bottom: var(--space-md);
+    }
+
+    .philosophy-text p {
+      color: var(--text-secondary);
+      font-size: 1.025rem;
+    }
+
+    .philosophy-text p + p {
+      margin-top: 1em;
+    }
+
+    .philosophy-principles {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .principle-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .principle-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--brand-accent);
+      border-radius: 3px 0 0 3px;
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .principle-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .principle-card:hover {
+      border-color: rgba(205,62,45,0.2);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .principle-card h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .principle-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      max-width: none;
+      margin: 0;
+    }
+
+    @media (max-width: 780px) {
+      .philosophy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ─── SPLIT BAND ─────────────────────────────────────────── */
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: stretch;
+    }
+
+    .split-image-col {
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 780px) {
+      .split-band {
+        grid-template-columns: 1fr;
+      }
+      .split-image-col {
+        min-height: 240px;
+        order: -1;
+      }
+    }
+
+    /* ─── CALCULATOR GRID ────────────────────────────────────── */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .calc-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: clamp(1.5rem, 3vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+      position: relative;
+    }
+
+    .calc-card:hover {
+      border-color: rgba(205,62,45,0.25);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+
+    .calc-card-index {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+    }
+
+    .calc-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .calc-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: none;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .calc-card-footer {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .calc-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .calc-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .calc-card:hover .calc-arrow {
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.06);
+    }
+
+    .calc-card-soon {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(205,62,45,0.1);
+      color: var(--brand-accent);
+      padding: 0.2rem 0.55rem;
+      border-radius: 20px;
+    }
+
+    /* ─── PAIN CONTEXT ───────────────────────────────────────── */
+    .pain-intro {
+      max-width: 72ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .pain-intro h2 { margin-bottom: var(--space-md); }
+
+    .pain-blocks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: 1.5rem;
+      margin-bottom: var(--space-lg);
+    }
+
+    .pain-block {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      transition: border-color 0.22s var(--ease-out);
+      border-left: 3px solid var(--brand-accent);
+    }
+
+    .pain-block h4 {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .pain-block p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: none;
+      line-height: 1.65;
+    }
+
+    .pain-resolution {
+      background: var(--canvas);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      max-width: 74ch;
+    }
+
+    .pain-resolution p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: none;
+    }
+
+    /* ─── DIAGNOSTIC BRIDGE ──────────────────────────────────── */
+    .bridge-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: stretch;
+    }
+
+    .bridge-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .bridge-content h2 {
+      margin-bottom: var(--space-md);
+    }
+
+    .bridge-content p {
+      color: var(--text-secondary);
+      font-size: 1.025rem;
+    }
+
+    .bridge-content p + p {
+      margin-top: 0.85em;
+    }
+
+    .bridge-actions {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .bridge-image {
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 320px;
+    }
+
+    .bridge-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 780px) {
+      .bridge-wrap {
+        grid-template-columns: 1fr;
+      }
+      .bridge-image {
+        min-height: 220px;
+        order: -1;
+      }
+    }
+
+    /* ─── CONTACT / FORM ─────────────────────────────────────── */
+    .contact-section {
+      background: var(--canvas);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      margin-bottom: var(--space-md);
+    }
+
+    .contact-info p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .contact-detail {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-detail-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--brand-accent);
+    }
+
+    .contact-detail-item a {
+      color: var(--text-secondary);
+      transition: color 0.18s;
+    }
+
+    .contact-detail-item a:hover { color: var(--brand-accent); }
+
+    .contact-form {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      background: var(--brand-bg);
+      border: 1.5px solid var(--panel-border);
+      border-radius: 7px;
+      padding: 0.7rem 0.9rem;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-submit-row {
+      margin-top: 0.5rem;
+    }
+
+    #form-status {
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      min-height: 1.4em;
+    }
+
+    .form-status--success { color: #2a7d4f; }
+    .form-status--error { color: var(--brand-accent); }
+
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── REDUCED MOTION ─────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .page-hero {
+        min-height: calc(70vh - var(--header-h));
+      }
+    }
+
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    #nav.scrolled {
+      border-color: rgba(0,0,0,0.08);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.06);
+    }
+
+    #nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    #nav-wordmark {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    #nav-wordmark span {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+    }
+
+    #nav-links > li {
+      position: relative;
+    }
+
+    #nav-links > li > a,
+    #nav-links > li > button.nav-parent {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease;
+      line-height: 1;
+    }
+
+    #nav-links > li > a:hover,
+    #nav-links > li > button.nav-parent:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205, 62, 45, 0.06);
+    }
+
+    #nav-links > li > a.nav-active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    .nav-chevron {
+      width: 14px;
+      height: 14px;
+      opacity: 0.5;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-dropdown-wrap:hover .nav-chevron,
+    .nav-dropdown-wrap.open .nav-chevron {
+      transform: rotate(180deg);
+      opacity: 0.8;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      min-width: 180px;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid rgba(0,0,0,0.09);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+      padding: 0.5rem;
+      list-style: none;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .nav-dropdown-wrap:hover .nav-dropdown,
+    .nav-dropdown-wrap.open .nav-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .nav-dropdown li a {
+      display: block;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.855rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    .nav-dropdown li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205, 62, 45, 0.06);
+    }
+
+    .nav-dropdown li a.nav-active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.855rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--brand-accent, #cd3e2d);
+      border-radius: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+      box-shadow: 0 2px 10px rgba(205, 62, 45, 0.25);
+      margin-left: auto;
+    }
+
+    #nav-cta:hover {
+      background: var(--brand-accent-2, #942d20);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(205, 62, 45, 0.35);
+    }
+
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      margin-left: auto;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    #nav-hamburger:hover {
+      background: rgba(0,0,0,0.05);
+    }
+
+    #nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    #nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    #nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--brand-bg, #ffffff);
+      overflow-y: auto;
+      padding: 1.5rem 1.5rem 2rem;
+      flex-direction: column;
+      gap: 0.25rem;
+      border-top: 1px solid rgba(0,0,0,0.07);
+    }
+
+    #nav-mobile-panel.open {
+      display: flex;
+    }
+
+    .nav-mobile-link,
+    .nav-mobile-parent {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.75rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 8px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-mobile-link:hover,
+    .nav-mobile-parent:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205, 62, 45, 0.06);
+    }
+
+    .nav-mobile-link.nav-active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    .nav-mobile-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-mobile-parent {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-mobile-children {
+      display: none;
+      flex-direction: column;
+      padding-left: 1rem;
+      border-left: 2px solid rgba(205, 62, 45, 0.15);
+      margin-left: 0.75rem;
+      margin-top: 0.25rem;
+      margin-bottom: 0.25rem;
+      gap: 0;
+    }
+
+    .nav-mobile-children.open {
+      display: flex;
+    }
+
+    .nav-mobile-children a {
+      display: block;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-mobile-children a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205, 62, 45, 0.06);
+    }
+
+    .nav-mobile-children a.nav-active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav-mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--brand-accent, #cd3e2d);
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 1rem;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: background 0.18s ease;
+    }
+
+    #nav-mobile-cta:hover {
+      background: var(--brand-accent-2, #942d20);
+    }
+
+    @media (max-width: 960px) {
+      #nav-links,
+      #nav-cta {
+        display: none;
+      }
+
+      #nav-hamburger {
+        display: flex;
+      }
+    }
+
+    @media (min-width: 961px) {
+      #nav-mobile-panel {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a id="nav-wordmark" href="/">RevX<span>Forge</span></a>
+
+    <ul id="nav-links">
+      <li><a href="/research">Research</a></li>
+      <li><a href="/benchmarks">Benchmarks</a></li>
+      <li><a href="/tools">Tools</a></li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="/frameworks" role="menuitem">Frameworks</a></li>
+          <li><a href="/playbooks" role="menuitem">Playbooks</a></li>
+          <li><a href="/for-founders" role="menuitem">For Founders</a></li>
+          <li><a href="/insights" role="menuitem">Insights</a></li>
+        </ul>
+      </li>
+      <li><a href="/about">About</a></li>
+    </ul>
+
+    <a id="nav-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+
+    <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
+    <a class="nav-mobile-link" href="/research">Research</a>
+    <a class="nav-mobile-link" href="/benchmarks">Benchmarks</a>
+    <a class="nav-mobile-link" href="/tools">Tools</a>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-resources">
+        Resources
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;">
+          <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-resources">
+        <a href="/frameworks">Frameworks</a>
+        <a href="/playbooks">Playbooks</a>
+        <a href="/for-founders">For Founders</a>
+        <a href="/insights">Insights</a>
+      </div>
+    </div>
+
+    <a class="nav-mobile-link" href="/about">About</a>
+    <a id="nav-mobile-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+  </div>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      var hamburger = document.getElementById('nav-hamburger');
+      var mobilePanel = document.getElementById('nav-mobile-panel');
+
+      // Scrolled state
+      function checkScroll() {
+        if (window.scrollY > 12) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', checkScroll, { passive: true });
+      checkScroll();
+
+      // Hamburger toggle
+      hamburger.addEventListener('click', function () {
+        var isOpen = mobilePanel.classList.toggle('open');
+        hamburger.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      // Desktop dropdown keyboard/click support
+      var dropdownWraps = document.querySelectorAll('#nav-links .nav-dropdown-wrap');
+      dropdownWraps.forEach(function (wrap) {
+        var btn = wrap.querySelector('button.nav-parent');
+        var dropdown = wrap.querySelector('.nav-dropdown');
+        if (!btn || !dropdown) return;
+
+        btn.addEventListener('click', function () {
+          var isOpen = wrap.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        // Close on outside click
+        document.addEventListener('click', function (e) {
+          if (!wrap.contains(e.target)) {
+            wrap.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Close on Escape
+        wrap.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            wrap.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.focus();
+          }
+        });
+      });
+
+      // Mobile dropdown toggles
+      var mobileParents = document.querySelectorAll('#nav-mobile-panel .nav-mobile-parent');
+      mobileParents.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var controlsId = btn.getAttribute('aria-controls');
+          var children = document.getElementById(controlsId);
+          var chevron = btn.querySelector('svg');
+          if (!children) return;
+          var isOpen = children.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (chevron) chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
+        });
+      });
+
+      // Active link detection
+      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      var allLinks = document.querySelectorAll('#nav-links a, #nav-mobile-panel a, .nav-dropdown a');
+      allLinks.forEach(function (a) {
+        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
+        if (href === path) {
+          a.classList.add('nav-active');
+        }
+      });
+
+      // Close mobile menu when a link is clicked
+      var mobileLinks = mobilePanel.querySelectorAll('a');
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobilePanel.classList.remove('open');
+          hamburger.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
+</nav>
+
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ═══ HERO ═══════════════════════════════════════════════ -->
+    <section class="page-hero" aria-label="Hero">
+      <div class="page-hero-bg" aria-hidden="true" style="background-image: url('assets/tools-hero-bg.jpg');"></div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content container">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker reveal">B2B Revenue Calculators</p>
+          <h1 class="reveal reveal-delay-1">
+            Calculators That<br>
+            <em>Show Their Work</em>
+          </h1>
+          <div class="hero-body reveal reveal-delay-2">
+            <p>Most revenue calculators give you a number. RevXForge calculators give you a number, the formula behind it, the assumptions built into it, how to interpret the result, and where the estimate breaks down.</p>
+            <p>The five calculators in this suite cover the core variables in a B2B revenue engine: pipeline volume, conversion, sales capacity, pipeline coverage and GTM economics.</p>
+          </div>
+          <div class="page-hero-actions reveal reveal-delay-3">
+            <a href="#calculator-listing" class="btn btn--primary btn--lg">Explore the Calculators</a>
+            <a href="/diagnostic" class="btn btn--ghost btn--lg">Diagnose Your Revenue Engine</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="5 8 10 13 15 8"></polyline>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ═══ MARQUEE ═════════════════════════════════════════════ -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Revenue Pipeline Calculator</span>
+        <span class="marquee-item">Conversion Calculator</span>
+        <span class="marquee-item">Sales Capacity Calculator</span>
+        <span class="marquee-item">Pipeline Coverage Calculator</span>
+        <span class="marquee-item">GTM Economics Calculator</span>
+        <span class="marquee-item">Formulas Shown</span>
+        <span class="marquee-item">Assumptions Declared</span>
+        <span class="marquee-item">Limitations Acknowledged</span>
+        <span class="marquee-item">Revenue Pipeline Calculator</span>
+        <span class="marquee-item">Conversion Calculator</span>
+        <span class="marquee-item">Sales Capacity Calculator</span>
+        <span class="marquee-item">Pipeline Coverage Calculator</span>
+        <span class="marquee-item">GTM Economics Calculator</span>
+        <span class="marquee-item">Formulas Shown</span>
+        <span class="marquee-item">Assumptions Declared</span>
+        <span class="marquee-item">Limitations Acknowledged</span>
+      </div>
+    </div>
+
+    <!-- ═══ PHILOSOPHY ══════════════════════════════════════════ -->
+    <section class="section" id="tools-philosophy" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img
+              src="assets/tools-philosophy.jpg"
+              alt="Open notebook with a mathematical formula written in ink beside a ruler and pencil, evoking transparent methodology"
+              loading="lazy"
+              width="1200"
+              height="900"
+            >
+          </div>
+          <div class="split-content-col">
+            <span class="kicker reveal">Our Approach</span>
+            <h2 id="philosophy-heading" class="reveal reveal-delay-1">Why Transparency Is Built Into Every Calculator</h2>
+            <div class="reveal reveal-delay-2">
+              <p style="color: var(--text-secondary); font-size: 1.025rem;">A calculator that hides its formula is asking you to trust a black box. When a result surprises you, you have no way to interrogate it. When an assumption is wrong for your business, you cannot adjust it.</p>
+              <p style="color: var(--text-secondary); font-size: 1.025rem; margin-top: 0.9em;">Every RevXForge calculator operates on the opposite principle. The formula is visible. The assumptions are stated explicitly. The interpretation guidance tells you what the number means in context, and the limitations section tells you where the model stops being reliable.</p>
+            </div>
+            <div class="philosophy-principles reveal reveal-delay-3" style="margin-top: 2rem;">
+              <div class="principle-card">
+                <h4>Formula is visible</h4>
+                <p>Every calculation shows the underlying formula so you can understand exactly how the output is derived.</p>
+              </div>
+              <div class="principle-card">
+                <h4>Assumptions are declared</h4>
+                <p>Including which inputs drive the result most and which are approximations you can adjust for your context.</p>
+              </div>
+              <div class="principle-card">
+                <h4>Limitations are acknowledged</h4>
+                <p>A directional estimate clearly labelled as such is more useful than a precise-looking figure built on undisclosed assumptions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CALCULATOR LISTING ══════════════════════════════════ -->
+    <section class="section section--alt" id="calculator-listing" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">The Calculator Suite</span>
+          <h2 id="calc-heading">Five Calculators. One Principle.</h2>
+          <p class="lede">Five calculators covering the principal quantitative questions in a B2B revenue engine. Each is designed to isolate one variable clearly rather than combine multiple assumptions into an opaque composite score.</p>
+        </div>
+
+        <div class="calc-grid">
+
+          <article class="calc-card reveal" aria-labelledby="calc-1-title">
+            <div class="calc-card-index">Calculator 01</div>
+            <h3 id="calc-1-title">Revenue Pipeline Calculator</h3>
+            <p>Calculates the pipeline volume required to hit a revenue target given a set of conversion and deal-size inputs. Useful for founders and revenue leaders who need to work backwards from a number on a board plan to understand what the top of the funnel must produce — and whether that volume is realistic given current capacity.</p>
+            <div class="calc-card-footer">
+              <span class="calc-tag">Pipeline · Volume</span>
+              <div class="calc-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="calc-card reveal reveal-delay-1" aria-labelledby="calc-2-title">
+            <div class="calc-card-index">Calculator 02</div>
+            <h3 id="calc-2-title">Conversion Calculator</h3>
+            <p>Quantifies the revenue impact of changes in win rate, stage-to-stage conversion or average deal size. Designed for GTM leaders and revenue operations professionals who want to understand whether a conversion problem is costing more than a pipeline volume problem before deciding where to focus.</p>
+            <div class="calc-card-footer">
+              <span class="calc-tag">Conversion · Win Rate</span>
+              <div class="calc-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="calc-card reveal reveal-delay-2" aria-labelledby="calc-3-title">
+            <div class="calc-card-index">Calculator 03</div>
+            <h3 id="calc-3-title">Sales Capacity Calculator</h3>
+            <p>Estimates how much revenue the current sales team can realistically carry given quota, ramp time, attainment assumptions and headcount. Built for revenue leaders and founders assessing whether a growth target requires a hiring decision, a productivity improvement, or both.</p>
+            <div class="calc-card-footer">
+              <span class="calc-tag">Capacity · Headcount</span>
+              <div class="calc-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="calc-card reveal reveal-delay-3" aria-labelledby="calc-4-title">
+            <div class="calc-card-index">Calculator 04</div>
+            <h3 id="calc-4-title">Pipeline Coverage Calculator</h3>
+            <p>Calculates the pipeline coverage ratio required to hit a quota target at a given win rate, and shows how that ratio shifts as win rate changes. Useful for CROs, VP Sales and revenue operations teams who need an external reference point for evaluating whether current coverage is adequate or misleadingly comfortable.</p>
+            <div class="calc-card-footer">
+              <span class="calc-tag">Coverage · Quota</span>
+              <div class="calc-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="calc-card reveal reveal-delay-4" aria-labelledby="calc-5-title">
+            <div class="calc-card-index">Calculator 05</div>
+            <h3 id="calc-5-title">GTM Economics Calculator</h3>
+            <p>Models the unit economics of a GTM motion: cost of acquiring a customer relative to the revenue that customer generates over a defined period. Intended for founders evaluating whether a GTM approach is economically viable before scaling it, not after. Outputs are directional and depend explicitly on inputs the user controls.</p>
+            <div class="calc-card-footer">
+              <span class="calc-tag">GTM · Unit Economics</span>
+              <div class="calc-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PAIN CONTEXT ════════════════════════════════════════ -->
+    <section class="section" id="tools-pain-context" aria-labelledby="pain-heading">
+      <div class="container">
+        <div class="pain-intro reveal">
+          <span class="kicker">Why It Matters</span>
+          <h2 id="pain-heading">The Problem Is Rarely the Variable You First Suspect</h2>
+        </div>
+
+        <div class="pain-blocks">
+          <div class="pain-block reveal">
+            <h4>Pipeline vs. Conversion</h4>
+            <p>A pipeline number can look healthy until win rate falls. When it does, the coverage that looked sufficient becomes a shortfall — and the instinct to generate more leads addresses the wrong constraint. The real question is whether the pipeline you have converts at the rate you assumed when you set the target.</p>
+          </div>
+          <div class="pain-block reveal reveal-delay-1">
+            <h4>Conversion vs. Capacity</h4>
+            <p>A conversion rate can look weak when the real constraint is capacity. If a team cannot work the pipeline it already has at full quality, improving top-of-funnel activity compounds the problem rather than resolving it. More volume through an under-resourced team typically produces lower win rates, not higher revenue.</p>
+          </div>
+          <div class="pain-block reveal reveal-delay-2">
+            <h4>Ambition vs. Economics</h4>
+            <p>A growth target can look ambitious when the underlying economics make it unrealistic at the current cost structure. Scaling a GTM motion that is not yet economic does not fix the economics — it amplifies the gap.</p>
+          </div>
+        </div>
+
+        <div class="pain-resolution reveal reveal-delay-3">
+          <p>These are not abstract observations. They reflect the most common pattern in B2B revenue problems: a symptom — such as "we need more leads" — is mistaken for a root cause, when the actual constraint is win rate, capacity or unit economics. The calculators in this suite are designed to help you isolate the variable that is actually binding before committing to a course of action.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ DIAGNOSTIC BRIDGE ═══════════════════════════════════ -->
+    <section class="section section--alt" id="tools-to-diagnostic-bridge" aria-labelledby="bridge-heading">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-content-col bridge-content">
+            <span class="kicker reveal">Run Diagnostic</span>
+            <h2 id="bridge-heading" class="reveal reveal-delay-1">From a Quantified Gap to an <em>Identified Constraint</em></h2>
+            <div class="reveal reveal-delay-2">
+              <p style="color: var(--text-secondary); font-size: 1.025rem;">Knowing the size of a gap is the first step. Understanding which part of the revenue engine is producing it is the more important second step.</p>
+              <p style="color: var(--text-secondary); font-size: 1.025rem; margin-top: 0.85em;">The Revenue Engine Diagnostic is a structured assessment that works across pipeline volume, conversion, capacity and revenue economics to identify the most important constraint in your B2B revenue engine. Once a calculator has helped you put a number to a gap, the Diagnostic helps you determine whether that gap is a pipeline problem, a conversion problem, a capacity problem, or an economics problem — because the right response is different in each case.</p>
+            </div>
+            <div class="bridge-actions reveal reveal-delay-3">
+              <a href="/diagnostic" class="btn btn--primary btn--lg">Diagnose Your Revenue Engine</a>
+            </div>
+          </div>
+          <div class="split-image-col reveal">
+            <img
+              src="assets/tools-diagnostic-bridge.jpg"
+              alt="Overhead flat-lay of a decision flowchart on paper with a red pen and compass suggesting structured diagnostic process"
+              loading="lazy"
+              width="1200"
+              height="900"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT / FORM ══════════════════════════════════════ -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+
+          <div class="contact-info">
+            <span class="kicker reveal">Get In Touch</span>
+            <h2 id="contact-heading" class="reveal reveal-delay-1">Talk to RevXForge</h2>
+            <p class="reveal reveal-delay-2" style="color: var(--text-secondary); font-size: 1rem; margin-top: 0.75rem;">Have a question about the calculators, the methodology, or whether the diagnostic is relevant to your revenue situation? Send a message and we will respond directly.</p>
+            <div class="contact-detail reveal reveal-delay-3">
+              <div class="contact-detail-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form reveal reveal-delay-2">
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name">Name</label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                  <label for="cf-email">Email</label>
+                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-phone">Phone</label>
+                  <input type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="cf-company">Company</label>
+                  <input type="text" id="cf-company" name="company" placeholder="Company name" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" placeholder="What would you like to discuss?" required></textarea>
+              </div>
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn--primary">Send Message</button>
+                <p id="form-status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    'use strict';
+
+    const PROJECT_ID = "revxforge";
+
+    /* ─── INTERSECTION REVEAL ──────────────────────────────── */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function initReveal() {
+      if (prefersReducedMotion.matches) {
+        document.querySelectorAll('.reveal').forEach(el => {
+          el.classList.add('in');
+        });
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
+
+    initReveal();
+
+    prefersReducedMotion.addEventListener('change', () => {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    });
+
+    /* ─── ANIMATION PAUSE ON HIDDEN TAB ───────────────────── */
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('paused', document.hidden);
+    });
+
+    /* ─── CONTACT FORM ────────────────────────────────────── */
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('form-status');
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const name = form.querySelector('#cf-name').value.trim();
+        const email = form.querySelector('#cf-email').value.trim();
+        const phone = form.querySelector('#cf-phone').value.trim();
+        const company = form.querySelector('#cf-company').value.trim();
+        const message = form.querySelector('#cf-message').value.trim();
+
+        if (!name || !email || !message) {
+          statusEl.textContent = 'Please fill in your name, email and message.';
+          statusEl.className = 'form-status--error';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+        statusEl.textContent = '';
+        statusEl.className = '';
+
+        try {
+          const res = await fetch('https://studio.b2botix.ai/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
+          });
+
+          if (res.ok) {
+            statusEl.textContent = 'Message sent. We will be in touch shortly.';
+            statusEl.className = 'form-status--success';
+            form.reset();
+          } else {
+            let errMsg = 'Something went wrong. Please try again.';
+            try {
+              const data = await res.json();
+              if (data && data.error) errMsg = data.error;
+            } catch (_) {}
+            statusEl.textContent = errMsg;
+            statusEl.className = 'form-status--error';
+          }
+        } catch (_) {
+          statusEl.textContent = 'Could not send your message. Please check your connection and try again.';
+          statusEl.className = 'form-status--error';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        }
+      });
+    }
+
+  </script>
+
+<footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-fg, #111111);
+      color: var(--brand-bg, #ffffff);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 4rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--brand-accent, #cd3e2d);
+    }
+
+    #footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    #footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    #footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #footer-wordmark {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--brand-bg, #ffffff);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: inline-block;
+    }
+
+    #footer-wordmark span {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #footer-tagline {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.55);
+      max-width: 260px;
+      margin: 0;
+    }
+
+    #footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.855rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a.footer-contact-item:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    .footer-contact-item svg {
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin: 0 0 1rem 0;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.15s ease;
+      font-weight: 500;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    #footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      margin: 0;
+    }
+
+    #footer-legal {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 900px) {
+      #footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      #footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      #footer-tagline {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      #footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      #footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-top">
+      <div id="footer-brand">
+        <a id="footer-wordmark" href="/">RevX<span>Forge</span></a>
+        <p id="footer-tagline">Intelligence, frameworks, and diagnostics for founders who want their revenue engine to work harder.</p>
+        <div id="footer-contact">
+          <a class="footer-contact-item" href="mailto:hello@motm.tech">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            hello@motm.tech
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/benchmarks">Benchmarks</a></li>
+          <li><a href="/tools">Tools</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/frameworks">Frameworks</a></li>
+          <li><a href="/playbooks">Playbooks</a></li>
+          <li><a href="/for-founders">For Founders</a></li>
+          <li><a href="/insights">Insights</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get Started</h4>
+        <ul>
+          <li><a href="/diagnostic">Revenue Diagnostic</a></li>
+          <li><a href="/benchmarks">Benchmark Tool</a></li>
+          <li><a href="/for-founders">Founder Guides</a></li>
+          <li><a href="/about">Our Mission</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">&copy; <span id="footer-year"></span> RevXForge. All rights reserved.</p>
+      <span id="footer-legal">For informational purposes only. No investment advice implied.</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</footer>
+</body>
+</html>
