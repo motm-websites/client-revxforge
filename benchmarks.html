@@ -1,1276 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<style id="hero-lock">
-
-
-    /* ─── HERO ───────────────────────────────────────────────────────── */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding-block: calc(var(--space-xl) + 4rem) var(--space-xl);
-      overflow: hidden;
-    }
-
-
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/hero-revenue-research.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      z-index: 0;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(135deg, rgba(250,250,249,0.97) 0%, rgba(250,250,249,0.88) 40%, rgba(250,250,249,0.6) 70%, rgba(250,250,249,0.35) 100%);
-      z-index: 1;
-    }
-
-
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-
-
-    .page-hero-inner {
-      max-width: 680px;
-    }
-
-
-    .page-hero-inner h1 {
-      margin-bottom: 1.5rem;
-    }
-
-
-    .page-hero-inner h1 em {
-      font-style: normal;
-      color: var(--accent);
-    }
-
-
-    .page-hero-inner .hero-body {
-      margin-bottom: 2rem;
-      max-width: 60ch;
-    }
-
-
-    .page-hero-inner .hero-body p + p {
-      margin-top: 1rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      padding: 0.35rem 0.75rem;
-      background: var(--accent-subtle);
-      border: 1px solid var(--accent-border);
-      border-radius: 2px;
-    }
-
-
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-</style>
-
-<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B2B Revenue Benchmarks | RevXForge</title>
-  <meta name="description" content="B2B revenue benchmarks for pipeline coverage, conversion rates, sales cycles, win rates, sales productivity and revenue economics. Every figure shows its metric definition, source, segment, GTM motion, time period and known limitations.">
-  <meta property="og:title" content="B2B Revenue Benchmarks | RevXForge">
-  <meta property="og:description" content="Every benchmark figure includes metric definition, source, segment, GTM motion, time period and known limitations.">
-  <!-- DEPLOY STEP: replace the two placeholder values below with the absolute live URL -->
-  <meta property="og:url" content="https://YOUR-LIVE-DOMAIN/benchmarks">
-  <meta property="og:image" content="https://YOUR-LIVE-DOMAIN/assets/benchmarks-hero-bg.jpg">
-  <meta name="theme-color" content="#111111">
+  <title>B2B Revenue Benchmarks: Pipeline, Conversion &amp; Sales | RevXForge</title>
+  <meta name="description" content="Explore B2B benchmarks for pipeline coverage, conversion, sales cycles, win rates, productivity and revenue economics—with source, segment and methodology.">
+  <meta property="og:title" content="B2B Revenue Benchmarks: Pipeline, Conversion &amp; Sales | RevXForge">
+  <meta property="og:description" content="Explore B2B benchmarks for pipeline coverage, conversion, sales cycles, win rates, productivity and revenue economics—with source, segment and methodology.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: set og:url and og:image to the live absolute URL -->
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/motm-logo.png" type="image/png">
+  <link rel="shortcut icon" href="assets/motm-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/motm-logo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good B2B conversion rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no universal good conversion rate. The relevant benchmark depends on the stage being measured, sales motion, source, deal size, buyer complexity and metric definition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good pipeline coverage ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no universal coverage ratio that fits every business. Required pipeline can be estimated from the revenue target and historical win rate, then adjusted for timing, deal mix, stage quality and other assumptions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I compare my sales win rate with a benchmark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the same stage definition and similar opportunities. Match the benchmark by segment, deal size, sales motion, time period and other material variables before drawing a conclusion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do B2B benchmarks vary so much?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "B2B benchmarks vary because companies differ in deal size, buyer complexity, sales motion, lead source, stage definitions, market and sales-cycle length. Averages can hide these differences."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What information should a benchmark page include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A useful benchmark page should define the metric, show the source and population, explain segmentation and methodology, state the time period and limitations, and provide interpretation rather than presenting a number without context."
+      }
+    }
+  ]
+}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
 
-  <style>
-    /* ─── Brand Tokens ─────────────────────────────────────────────── */
-    :root {
-      --brand-bg:        #ffffff;
-      --brand-fg:        #111111;
-      --brand-accent:    #cd3e2d;
-      --brand-accent-2:  #942d20;
-
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body:    'Inter', system-ui, sans-serif;
-
-      --canvas:       #f7f6f4;
-      --panel:        #ffffff;
-      --panel-alt:    #f2f1ef;
-      --border:       #e2e0dc;
-      --text-primary: #111111;
-      --text-secondary:#4a4845;
-      --text-muted:   #8a8580;
-
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-
-      --header-h: 68px;
-      --container-w: 1200px;
-      --section-gap: clamp(72px, 10vw, 120px);
-    }
-
-    /* ─── Reset & Base ──────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
-    body {
-      font-family: var(--font-body);
-      background: var(--brand-bg);
-      color: var(--brand-fg);
-      overflow-x: clip;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    img, svg, video { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
-    ul, ol { list-style: none; }
-    em { font-style: italic; }
-    strong { font-weight: 600; }
-
-    /* ─── Container ─────────────────────────────────────────────────── */
-    .container {
-      width: min(var(--container-w), 100% - 3rem);
-      margin-inline: auto;
-    }
-    .container--narrow {
-      width: min(760px, 100% - 3rem);
-      margin-inline: auto;
-    }
-
-    /* ─── Typography ────────────────────────────────────────────────── */
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; font-weight: 700; }
-    h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); letter-spacing: -0.02em; }
-    h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); letter-spacing: -0.015em; }
-    h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); letter-spacing: -0.01em; }
-    h4 { font-size: 1rem; letter-spacing: 0; }
-    p { font-size: clamp(0.95rem, 1.4vw, 1.05rem); color: var(--text-secondary); }
-    .kicker {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-    }
-
-    /* ─── Buttons ───────────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 0.9rem;
-      border-radius: 4px;
-      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out),
-                  border-color 0.22s var(--ease-out), transform 0.18s var(--ease-out),
-                  box-shadow 0.22s var(--ease-out);
-      letter-spacing: 0.01em;
-      text-shadow: none;
-      cursor: pointer;
-    }
-    .btn--primary {
-      background: var(--brand-accent);
-      color: #fff;
-      padding: 0.8rem 1.6rem;
-    }
-    .btn--primary:hover {
-      background: var(--brand-accent-2);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 24px rgba(205,62,45,0.25);
-    }
-    .btn--primary:focus-visible {
-      outline: 2px solid var(--brand-accent);
-      outline-offset: 3px;
-    }
-    .btn--ghost {
-      background: transparent;
-      color: var(--brand-fg);
-      border: 1.5px solid var(--border);
-      padding: 0.75rem 1.5rem;
-    }
-    .btn--ghost:hover {
-      border-color: var(--brand-fg);
-      background: rgba(17,17,17,0.04);
-      transform: translateY(-1px);
-    }
-    .btn--ghost:focus-visible {
-      outline: 2px solid var(--brand-accent);
-      outline-offset: 3px;
-    }
-    .btn--lg { padding-block: 1rem; padding-inline: 2rem; font-size: 0.95rem; }
-    @media (pointer: coarse) {
-      .btn { min-height: 44px; }
-    }
-
-    /* ─── Skip Link ─────────────────────────────────────────────────── */
-    .skip-link {
-      position: fixed;
-      top: -100%;
-      left: 1rem;
-      z-index: 9999;
-      background: var(--brand-accent);
-      color: #fff;
-      padding: 0.5rem 1rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: 0 0 4px 4px;
-      transition: top 0.2s;
-    }
-    .skip-link:focus { top: 0; }
-
-    /* ─── Background Environment ────────────────────────────────────── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 80% 50% at 15% 20%, rgba(205,62,45,0.03) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 40% at 85% 80%, rgba(205,62,45,0.02) 0%, transparent 55%);
-      pointer-events: none;
-      z-index: 0;
-      animation: bg-drift 60s ease-in-out infinite alternate;
-      animation-delay: -15s;
-    }
-    @keyframes bg-drift {
-      0%   { opacity: 1; transform: scale(1) translateY(0); }
-      100% { opacity: 0.7; transform: scale(1.04) translateY(-12px); }
-    }
-
-    /* ─── Hero Section ──────────────────────────────────────────────── */
-    .page-hero {
-      position: relative;
-      min-height: min(92vh, 780px);
-      display: flex;
-      align-items: center;
-      padding-top: calc(var(--header-h) + 3rem);
-      padding-bottom: 4rem;
-      overflow: hidden;
-      background: #0e0d0c;
-    }
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/benchmarks-hero-bg.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      opacity: 0.38;
-      transform: scale(1.04);
-      animation: hero-bg-subtle 22s ease-in-out infinite alternate;
-      animation-delay: -5s;
-    }
-    @keyframes hero-bg-subtle {
-      0%   { transform: scale(1.04) translateY(0); }
-      100% { transform: scale(1.09) translateY(-10px); }
-    }
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(175deg, rgba(14,13,12,0.55) 0%, rgba(14,13,12,0.18) 45%, rgba(14,13,12,0.72) 100%),
-        radial-gradient(ellipse 90% 70% at 30% 50%, rgba(14,13,12,0) 30%, rgba(14,13,12,0.65) 100%);
-    }
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-    .page-hero-inner {
-      max-width: 780px;
-    }
-    .page-hero-kicker {
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 1.1rem;
-    }
-    .page-hero h1 {
-      color: #f5f3f0;
-      margin-bottom: 1.5rem;
-      text-shadow: 0 2px 18px rgba(14,13,12,0.55), 0 8px 40px rgba(14,13,12,0.35);
-    }
-    .page-hero h1 em {
-      font-style: normal;
-      color: var(--brand-accent);
-    }
-    .hero-body {
-      max-width: 62ch;
-      margin-bottom: 2.25rem;
-    }
-    .hero-body p {
-      color: rgba(245,243,240,0.78);
-      margin-bottom: 0.9rem;
-      text-shadow: 0 1px 8px rgba(14,13,12,0.6);
-      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
-    }
-    .hero-body p:last-child { margin-bottom: 0; }
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      align-items: center;
-    }
-    .hero-scroll-hint {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.3rem;
-      color: rgba(245,243,240,0.4);
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      animation: scroll-hint-bob 2.4s ease-in-out infinite;
-      animation-delay: -0.8s;
-      z-index: 2;
-    }
-    .hero-scroll-hint svg { width: 18px; height: 18px; }
-    @keyframes scroll-hint-bob {
-      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
-      50%       { transform: translateX(-50%) translateY(6px); opacity: 0.7; }
-    }
-
-    /* ─── Industries Marquee ────────────────────────────────────────── */
-    .marquee-band {
-      background: var(--brand-fg);
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding-block: 0.85rem;
-      overflow: hidden;
-      position: relative;
-      z-index: 1;
-    }
-    .marquee-track {
-      display: flex;
-      gap: 0;
-      width: max-content;
-      animation: marquee-scroll 34s linear infinite;
-      animation-delay: -10s;
-    }
-    @keyframes marquee-scroll {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 1.2rem;
-      padding-inline: 2.2rem;
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(245,243,240,0.55);
-      white-space: nowrap;
-    }
-    .marquee-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      opacity: 0.7;
-      flex-shrink: 0;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; }
-    }
-
-    /* ─── Section Wrappers ──────────────────────────────────────────── */
-    .section {
-      padding-block: var(--section-gap);
-      position: relative;
-      z-index: 1;
-    }
-    .section--alt {
-      background: var(--canvas);
-    }
-    .section--dark {
-      background: #0e0d0c;
-      color: #f5f3f0;
-    }
-    .section-header {
-      margin-bottom: clamp(2rem, 5vw, 3.5rem);
-    }
-    .section-header .kicker {
-      margin-bottom: 0.75rem;
-    }
-    .section-header h2 {
-      margin-bottom: 0.9rem;
-    }
-    .section-header p {
-      max-width: 62ch;
-    }
-
-    /* ─── Methodology Editorial ─────────────────────────────────────── */
-    .methodology-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-    .methodology-prose h2 {
-      margin-bottom: 1.25rem;
-    }
-    .methodology-intro {
-      font-size: clamp(1rem, 1.5vw, 1.1rem);
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
-      max-width: 58ch;
-    }
-    .methodology-note {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-style: italic;
-      border-left: 2px solid var(--brand-accent);
-      padding-left: 0.9rem;
-      margin-top: 1.5rem;
-    }
-    .methodology-image-col {
-      position: sticky;
-      top: calc(var(--header-h) + 2rem);
-    }
-    .methodology-image-col img {
-      width: 100%;
-      border-radius: 6px;
-      box-shadow: 0 8px 40px rgba(17,17,17,0.1);
-    }
-
-    /* Disclosure items list */
-    .disclosure-list {
-      margin-top: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .disclosure-item {
-      border-top: 1px solid var(--border);
-      padding: 1.15rem 0;
-    }
-    .disclosure-item:last-child {
-      border-bottom: 1px solid var(--border);
-    }
-    .disclosure-item-label {
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 0.35rem;
-    }
-    .disclosure-item p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    @media (max-width: 860px) {
-      .methodology-layout {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-      .methodology-image-col { position: static; }
-    }
-
-    /* ─── Category Grid ─────────────────────────────────────────────── */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .cat-card {
-      background: var(--panel);
-      padding: 2rem 1.75rem;
-      transition: background 0.22s var(--ease-out);
-      position: relative;
-      overflow: hidden;
-    }
-    .cat-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 3px;
-      height: 0;
-      background: var(--brand-accent);
-      transition: height 0.32s var(--ease-out);
-    }
-    .cat-card:hover { background: #fafaf9; }
-    .cat-card:hover::before { height: 100%; }
-    .cat-card-number {
-      font-family: var(--font-display);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--brand-accent);
-      margin-bottom: 0.9rem;
-      display: block;
-    }
-    .cat-card h3 {
-      margin-bottom: 0.7rem;
-      font-size: 1.05rem;
-    }
-    .cat-card p {
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: var(--text-secondary);
-    }
-    @media (max-width: 860px) {
-      .cat-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .cat-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ─── How To Use Editorial ──────────────────────────────────────── */
-    .howto-layout {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .howto-sidebar {
-      position: sticky;
-      top: calc(var(--header-h) + 2rem);
-    }
-    .howto-sidebar h2 {
-      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-      margin-bottom: 1rem;
-    }
-    .howto-sidebar p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    .howto-sidebar-rule {
-      width: 40px;
-      height: 3px;
-      background: var(--brand-accent);
-      margin: 1.25rem 0;
-    }
-    .howto-content {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .howto-block {
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
-    }
-    .howto-block:last-child {
-      border-bottom: 1px solid var(--border);
-    }
-    .howto-block-label {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 0.6rem;
-    }
-    .howto-block h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.65rem;
-    }
-    .howto-block p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      max-width: 62ch;
-      line-height: 1.7;
-    }
-    @media (max-width: 860px) {
-      .howto-layout {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-      .howto-sidebar { position: static; }
-    }
-
-    /* ─── Diagnostic CTA Feature ────────────────────────────────────── */
-    .diag-section {
-      position: relative;
-      overflow: hidden;
-    }
-    .diag-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/benchmarks-diagnostic-bridge.jpg');
-      background-size: cover;
-      background-position: center;
-      opacity: 0.22;
-    }
-    .diag-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(14,13,12,0.92) 0%, rgba(14,13,12,0.78) 100%);
-    }
-    .diag-inner {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: center;
-    }
-    .diag-text h2 {
-      color: #f5f3f0;
-      margin-bottom: 1.25rem;
-      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-    }
-    .diag-text h2 span {
-      color: var(--brand-accent);
-    }
-    .diag-text p {
-      color: rgba(245,243,240,0.72);
-      font-size: 0.97rem;
-      margin-bottom: 0.85rem;
-      line-height: 1.7;
-      max-width: 54ch;
-    }
-    .diag-text p:last-of-type { margin-bottom: 0; }
-    .diag-action {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.5rem;
-      padding: 2.5rem;
-      background: rgba(245,243,240,0.04);
-      border: 1px solid rgba(245,243,240,0.1);
-      border-radius: 6px;
-      backdrop-filter: blur(8px);
-    }
-    .diag-action-meta {
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(245,243,240,0.45);
-      font-weight: 600;
-    }
-    .diag-action-text {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #f5f3f0;
-      line-height: 1.4;
-    }
-    .diag-action-details {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .diag-action-detail {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.84rem;
-      color: rgba(245,243,240,0.6);
-    }
-    .diag-action-detail::before {
-      content: '';
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      flex-shrink: 0;
-    }
-    @media (max-width: 860px) {
-      .diag-inner {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-    }
-
-    /* ─── Contact Section ───────────────────────────────────────────── */
-    .contact-section {
-      background: var(--canvas);
-    }
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .contact-info h2 { margin-bottom: 1rem; }
-    .contact-info p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.5rem;
-      max-width: 42ch;
-      line-height: 1.7;
-    }
-    .contact-detail {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.75rem;
-    }
-    .contact-detail-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 4px;
-      background: var(--brand-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .contact-detail-icon svg {
-      width: 15px;
-      height: 15px;
-      stroke: #fff;
-      fill: none;
-    }
-    .contact-form-wrap {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2.25rem;
-      box-shadow: 0 4px 24px rgba(17,17,17,0.06);
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .form-field label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-    }
-    .form-field input,
-    .form-field textarea {
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      color: var(--brand-fg);
-      background: var(--canvas);
-      border: 1.5px solid var(--border);
-      border-radius: 4px;
-      padding: 0.7rem 0.9rem;
-      width: 100%;
-      transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
-      resize: vertical;
-    }
-    .form-field input::placeholder,
-    .form-field textarea::placeholder { color: var(--text-muted); }
-    .form-field input:focus,
-    .form-field textarea:focus {
-      outline: none;
-      border-color: var(--brand-accent);
-      box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
-    }
-    .form-field-full { grid-column: 1 / -1; }
-    .form-submit-row {
-      margin-top: 1.25rem;
-    }
-    .form-msg {
-      display: none;
-      padding: 0.75rem 1rem;
-      border-radius: 4px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      margin-top: 0.9rem;
-    }
-    .form-msg--success { background: #e8f5e9; color: #2e7d32; display: block; }
-    .form-msg--error   { background: #fdecea; color: #c62828; display: block; }
-    @media (max-width: 760px) {
-      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-      .form-row { grid-template-columns: 1fr; }
-    }
-
-    /* ─── Reveal Animations ─────────────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
-    }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.22s; }
-    .reveal-delay-3 { transition-delay: 0.36s; }
-    .reveal-delay-4 { transition-delay: 0.48s; }
-
-    /* Stagger children */
-    .stagger > * {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-    }
-    .stagger.in > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0s; }
-    .stagger.in > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.08s; }
-    .stagger.in > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.16s; }
-    .stagger.in > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.24s; }
-    .stagger.in > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.32s; }
-    .stagger.in > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.40s; }
-
-    /* ─── Reduced Motion ────────────────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      body::before { animation: none; }
-      .page-hero-bg { animation: none; }
-      .marquee-track { animation: none; }
-      .hero-scroll-hint { animation: none; }
-      .reveal, .stagger > * {
-        opacity: 1;
-        transform: none;
-        transition: none;
-        transition-delay: 0s;
-      }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        transition-delay: 0s !important;
-      }
-    }
-  </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
 <body>
 <nav id="nav">
-  <style>
-    #nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    }
-
-    #nav.scrolled {
-      border-color: rgba(0,0,0,0.08);
-      box-shadow: 0 2px 24px rgba(0,0,0,0.06);
-    }
-
-    #nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    #nav-wordmark {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    #nav-wordmark span {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      flex: 1;
-    }
-
-    #nav-links > li {
-      position: relative;
-    }
-
-    #nav-links > li > a,
-    #nav-links > li > button.nav-parent {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      white-space: nowrap;
-      transition: color 0.18s ease, background 0.18s ease;
-      line-height: 1;
-    }
-
-    #nav-links > li > a:hover,
-    #nav-links > li > button.nav-parent:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    #nav-links > li > a.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-chevron {
-      width: 14px;
-      height: 14px;
-      opacity: 0.5;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .nav-dropdown-wrap:hover .nav-chevron,
-    .nav-dropdown-wrap.open .nav-chevron {
-      transform: rotate(180deg);
-      opacity: 0.8;
-    }
-
-    .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-6px);
-      min-width: 180px;
-      background: var(--brand-bg, #ffffff);
-      border: 1px solid rgba(0,0,0,0.09);
-      border-radius: 10px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
-      padding: 0.5rem;
-      list-style: none;
-      margin: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .nav-dropdown-wrap:hover .nav-dropdown,
-    .nav-dropdown-wrap.open .nav-dropdown {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .nav-dropdown li a {
-      display: block;
-      padding: 0.55rem 0.9rem;
-      font-size: 0.855rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      transition: color 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    }
-
-    .nav-dropdown li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-dropdown li a.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #nav-cta {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.55rem 1.2rem;
-      font-size: 0.855rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--brand-accent, #cd3e2d);
-      border-radius: 7px;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
-      box-shadow: 0 2px 10px rgba(205, 62, 45, 0.25);
-      margin-left: auto;
-    }
-
-    #nav-cta:hover {
-      background: var(--brand-accent-2, #942d20);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(205, 62, 45, 0.35);
-    }
-
-    #nav-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 6px;
-      margin-left: auto;
-      border-radius: 6px;
-      transition: background 0.15s ease;
-    }
-
-    #nav-hamburger:hover {
-      background: rgba(0,0,0,0.05);
-    }
-
-    #nav-hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--brand-fg, #111111);
-      border-radius: 2px;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    #nav-hamburger.open span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-    #nav-hamburger.open span:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-    #nav-hamburger.open span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    #nav-mobile-panel {
-      display: none;
-      position: fixed;
-      top: 68px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--brand-bg, #ffffff);
-      overflow-y: auto;
-      padding: 1.5rem 1.5rem 2rem;
-      flex-direction: column;
-      gap: 0.25rem;
-      border-top: 1px solid rgba(0,0,0,0.07);
-    }
-
-    #nav-mobile-panel.open {
-      display: flex;
-    }
-
-    .nav-mobile-link,
-    .nav-mobile-parent {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 0.75rem 0.75rem;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 8px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-mobile-link:hover,
-    .nav-mobile-parent:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-mobile-link.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-mobile-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nav-mobile-parent {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-mobile-children {
-      display: none;
-      flex-direction: column;
-      padding-left: 1rem;
-      border-left: 2px solid rgba(205, 62, 45, 0.15);
-      margin-left: 0.75rem;
-      margin-top: 0.25rem;
-      margin-bottom: 0.25rem;
-      gap: 0;
-    }
-
-    .nav-mobile-children.open {
-      display: flex;
-    }
-
-    .nav-mobile-children a {
-      display: block;
-      padding: 0.6rem 0.75rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-mobile-children a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-mobile-children a.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #nav-mobile-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.85rem 1.5rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--brand-accent, #cd3e2d);
-      border-radius: 8px;
-      text-decoration: none;
-      margin-top: 1rem;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: background 0.18s ease;
-    }
-
-    #nav-mobile-cta:hover {
-      background: var(--brand-accent-2, #942d20);
-    }
-
-    @media (max-width: 960px) {
-      #nav-links,
-      #nav-cta {
-        display: none;
-      }
-
-      #nav-hamburger {
-        display: flex;
-      }
-    }
-
-    @media (min-width: 961px) {
-      #nav-mobile-panel {
-        display: none !important;
-      }
-    }
-  </style>
 
   <div id="nav-inner">
-    <a id="nav-wordmark" href="/">RevX<span>Forge</span></a>
+    <div id="nav-brand">
+      <a id="nav-logo-link" href="index.html" aria-label="RevXForge — home">
+        <img id="nav-logo" src="assets/motm-logo.png" alt="MOTM Technologies" loading="eager">
+        <span id="nav-wordmark">RevX<span>Forge</span></span>
+      </a>
+      <span id="nav-divider" aria-hidden="true"></span>
+      <span id="nav-parent-tag">A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
 
     <ul id="nav-links">
-      <li><a href="/research">Research</a></li>
-      <li><a href="/benchmarks">Benchmarks</a></li>
-      <li><a href="/tools">Tools</a></li>
       <li class="nav-dropdown-wrap">
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
-          Resources
-          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          Research
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="nav-dropdown" role="menu">
-          <li><a href="/frameworks" role="menuitem">Frameworks</a></li>
-          <li><a href="/playbooks" role="menuitem">Playbooks</a></li>
-          <li><a href="/for-founders" role="menuitem">For Founders</a></li>
-          <li><a href="/insights" role="menuitem">Insights</a></li>
+          <li><a href="research.html" role="menuitem">Research Hub</a></li>
+          <li><a href="benchmarks.html" role="menuitem">Benchmarks</a></li>
+          <li><a href="reports.html" role="menuitem">Reports</a></li>
+          <li><a href="topics.html" role="menuitem">Topics / Resource Hub</a></li>
         </ul>
       </li>
-      <li><a href="/about">About</a></li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Tools
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="calculators.html" role="menuitem">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html" role="menuitem">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Learn
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="frameworks.html" role="menuitem">Frameworks</a></li>
+          <li><a href="playbooks.html" role="menuitem">Playbooks</a></li>
+          <li><a href="founder-education.html" role="menuitem">Founder Education</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="about.html" role="menuitem">About</a></li>
+          <li><a href="methodology.html" role="menuitem">Methodology</a></li>
+          <li><a href="editorial-standards.html" role="menuitem">Editorial Standards</a></li>
+          <li><a href="sources.html" role="menuitem">Sources</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
 
-    <a id="nav-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+    <a id="nav-cta" href="diagnostic.html">Run the Diagnostic</a>
 
     <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
   </div>
 
   <div id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
-    <a class="nav-mobile-link" href="/research">Research</a>
-    <a class="nav-mobile-link" href="/benchmarks">Benchmarks</a>
-    <a class="nav-mobile-link" href="/tools">Tools</a>
+    <div id="nav-mobile-tag">
+      <img src="assets/motm-logo.png" alt="" aria-hidden="true">
+      <span>A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
 
     <div class="nav-mobile-group">
-      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-resources">
-        Resources
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;">
-          <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-research">
+        Research
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="nav-mobile-children" id="nav-mobile-resources">
-        <a href="/frameworks">Frameworks</a>
-        <a href="/playbooks">Playbooks</a>
-        <a href="/for-founders">For Founders</a>
-        <a href="/insights">Insights</a>
+      <div class="nav-mobile-children" id="nav-mobile-research">
+        <a href="research.html">Research Hub</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="reports.html">Reports</a>
+        <a href="topics.html">Topics / Resource Hub</a>
       </div>
     </div>
 
-    <a class="nav-mobile-link" href="/about">About</a>
-    <a id="nav-mobile-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-tools">
+        Tools
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-tools">
+        <a href="calculators.html">Calculators &amp; Tools</a>
+        <a href="diagnostic.html">Revenue Engine Diagnostic</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-learn">
+        Learn
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-learn">
+        <a href="frameworks.html">Frameworks</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="founder-education.html">Founder Education</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-company">
+        Company
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-company">
+        <a href="about.html">About</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+
+    <a class="nav-mobile-link" href="contact.html">Contact</a>
+    <a id="nav-mobile-cta" href="diagnostic.html">Run the Diagnostic</a>
   </div>
 
   <script>
@@ -1279,18 +204,12 @@
       var hamburger = document.getElementById('nav-hamburger');
       var mobilePanel = document.getElementById('nav-mobile-panel');
 
-      // Scrolled state
       function checkScroll() {
-        if (window.scrollY > 12) {
-          nav.classList.add('scrolled');
-        } else {
-          nav.classList.remove('scrolled');
-        }
+        if (window.scrollY > 12) { nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
       }
       window.addEventListener('scroll', checkScroll, { passive: true });
       checkScroll();
 
-      // Hamburger toggle
       hamburger.addEventListener('click', function () {
         var isOpen = mobilePanel.classList.toggle('open');
         hamburger.classList.toggle('open', isOpen);
@@ -1298,37 +217,23 @@
         document.body.style.overflow = isOpen ? 'hidden' : '';
       });
 
-      // Desktop dropdown keyboard/click support
       var dropdownWraps = document.querySelectorAll('#nav-links .nav-dropdown-wrap');
       dropdownWraps.forEach(function (wrap) {
         var btn = wrap.querySelector('button.nav-parent');
         var dropdown = wrap.querySelector('.nav-dropdown');
         if (!btn || !dropdown) return;
-
         btn.addEventListener('click', function () {
           var isOpen = wrap.classList.toggle('open');
           btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
-
-        // Close on outside click
         document.addEventListener('click', function (e) {
-          if (!wrap.contains(e.target)) {
-            wrap.classList.remove('open');
-            btn.setAttribute('aria-expanded', 'false');
-          }
+          if (!wrap.contains(e.target)) { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
         });
-
-        // Close on Escape
         wrap.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') {
-            wrap.classList.remove('open');
-            btn.setAttribute('aria-expanded', 'false');
-            btn.focus();
-          }
+          if (e.key === 'Escape') { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
         });
       });
 
-      // Mobile dropdown toggles
       var mobileParents = document.querySelectorAll('#nav-mobile-panel .nav-mobile-parent');
       mobileParents.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -1342,17 +247,19 @@
         });
       });
 
-      // Active link detection
-      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      // Match by filename rather than full path so this works whether the
+      // site is opened via file://, from a nested folder, or through a
+      // clean-URL host — all give different window.location.pathname shapes.
+      var currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      if (currentFile === '') currentFile = 'index.html';
       var allLinks = document.querySelectorAll('#nav-links a, #nav-mobile-panel a, .nav-dropdown a');
       allLinks.forEach(function (a) {
-        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-        if (href === path) {
-          a.classList.add('nav-active');
-        }
+        var href = a.getAttribute('href');
+        if (!href || /^([a-z]+:)?\/\//i.test(href) || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+        var hrefFile = (href.split('/').pop().split('#')[0].split('?')[0] || 'index.html').toLowerCase();
+        if (hrefFile === currentFile) { a.classList.add('nav-active'); }
       });
 
-      // Close mobile menu when a link is clicked
       var mobileLinks = mobilePanel.querySelectorAll('a');
       mobileLinks.forEach(function (link) {
         link.addEventListener('click', function () {
@@ -1366,602 +273,366 @@
   </script>
 </nav>
 
-  <a href="#main" class="skip-link">Skip to content</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="page-env" aria-hidden="true"></div>
 
   <main id="main" tabindex="-1">
 
-    <!-- ── HERO ──────────────────────────────────────────────────────── -->
-    <section class="page-hero" aria-label="Hero" id="benchmarks-hero">
-      <div class="page-hero-bg" aria-hidden="true"></div>
+    <!-- ── HERO ─────────────────────────────────────────────────────── -->
+    <section class="page-hero" aria-label="Hero">
+      <div class="page-hero-bg" style="background-image: url('assets/diagnostic-output-visual.jpg');" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
           <p class="page-hero-kicker reveal">B2B Revenue Benchmarks</p>
-          <h1 class="reveal reveal-delay-1">
-            Source, Segment and Methodology<br>
-            <em>Shown for Every Figure.</em>
-          </h1>
+          <h1 class="reveal reveal-delay-1">See How Your B2B Revenue Stacks Up</h1>
           <div class="hero-body reveal reveal-delay-2">
-            <p>Most benchmark figures circulating in B2B sales and marketing lack the context that would make them useful. A pipeline coverage ratio quoted without specifying deal size, GTM motion, or source tells you very little. A win rate published without defining the denominator can mean almost anything.</p>
-            <p>RevXForge publishes benchmarks differently. Every figure is accompanied by its metric definition, numerator and denominator, original source, sample description, segment, deal-size band, GTM motion, time period and known limitations. If that information is not available for a given figure, the figure is not published.</p>
+            <p>There is no single correct B2B benchmark. The useful comparison depends on the funnel stage, sales motion, lead source, deal size, buyer complexity and definition of the metric being measured.</p>
           </div>
           <div class="page-hero-actions reveal reveal-delay-3">
-            <a href="#benchmark-categories" class="btn btn--primary btn--lg">Browse Benchmark Categories</a>
-            <a href="/diagnostic" class="btn btn--ghost btn--lg">Diagnose Your Revenue Engine</a>
-          </div>
-        </div>
-      </div>
-      <div class="hero-scroll-hint" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="5 8 10 13 15 8"></polyline>
-        </svg>
-      </div>
-    </section>
-
-    <!-- ── MARQUEE BAND ───────────────────────────────────────────────── -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <!-- First set -->
-        <span class="marquee-item">Pipeline Coverage<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Conversion Rates<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Sales Cycle Length<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Win Rates<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Sales Productivity<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Revenue Economics<span class="marquee-dot"></span></span>
-        <span class="marquee-item">CAC Payback<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Ramp Time<span class="marquee-dot"></span></span>
-        <span class="marquee-item">GTM Motion Benchmarks<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Deal-Size Context<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Methodology Transparency<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Segment-Adjusted Figures<span class="marquee-dot"></span></span>
-        <!-- Second set (duplicate for seamless loop) -->
-        <span class="marquee-item">Pipeline Coverage<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Conversion Rates<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Sales Cycle Length<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Win Rates<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Sales Productivity<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Revenue Economics<span class="marquee-dot"></span></span>
-        <span class="marquee-item">CAC Payback<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Ramp Time<span class="marquee-dot"></span></span>
-        <span class="marquee-item">GTM Motion Benchmarks<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Deal-Size Context<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Methodology Transparency<span class="marquee-dot"></span></span>
-        <span class="marquee-item">Segment-Adjusted Figures<span class="marquee-dot"></span></span>
-      </div>
-    </div>
-
-    <!-- ── METHODOLOGY EXPLAINER ─────────────────────────────────────── -->
-    <section class="section" id="benchmark-methodology-explainer" aria-labelledby="methodology-heading">
-      <div class="container">
-        <div class="methodology-layout">
-          <!-- Prose column -->
-          <div class="methodology-prose">
-            <p class="kicker reveal">Methodology Standard</p>
-            <h2 id="methodology-heading" class="reveal reveal-delay-1">The Methodology Standard Applied to Every Benchmark</h2>
-            <p class="methodology-intro reveal reveal-delay-2">A benchmark without a clear definition of what was measured is not a benchmark. It is an assertion. RevXForge applies a consistent methodology standard to every figure, because flat claims presented without context actively misleads the revenue leaders who rely on them.</p>
-
-            <div class="disclosure-list stagger">
-              <div class="disclosure-item">
-                <div class="disclosure-item-label">Metric Definition</div>
-                <p>What exactly is being measured, stated precisely. Pipeline coverage, for example, is not a self-defining term. The definition specifies whether it refers to beginning-of-period pipeline versus quota, end-of-period, or a rolling calculation.</p>
-              </div>
-              <div class="disclosure-item">
-                <div class="disclosure-item-label">Numerator &amp; Denominator</div>
-                <p>The calculation is stated explicitly. A conversion rate defined as opportunities created divided by qualified accounts contacted produces a different number than opportunities won divided by opportunities created. Both are valid. Neither is interchangeable with the other.</p>
-              </div>
-              <div class="disclosure-item">
-                <div class="disclosure-item-label">Source</div>
-                <p>Every figure is attributed to its original source. RevXForge does not use the phrase "our research shows" for third-party findings. If a figure originates from an external study, analyst report or published dataset, that origin is stated.</p>
-              </div>
-              <div class="disclosure-item">
-                <div class="disclosure-item-label">Sample or Population</div>
-                <p>Who was included in the dataset and who was not. Sample size where available. Whether the population was self-selected, surveyed, or drawn from a transactional dataset.</p>
-              </div>
-              <div class="disclosure-item">
-                <div class="disclosure-item-label">Segment &amp; Deal-Size Band</div>
-                <p>Industry, company size, revenue stage and geography where disclosed. Pipeline coverage norms for a business with a median ACV under ten thousand differ materially from one above two hundred thousand.</p>
-              </div>
-              <div class="disclosure-item">
-                <div class="disclosure-item-label">GTM Motion</div>
-                <p>Whether the benchmark applies to inbound, outbound, product-led, partner-led or a blended motion, where that distinction is available from the source.</p>
-              </div>
-              <div class="disclosure-item">
-                <div class="disclosure-item-label">Time Period &amp; Last-Updated Date</div>
-                <p>The period the data covers. Market conditions shift. A benchmark from a period of rapid hiring and expansion-stage spending may not apply to current conditions. Each entry notes when it was last reviewed.</p>
-              </div>
-              <div class="disclosure-item">
-                <div class="disclosure-item-label">Known Limitations</div>
-                <p>What the figure does not tell you, where the source has acknowledged gaps, and where the RevXForge editorial view is that the figure should be interpreted with caution.</p>
-              </div>
-            </div>
-
-            <p class="methodology-note reveal">Revenue teams are not short of metrics. They are short of context. A number without its method is a starting point for a conversation, not a conclusion.</p>
-          </div>
-
-          <!-- Image column -->
-          <div class="methodology-image-col reveal reveal-delay-2">
-            <img src="assets/benchmarks-methodology.jpg" alt="Structured analytical document with ruled columns and measurement marks representing benchmark methodology transparency" width="1200" height="900">
+            <a href="diagnostic.html" class="btn btn--primary btn--lg">Run the Revenue Engine Diagnostic</a>
+            <a href="calculators.html" class="btn btn--ghost btn--lg">Open the Calculators</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── BENCHMARK CATEGORIES ──────────────────────────────────────── -->
-    <section class="section section--alt" id="benchmark-categories" aria-labelledby="categories-heading">
+
+    <section aria-labelledby="copy-heading">
       <div class="container">
         <div class="section-header reveal">
-          <p class="kicker">Six Core Areas</p>
-          <h2 id="categories-heading">Benchmark Categories</h2>
-          <p>Organised by the six areas of a B2B revenue engine most commonly used for performance reference and self-diagnosis. Each category contains figures with full methodology disclosure.</p>
+          <span class="kicker">Reference Point, Not a Target</span>
+          <h2 id="copy-heading">What Makes a Benchmark Useful</h2>
         </div>
+        <div class="copy-block reveal reveal-delay-1">
+          <p>A benchmark is a reference point, not automatically a target. The strongest comparison is against a genuinely comparable segment and against the company&rsquo;s own historical trend.</p>
+          <p>Every published benchmark should show the metric definition, numerator and denominator, source, sample or population, segment, deal-size band, GTM motion, time period, last-updated date and known limitations.</p>
+        </div>
+        <div class="policy-callout reveal reveal-delay-2">
+          <p>Benchmark policy: Do not publish flat claims such as &ldquo;3x is good&rdquo; or &ldquo;20&ndash;30% is good&rdquo; without context.</p>
+        </div>
+      </div>
+    </section>
 
-        <div class="cat-grid stagger">
-          <div class="cat-card">
-            <span class="cat-card-number">01</span>
-            <h3>Pipeline Coverage</h3>
-            <p>Benchmarks for pipeline-to-quota ratios across deal sizes, GTM motions and sales cycle lengths. Includes definitions of how coverage is calculated at beginning of period versus rolling, and why the right coverage multiple varies by win rate and average sales cycle, not by a universal rule.</p>
+    <section aria-labelledby="areas-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Core Content Areas</span>
+          <h2 id="areas-heading">What This Page Covers</h2>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card reveal"><span class="pillar-number">01</span><h3>Pipeline Coverage</h3><p>Required pipeline relative to target and win rate.</p></div>
+          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><h3>Sales Cycle</h3><p>Cycle length by deal size, buyer complexity and motion where evidence is available.</p></div>
+          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><h3>Lead-to-Opportunity Conversion</h3><p>Qualified inputs versus downstream opportunity creation.</p></div>
+          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><h3>Opportunity-to-Close / Win Rate</h3><p>Comparable opportunities rather than mixed segments.</p></div>
+          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><h3>Sales Productivity</h3><p>Output by role, ramp stage and deal economics.</p></div>
+          <div class="pillar-card reveal reveal-delay-5"><span class="pillar-number">06</span><h3>GTM Economics</h3><p>Acquisition cost and payback where consistent definitions exist.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="bridge-heading">
+      <div class="container">
+        <div class="split-band reverse">
+          <div class="split-content-col">
+            <span class="kicker reveal">From Benchmark to Diagnosis</span>
+            <h2 id="bridge-heading" class="reveal reveal-delay-1">Compare, Then Diagnose</h2>
+            <div class="copy-block reveal reveal-delay-2">
+              <p>Reading a single benchmark in isolation rarely tells you what to do next. Once you know where your number sits against a comparable segment, the Revenue Engine Diagnostic helps separate whether the gap is a pipeline, conversion, capacity or economics issue.</p>
+            </div>
+            <div class="next-links reveal">
+              See the full evidence hierarchy on <a href="methodology.html">Methodology</a>, or move to the <a href="calculators.html">Calculators &amp; Tools</a> to quantify your own gap.
+            </div>
           </div>
-          <div class="cat-card">
-            <span class="cat-card-number">02</span>
-            <h3>Conversion Rates</h3>
-            <p>Stage-by-stage conversion benchmarks from lead to opportunity, opportunity to qualified, and qualified to closed-won. Includes numerator and denominator definitions for each stage gate, segmented by GTM motion and deal-size band where source data permits.</p>
-          </div>
-          <div class="cat-card">
-            <span class="cat-card-number">03</span>
-            <h3>Sales Cycle Length</h3>
-            <p>Benchmarks for average sales cycle duration across segments, measured from first meaningful engagement or opportunity creation to closed-won. Includes source, population, and notes on how cycle length interacts with pipeline coverage requirements.</p>
-          </div>
-          <div class="cat-card">
-            <span class="cat-card-number">04</span>
-            <h3>Win Rates</h3>
-            <p>Win rate benchmarks defined by closed-won opportunities as a proportion of total closed opportunities. Includes segment, GTM motion, deal-size band and source. Notes where definitions across sources differ, including treatment of no-decision outcomes.</p>
-          </div>
-          <div class="cat-card">
-            <span class="cat-card-number">05</span>
-            <h3>Sales Productivity</h3>
-            <p>Benchmarks for revenue per quota-carrying headcount, ramp time to full productivity, and pipeline generated per representative. Includes population description, sales model context and known limitations of productivity metrics derived from self-reported survey data.</p>
-          </div>
-          <div class="cat-card">
-            <span class="cat-card-number">06</span>
-            <h3>Revenue Economics</h3>
-            <p>Benchmarks for customer acquisition cost, CAC payback period, and related revenue efficiency measures relevant to B2B growth decisions. Includes source, segment, deal-size context and notes on where public-company data may not translate to earlier-stage or private-market contexts.</p>
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/benchmarks-diagnostic-bridge.jpg" alt="Benchmark data bridging into a structured revenue diagnostic" loading="lazy">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── HOW TO USE BENCHMARKS ─────────────────────────────────────── -->
-    <section class="section" id="how-to-use-benchmarks" aria-labelledby="howto-heading">
-      <div class="container">
-        <div class="howto-layout">
-          <!-- Sticky sidebar -->
-          <div class="howto-sidebar reveal">
-            <p class="kicker">Interpretation Guide</p>
-            <div class="howto-sidebar-rule"></div>
-            <h2 id="howto-heading">How to Use These Benchmarks Without False Precision</h2>
-            <p>A benchmark is not a target. Its usefulness depends entirely on how closely the conditions that produced it match the conditions of your own business.</p>
-          </div>
 
-          <!-- Content blocks -->
-          <div class="howto-content stagger">
-            <div class="howto-block">
-              <div class="howto-block-label">Principle 01</div>
-              <h3>Segmentation matters more than the headline number</h3>
-              <p>A pipeline coverage benchmark of 3x might be cited widely, but the question that determines whether it applies to you is: at what win rate, what average sales cycle, and what GTM motion was that figure derived? A business running a sixty-day inbound sales cycle with a forty percent win rate needs a different coverage multiple than one running a nine-month outbound enterprise cycle with a fifteen percent win rate. Both may cite the same benchmark. Neither is using it correctly if they ignore the conditions behind it.</p>
-            </div>
-            <div class="howto-block">
-              <div class="howto-block-label">Principle 02</div>
-              <h3>A number without context is a prompt for a question, not an answer</h3>
-              <p>If your win rate is below a published benchmark, that observation opens an inquiry. It does not confirm that your sales process is broken. The explanation could be segment mix, deal-size shift, a change in competitive dynamics, a definition difference, or a genuine process constraint. All of those diagnoses require different responses. The benchmark tells you where to look. It does not tell you what to do.</p>
-            </div>
-            <div class="howto-block">
-              <div class="howto-block-label">Principle 03</div>
-              <h3>Benchmarks interact with each other</h3>
-              <p>Pipeline coverage, win rate, sales cycle length and sales capacity are not independent variables. A drop in win rate increases the pipeline coverage required to hit quota. A lengthening sales cycle reduces the effective capacity of each quota-carrying headcount. Reviewing one benchmark in isolation and treating the result as a finding is how teams end up investing in the wrong fix. The symptom of insufficient pipeline is often a pipeline volume problem. It is sometimes a win rate problem. It is sometimes a capacity problem. Each has a different cause and a different response.</p>
-            </div>
+    <!-- ── FAQ ──────────────────────────────────────────────────────── -->
+    <section class="faq-section" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Frequently Asked</span>
+          <h2>Common Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <h3>What is a good B2B conversion rate?</h3>
+            <p>There is no universal good conversion rate. The relevant benchmark depends on the stage being measured, sales motion, source, deal size, buyer complexity and metric definition.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>What is a good pipeline coverage ratio?</h3>
+            <p>There is no universal coverage ratio that fits every business. Required pipeline can be estimated from the revenue target and historical win rate, then adjusted for timing, deal mix, stage quality and other assumptions.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>How should I compare my sales win rate with a benchmark?</h3>
+            <p>Compare the same stage definition and similar opportunities. Match the benchmark by segment, deal size, sales motion, time period and other material variables before drawing a conclusion.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>Why do B2B benchmarks vary so much?</h3>
+            <p>B2B benchmarks vary because companies differ in deal size, buyer complexity, sales motion, lead source, stage definitions, market and sales-cycle length. Averages can hide these differences.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>What information should a benchmark page include?</h3>
+            <p>A useful benchmark page should define the metric, show the source and population, explain segmentation and methodology, state the time period and limitations, and provide interpretation rather than presenting a number without context.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── DIAGNOSTIC BRIDGE ──────────────────────────────────────────── -->
-    <section class="section section--dark diag-section" id="benchmarks-to-diagnostic-bridge" aria-labelledby="diag-heading">
-      <div class="diag-bg" aria-hidden="true"></div>
-      <div class="diag-scrim" aria-hidden="true"></div>
-      <div class="container">
-        <div class="diag-inner">
-          <div class="diag-text reveal">
-            <p class="kicker" style="color: var(--brand-accent);">The Next Step</p>
-            <h2 id="diag-heading">Benchmarks Are Most Useful When <span>Combined With Diagnosis</span></h2>
-            <p>Knowing where a benchmark sits tells you where to look. Knowing where your own numbers sit relative to that benchmark, across pipeline, conversion, capacity and economics at the same time, tells you what to do first.</p>
-            <p>The Revenue Engine Diagnostic is a structured assessment that works through each of those four areas systematically. It does not default to pipeline volume as the answer. It separates the constraint from the symptom, and shows where a given lever is most likely to produce a result given your current profile.</p>
-            <p>If you have been using the benchmarks on this platform to assess your own situation, the diagnostic is the logical next step.</p>
-          </div>
-          <div class="diag-action reveal reveal-delay-2">
-            <span class="diag-action-meta">Revenue Engine Diagnostic</span>
-            <p class="diag-action-text">A structured assessment across pipeline, conversion, capacity and economics.</p>
-            <div class="diag-action-details">
-              <div class="diag-action-detail">Separates constraint from symptom</div>
-              <div class="diag-action-detail">Works through four areas systematically</div>
-              <div class="diag-action-detail">Identifies the most productive lever first</div>
-            </div>
-            <a href="/diagnostic" class="btn btn--primary btn--lg">Diagnose Your Revenue Engine</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── CONTACT FORM ───────────────────────────────────────────────── -->
-    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-layout">
-          <div class="contact-info reveal">
-            <p class="kicker">Get in Touch</p>
-            <h2 id="contact-heading">Questions About the Benchmarks?</h2>
-            <p>If you have questions about a specific benchmark figure, the methodology behind it, or how to apply it to your own situation, reach out directly.</p>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">
-                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
-              <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-            </div>
-          </div>
-
-          <div class="contact-form-wrap reveal reveal-delay-2">
-            <form id="contact-form" novalidate>
-              <div class="form-row">
-                <div class="form-field">
-                  <label for="cf-name">Name</label>
-                  <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
-                </div>
-                <div class="form-field">
-                  <label for="cf-email">Email</label>
-                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-field">
-                  <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="Optional" autocomplete="tel">
-                </div>
-                <div class="form-field">
-                  <label for="cf-company">Company</label>
-                  <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
-                </div>
-              </div>
-              <div class="form-field form-field-full" style="margin-bottom: 0;">
-                <label for="cf-message">Message</label>
-                <textarea id="cf-message" name="message" rows="5" placeholder="What would you like to discuss?" required></textarea>
-              </div>
-              <div class="form-submit-row">
-                <button type="submit" class="btn btn--primary btn--lg" id="cf-submit" style="width:100%;">Send Message</button>
-              </div>
-              <div id="cf-success" class="form-msg" role="status" aria-live="polite"></div>
-              <div id="cf-error" class="form-msg" role="alert" aria-live="assertive"></div>
-            </form>
-          </div>
+    <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
+    <section class="closing-cta-section" aria-label="Next step">
+      <div class="closing-cta-inner">
+        <span class="kicker reveal">Next Step</span>
+        <h2 class="reveal reveal-delay-1">Turn a Benchmark Into a Diagnosis</h2>
+        <p class="reveal reveal-delay-2">A benchmark is a reference point, not automatically a target. Run the Revenue Engine Diagnostic to see which dimension—pipeline, conversion, capacity or economics—deserves attention first.</p>
+        <div class="cta-row reveal reveal-delay-3">
+          <a href="diagnostic.html" class="btn btn--primary btn--lg">Run the Revenue Engine Diagnostic</a>
+            <a href="methodology.html" class="btn btn--ghost btn--lg">See the Methodology</a>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- ── CONTACT FORM MODAL (opened by in-page contact CTAs; header/footer "Contact" always link to /contact) ── -->
+  <div id="contact-modal" class="contact-modal" aria-hidden="true">
+    <div class="contact-modal-overlay" data-contact-modal-close></div>
+    <div class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="contact-modal-heading">
+      <button type="button" class="contact-modal-close" data-contact-modal-close aria-label="Close contact form">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <span class="kicker">Get in Touch</span>
+      <h2 id="contact-modal-heading">Talk to RevXForge</h2>
+      <p>Questions about the platform, a benchmark, or how RevXForge fits your situation — send a message and we will respond directly.</p>
+      <div class="contact-detail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+      </div>
+      <div class="contact-detail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <a href="tel:+918885831688">+91 8885831688</a>
+      </div>
+      <div class="form-status" id="modal-form-status" role="alert" aria-live="polite"></div>
+      <form id="modal-contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mcf-name">Name</label>
+            <input type="text" id="mcf-name" name="name" placeholder="Your name" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="mcf-email">Email</label>
+            <input type="email" id="mcf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mcf-company">Company</label>
+            <input type="text" id="mcf-company" name="company" placeholder="Optional" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label for="mcf-reason">Reason for contact</label>
+            <select id="mcf-reason" name="reason">
+              <option value="Research suggestion">Research suggestion</option>
+              <option value="Data collaboration">Data collaboration</option>
+              <option value="Benchmark question">Benchmark question</option>
+              <option value="Tool feedback">Tool feedback</option>
+              <option value="General question">General question</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mcf-message">Message</label>
+          <textarea id="mcf-message" name="message" placeholder="Tell us what you're working on…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center;">Send Message</button>
+      </form>
+    </div>
+  </div>
+
   <script>
     'use strict';
-
-    /* ─── PROJECT ID ─────────────────────────────────────────────────── */
     const PROJECT_ID = "revxforge";
 
-    /* ─── Intersection Observer for reveals ─────────────────────────── */
-    const revealEls = document.querySelectorAll('.reveal, .stagger');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    (function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
 
-    revealEls.forEach(el => io.observe(el));
-
-    /* ─── Pause animations on hidden tabs ───────────────────────────── */
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        document.body.classList.add('paused');
-      } else {
-        document.body.classList.remove('paused');
-      }
+      document.body.classList.toggle('paused', document.hidden);
     });
 
-    /* ─── Smooth scroll for in-page anchor CTAs ─────────────────────── */
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', e => {
-        const target = document.getElementById(link.getAttribute('href').slice(1));
-        if (target) {
+    /* ── Contact form modal (triggered by in-page contact CTAs) ─────── */
+    (function initContactModal() {
+      const modal = document.getElementById('contact-modal');
+      if (!modal) return;
+      const panel = modal.querySelector('.contact-modal-panel');
+      let lastFocused = null;
+
+      function onKeydown(e) {
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key === 'Tab') {
+          const focusable = panel.querySelectorAll('a[href], button:not([disabled]), input, select, textarea');
+          if (!focusable.length) return;
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        const firstField = modal.querySelector('#mcf-name');
+        if (firstField) firstField.focus();
+        document.addEventListener('keydown', onKeydown);
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        document.removeEventListener('keydown', onKeydown);
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      document.querySelectorAll('[data-contact-modal-open]').forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
           e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          openModal();
+        });
+      });
+      modal.querySelectorAll('[data-contact-modal-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+      });
+
+      const modalForm = document.getElementById('modal-contact-form');
+      const modalStatus = document.getElementById('modal-form-status');
+      modalForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name    = modalForm.querySelector('#mcf-name').value.trim();
+        const email   = modalForm.querySelector('#mcf-email').value.trim();
+        const company = modalForm.querySelector('#mcf-company').value.trim();
+        const reason  = modalForm.querySelector('#mcf-reason').value;
+        const message = modalForm.querySelector('#mcf-message').value.trim();
+
+        modalStatus.className = 'form-status';
+        modalStatus.textContent = '';
+
+        if (!name || !email || !message) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Please fill in your name, email, and message.';
+          return;
+        }
+
+        const btn = modalForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+
+        try {
+          const res = await fetch('https://studio.b2botix.ai/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: PROJECT_ID, name, email, company, reason, message, source: 'contact-modal' })
+          });
+
+          if (res.ok) {
+            modalStatus.className = 'form-status success';
+            modalStatus.textContent = 'Message sent. We\'ll be in touch shortly.';
+            modalForm.reset();
+          } else {
+            let errMsg = 'Something went wrong. Please try again.';
+            try { const data = await res.json(); if (data && data.error) errMsg = data.error; } catch (_) {}
+            modalStatus.className = 'form-status error';
+            modalStatus.textContent = errMsg;
+          }
+        } catch (err) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Unable to send. Please email us directly at hello@motm.tech.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Message';
         }
       });
-    });
+    })();
 
-    /* ─── Contact form submission ────────────────────────────────────── */
-    const form       = document.getElementById('contact-form');
-    const submitBtn  = document.getElementById('cf-submit');
-    const successEl  = document.getElementById('cf-success');
-    const errorEl    = document.getElementById('cf-error');
 
-    function showMsg(el, msg) {
-      successEl.className = 'form-msg';
-      errorEl.className   = 'form-msg';
-      el.className = 'form-msg ' + (el === successEl ? 'form-msg--success' : 'form-msg--error');
-      el.textContent = msg;
-    }
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      successEl.className = 'form-msg';
-      errorEl.className   = 'form-msg';
-
-      const name    = document.getElementById('cf-name').value.trim();
-      const email   = document.getElementById('cf-email').value.trim();
-      const phone   = document.getElementById('cf-phone').value.trim();
-      const company = document.getElementById('cf-company').value.trim();
-      const message = document.getElementById('cf-message').value.trim();
-
-      if (!name || !email || !message) {
-        showMsg(errorEl, 'Please fill in your name, email and message.');
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
-
-      try {
-        const res = await fetch('https://studio.b2botix.ai/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
-        });
-
-        const data = await res.json().catch(() => ({}));
-
-        if (res.ok) {
-          showMsg(successEl, 'Message sent. We will be in touch shortly.');
-          form.reset();
-        } else {
-          showMsg(errorEl, data.error || 'Something went wrong. Please try again or email us directly.');
-        }
-      } catch (err) {
-        showMsg(errorEl, 'Could not send your message. Please email us at hello@motm.tech.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Message';
-      }
-    });
+    (function handleReducedMotion() {
+      const mql = matchMedia('(prefers-reduced-motion: reduce)');
+      function applyReduced(reduced) { if (reduced) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); } }
+      applyReduced(mql.matches);
+      mql.addEventListener('change', e => applyReduced(e.matches));
+    })();
   </script>
+
 <footer id="footer">
-  <style>
-    #footer {
-      background: var(--brand-fg, #111111);
-      color: var(--brand-bg, #ffffff);
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      padding: 4rem 2rem 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #footer::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    #footer-top {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    #footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    #footer-wordmark {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--brand-bg, #ffffff);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-      display: inline-block;
-    }
-
-    #footer-wordmark span {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-tagline {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255,255,255,0.55);
-      max-width: 260px;
-      margin: 0;
-    }
-
-    #footer-contact {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.25rem;
-    }
-
-    .footer-contact-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.855rem;
-      color: rgba(255,255,255,0.55);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    a.footer-contact-item:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .footer-contact-item svg {
-      flex-shrink: 0;
-      opacity: 0.6;
-    }
-
-    .footer-col h4 {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-      margin: 0 0 1rem 0;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .footer-col ul li a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
-      transition: color 0.15s ease;
-      font-weight: 500;
-    }
-
-    .footer-col ul li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 2rem;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    #footer-copy {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.3);
-      margin: 0;
-    }
-
-    #footer-legal {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.3);
-    }
-
-    @media (max-width: 900px) {
-      #footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
-      }
-
-      #footer-brand {
-        grid-column: 1 / -1;
-      }
-
-      #footer-tagline {
-        max-width: 100%;
-      }
-    }
-
-    @media (max-width: 520px) {
-      #footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      #footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-      }
-    }
-  </style>
 
   <div id="footer-inner">
     <div id="footer-top">
       <div id="footer-brand">
-        <a id="footer-wordmark" href="/">RevX<span>Forge</span></a>
-        <p id="footer-tagline">Intelligence, frameworks, and diagnostics for founders who want their revenue engine to work harder.</p>
+        <a id="footer-wordmark" href="index.html">RevX<span>Forge</span></a>
+        <p id="footer-tagline">Evidence-led B2B revenue research — benchmarks, calculators and a practical revenue diagnostic. A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">MOTM Technologies</a>.</p>
         <div id="footer-contact">
           <a class="footer-contact-item" href="mailto:hello@motm.tech">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             hello@motm.tech
+          </a>
+          <a class="footer-contact-item" href="tel:+918885831688">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 1.5h2l1 3-1.5 1a8 8 0 004 4l1-1.5 3 1v2c0 .55-.45 1-1 1C5.5 12 2 8.5 1.5 2.5c0-.55.45-1 1-1z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            +91 8885831688
           </a>
         </div>
       </div>
 
       <div class="footer-col">
-        <h4>Explore</h4>
+        <h4>Research</h4>
         <ul>
-          <li><a href="/research">Research</a></li>
-          <li><a href="/benchmarks">Benchmarks</a></li>
-          <li><a href="/tools">Tools</a></li>
-          <li><a href="/about">About</a></li>
+          <li><a href="research.html">Research Hub</a></li>
+          <li><a href="benchmarks.html">Benchmarks</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="topics.html">Topics / Resource Hub</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>Tools</h4>
         <ul>
-          <li><a href="/frameworks">Frameworks</a></li>
-          <li><a href="/playbooks">Playbooks</a></li>
-          <li><a href="/for-founders">For Founders</a></li>
-          <li><a href="/insights">Insights</a></li>
+          <li><a href="calculators.html">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html">Revenue Engine Diagnostic</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Get Started</h4>
+        <h4>Learn</h4>
         <ul>
-          <li><a href="/diagnostic">Revenue Diagnostic</a></li>
-          <li><a href="/benchmarks">Benchmark Tool</a></li>
-          <li><a href="/for-founders">Founder Guides</a></li>
-          <li><a href="/about">Our Mission</a></li>
+          <li><a href="frameworks.html">Frameworks</a></li>
+          <li><a href="playbooks.html">Playbooks</a></li>
+          <li><a href="founder-education.html">Founder Education</a></li>
         </ul>
       </div>
     </div>
 
     <div id="footer-bottom">
       <p id="footer-copy">&copy; <span id="footer-year"></span> RevXForge. All rights reserved.</p>
-      <span id="footer-legal">For informational purposes only. No investment advice implied.</span>
+      <span id="footer-legal">
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </span>
     </div>
   </div>
 
@@ -1972,5 +643,11 @@
     })();
   </script>
 </footer>
+
+<!-- ── FLOATING BOOK-A-CALL CTA (fixed to viewport, site-wide) ── -->
+<a id="floating-book-call" class="btn btn--primary" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" target="_blank" rel="noopener noreferrer">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+  Book a call
+</a>
 </body>
 </html>

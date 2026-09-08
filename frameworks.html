@@ -1,952 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<style id="hero-lock">
-
-
-    /* ─── HERO ───────────────────────────────────────────────────────── */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding-block: calc(var(--space-xl) + 4rem) var(--space-xl);
-      overflow: hidden;
-    }
-
-
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/hero-revenue-research.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      z-index: 0;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(135deg, rgba(250,250,249,0.97) 0%, rgba(250,250,249,0.88) 40%, rgba(250,250,249,0.6) 70%, rgba(250,250,249,0.35) 100%);
-      z-index: 1;
-    }
-
-
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-
-
-    .page-hero-inner {
-      max-width: 680px;
-    }
-
-
-    .page-hero-inner h1 {
-      margin-bottom: 1.5rem;
-    }
-
-
-    .page-hero-inner h1 em {
-      font-style: normal;
-      color: var(--accent);
-    }
-
-
-    .page-hero-inner .hero-body {
-      margin-bottom: 2rem;
-      max-width: 60ch;
-    }
-
-
-    .page-hero-inner .hero-body p + p {
-      margin-top: 1rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      padding: 0.35rem 0.75rem;
-      background: var(--accent-subtle);
-      border: 1px solid var(--accent-border);
-      border-radius: 2px;
-    }
-
-
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-</style>
-
-<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Revenue Frameworks — RevXForge</title>
-  <meta name="description" content="RevXForge frameworks for ICP, GTM, pipeline, sales process and revenue operations — practical, evidence-grounded structures that make logic explicit and assumptions visible, not best-practice lists.">
-  <meta property="og:title" content="Revenue Frameworks — RevXForge">
-  <meta property="og:description" content="RevXForge frameworks for ICP, GTM, pipeline, sales process and revenue operations — practical, evidence-grounded structures that make logic explicit and assumptions visible, not best-practice lists.">
+  <title>B2B Revenue &amp; GTM Frameworks | RevXForge</title>
+  <meta name="description" content="Practical frameworks for ICP, GTM, pipeline, sales process and revenue operations, grounded in evidence and designed for real B2B decisions.">
+  <meta property="og:title" content="B2B Revenue &amp; GTM Frameworks | RevXForge">
+  <meta property="og:description" content="Practical frameworks for ICP, GTM, pipeline, sales process and revenue operations, grounded in evidence and designed for real B2B decisions.">
   <meta property="og:type" content="website">
-  <!-- DEPLOY STEP: set og:url and og:image to absolute live URL -->
+  <!-- DEPLOY STEP: set og:url and og:image to the live absolute URL -->
   <meta property="og:url" content="">
   <meta property="og:image" content="">
-  <meta name="theme-color" content="#cd3e2d">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/motm-logo.png" type="image/png">
+  <link rel="shortcut icon" href="assets/motm-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/motm-logo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a revenue framework?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A revenue framework is a structured model for understanding or making a revenue decision. It defines the variables that matter and how they relate without prescribing every execution step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the RevXForge Revenue Engine Model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The RevXForge Revenue Engine Model&trade; is the proposed flagship framework for organizing six revenue dimensions: Market, Pipeline, Conversion, Capacity, Economics and Predictability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a GTM framework and a pipeline framework?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A GTM framework helps determine how a company should reach a market. A pipeline framework focuses on how opportunities are created, qualified, progressed and managed within that motion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a framework and a playbook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A framework structures a decision; a playbook sequences actions. Keeping them distinct prevents the resource library from becoming a generic sales how-to collection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should a company use a revenue framework?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the framework to identify the variables that influence a decision, compare them with evidence, diagnose constraints and then choose the appropriate action or playbook."
+      }
+    }
+  ]
+}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
 
-  <style>
-    /* ── TOKENS ─────────────────────────────────────────────── */
-    :root {
-      --brand-bg: #ffffff;
-      --brand-fg: #111111;
-      --brand-accent: #cd3e2d;
-      --brand-accent-2: #942d20;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
-
-      --canvas: #f8f7f5;
-      --panel: #ffffff;
-      --panel-2: #f2f1ef;
-      --border: #e4e2de;
-      --text-primary: #111111;
-      --text-secondary: #4a4845;
-      --text-muted: #7a7673;
-
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 1.5rem;
-      --space-lg: 2.5rem;
-      --space-xl: 4rem;
-      --space-2xl: 6rem;
-      --space-3xl: 9rem;
-
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 14px;
-
-      --header-h: 68px;
-    }
-
-    /* ── RESET ──────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; scroll-behavior: smooth; overflow-x: clip; }
-    body {
-      overflow-x: clip;
-      font-family: var(--font-body);
-      background: var(--brand-bg);
-      color: var(--brand-fg);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    img, svg, video { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; text-decoration: none; }
-    ul, ol { list-style: none; }
-    button { cursor: pointer; border: none; background: none; font: inherit; }
-
-    /* ── LAYOUT UTILITIES ───────────────────────────────────── */
-    .container {
-      width: min(100%, 1200px);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-    }
-    .container--narrow { width: min(100%, 780px); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-
-    /* ── TYPOGRAPHY ─────────────────────────────────────────── */
-    h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; color: var(--text-primary); }
-    h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); }
-    h2 { font-size: clamp(1.85rem, 3.8vw, 2.8rem); }
-    h3 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
-    h4 { font-size: 1.1rem; font-weight: 600; }
-    p { color: var(--text-secondary); max-width: 68ch; }
-    .kicker {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-family: var(--font-body); font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent);
-    }
-    .kicker::before {
-      content: ''; display: block; width: 20px; height: 2px;
-      background: var(--brand-accent); flex-shrink: 0;
-    }
-
-    /* ── BUTTONS ────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 0.45rem; font-family: var(--font-body); font-weight: 600;
-      font-size: 0.9rem; border-radius: var(--radius-sm);
-      padding: 0.7rem 1.5rem; transition: background 0.2s var(--ease-out),
-      color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out),
-      border-color 0.2s var(--ease-out); text-shadow: none; white-space: nowrap;
-    }
-    .btn--primary {
-      background: var(--brand-accent); color: #fff;
-      border: 2px solid var(--brand-accent);
-    }
-    .btn--primary:hover, .btn--primary:focus-visible {
-      background: var(--brand-accent-2); border-color: var(--brand-accent-2);
-    }
-    .btn--ghost {
-      background: transparent; color: var(--brand-fg);
-      border: 2px solid var(--border);
-    }
-    .btn--ghost:hover, .btn--ghost:focus-visible {
-      border-color: var(--brand-fg); background: transparent;
-    }
-    .btn--lg { padding: 0.85rem 2rem; font-size: 1rem; }
-    .btn--outline-accent {
-      background: transparent; color: var(--brand-accent);
-      border: 2px solid var(--brand-accent);
-    }
-    .btn--outline-accent:hover, .btn--outline-accent:focus-visible {
-      background: var(--brand-accent); color: #fff;
-    }
-    @media (pointer: coarse) {
-      .btn { min-height: 44px; }
-    }
-    :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
-
-    /* ── SKIP LINK ──────────────────────────────────────────── */
-    .skip-link {
-      position: absolute; top: -100px; left: 1rem; z-index: 9999;
-      background: var(--brand-accent); color: #fff; padding: 0.6rem 1rem;
-      border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem;
-      transition: top 0.2s;
-    }
-    .skip-link:focus { top: 1rem; }
-
-    /* ── PAGE BACKGROUND ENVIRONMENT ───────────────────────── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(205,62,45,0.04) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(205,62,45,0.03) 0%, transparent 70%);
-      animation: env-drift 60s ease-in-out infinite alternate;
-    }
-    @keyframes env-drift {
-      0% { opacity: 0.6; }
-      100% { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      body::before { animation: none; }
-    }
-
-    /* ── HERO ───────────────────────────────────────────────── */
-    .page-hero {
-      position: relative; overflow: hidden;
-      min-height: clamp(560px, 80vh, 820px);
-      display: flex; align-items: center;
-      padding-top: calc(var(--header-h) + var(--space-xl));
-      padding-bottom: var(--space-xl);
-      background: var(--canvas);
-    }
-    .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('assets/hero-frameworks.jpg');
-      background-size: cover; background-position: center 30%;
-      opacity: 0.12;
-    }
-    .page-hero-scrim {
-      position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(
-        105deg,
-        rgba(248,247,245,0.97) 0%,
-        rgba(248,247,245,0.88) 50%,
-        rgba(248,247,245,0.72) 100%
-      );
-    }
-    .page-hero-content {
-      position: relative; z-index: 2; width: 100%;
-    }
-    .page-hero-inner {
-      max-width: 780px;
-      display: flex; flex-direction: column; gap: var(--space-md);
-    }
-    .page-hero-kicker { margin-bottom: 0.25rem; }
-    .page-hero-inner h1 { color: var(--text-primary); }
-    .page-hero-inner h1 em {
-      font-style: normal; color: var(--brand-accent);
-    }
-    .hero-body { display: flex; flex-direction: column; gap: 1rem; }
-    .hero-body p { max-width: 66ch; font-size: 1.05rem; line-height: 1.72; }
-    .page-hero-actions {
-      display: flex; flex-wrap: wrap; gap: var(--space-sm);
-      margin-top: 0.5rem;
-    }
-    .hero-scroll-hint {
-      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
-      color: var(--text-muted); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
-      text-transform: uppercase; opacity: 0.6;
-      animation: hint-bob 2.4s ease-in-out infinite;
-    }
-    .hero-scroll-hint svg { width: 18px; height: 18px; }
-    @keyframes hint-bob {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(5px); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-scroll-hint { animation: none; }
-    }
-
-    /* ── DIVIDER ────────────────────────────────────────────── */
-    .section-divider {
-      width: 100%; height: 1px; background: var(--border); border: none;
-    }
-
-    /* ── EDITORIAL SECTION ──────────────────────────────────── */
-    .section-editorial {
-      padding-block: var(--space-2xl);
-      background: var(--brand-bg);
-    }
-    .editorial-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-xl) var(--space-2xl);
-      align-items: start;
-    }
-    .editorial-left { display: flex; flex-direction: column; gap: var(--space-md); }
-    .editorial-left h2 { max-width: 22ch; }
-    .editorial-image-wrap {
-      border-radius: var(--radius-lg); overflow: hidden;
-      position: relative; aspect-ratio: 4/3;
-      box-shadow: 0 8px 32px rgba(17,17,17,0.1);
-    }
-    .editorial-image-wrap img {
-      width: 100%; height: 100%; object-fit: cover;
-    }
-    .editorial-image-wrap::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(205,62,45,0.06) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .editorial-right { display: flex; flex-direction: column; gap: 1.25rem; }
-    .editorial-right p { font-size: 1.02rem; line-height: 1.78; max-width: 62ch; }
-
-    /* ── FRAMEWORK GRID ─────────────────────────────────────── */
-    .section-frameworks {
-      padding-block: var(--space-2xl);
-      background: var(--canvas);
-    }
-    .section-frameworks .section-header {
-      display: flex; flex-direction: column; gap: 1rem;
-      margin-bottom: var(--space-xl);
-    }
-    .section-frameworks .section-header p { font-size: 1.05rem; max-width: 62ch; }
-    .frameworks-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5px;
-      background: var(--border);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-    .framework-card {
-      background: var(--panel);
-      padding: clamp(1.5rem, 3vw, 2.25rem);
-      display: flex; flex-direction: column; gap: 1rem;
-      position: relative;
-      transition: background 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
-    }
-    .framework-card:hover {
-      background: #fff;
-      z-index: 1;
-      box-shadow: 0 4px 24px rgba(17,17,17,0.08);
-    }
-    .framework-card__index {
-      font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent);
-    }
-    .framework-card__icon {
-      width: 40px; height: 40px; border-radius: var(--radius-sm);
-      background: rgba(205,62,45,0.08);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .framework-card__icon svg { width: 20px; height: 20px; stroke: var(--brand-accent); }
-    .framework-card h4 {
-      font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
-      color: var(--text-primary); line-height: 1.28;
-    }
-    .framework-card p {
-      font-size: 0.9rem; line-height: 1.7; color: var(--text-secondary);
-      max-width: 100%;
-    }
-    .framework-card--featured {
-      grid-column: span 3;
-      background: linear-gradient(105deg, #fdf3f2 0%, var(--panel) 60%);
-      border-bottom: 1.5px solid var(--border);
-    }
-    .framework-card--featured .framework-card__header {
-      display: flex; align-items: flex-start; gap: 1rem;
-    }
-    .framework-card--featured .framework-card__body {
-      display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-lg);
-    }
-    .framework-card--featured h4 { font-size: 1.3rem; }
-    .framework-card--featured p { font-size: 0.95rem; }
-
-    /* ── CROSSLINK / BRIDGE ─────────────────────────────────── */
-    .section-crosslink {
-      padding-block: var(--space-2xl);
-      background: var(--brand-bg);
-    }
-    .crosslink-inner {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: var(--space-xl); align-items: center;
-    }
-    .crosslink-text { display: flex; flex-direction: column; gap: var(--space-md); }
-    .crosslink-text h2 { max-width: 26ch; }
-    .crosslink-text p { font-size: 1rem; line-height: 1.78; max-width: 60ch; }
-    .crosslink-cta-box {
-      background: var(--canvas);
-      border: 1.5px solid var(--border); border-radius: var(--radius-lg);
-      padding: clamp(2rem, 4vw, 3rem);
-      display: flex; flex-direction: column; gap: 1.5rem;
-      position: relative; overflow: hidden;
-    }
-    .crosslink-cta-box::before {
-      content: '';
-      position: absolute; top: 0; right: 0;
-      width: 160px; height: 160px;
-      background: radial-gradient(circle, rgba(205,62,45,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .crosslink-cta-box blockquote {
-      font-family: var(--font-display); font-size: 1.1rem;
-      font-weight: 600; color: var(--text-primary); line-height: 1.4;
-      max-width: 28ch;
-    }
-    .crosslink-cta-box p { font-size: 0.92rem; max-width: 100%; }
-
-    /* ── CTA BAND ───────────────────────────────────────────── */
-    .section-cta-band {
-      padding-block: var(--space-2xl);
-      background: var(--text-primary);
-      position: relative; overflow: hidden;
-    }
-    .section-cta-band::before {
-      content: '';
-      position: absolute; inset: 0; pointer-events: none;
-      background:
-        radial-gradient(ellipse 70% 80% at 0% 50%, rgba(205,62,45,0.18) 0%, transparent 65%),
-        radial-gradient(ellipse 40% 60% at 100% 0%, rgba(205,62,45,0.1) 0%, transparent 70%);
-    }
-    .cta-band-inner {
-      position: relative; z-index: 1;
-      display: grid; grid-template-columns: 1fr auto;
-      gap: var(--space-xl); align-items: center;
-    }
-    .cta-band-text { display: flex; flex-direction: column; gap: 1rem; }
-    .cta-band-text h2 {
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      color: #fff; max-width: 28ch;
-    }
-    .cta-band-text h2 em { font-style: normal; color: var(--brand-accent); }
-    .cta-band-text p { color: rgba(255,255,255,0.72); max-width: 58ch; font-size: 0.98rem; line-height: 1.75; }
-    .cta-band-action { flex-shrink: 0; display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
-    .cta-band-action .btn--primary { font-size: 1rem; padding: 0.9rem 2rem; }
-
-    /* ── CONTACT FORM ───────────────────────────────────────── */
-    .section-contact {
-      padding-block: var(--space-2xl);
-      background: var(--canvas);
-    }
-    .contact-inner {
-      display: grid; grid-template-columns: 1fr 1.6fr;
-      gap: var(--space-xl) var(--space-2xl); align-items: start;
-    }
-    .contact-info { display: flex; flex-direction: column; gap: var(--space-md); }
-    .contact-info h2 { max-width: 20ch; }
-    .contact-info p { font-size: 1rem; max-width: 46ch; line-height: 1.7; }
-    .contact-detail {
-      display: flex; align-items: center; gap: 0.65rem;
-      font-size: 0.92rem; color: var(--text-secondary);
-    }
-    .contact-detail svg { width: 16px; height: 16px; stroke: var(--brand-accent); flex-shrink: 0; }
-    .contact-form-wrap {
-      background: var(--panel); border: 1.5px solid var(--border);
-      border-radius: var(--radius-lg); padding: clamp(1.75rem, 4vw, 2.75rem);
-      box-shadow: 0 4px 20px rgba(17,17,17,0.06);
-    }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
-    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
-    .form-field--full { grid-column: span 2; }
-    .form-field label {
-      font-size: 0.82rem; font-weight: 600; color: var(--text-primary);
-      letter-spacing: 0.02em;
-    }
-    .form-field input, .form-field textarea {
-      font-family: var(--font-body); font-size: 0.92rem;
-      padding: 0.65rem 0.9rem; border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border); background: var(--brand-bg);
-      color: var(--text-primary); transition: border-color 0.18s var(--ease-out);
-      width: 100%;
-    }
-    .form-field input:focus, .form-field textarea:focus {
-      outline: none; border-color: var(--brand-accent);
-    }
-    .form-field textarea { resize: vertical; min-height: 120px; }
-    .form-submit { margin-top: 1.25rem; }
-    .form-message {
-      margin-top: 1rem; font-size: 0.9rem; font-weight: 500; display: none;
-    }
-    .form-message--success { color: #2d7a3a; display: block; }
-    .form-message--error { color: var(--brand-accent); display: block; }
-
-    /* ── REVEAL ANIMATIONS ──────────────────────────────────── */
-    .reveal {
-      opacity: 0; transform: translateY(22px);
-      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
-    }
-    .reveal.in { opacity: 1; transform: none; }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.32s; }
-    .reveal-delay-4 { transition-delay: 0.42s; }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-    }
-
-    /* ── RESPONSIVE ─────────────────────────────────────────── */
-    @media (max-width: 1024px) {
-      .editorial-inner { grid-template-columns: 1fr; }
-      .editorial-image-wrap { max-width: 520px; }
-      .frameworks-grid { grid-template-columns: 1fr 1fr; }
-      .framework-card--featured .framework-card__body { grid-template-columns: 1fr; }
-      .crosslink-inner { grid-template-columns: 1fr; }
-      .cta-band-inner { grid-template-columns: 1fr; gap: var(--space-lg); }
-      .cta-band-action { align-items: flex-start; }
-      .contact-inner { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 720px) {
-      .frameworks-grid { grid-template-columns: 1fr; }
-      .framework-card--featured { grid-column: span 1; }
-      .form-grid { grid-template-columns: 1fr; }
-      .form-field--full { grid-column: span 1; }
-      .page-hero { padding-top: calc(var(--header-h) + var(--space-lg)); }
-    }
-  </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
 <body>
 <nav id="nav">
-  <style>
-    #nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    }
-
-    #nav.scrolled {
-      border-color: rgba(0,0,0,0.08);
-      box-shadow: 0 2px 24px rgba(0,0,0,0.06);
-    }
-
-    #nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    #nav-wordmark {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    #nav-wordmark span {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      flex: 1;
-    }
-
-    #nav-links > li {
-      position: relative;
-    }
-
-    #nav-links > li > a,
-    #nav-links > li > button.nav-parent {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      white-space: nowrap;
-      transition: color 0.18s ease, background 0.18s ease;
-      line-height: 1;
-    }
-
-    #nav-links > li > a:hover,
-    #nav-links > li > button.nav-parent:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    #nav-links > li > a.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-chevron {
-      width: 14px;
-      height: 14px;
-      opacity: 0.5;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .nav-dropdown-wrap:hover .nav-chevron,
-    .nav-dropdown-wrap.open .nav-chevron {
-      transform: rotate(180deg);
-      opacity: 0.8;
-    }
-
-    .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-6px);
-      min-width: 180px;
-      background: var(--brand-bg, #ffffff);
-      border: 1px solid rgba(0,0,0,0.09);
-      border-radius: 10px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
-      padding: 0.5rem;
-      list-style: none;
-      margin: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .nav-dropdown-wrap:hover .nav-dropdown,
-    .nav-dropdown-wrap.open .nav-dropdown {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .nav-dropdown li a {
-      display: block;
-      padding: 0.55rem 0.9rem;
-      font-size: 0.855rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      transition: color 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    }
-
-    .nav-dropdown li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-dropdown li a.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #nav-cta {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.55rem 1.2rem;
-      font-size: 0.855rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--brand-accent, #cd3e2d);
-      border-radius: 7px;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
-      box-shadow: 0 2px 10px rgba(205, 62, 45, 0.25);
-      margin-left: auto;
-    }
-
-    #nav-cta:hover {
-      background: var(--brand-accent-2, #942d20);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(205, 62, 45, 0.35);
-    }
-
-    #nav-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 6px;
-      margin-left: auto;
-      border-radius: 6px;
-      transition: background 0.15s ease;
-    }
-
-    #nav-hamburger:hover {
-      background: rgba(0,0,0,0.05);
-    }
-
-    #nav-hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--brand-fg, #111111);
-      border-radius: 2px;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    #nav-hamburger.open span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-    #nav-hamburger.open span:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-    #nav-hamburger.open span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    #nav-mobile-panel {
-      display: none;
-      position: fixed;
-      top: 68px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--brand-bg, #ffffff);
-      overflow-y: auto;
-      padding: 1.5rem 1.5rem 2rem;
-      flex-direction: column;
-      gap: 0.25rem;
-      border-top: 1px solid rgba(0,0,0,0.07);
-    }
-
-    #nav-mobile-panel.open {
-      display: flex;
-    }
-
-    .nav-mobile-link,
-    .nav-mobile-parent {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 0.75rem 0.75rem;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 8px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-mobile-link:hover,
-    .nav-mobile-parent:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-mobile-link.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-mobile-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nav-mobile-parent {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-mobile-children {
-      display: none;
-      flex-direction: column;
-      padding-left: 1rem;
-      border-left: 2px solid rgba(205, 62, 45, 0.15);
-      margin-left: 0.75rem;
-      margin-top: 0.25rem;
-      margin-bottom: 0.25rem;
-      gap: 0;
-    }
-
-    .nav-mobile-children.open {
-      display: flex;
-    }
-
-    .nav-mobile-children a {
-      display: block;
-      padding: 0.6rem 0.75rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-mobile-children a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-mobile-children a.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #nav-mobile-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.85rem 1.5rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--brand-accent, #cd3e2d);
-      border-radius: 8px;
-      text-decoration: none;
-      margin-top: 1rem;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: background 0.18s ease;
-    }
-
-    #nav-mobile-cta:hover {
-      background: var(--brand-accent-2, #942d20);
-    }
-
-    @media (max-width: 960px) {
-      #nav-links,
-      #nav-cta {
-        display: none;
-      }
-
-      #nav-hamburger {
-        display: flex;
-      }
-    }
-
-    @media (min-width: 961px) {
-      #nav-mobile-panel {
-        display: none !important;
-      }
-    }
-  </style>
 
   <div id="nav-inner">
-    <a id="nav-wordmark" href="/">RevX<span>Forge</span></a>
+    <div id="nav-brand">
+      <a id="nav-logo-link" href="index.html" aria-label="RevXForge — home">
+        <img id="nav-logo" src="assets/motm-logo.png" alt="MOTM Technologies" loading="eager">
+        <span id="nav-wordmark">RevX<span>Forge</span></span>
+      </a>
+      <span id="nav-divider" aria-hidden="true"></span>
+      <span id="nav-parent-tag">A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
 
     <ul id="nav-links">
-      <li><a href="/research">Research</a></li>
-      <li><a href="/benchmarks">Benchmarks</a></li>
-      <li><a href="/tools">Tools</a></li>
       <li class="nav-dropdown-wrap">
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
-          Resources
-          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          Research
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="nav-dropdown" role="menu">
-          <li><a href="/frameworks" role="menuitem">Frameworks</a></li>
-          <li><a href="/playbooks" role="menuitem">Playbooks</a></li>
-          <li><a href="/for-founders" role="menuitem">For Founders</a></li>
-          <li><a href="/insights" role="menuitem">Insights</a></li>
+          <li><a href="research.html" role="menuitem">Research Hub</a></li>
+          <li><a href="benchmarks.html" role="menuitem">Benchmarks</a></li>
+          <li><a href="reports.html" role="menuitem">Reports</a></li>
+          <li><a href="topics.html" role="menuitem">Topics / Resource Hub</a></li>
         </ul>
       </li>
-      <li><a href="/about">About</a></li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Tools
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="calculators.html" role="menuitem">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html" role="menuitem">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Learn
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="frameworks.html" role="menuitem">Frameworks</a></li>
+          <li><a href="playbooks.html" role="menuitem">Playbooks</a></li>
+          <li><a href="founder-education.html" role="menuitem">Founder Education</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="about.html" role="menuitem">About</a></li>
+          <li><a href="methodology.html" role="menuitem">Methodology</a></li>
+          <li><a href="editorial-standards.html" role="menuitem">Editorial Standards</a></li>
+          <li><a href="sources.html" role="menuitem">Sources</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
 
-    <a id="nav-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+    <a id="nav-cta" href="diagnostic.html">Run the Diagnostic</a>
 
     <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
   </div>
 
   <div id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
-    <a class="nav-mobile-link" href="/research">Research</a>
-    <a class="nav-mobile-link" href="/benchmarks">Benchmarks</a>
-    <a class="nav-mobile-link" href="/tools">Tools</a>
+    <div id="nav-mobile-tag">
+      <img src="assets/motm-logo.png" alt="" aria-hidden="true">
+      <span>A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
 
     <div class="nav-mobile-group">
-      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-resources">
-        Resources
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;">
-          <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-research">
+        Research
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="nav-mobile-children" id="nav-mobile-resources">
-        <a href="/frameworks">Frameworks</a>
-        <a href="/playbooks">Playbooks</a>
-        <a href="/for-founders">For Founders</a>
-        <a href="/insights">Insights</a>
+      <div class="nav-mobile-children" id="nav-mobile-research">
+        <a href="research.html">Research Hub</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="reports.html">Reports</a>
+        <a href="topics.html">Topics / Resource Hub</a>
       </div>
     </div>
 
-    <a class="nav-mobile-link" href="/about">About</a>
-    <a id="nav-mobile-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-tools">
+        Tools
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-tools">
+        <a href="calculators.html">Calculators &amp; Tools</a>
+        <a href="diagnostic.html">Revenue Engine Diagnostic</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-learn">
+        Learn
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-learn">
+        <a href="frameworks.html">Frameworks</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="founder-education.html">Founder Education</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-company">
+        Company
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-company">
+        <a href="about.html">About</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+
+    <a class="nav-mobile-link" href="contact.html">Contact</a>
+    <a id="nav-mobile-cta" href="diagnostic.html">Run the Diagnostic</a>
   </div>
 
   <script>
@@ -955,18 +204,12 @@
       var hamburger = document.getElementById('nav-hamburger');
       var mobilePanel = document.getElementById('nav-mobile-panel');
 
-      // Scrolled state
       function checkScroll() {
-        if (window.scrollY > 12) {
-          nav.classList.add('scrolled');
-        } else {
-          nav.classList.remove('scrolled');
-        }
+        if (window.scrollY > 12) { nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
       }
       window.addEventListener('scroll', checkScroll, { passive: true });
       checkScroll();
 
-      // Hamburger toggle
       hamburger.addEventListener('click', function () {
         var isOpen = mobilePanel.classList.toggle('open');
         hamburger.classList.toggle('open', isOpen);
@@ -974,37 +217,23 @@
         document.body.style.overflow = isOpen ? 'hidden' : '';
       });
 
-      // Desktop dropdown keyboard/click support
       var dropdownWraps = document.querySelectorAll('#nav-links .nav-dropdown-wrap');
       dropdownWraps.forEach(function (wrap) {
         var btn = wrap.querySelector('button.nav-parent');
         var dropdown = wrap.querySelector('.nav-dropdown');
         if (!btn || !dropdown) return;
-
         btn.addEventListener('click', function () {
           var isOpen = wrap.classList.toggle('open');
           btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
-
-        // Close on outside click
         document.addEventListener('click', function (e) {
-          if (!wrap.contains(e.target)) {
-            wrap.classList.remove('open');
-            btn.setAttribute('aria-expanded', 'false');
-          }
+          if (!wrap.contains(e.target)) { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
         });
-
-        // Close on Escape
         wrap.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') {
-            wrap.classList.remove('open');
-            btn.setAttribute('aria-expanded', 'false');
-            btn.focus();
-          }
+          if (e.key === 'Escape') { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
         });
       });
 
-      // Mobile dropdown toggles
       var mobileParents = document.querySelectorAll('#nav-mobile-panel .nav-mobile-parent');
       mobileParents.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -1018,17 +247,19 @@
         });
       });
 
-      // Active link detection
-      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      // Match by filename rather than full path so this works whether the
+      // site is opened via file://, from a nested folder, or through a
+      // clean-URL host — all give different window.location.pathname shapes.
+      var currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      if (currentFile === '') currentFile = 'index.html';
       var allLinks = document.querySelectorAll('#nav-links a, #nav-mobile-panel a, .nav-dropdown a');
       allLinks.forEach(function (a) {
-        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-        if (href === path) {
-          a.classList.add('nav-active');
-        }
+        var href = a.getAttribute('href');
+        if (!href || /^([a-z]+:)?\/\//i.test(href) || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+        var hrefFile = (href.split('/').pop().split('#')[0].split('?')[0] || 'index.html').toLowerCase();
+        if (hrefFile === currentFile) { a.classList.add('nav-active'); }
       });
 
-      // Close mobile menu when a link is clicked
       var mobileLinks = mobilePanel.querySelectorAll('a');
       mobileLinks.forEach(function (link) {
         link.addEventListener('click', function () {
@@ -1044,577 +275,349 @@
 
   <a href="#main" class="skip-link">Skip to main content</a>
 
+  <div class="page-env" aria-hidden="true"></div>
+
   <main id="main" tabindex="-1">
 
-    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <!-- ── HERO ─────────────────────────────────────────────────────── -->
     <section class="page-hero" aria-label="Hero">
-      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="page-hero-bg" style="background-image: url('assets/about-evidence-layers.jpg');" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker reveal">Revenue Frameworks — RevXForge</p>
-          <h1 class="reveal reveal-delay-1">
-            Frameworks That<br>
-            <em>Show Their Work</em>
-          </h1>
+          <p class="page-hero-kicker reveal">B2B Revenue &amp; GTM Frameworks</p>
+          <h1 class="reveal reveal-delay-1">Build a Better Revenue &amp; GTM Strategy</h1>
           <div class="hero-body reveal reveal-delay-2">
-            <p>The RevXForge framework suite covers ICP definition, GTM motion, pipeline structure, sales process and revenue operations. Each framework is built to make the underlying logic explicit — what inputs drive what outputs, where the assumptions sit, and what evidence supports the structure.</p>
-            <p>These are not best-practice lists or process checklists assembled from consulting folklore. They are structured thinking tools designed for founders and revenue leaders who need to reason through a revenue problem, not just follow a template.</p>
+            <p>A GTM framework helps decide how a company should reach a market; a pipeline framework governs how opportunities are created, qualified and managed within that motion.</p>
           </div>
           <div class="page-hero-actions reveal reveal-delay-3">
-            <a href="/diagnostic" class="btn btn--primary btn--lg">Diagnose Your Revenue Engine</a>
-            <a href="#framework-listing" class="btn btn--ghost btn--lg">Explore the Frameworks</a>
-          </div>
-        </div>
-      </div>
-      <div class="hero-scroll-hint" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="5 8 10 13 15 8"></polyline>
-        </svg>
-      </div>
-    </section>
-
-    <hr class="section-divider">
-
-    <!-- ── PHILOSOPHY ────────────────────────────────────────── -->
-    <section id="frameworks-philosophy" class="section-editorial" aria-labelledby="philosophy-heading">
-      <div class="container">
-        <div class="editorial-inner">
-          <div class="editorial-left">
-            <p class="kicker reveal">Our Approach</p>
-            <h2 id="philosophy-heading" class="reveal reveal-delay-1">What Makes a Framework Useful — and What Makes Most of Them Not</h2>
-            <div class="editorial-image-wrap reveal reveal-delay-2">
-              <img src="assets/frameworks-philosophy.jpg" alt="Structured analytical diagram showing causal logic flows and interconnected framework components" loading="lazy" width="1200" height="900">
-            </div>
-          </div>
-          <div class="editorial-right">
-            <p class="reveal">Most frameworks in circulation share the same failure mode: they assert a conclusion without showing the logic that leads to it. A framework that tells you to 'define your ICP' without showing how ICP definition connects to pipeline economics and win rates is not a thinking tool. It is a checklist dressed up as structure.</p>
-            <p class="reveal reveal-delay-1">A framework is useful when it does three things. First, it makes its assumptions visible — so you can test whether those assumptions apply to your business. Second, it shows the causal logic between components — so you can trace why a change in one variable affects another. Third, it is grounded in evidence rather than inherited from convention — so the structure reflects how B2B revenue systems actually behave, not how someone once described them in a slide deck.</p>
-            <p class="reveal reveal-delay-2">The RevXForge approach follows the same principle that governs every part of the platform: evidence before assertion. Where a framework element reflects a research-backed relationship, that is stated. Where it reflects a structural convention that requires context to apply, that is stated too. The goal is to give founders and revenue leaders a clear basis for judgment — not to project false certainty.</p>
-            <p class="reveal reveal-delay-3">This also means the frameworks are not universal prescriptions. A GTM motion that fits a high-velocity, low-ACV product does not fit an enterprise, long-cycle, multi-stakeholder sale. Frameworks that ignore this distinction create more confusion than clarity. RevXForge frameworks are built to surface those differences, not paper over them.</p>
+            <a href="playbooks.html" class="btn btn--primary btn--lg">Explore Playbooks</a>
+            <a href="diagnostic.html" class="btn btn--ghost btn--lg">Run the Revenue Engine Diagnostic</a>
           </div>
         </div>
       </div>
     </section>
 
-    <hr class="section-divider">
 
-    <!-- ── FRAMEWORK GRID ─────────────────────────────────────── -->
-    <section id="framework-listing" class="section-frameworks" aria-labelledby="frameworks-heading">
+    <section aria-labelledby="model-heading">
       <div class="container">
-        <div class="section-header">
-          <p class="kicker reveal">The Framework Suite</p>
-          <h2 id="frameworks-heading" class="reveal reveal-delay-1">Six Frameworks. One Integrated Architecture.</h2>
-          <p class="reveal reveal-delay-2">Six frameworks form the core of the RevXForge structure layer. Each addresses a distinct part of the B2B revenue system, and each connects to the others through the Revenue Engine Model™ that sits at the center.</p>
-        </div>
-
-        <div class="frameworks-grid">
-
-          <!-- Featured: Revenue Engine Model -->
-          <div class="framework-card framework-card--featured reveal">
-            <div class="framework-card__header">
-              <div class="framework-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="3"/>
-                  <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
-                </svg>
-              </div>
-              <div>
-                <p class="framework-card__index">Framework 01 — Foundation</p>
-                <h4>RevXForge Revenue Engine Model™</h4>
-              </div>
-            </div>
-            <div class="framework-card__body">
-              <div>
-                <p>The organizing framework for the entire platform — the architecture into which every other framework fits.</p>
-              </div>
-              <div>
-                <p>The Revenue Engine Model™ structures a B2B revenue engine into its core components — pipeline volume, conversion, sales capacity and revenue economics — and maps the relationships between them. It is the basis for the Revenue Engine Diagnostic and provides the architecture into which the other frameworks fit. Used by founders and revenue leaders to establish a shared picture of where the system is healthy and where the real constraint sits.</p>
-              </div>
+        <div class="split-band">
+          <div class="split-content-col">
+            <span class="kicker reveal">The Flagship Model</span>
+            <h2 id="model-heading" class="reveal reveal-delay-1">The RevXForge Revenue Engine Model&trade;</h2>
+            <div class="copy-block reveal reveal-delay-2">
+              <p>The RevXForge Revenue Engine Model&trade; connects Market, Pipeline, Conversion, Capacity, Economics and Predictability.</p>
+              <p>Supporting frameworks include the ICP Framework, GTM Motion Framework, Pipeline Framework, Sales Process Framework and Revenue Operating Model.</p>
             </div>
           </div>
-
-          <!-- ICP -->
-          <div class="framework-card reveal">
-            <div class="framework-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="4"/>
-                <path d="M6 20v-2a6 6 0 0 1 12 0v2"/>
-                <path d="M18 8l2 2-2 2"/>
-              </svg>
-            </div>
-            <p class="framework-card__index">Framework 02</p>
-            <h4>ICP Framework</h4>
-            <p>A structured approach to defining and using the Ideal Customer Profile across pipeline, qualification and conversion decisions. Connects ICP clarity to measurable outcomes in win rate, sales cycle and pipeline efficiency — making the economic logic of a tight ICP explicit rather than assumed.</p>
-          </div>
-
-          <!-- GTM -->
-          <div class="framework-card reveal reveal-delay-1">
-            <div class="framework-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 3l7 7M3 21l7-7M21 3l-7 7M21 21l-7-7"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </div>
-            <p class="framework-card__index">Framework 03</p>
-            <h4>GTM Motion Framework</h4>
-            <p>A structure for choosing and designing the right go-to-market motion given product, price point, buyer complexity and competitive context. Covers capacity requirements, pipeline economics and the feedback loops that make a motion sustainable or self-defeating.</p>
-          </div>
-
-          <!-- Pipeline -->
-          <div class="framework-card reveal reveal-delay-2">
-            <div class="framework-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="5" height="18" rx="1"/>
-                <rect x="10" y="7" width="5" height="14" rx="1"/>
-                <rect x="17" y="11" width="5" height="10" rx="1"/>
-              </svg>
-            </div>
-            <p class="framework-card__index">Framework 04</p>
-            <h4>Pipeline Framework</h4>
-            <p>A framework for understanding pipeline as a system rather than a number. Structures coverage, stage conversion, velocity and mix into a coherent diagnostic view — so a pipeline shortfall can be traced to its actual source rather than defaulting to 'generate more leads.'</p>
-          </div>
-
-          <!-- Sales Process -->
-          <div class="framework-card reveal">
-            <div class="framework-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </div>
-            <p class="framework-card__index">Framework 05</p>
-            <h4>Sales Process Framework</h4>
-            <p>A structure for designing and auditing a B2B sales process in terms of buyer stages, seller actions, qualification criteria and exit conditions. Built around the principle that a sales process should reflect how buyers actually make decisions — not how sellers prefer to move deals.</p>
-          </div>
-
-          <!-- Revenue Operating Model -->
-          <div class="framework-card reveal reveal-delay-1">
-            <div class="framework-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="3" width="6" height="6" rx="1"/>
-                <rect x="9" y="3" width="6" height="6" rx="1"/>
-                <rect x="16" y="3" width="6" height="6" rx="1"/>
-                <rect x="2" y="15" width="6" height="6" rx="1"/>
-                <rect x="9" y="15" width="6" height="6" rx="1"/>
-                <rect x="16" y="15" width="6" height="6" rx="1"/>
-                <line x1="5" y1="9" x2="5" y2="15"/>
-                <line x1="12" y1="9" x2="12" y2="15"/>
-                <line x1="19" y1="9" x2="19" y2="15"/>
-              </svg>
-            </div>
-            <p class="framework-card__index">Framework 06</p>
-            <h4>Revenue Operating Model</h4>
-            <p>A framework for designing the operating architecture that connects go-to-market activity to revenue outcomes — covering roles, coverage, capacity, quota, compensation structure and the metrics that govern each. For CROs, VP Revenue Operations and founders scaling past the early-stage phase.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <hr class="section-divider">
-
-    <!-- ── CROSSLINK: FRAMEWORKS → PLAYBOOKS ─────────────────── -->
-    <section id="frameworks-to-playbooks-bridge" class="section-crosslink" aria-labelledby="crosslink-heading">
-      <div class="container">
-        <div class="crosslink-inner">
-          <div class="crosslink-text">
-            <p class="kicker reveal">See Playbooks</p>
-            <h2 id="crosslink-heading" class="reveal reveal-delay-1">Frameworks Provide the Structure. Playbooks Provide the Application.</h2>
-            <p class="reveal reveal-delay-2">A framework identifies the components of a revenue system and the logic connecting them. It answers the question: what are the moving parts and how do they relate?</p>
-            <p class="reveal reveal-delay-3">A playbook takes that structure and applies it to a specific decision or problem — with evidence-led, step-by-step guidance on how to work through it. The RevXForge playbook suite covers pipeline generation, GTM decisions, account strategy, revenue-engine improvement and new-market entry.</p>
-            <p class="reveal reveal-delay-4">If the frameworks give you the map, the playbooks give you a worked route through the territory. They are the applied layer — built on the same evidence-before-assertion principle, and connected directly to the framework architecture that sits behind each one.</p>
-          </div>
-          <div class="crosslink-cta-box reveal reveal-delay-2">
-            <blockquote>"The map without the route is theory. The route without the map is guesswork."</blockquote>
-            <p>Explore the playbooks to see how the framework logic translates into practice. Each playbook is connected to the frameworks that underpin it — evidence-led, step-by-step, built for real decisions.</p>
-            <div>
-              <a href="/playbooks" class="btn btn--primary">Explore Playbooks</a>
-            </div>
-            <div style="padding-top: 0.5rem; border-top: 1px solid var(--border);">
-              <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 100%;">Covers pipeline generation, GTM decisions, account strategy, revenue-engine improvement and new-market entry.</p>
-            </div>
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/frameworks-philosophy.jpg" alt="Structured framework connecting market, pipeline, conversion, capacity, economics and predictability" loading="lazy">
           </div>
         </div>
       </div>
     </section>
 
-    <hr class="section-divider">
-
-    <!-- ── CTA BAND ───────────────────────────────────────────── -->
-    <section id="frameworks-cta" class="section-cta-band" aria-labelledby="cta-heading">
+    <section aria-labelledby="dimensions-heading">
       <div class="container">
-        <div class="cta-band-inner">
-          <div class="cta-band-text reveal">
-            <p class="kicker" style="color: rgba(205,62,45,0.85);">Run the Diagnostic</p>
-            <h2 id="cta-heading">Start With the Diagnostic, <em>Not the Framework</em></h2>
-            <p>The most common mistake is choosing a framework before understanding which part of the revenue system actually needs attention. The Revenue Engine Diagnostic is a structured assessment — built on the Revenue Engine Model™ — that identifies the most important constraint in your pipeline, conversion, capacity or revenue economics before prescribing a direction.</p>
-            <p>Start with the diagnostic. Then apply the framework that fits the problem you actually have.</p>
+        <div class="section-header reveal">
+          <span class="kicker">Core Content Areas</span>
+          <h2 id="dimensions-heading">Six Dimensions of the Model</h2>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card reveal"><span class="pillar-number">01</span><h3>Market</h3><p>Who the company is built to win.</p></div>
+          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><h3>Pipeline</h3><p>Whether enough qualified opportunity exists.</p></div>
+          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><h3>Conversion</h3><p>How efficiently opportunity becomes revenue.</p></div>
+          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><h3>Capacity</h3><p>Whether the team can process the required workload.</p></div>
+          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><h3>Economics</h3><p>Whether acquisition and growth economics support the target.</p></div>
+          <div class="pillar-card reveal reveal-delay-5"><span class="pillar-number">06</span><h3>Predictability</h3><p>Whether the system produces reliable forward visibility.</p></div>
+        </div>
+        <div class="next-links reveal">
+          Turn a framework into action with the <a href="playbooks.html">Playbooks</a>, or check where your numbers sit today on <a href="benchmarks.html">Benchmarks</a>.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── FAQ ──────────────────────────────────────────────────────── -->
+    <section class="faq-section" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Frequently Asked</span>
+          <h2>Common Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <h3>What is a revenue framework?</h3>
+            <p>A revenue framework is a structured model for understanding or making a revenue decision. It defines the variables that matter and how they relate without prescribing every execution step.</p>
           </div>
-          <div class="cta-band-action reveal reveal-delay-2">
-            <a href="/diagnostic" class="btn btn--primary btn--lg">Diagnose Your Revenue Engine</a>
-            <a href="#contact" class="btn" style="color: rgba(255,255,255,0.65); font-size: 0.88rem; padding: 0.4rem 0;">Or get in touch directly →</a>
+          <div class="faq-item reveal">
+            <h3>What is the RevXForge Revenue Engine Model?</h3>
+            <p>The RevXForge Revenue Engine Model&trade; is the proposed flagship framework for organizing six revenue dimensions: Market, Pipeline, Conversion, Capacity, Economics and Predictability.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>What is the difference between a GTM framework and a pipeline framework?</h3>
+            <p>A GTM framework helps determine how a company should reach a market. A pipeline framework focuses on how opportunities are created, qualified, progressed and managed within that motion.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>What is the difference between a framework and a playbook?</h3>
+            <p>A framework structures a decision; a playbook sequences actions. Keeping them distinct prevents the resource library from becoming a generic sales how-to collection.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>How should a company use a revenue framework?</h3>
+            <p>Use the framework to identify the variables that influence a decision, compare them with evidence, diagnose constraints and then choose the appropriate action or playbook.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── CONTACT FORM ───────────────────────────────────────── -->
-    <section id="contact" class="section-contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-inner">
-          <div class="contact-info">
-            <p class="kicker reveal">Get in Touch</p>
-            <h2 id="contact-heading" class="reveal reveal-delay-1">Talk to RevXForge</h2>
-            <p class="reveal reveal-delay-2">Whether you are exploring the framework suite, running the diagnostic, or working through a specific revenue problem — reach out and we will respond with context, not a sales sequence.</p>
-            <div class="contact-detail reveal reveal-delay-3">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:hello@motm.tech" style="color: var(--text-secondary);">hello@motm.tech</a>
-            </div>
-          </div>
-
-          <div class="contact-form-wrap reveal reveal-delay-1">
-            <form id="contact-form" novalidate>
-              <div class="form-grid">
-                <div class="form-field">
-                  <label for="cf-name">Name</label>
-                  <input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name">
-                </div>
-                <div class="form-field">
-                  <label for="cf-email">Email</label>
-                  <input type="email" id="cf-email" name="email" placeholder="your@email.com" required autocomplete="email">
-                </div>
-                <div class="form-field">
-                  <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="Optional" autocomplete="tel">
-                </div>
-                <div class="form-field">
-                  <label for="cf-company">Company</label>
-                  <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
-                </div>
-                <div class="form-field form-field--full">
-                  <label for="cf-message">Message</label>
-                  <textarea id="cf-message" name="message" placeholder="What are you working on?" required></textarea>
-                </div>
-              </div>
-              <div class="form-submit">
-                <button type="submit" class="btn btn--primary btn--lg" style="width: 100%;">Send Message</button>
-              </div>
-              <p class="form-message" id="form-success" role="status"></p>
-              <p class="form-message" id="form-error" role="alert"></p>
-            </form>
-          </div>
+    <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
+    <section class="closing-cta-section" aria-label="Next step">
+      <div class="closing-cta-inner">
+        <span class="kicker reveal">Next Step</span>
+        <h2 class="reveal reveal-delay-1">From Framework to Playbook</h2>
+        <p class="reveal reveal-delay-2">Use the framework to identify the variables that influence a decision, compare them with evidence, diagnose constraints and then choose the appropriate playbook.</p>
+        <div class="cta-row reveal reveal-delay-3">
+          <a href="playbooks.html" class="btn btn--primary btn--lg">Explore Playbooks</a>
+            <a href="diagnostic.html" class="btn btn--ghost btn--lg">Run the Diagnostic</a>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- ── CONTACT FORM MODAL (opened by in-page contact CTAs; header/footer "Contact" always link to /contact) ── -->
+  <div id="contact-modal" class="contact-modal" aria-hidden="true">
+    <div class="contact-modal-overlay" data-contact-modal-close></div>
+    <div class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="contact-modal-heading">
+      <button type="button" class="contact-modal-close" data-contact-modal-close aria-label="Close contact form">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <span class="kicker">Get in Touch</span>
+      <h2 id="contact-modal-heading">Talk to RevXForge</h2>
+      <p>Questions about the platform, a benchmark, or how RevXForge fits your situation — send a message and we will respond directly.</p>
+      <div class="contact-detail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+      </div>
+      <div class="contact-detail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <a href="tel:+918885831688">+91 8885831688</a>
+      </div>
+      <div class="form-status" id="modal-form-status" role="alert" aria-live="polite"></div>
+      <form id="modal-contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mcf-name">Name</label>
+            <input type="text" id="mcf-name" name="name" placeholder="Your name" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="mcf-email">Email</label>
+            <input type="email" id="mcf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mcf-company">Company</label>
+            <input type="text" id="mcf-company" name="company" placeholder="Optional" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label for="mcf-reason">Reason for contact</label>
+            <select id="mcf-reason" name="reason">
+              <option value="Research suggestion">Research suggestion</option>
+              <option value="Data collaboration">Data collaboration</option>
+              <option value="Benchmark question">Benchmark question</option>
+              <option value="Tool feedback">Tool feedback</option>
+              <option value="General question">General question</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mcf-message">Message</label>
+          <textarea id="mcf-message" name="message" placeholder="Tell us what you're working on…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center;">Send Message</button>
+      </form>
+    </div>
+  </div>
+
   <script>
     'use strict';
     const PROJECT_ID = "revxforge";
 
-    /* ── REVEAL ON SCROLL ─────────────────────────────────── */
-    const revealEls = document.querySelectorAll('.reveal');
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          revealObs.unobserve(e.target);
+    (function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
+
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('paused', document.hidden);
+    });
+
+    /* ── Contact form modal (triggered by in-page contact CTAs) ─────── */
+    (function initContactModal() {
+      const modal = document.getElementById('contact-modal');
+      if (!modal) return;
+      const panel = modal.querySelector('.contact-modal-panel');
+      let lastFocused = null;
+
+      function onKeydown(e) {
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key === 'Tab') {
+          const focusable = panel.querySelectorAll('a[href], button:not([disabled]), input, select, textarea');
+          if (!focusable.length) return;
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        const firstField = modal.querySelector('#mcf-name');
+        if (firstField) firstField.focus();
+        document.addEventListener('keydown', onKeydown);
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        document.removeEventListener('keydown', onKeydown);
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      document.querySelectorAll('[data-contact-modal-open]').forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal();
+        });
+      });
+      modal.querySelectorAll('[data-contact-modal-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+      });
+
+      const modalForm = document.getElementById('modal-contact-form');
+      const modalStatus = document.getElementById('modal-form-status');
+      modalForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name    = modalForm.querySelector('#mcf-name').value.trim();
+        const email   = modalForm.querySelector('#mcf-email').value.trim();
+        const company = modalForm.querySelector('#mcf-company').value.trim();
+        const reason  = modalForm.querySelector('#mcf-reason').value;
+        const message = modalForm.querySelector('#mcf-message').value.trim();
+
+        modalStatus.className = 'form-status';
+        modalStatus.textContent = '';
+
+        if (!name || !email || !message) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Please fill in your name, email, and message.';
+          return;
+        }
+
+        const btn = modalForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+
+        try {
+          const res = await fetch('https://studio.b2botix.ai/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: PROJECT_ID, name, email, company, reason, message, source: 'contact-modal' })
+          });
+
+          if (res.ok) {
+            modalStatus.className = 'form-status success';
+            modalStatus.textContent = 'Message sent. We\'ll be in touch shortly.';
+            modalForm.reset();
+          } else {
+            let errMsg = 'Something went wrong. Please try again.';
+            try { const data = await res.json(); if (data && data.error) errMsg = data.error; } catch (_) {}
+            modalStatus.className = 'form-status error';
+            modalStatus.textContent = errMsg;
+          }
+        } catch (err) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Unable to send. Please email us directly at hello@motm.tech.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Message';
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(el => revealObs.observe(el));
+    })();
 
-    /* ── CONTACT FORM SUBMISSION ──────────────────────────── */
-    const form = document.getElementById('contact-form');
-    const successEl = document.getElementById('form-success');
-    const errorEl = document.getElementById('form-error');
 
-    function clearMessages() {
-      successEl.textContent = '';
-      successEl.className = 'form-message';
-      errorEl.textContent = '';
-      errorEl.className = 'form-message';
-    }
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      clearMessages();
-      const btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-
-      const payload = {
-        projectId: PROJECT_ID,
-        name: form.querySelector('#cf-name').value.trim(),
-        email: form.querySelector('#cf-email').value.trim(),
-        phone: form.querySelector('#cf-phone').value.trim(),
-        company: form.querySelector('#cf-company').value.trim(),
-        message: form.querySelector('#cf-message').value.trim()
-      };
-
-      try {
-        const res = await fetch('https://studio.b2botix.ai/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (res.ok) {
-          successEl.textContent = 'Message sent. We will be in touch shortly.';
-          successEl.className = 'form-message form-message--success';
-          form.reset();
-        } else {
-          let msg = 'Something went wrong. Please try again.';
-          try { const d = await res.json(); if (d && d.error) msg = d.error; } catch (_) {}
-          errorEl.textContent = msg;
-          errorEl.className = 'form-message form-message--error';
-        }
-      } catch (_) {
-        errorEl.textContent = 'Could not reach the server. Please check your connection and try again.';
-        errorEl.className = 'form-message form-message--error';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Send Message';
-      }
-    });
-
-    /* ── PAUSE ANIMATIONS ON HIDDEN TABS ─────────────────── */
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        document.body.classList.add('paused');
-      } else {
-        document.body.classList.remove('paused');
-      }
-    });
+    (function handleReducedMotion() {
+      const mql = matchMedia('(prefers-reduced-motion: reduce)');
+      function applyReduced(reduced) { if (reduced) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); } }
+      applyReduced(mql.matches);
+      mql.addEventListener('change', e => applyReduced(e.matches));
+    })();
   </script>
 
-  <style>
-    body.paused *,
-    body.paused *::before,
-    body.paused *::after {
-      animation-play-state: paused !important;
-    }
-  </style>
-
 <footer id="footer">
-  <style>
-    #footer {
-      background: var(--brand-fg, #111111);
-      color: var(--brand-bg, #ffffff);
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      padding: 4rem 2rem 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #footer::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    #footer-top {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    #footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    #footer-wordmark {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--brand-bg, #ffffff);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-      display: inline-block;
-    }
-
-    #footer-wordmark span {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-tagline {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255,255,255,0.55);
-      max-width: 260px;
-      margin: 0;
-    }
-
-    #footer-contact {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.25rem;
-    }
-
-    .footer-contact-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.855rem;
-      color: rgba(255,255,255,0.55);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    a.footer-contact-item:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .footer-contact-item svg {
-      flex-shrink: 0;
-      opacity: 0.6;
-    }
-
-    .footer-col h4 {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-      margin: 0 0 1rem 0;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .footer-col ul li a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
-      transition: color 0.15s ease;
-      font-weight: 500;
-    }
-
-    .footer-col ul li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 2rem;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    #footer-copy {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.3);
-      margin: 0;
-    }
-
-    #footer-legal {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.3);
-    }
-
-    @media (max-width: 900px) {
-      #footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
-      }
-
-      #footer-brand {
-        grid-column: 1 / -1;
-      }
-
-      #footer-tagline {
-        max-width: 100%;
-      }
-    }
-
-    @media (max-width: 520px) {
-      #footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      #footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-      }
-    }
-  </style>
 
   <div id="footer-inner">
     <div id="footer-top">
       <div id="footer-brand">
-        <a id="footer-wordmark" href="/">RevX<span>Forge</span></a>
-        <p id="footer-tagline">Intelligence, frameworks, and diagnostics for founders who want their revenue engine to work harder.</p>
+        <a id="footer-wordmark" href="index.html">RevX<span>Forge</span></a>
+        <p id="footer-tagline">Evidence-led B2B revenue research — benchmarks, calculators and a practical revenue diagnostic. A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">MOTM Technologies</a>.</p>
         <div id="footer-contact">
           <a class="footer-contact-item" href="mailto:hello@motm.tech">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             hello@motm.tech
+          </a>
+          <a class="footer-contact-item" href="tel:+918885831688">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 1.5h2l1 3-1.5 1a8 8 0 004 4l1-1.5 3 1v2c0 .55-.45 1-1 1C5.5 12 2 8.5 1.5 2.5c0-.55.45-1 1-1z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            +91 8885831688
           </a>
         </div>
       </div>
 
       <div class="footer-col">
-        <h4>Explore</h4>
+        <h4>Research</h4>
         <ul>
-          <li><a href="/research">Research</a></li>
-          <li><a href="/benchmarks">Benchmarks</a></li>
-          <li><a href="/tools">Tools</a></li>
-          <li><a href="/about">About</a></li>
+          <li><a href="research.html">Research Hub</a></li>
+          <li><a href="benchmarks.html">Benchmarks</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="topics.html">Topics / Resource Hub</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>Tools</h4>
         <ul>
-          <li><a href="/frameworks">Frameworks</a></li>
-          <li><a href="/playbooks">Playbooks</a></li>
-          <li><a href="/for-founders">For Founders</a></li>
-          <li><a href="/insights">Insights</a></li>
+          <li><a href="calculators.html">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html">Revenue Engine Diagnostic</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Get Started</h4>
+        <h4>Learn</h4>
         <ul>
-          <li><a href="/diagnostic">Revenue Diagnostic</a></li>
-          <li><a href="/benchmarks">Benchmark Tool</a></li>
-          <li><a href="/for-founders">Founder Guides</a></li>
-          <li><a href="/about">Our Mission</a></li>
+          <li><a href="frameworks.html">Frameworks</a></li>
+          <li><a href="playbooks.html">Playbooks</a></li>
+          <li><a href="founder-education.html">Founder Education</a></li>
         </ul>
       </div>
     </div>
 
     <div id="footer-bottom">
       <p id="footer-copy">&copy; <span id="footer-year"></span> RevXForge. All rights reserved.</p>
-      <span id="footer-legal">For informational purposes only. No investment advice implied.</span>
+      <span id="footer-legal">
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </span>
     </div>
   </div>
 
@@ -1625,5 +628,11 @@
     })();
   </script>
 </footer>
+
+<!-- ── FLOATING BOOK-A-CALL CTA (fixed to viewport, site-wide) ── -->
+<a id="floating-book-call" class="btn btn--primary" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" target="_blank" rel="noopener noreferrer">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+  Book a call
+</a>
 </body>
 </html>

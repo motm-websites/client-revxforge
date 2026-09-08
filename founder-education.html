@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revenue &amp; GTM Fundamentals for Founders | RevXForge</title>
+  <meta name="description" content="Clear explanations of revenue metrics, GTM decisions, sales leadership and scaling problems for founders building a repeatable B2B revenue engine.">
+  <meta property="og:title" content="Revenue &amp; GTM Fundamentals for Founders | RevXForge">
+  <meta property="og:description" content="Clear explanations of revenue metrics, GTM decisions, sales leadership and scaling problems for founders building a repeatable B2B revenue engine.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: set og:url and og:image to the live absolute URL -->
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/motm-logo.png" type="image/png">
+  <link rel="shortcut icon" href="assets/motm-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/motm-logo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What revenue metrics should a founder track first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with qualified pipeline, stage conversion, win rate, sales-cycle length, capacity and acquisition economics. Add secondary metrics when they explain a specific decision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much pipeline should a B2B startup have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no universal pipeline amount. Estimate required pipeline from the target and historical win rate, then adjust for timing, deal size, stage quality and the reliability of the sales process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should a founder hire salespeople?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The decision should be tied to the revenue motion, target output, current founder capacity, repeatability of the sales process and the economics required to support additional sales capacity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should a founder understand before choosing a GTM motion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A founder should understand the target buyer, deal economics, sales-cycle requirements, available capacity, acquisition costs and evidence supporting the chosen motion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can a founder tell whether growth is a pipeline problem or a conversion problem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare required pipeline with actual qualified pipeline, then examine stage conversion and win rate. If sufficient qualified opportunity exists but revenue is not converting, the constraint may be conversion rather than volume."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+</head>
+<body>
+<nav id="nav">
+
+  <div id="nav-inner">
+    <div id="nav-brand">
+      <a id="nav-logo-link" href="index.html" aria-label="RevXForge — home">
+        <img id="nav-logo" src="assets/motm-logo.png" alt="MOTM Technologies" loading="eager">
+        <span id="nav-wordmark">RevX<span>Forge</span></span>
+      </a>
+      <span id="nav-divider" aria-hidden="true"></span>
+      <span id="nav-parent-tag">A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
+
+    <ul id="nav-links">
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Research
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="research.html" role="menuitem">Research Hub</a></li>
+          <li><a href="benchmarks.html" role="menuitem">Benchmarks</a></li>
+          <li><a href="reports.html" role="menuitem">Reports</a></li>
+          <li><a href="topics.html" role="menuitem">Topics / Resource Hub</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Tools
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="calculators.html" role="menuitem">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html" role="menuitem">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Learn
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="frameworks.html" role="menuitem">Frameworks</a></li>
+          <li><a href="playbooks.html" role="menuitem">Playbooks</a></li>
+          <li><a href="founder-education.html" role="menuitem">Founder Education</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="about.html" role="menuitem">About</a></li>
+          <li><a href="methodology.html" role="menuitem">Methodology</a></li>
+          <li><a href="editorial-standards.html" role="menuitem">Editorial Standards</a></li>
+          <li><a href="sources.html" role="menuitem">Sources</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <a id="nav-cta" href="diagnostic.html">Run the Diagnostic</a>
+
+    <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
+    <div id="nav-mobile-tag">
+      <img src="assets/motm-logo.png" alt="" aria-hidden="true">
+      <span>A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-research">
+        Research
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-research">
+        <a href="research.html">Research Hub</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="reports.html">Reports</a>
+        <a href="topics.html">Topics / Resource Hub</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-tools">
+        Tools
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-tools">
+        <a href="calculators.html">Calculators &amp; Tools</a>
+        <a href="diagnostic.html">Revenue Engine Diagnostic</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-learn">
+        Learn
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-learn">
+        <a href="frameworks.html">Frameworks</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="founder-education.html">Founder Education</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-company">
+        Company
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-company">
+        <a href="about.html">About</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+
+    <a class="nav-mobile-link" href="contact.html">Contact</a>
+    <a id="nav-mobile-cta" href="diagnostic.html">Run the Diagnostic</a>
+  </div>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      var hamburger = document.getElementById('nav-hamburger');
+      var mobilePanel = document.getElementById('nav-mobile-panel');
+
+      function checkScroll() {
+        if (window.scrollY > 12) { nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+      }
+      window.addEventListener('scroll', checkScroll, { passive: true });
+      checkScroll();
+
+      hamburger.addEventListener('click', function () {
+        var isOpen = mobilePanel.classList.toggle('open');
+        hamburger.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      var dropdownWraps = document.querySelectorAll('#nav-links .nav-dropdown-wrap');
+      dropdownWraps.forEach(function (wrap) {
+        var btn = wrap.querySelector('button.nav-parent');
+        var dropdown = wrap.querySelector('.nav-dropdown');
+        if (!btn || !dropdown) return;
+        btn.addEventListener('click', function () {
+          var isOpen = wrap.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!wrap.contains(e.target)) { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+        });
+        wrap.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+        });
+      });
+
+      var mobileParents = document.querySelectorAll('#nav-mobile-panel .nav-mobile-parent');
+      mobileParents.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var controlsId = btn.getAttribute('aria-controls');
+          var children = document.getElementById(controlsId);
+          var chevron = btn.querySelector('svg');
+          if (!children) return;
+          var isOpen = children.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (chevron) chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
+        });
+      });
+
+      // Match by filename rather than full path so this works whether the
+      // site is opened via file://, from a nested folder, or through a
+      // clean-URL host — all give different window.location.pathname shapes.
+      var currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      if (currentFile === '') currentFile = 'index.html';
+      var allLinks = document.querySelectorAll('#nav-links a, #nav-mobile-panel a, .nav-dropdown a');
+      allLinks.forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (!href || /^([a-z]+:)?\/\//i.test(href) || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+        var hrefFile = (href.split('/').pop().split('#')[0].split('?')[0] || 'index.html').toLowerCase();
+        if (hrefFile === currentFile) { a.classList.add('nav-active'); }
+      });
+
+      var mobileLinks = mobilePanel.querySelectorAll('a');
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobilePanel.classList.remove('open');
+          hamburger.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
+</nav>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="page-env" aria-hidden="true"></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ── HERO ─────────────────────────────────────────────────────── -->
+    <section class="page-hero" aria-label="Hero">
+      <div class="page-hero-bg" style="background-image: url('assets/hero-frameworks.jpg');" aria-hidden="true"></div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content container">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker reveal">For Founders</p>
+          <h1 class="reveal reveal-delay-1">Master Revenue Before You Scale</h1>
+          <div class="hero-body reveal reveal-delay-2">
+            <p>Founders should start with the measures that explain whether the revenue engine can produce the target: qualified pipeline, stage conversion, win rate, sales-cycle length, capacity and acquisition economics.</p>
+          </div>
+          <div class="page-hero-actions reveal reveal-delay-3">
+            <a href="diagnostic.html" class="btn btn--primary btn--lg">Run the Revenue Engine Diagnostic</a>
+            <a href="calculators.html" class="btn btn--ghost btn--lg">Open the Calculators</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-content-col">
+            <span class="kicker reveal">Content Pillars</span>
+            <h2 id="pillars-heading" class="reveal reveal-delay-1">Five Pillars, No Motivational Filler</h2>
+            <div class="copy-block reveal reveal-delay-2">
+              <p>Content pillars: Revenue Fundamentals, Sales Leadership, GTM Decisions, Scaling Lessons and Common Revenue Mistakes.</p>
+              <p>Each article should answer a real decision, explain the mechanism, show evidence where available and point to a relevant benchmark or tool. Avoid generic motivational content.</p>
+            </div>
+          </div>
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/founders-building.jpg" alt="Founders collaborating on revenue engine architecture" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="areas-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Core Content Areas</span>
+          <h2 id="areas-heading">What This Hub Covers</h2>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card reveal"><span class="pillar-number">01</span><h3>Core Metrics</h3><p>Pipeline, conversion, win rate, CAC and payback.</p></div>
+          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><h3>Sales Leadership</h3><p>Hiring, coaching, forecasting and operating cadence.</p></div>
+          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><h3>GTM Decisions</h3><p>Choosing a GTM motion based on buyer and economics.</p></div>
+          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><h3>Scaling Lessons</h3><p>Understanding how volume, team size and deal complexity change the operating model.</p></div>
+          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><h3>Common Revenue Mistakes</h3><p>Diagnosing recurring revenue mistakes with evidence.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="platform-heading">
+      <div class="container">
+        <div class="split-band reverse">
+          <div class="split-content-col">
+            <span class="kicker reveal">Where to Go Next</span>
+            <h2 id="platform-heading" class="reveal reveal-delay-1">Pair the Reading With the Tools</h2>
+            <div class="copy-block reveal reveal-delay-2">
+              <p>Founder Education explains the mechanism. The rest of the platform lets you test it against your own numbers: benchmarks for external context, calculators for your own math, and the diagnostic to identify the constraint that matters most right now.</p>
+            </div>
+            <div class="next-links reveal">
+              Start with the <a href="diagnostic.html">Revenue Engine Diagnostic</a>, then use <a href="benchmarks.html">Benchmarks</a> and <a href="calculators.html">Calculators</a> to build the detail.
+            </div>
+          </div>
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/founders-platform-tools.jpg" alt="Founder using benchmark and calculator tools alongside educational content" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── FAQ ──────────────────────────────────────────────────────── -->
+    <section class="faq-section" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Frequently Asked</span>
+          <h2>Common Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <h3>What revenue metrics should a founder track first?</h3>
+            <p>Start with qualified pipeline, stage conversion, win rate, sales-cycle length, capacity and acquisition economics. Add secondary metrics when they explain a specific decision.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>How much pipeline should a B2B startup have?</h3>
+            <p>There is no universal pipeline amount. Estimate required pipeline from the target and historical win rate, then adjust for timing, deal size, stage quality and the reliability of the sales process.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>When should a founder hire salespeople?</h3>
+            <p>The decision should be tied to the revenue motion, target output, current founder capacity, repeatability of the sales process and the economics required to support additional sales capacity.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>What should a founder understand before choosing a GTM motion?</h3>
+            <p>A founder should understand the target buyer, deal economics, sales-cycle requirements, available capacity, acquisition costs and evidence supporting the chosen motion.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>How can a founder tell whether growth is a pipeline problem or a conversion problem?</h3>
+            <p>Compare required pipeline with actual qualified pipeline, then examine stage conversion and win rate. If sufficient qualified opportunity exists but revenue is not converting, the constraint may be conversion rather than volume.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
+    <section class="closing-cta-section" aria-label="Next step">
+      <div class="closing-cta-inner">
+        <span class="kicker reveal">Get Started</span>
+        <h2 class="reveal reveal-delay-1">Master the Metrics, Then Diagnose</h2>
+        <p class="reveal reveal-delay-2">Start with the Revenue Engine Diagnostic, then use benchmarks and calculators to build the detail.</p>
+        <div class="cta-row reveal reveal-delay-3">
+          <a href="diagnostic.html" class="btn btn--primary btn--lg">Run the Revenue Engine Diagnostic</a>
+            <a href="calculators.html" class="btn btn--ghost btn--lg">Open the Calculators</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── CONTACT FORM MODAL (opened by in-page contact CTAs; header/footer "Contact" always link to /contact) ── -->
+  <div id="contact-modal" class="contact-modal" aria-hidden="true">
+    <div class="contact-modal-overlay" data-contact-modal-close></div>
+    <div class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="contact-modal-heading">
+      <button type="button" class="contact-modal-close" data-contact-modal-close aria-label="Close contact form">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <span class="kicker">Get in Touch</span>
+      <h2 id="contact-modal-heading">Talk to RevXForge</h2>
+      <p>Questions about the platform, a benchmark, or how RevXForge fits your situation — send a message and we will respond directly.</p>
+      <div class="contact-detail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+      </div>
+      <div class="contact-detail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <a href="tel:+918885831688">+91 8885831688</a>
+      </div>
+      <div class="form-status" id="modal-form-status" role="alert" aria-live="polite"></div>
+      <form id="modal-contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mcf-name">Name</label>
+            <input type="text" id="mcf-name" name="name" placeholder="Your name" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="mcf-email">Email</label>
+            <input type="email" id="mcf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mcf-company">Company</label>
+            <input type="text" id="mcf-company" name="company" placeholder="Optional" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label for="mcf-reason">Reason for contact</label>
+            <select id="mcf-reason" name="reason">
+              <option value="Research suggestion">Research suggestion</option>
+              <option value="Data collaboration">Data collaboration</option>
+              <option value="Benchmark question">Benchmark question</option>
+              <option value="Tool feedback">Tool feedback</option>
+              <option value="General question">General question</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mcf-message">Message</label>
+          <textarea id="mcf-message" name="message" placeholder="Tell us what you're working on…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center;">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+    const PROJECT_ID = "revxforge";
+
+    (function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
+
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('paused', document.hidden);
+    });
+
+    /* ── Contact form modal (triggered by in-page contact CTAs) ─────── */
+    (function initContactModal() {
+      const modal = document.getElementById('contact-modal');
+      if (!modal) return;
+      const panel = modal.querySelector('.contact-modal-panel');
+      let lastFocused = null;
+
+      function onKeydown(e) {
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key === 'Tab') {
+          const focusable = panel.querySelectorAll('a[href], button:not([disabled]), input, select, textarea');
+          if (!focusable.length) return;
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        const firstField = modal.querySelector('#mcf-name');
+        if (firstField) firstField.focus();
+        document.addEventListener('keydown', onKeydown);
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        document.removeEventListener('keydown', onKeydown);
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      document.querySelectorAll('[data-contact-modal-open]').forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal();
+        });
+      });
+      modal.querySelectorAll('[data-contact-modal-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+      });
+
+      const modalForm = document.getElementById('modal-contact-form');
+      const modalStatus = document.getElementById('modal-form-status');
+      modalForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name    = modalForm.querySelector('#mcf-name').value.trim();
+        const email   = modalForm.querySelector('#mcf-email').value.trim();
+        const company = modalForm.querySelector('#mcf-company').value.trim();
+        const reason  = modalForm.querySelector('#mcf-reason').value;
+        const message = modalForm.querySelector('#mcf-message').value.trim();
+
+        modalStatus.className = 'form-status';
+        modalStatus.textContent = '';
+
+        if (!name || !email || !message) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Please fill in your name, email, and message.';
+          return;
+        }
+
+        const btn = modalForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+
+        try {
+          const res = await fetch('https://studio.b2botix.ai/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: PROJECT_ID, name, email, company, reason, message, source: 'contact-modal' })
+          });
+
+          if (res.ok) {
+            modalStatus.className = 'form-status success';
+            modalStatus.textContent = 'Message sent. We\'ll be in touch shortly.';
+            modalForm.reset();
+          } else {
+            let errMsg = 'Something went wrong. Please try again.';
+            try { const data = await res.json(); if (data && data.error) errMsg = data.error; } catch (_) {}
+            modalStatus.className = 'form-status error';
+            modalStatus.textContent = errMsg;
+          }
+        } catch (err) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Unable to send. Please email us directly at hello@motm.tech.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Message';
+        }
+      });
+    })();
+
+
+
+    (function handleReducedMotion() {
+      const mql = matchMedia('(prefers-reduced-motion: reduce)');
+      function applyReduced(reduced) { if (reduced) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); } }
+      applyReduced(mql.matches);
+      mql.addEventListener('change', e => applyReduced(e.matches));
+    })();
+  </script>
+
+<footer id="footer">
+
+  <div id="footer-inner">
+    <div id="footer-top">
+      <div id="footer-brand">
+        <a id="footer-wordmark" href="index.html">RevX<span>Forge</span></a>
+        <p id="footer-tagline">Evidence-led B2B revenue research — benchmarks, calculators and a practical revenue diagnostic. A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">MOTM Technologies</a>.</p>
+        <div id="footer-contact">
+          <a class="footer-contact-item" href="mailto:hello@motm.tech">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            hello@motm.tech
+          </a>
+          <a class="footer-contact-item" href="tel:+918885831688">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 1.5h2l1 3-1.5 1a8 8 0 004 4l1-1.5 3 1v2c0 .55-.45 1-1 1C5.5 12 2 8.5 1.5 2.5c0-.55.45-1 1-1z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            +91 8885831688
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="research.html">Research Hub</a></li>
+          <li><a href="benchmarks.html">Benchmarks</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="topics.html">Topics / Resource Hub</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="calculators.html">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="frameworks.html">Frameworks</a></li>
+          <li><a href="playbooks.html">Playbooks</a></li>
+          <li><a href="founder-education.html">Founder Education</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">&copy; <span id="footer-year"></span> RevXForge. All rights reserved.</p>
+      <span id="footer-legal">
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</footer>
+
+<!-- ── FLOATING BOOK-A-CALL CTA (fixed to viewport, site-wide) ── -->
+<a id="floating-book-call" class="btn btn--primary" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" target="_blank" rel="noopener noreferrer">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+  Book a call
+</a>
+</body>
+</html>

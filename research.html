@@ -1,1327 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<style id="hero-lock">
-
-
-    /* ─── HERO ───────────────────────────────────────────────────────── */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding-block: calc(var(--space-xl) + 4rem) var(--space-xl);
-      overflow: hidden;
-    }
-
-
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/hero-revenue-research.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      z-index: 0;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(135deg, rgba(250,250,249,0.97) 0%, rgba(250,250,249,0.88) 40%, rgba(250,250,249,0.6) 70%, rgba(250,250,249,0.35) 100%);
-      z-index: 1;
-    }
-
-
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-
-
-    .page-hero-inner {
-      max-width: 680px;
-    }
-
-
-    .page-hero-inner h1 {
-      margin-bottom: 1.5rem;
-    }
-
-
-    .page-hero-inner h1 em {
-      font-style: normal;
-      color: var(--accent);
-    }
-
-
-    .page-hero-inner .hero-body {
-      margin-bottom: 2rem;
-      max-width: 60ch;
-    }
-
-
-    .page-hero-inner .hero-body p + p {
-      margin-top: 1rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      padding: 0.35rem 0.75rem;
-      background: var(--accent-subtle);
-      border: 1px solid var(--accent-border);
-      border-radius: 2px;
-    }
-
-
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-</style>
-
-<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Revenue Research | RevXForge</title>
-  <meta name="description" content="Evidence-led research on B2B pipeline, conversion, sales productivity, GTM performance and revenue economics — with sources and methodology disclosed. RevXForge Revenue Research.">
-  <meta property="og:title" content="Revenue Research | RevXForge">
-  <meta property="og:description" content="Evidence-led research on B2B pipeline, conversion, sales productivity, GTM performance and revenue economics — with sources and methodology disclosed.">
+  <title>B2B Revenue Research &amp; Benchmark Studies | RevXForge</title>
+  <meta name="description" content="Evidence-led research on B2B pipeline, conversion, sales productivity, GTM performance and revenue economics, with sources and methodology disclosed.">
+  <meta property="og:title" content="B2B Revenue Research &amp; Benchmark Studies | RevXForge">
+  <meta property="og:description" content="Evidence-led research on B2B pipeline, conversion, sales productivity, GTM performance and revenue economics, with sources and methodology disclosed.">
   <meta property="og:type" content="website">
-  <!-- DEPLOY STEP: set og:url and og:image to absolute live URLs -->
+  <!-- DEPLOY STEP: set og:url and og:image to the live absolute URL -->
   <meta property="og:url" content="">
   <meta property="og:image" content="">
   <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/motm-logo.png" type="image/png">
+  <link rel="shortcut icon" href="assets/motm-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/motm-logo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is B2B revenue research?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "B2B revenue research examines the factors that influence pipeline, conversion, sales productivity, GTM performance and revenue economics using documented evidence and a defined research method."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does B2B benchmark data come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "B2B benchmark data can come from proprietary datasets, surveys, research partners, public datasets or published third-party studies. The source and measurement method should be identified for each finding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you evaluate the quality of a revenue study?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the research question, source, population or sample, metric definitions, segmentation, method, time period and limitations before treating a finding as applicable to your business."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What makes a B2B research report credible?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Credibility comes from transparent methodology, clearly defined metrics, appropriate segmentation, visible sources and dates, disclosed limitations and a clear distinction between observed findings and interpretation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can third-party research be used in RevXForge research?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Third-party research can be summarized or analyzed when the source is clearly attributed and the RevXForge page does not present the finding as original research."
+      }
+    }
+  ]
+}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
 
-  <style>
-    /* ── TOKENS ── */
-    :root {
-      --brand-bg: #ffffff;
-      --brand-fg: #111111;
-      --brand-accent: #cd3e2d;
-      --brand-accent-2: #942d20;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
-
-      --canvas: #f9f8f7;
-      --panel: #f2f1ef;
-      --panel-border: #e5e3df;
-      --text-primary: #111111;
-      --text-secondary: #4a4845;
-      --text-tertiary: #7a7774;
-
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 16px;
-
-      --header-h: 68px;
-      --container-max: 1200px;
-      --section-gap: 96px;
-    }
-
-    /* ── RESET ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: clip; scroll-behavior: smooth; }
-    body {
-      overflow-x: clip;
-      background: var(--brand-bg);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    img, svg, video { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; text-decoration: none; }
-    ul, ol { list-style: none; }
-    button { cursor: pointer; border: none; background: none; font: inherit; }
-
-    /* ── CONTAINER ── */
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: clamp(20px, 5vw, 64px);
-    }
-
-    /* ── BUTTONS ── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 0.9375rem;
-      border-radius: var(--radius-sm);
-      padding: 12px 24px;
-      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), transform 0.15s var(--ease-out);
-      text-shadow: none;
-      white-space: nowrap;
-    }
-    .btn--primary {
-      background: var(--brand-accent);
-      color: #fff;
-    }
-    .btn--primary:hover, .btn--primary:focus-visible {
-      background: var(--brand-accent-2);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(205,62,45,0.28);
-    }
-    .btn--ghost {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1.5px solid var(--panel-border);
-    }
-    .btn--ghost:hover, .btn--ghost:focus-visible {
-      border-color: var(--brand-accent);
-      color: var(--brand-accent);
-    }
-    .btn--outline-accent {
-      background: transparent;
-      color: var(--brand-accent);
-      border: 1.5px solid var(--brand-accent);
-    }
-    .btn--outline-accent:hover, .btn--outline-accent:focus-visible {
-      background: var(--brand-accent);
-      color: #fff;
-    }
-    .btn--lg { font-size: 1rem; padding: 14px 28px; }
-    @media (pointer: coarse) {
-      .btn { min-height: 44px; }
-    }
-    :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
-
-    /* ── SKIP LINK ── */
-    .skip-link {
-      position: fixed;
-      top: -100%;
-      left: 16px;
-      z-index: 9999;
-      background: var(--brand-accent);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.875rem;
-      transition: top 0.2s;
-    }
-    .skip-link:focus { top: 16px; }
-
-    /* ── BACKGROUND ENVIRONMENT LAYER ── */
-    .env-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(205,62,45,0.03) 0%, transparent 70%),
-        radial-gradient(ellipse 60% 80% at 85% 75%, rgba(205,62,45,0.02) 0%, transparent 70%);
-      animation: envDrift 60s ease-in-out infinite alternate;
-    }
-    @keyframes envDrift {
-      0% { opacity: 0.7; }
-      100% { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .env-layer { animation: none; }
-    }
-
-    /* ── HERO ── */
-    .page-hero {
-      position: relative;
-      min-height: 88vh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      padding-top: var(--header-h);
-    }
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/hero-research.jpg');
-      background-size: cover;
-      background-position: center 30%;
-      z-index: 0;
-      transform: scale(1.04);
-      animation: heroPan 28s ease-in-out infinite alternate;
-    }
-    @keyframes heroPan {
-      0% { transform: scale(1.04) translate(0, 0); }
-      100% { transform: scale(1.04) translate(-1%, 1%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .page-hero-bg { animation: none; transform: scale(1); }
-    }
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(100deg, rgba(249,248,247,0.97) 0%, rgba(249,248,247,0.88) 40%, rgba(249,248,247,0.45) 72%, rgba(249,248,247,0.15) 100%),
-        linear-gradient(to bottom, rgba(249,248,247,0.1) 0%, rgba(249,248,247,0.25) 100%);
-    }
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding-block: 80px 64px;
-    }
-    .page-hero-inner {
-      max-width: 680px;
-    }
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 20px;
-      padding: 5px 12px;
-      border: 1px solid rgba(205,62,45,0.25);
-      border-radius: var(--radius-sm);
-      background: rgba(205,62,45,0.05);
-    }
-    .page-hero-inner h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      margin-bottom: 28px;
-    }
-    .page-hero-inner h1 em {
-      font-style: normal;
-      color: var(--brand-accent);
-    }
-    .hero-body {
-      margin-bottom: 36px;
-    }
-    .hero-body p {
-      color: var(--text-secondary);
-      font-size: 1.0625rem;
-      line-height: 1.7;
-      max-width: 62ch;
-      margin-bottom: 16px;
-    }
-    .hero-body p:last-child { margin-bottom: 0; }
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    .hero-scroll-hint {
-      position: absolute;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-tertiary);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      animation: scrollBob 2.4s ease-in-out infinite;
-    }
-    .hero-scroll-hint svg {
-      width: 18px;
-      height: 18px;
-    }
-    @keyframes scrollBob {
-      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
-      50% { transform: translateX(-50%) translateY(5px); opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-scroll-hint { animation: none; }
-    }
-    @media (max-width: 640px) {
-      .hero-scroll-hint { display: none; }
-      .page-hero { min-height: auto; padding-bottom: 24px; }
-      .page-hero-inner h1 { font-size: 2rem; }
-    }
-
-    /* ── MARQUEE ── */
-    .marquee-band {
-      background: var(--panel);
-      border-top: 1px solid var(--panel-border);
-      border-bottom: 1px solid var(--panel-border);
-      padding-block: 14px;
-      overflow: hidden;
-      position: relative;
-      z-index: 1;
-    }
-    .marquee-track {
-      display: flex;
-      gap: 0;
-      width: max-content;
-      animation: marqueeScroll 32s linear infinite;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; }
-    }
-    .marquee-track-inner {
-      display: flex;
-      align-items: center;
-      gap: 0;
-    }
-    .marquee-item {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      padding-inline: 28px;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-      white-space: nowrap;
-    }
-    .marquee-item::after {
-      content: '';
-      display: block;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      opacity: 0.5;
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ── SECTION SHARED ── */
-    .section {
-      padding-block: var(--section-gap);
-      position: relative;
-      z-index: 1;
-    }
-    .section--alt {
-      background: var(--canvas);
-    }
-    .section--dark {
-      background: var(--text-primary);
-      color: #fff;
-    }
-    .section-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 12px;
-    }
-    .section-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: var(--text-primary);
-      margin-bottom: 20px;
-    }
-    .section-heading em {
-      font-style: normal;
-      color: var(--brand-accent);
-    }
-    .section-lede {
-      font-size: 1.0625rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      max-width: 65ch;
-      margin-bottom: 48px;
-    }
-
-    /* ── EDITORIAL / PHILOSOPHY ── */
-    .editorial-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: start;
-    }
-    .editorial-image-col img {
-      width: 100%;
-      border-radius: var(--radius-lg);
-      box-shadow: 0 12px 48px rgba(17,17,17,0.1);
-    }
-    .editorial-content-col {}
-    .editorial-content-col .section-heading { margin-bottom: 24px; }
-    .editorial-body p {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      line-height: 1.75;
-      margin-bottom: 20px;
-      max-width: 60ch;
-    }
-    .editorial-body p:last-child { margin-bottom: 0; }
-    .editorial-principles {
-      margin-top: 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .principle-item {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      padding: 16px 20px;
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--radius-md);
-      border-left: 3px solid var(--brand-accent);
-    }
-    .principle-icon {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(205,62,45,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--brand-accent);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-    .principle-text {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      line-height: 1.5;
-    }
-    @media (max-width: 860px) {
-      .editorial-layout { grid-template-columns: 1fr; gap: 36px; }
-      .editorial-image-col { order: -1; max-height: 340px; overflow: hidden; border-radius: var(--radius-lg); }
-      .editorial-image-col img { width: 100%; height: 100%; object-fit: cover; }
-      .editorial-body p { max-width: 100%; }
-    }
-
-    /* ── SPLIT BAND (standard skeleton) ── */
-    .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: stretch;
-    }
-    .split-image-col {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      align-self: stretch;
-    }
-    .split-image-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .split-content-col {}
-    @media (max-width: 760px) {
-      .split-band { grid-template-columns: 1fr; gap: 32px; }
-      .split-image-col { max-height: 280px; }
-    }
-
-    /* ── COVERAGE AREA GRID ── */
-    .coverage-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 24px;
-      margin-top: 48px;
-    }
-    .coverage-card {
-      background: var(--brand-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--radius-lg);
-      padding: 28px 28px 32px;
-      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
-      position: relative;
-      overflow: hidden;
-    }
-    .coverage-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--brand-accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s var(--ease-out);
-    }
-    .coverage-card:hover {
-      box-shadow: 0 8px 32px rgba(17,17,17,0.09);
-      transform: translateY(-3px);
-      border-color: rgba(205,62,45,0.2);
-    }
-    .coverage-card:hover::before {
-      transform: scaleX(1);
-    }
-    .coverage-card-number {
-      font-family: var(--font-display);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--brand-accent);
-      opacity: 0.6;
-      margin-bottom: 12px;
-    }
-    .coverage-card-title {
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-      line-height: 1.3;
-    }
-    .coverage-card-text {
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    /* ── REPORTS LISTING ── */
-    .reports-intro {
-      max-width: 68ch;
-      font-size: 1.0625rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 48px;
-    }
-    .reports-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .report-item {
-      display: grid;
-      grid-template-columns: 40px 1fr auto;
-      align-items: start;
-      gap: 20px;
-      padding: 24px 28px;
-      background: var(--brand-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--radius-md);
-      transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-      cursor: default;
-    }
-    .report-item:first-child { border-radius: var(--radius-md) var(--radius-md) var(--radius-sm) var(--radius-sm); }
-    .report-item:last-child { border-radius: var(--radius-sm) var(--radius-sm) var(--radius-md) var(--radius-md); }
-    .report-item:hover {
-      background: var(--canvas);
-      border-color: rgba(205,62,45,0.2);
-      box-shadow: 0 2px 12px rgba(17,17,17,0.05);
-    }
-    .report-index {
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--brand-accent);
-      padding-top: 3px;
-      opacity: 0.7;
-    }
-    .report-body {}
-    .report-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-    .report-text {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-    .report-badge {
-      flex-shrink: 0;
-      padding: 4px 10px;
-      border-radius: 100px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: rgba(205,62,45,0.08);
-      color: var(--brand-accent);
-      border: 1px solid rgba(205,62,45,0.18);
-      white-space: nowrap;
-      margin-top: 2px;
-    }
-    @media (max-width: 560px) {
-      .report-item { grid-template-columns: 28px 1fr; }
-      .report-badge { display: none; }
-    }
-
-    /* ── BRIDGE / CROSSLINK ── */
-    .bridge-section {
-      background: var(--text-primary);
-      color: #fff;
-    }
-    .bridge-inner {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 64px;
-      align-items: start;
-    }
-    .bridge-content .section-heading { color: #fff; }
-    .bridge-content .section-heading em { color: var(--brand-accent); }
-    .bridge-body p {
-      font-size: 1rem;
-      color: rgba(255,255,255,0.7);
-      line-height: 1.75;
-      margin-bottom: 20px;
-      max-width: 58ch;
-    }
-    .bridge-body p:last-child { margin-bottom: 0; }
-    .bridge-aside {
-      padding-top: 8px;
-    }
-    .bridge-stat-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .bridge-stat {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-left: 3px solid var(--brand-accent);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-    }
-    .bridge-stat-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 6px;
-    }
-    .bridge-stat-value {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #fff;
-      line-height: 1.4;
-    }
-    .bridge-cta { margin-top: 36px; }
-    @media (max-width: 800px) {
-      .bridge-inner { grid-template-columns: 1fr; gap: 40px; }
-      .bridge-body p { max-width: 100%; }
-    }
-
-    /* ── CTA BAND ── */
-    .cta-band {
-      background: var(--canvas);
-      border-top: 1px solid var(--panel-border);
-    }
-    .cta-band-inner {
-      text-align: center;
-      max-width: 720px;
-      margin-inline: auto;
-    }
-    .cta-band-inner .section-heading { margin-bottom: 16px; }
-    .cta-band-body {
-      font-size: 1.0625rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 36px;
-    }
-    .cta-band-body p { margin-bottom: 14px; }
-    .cta-band-body p:last-child { margin-bottom: 0; }
-    .cta-band-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-    }
-
-    /* ── CONTACT FORM ── */
-    .contact-section {
-      background: var(--brand-bg);
-      border-top: 1px solid var(--panel-border);
-    }
-    .contact-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-    .contact-details .section-heading { margin-bottom: 16px; }
-    .contact-tagline {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-    .contact-info-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-    }
-    .contact-info-icon {
-      flex-shrink: 0;
-      width: 20px;
-      color: var(--brand-accent);
-      margin-top: 2px;
-    }
-    .form-card {
-      background: var(--canvas);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--radius-lg);
-      padding: 36px 36px 40px;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .form-group:last-of-type { margin-bottom: 24px; }
-    .form-label {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .form-input, .form-textarea {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1.5px solid var(--panel-border);
-      border-radius: var(--radius-sm);
-      background: var(--brand-bg);
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      color: var(--text-primary);
-      transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-    }
-    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-tertiary); }
-    .form-input:focus, .form-textarea:focus {
-      outline: none;
-      border-color: var(--brand-accent);
-      box-shadow: 0 0 0 3px rgba(205,62,45,0.1);
-    }
-    .form-textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
-    .form-submit { width: 100%; }
-    .form-status {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      display: none;
-    }
-    .form-status.success {
-      display: block;
-      background: rgba(34,197,94,0.1);
-      color: #166534;
-      border: 1px solid rgba(34,197,94,0.25);
-    }
-    .form-status.error {
-      display: block;
-      background: rgba(205,62,45,0.07);
-      color: var(--brand-accent-2);
-      border: 1px solid rgba(205,62,45,0.2);
-    }
-    @media (max-width: 860px) {
-      .contact-inner { grid-template-columns: 1fr; gap: 40px; }
-    }
-    @media (max-width: 560px) {
-      .form-row { grid-template-columns: 1fr; }
-      .form-card { padding: 24px 20px 28px; }
-    }
-
-    /* ── REVEAL ANIMATION ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
-    }
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      .reveal.in { opacity: 1; transform: none; }
-    }
-
-    /* ── DRAWN LINE DIVIDER ── */
-    .drawn-line {
-      width: 100%;
-      height: 1px;
-      overflow: visible;
-      margin-block: 16px;
-    }
-    .drawn-line line {
-      stroke: var(--brand-accent);
-      stroke-width: 1.5;
-      stroke-dasharray: 1000;
-      stroke-dashoffset: 1000;
-      transition: stroke-dashoffset 1.2s var(--ease-out);
-    }
-    .drawn-line.in line { stroke-dashoffset: 0; }
-
-    /* ── INLINE ACCENT TEXT ── */
-    .accent { color: var(--brand-accent); }
-
-    /* ── UTILITY ── */
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0,0,0,0);
-      white-space: nowrap;
-      border: 0;
-    }
-  </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
 <body>
 <nav id="nav">
-  <style>
-    #nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    }
-
-    #nav.scrolled {
-      border-color: rgba(0,0,0,0.08);
-      box-shadow: 0 2px 24px rgba(0,0,0,0.06);
-    }
-
-    #nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    #nav-wordmark {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    #nav-wordmark span {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      flex: 1;
-    }
-
-    #nav-links > li {
-      position: relative;
-    }
-
-    #nav-links > li > a,
-    #nav-links > li > button.nav-parent {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      white-space: nowrap;
-      transition: color 0.18s ease, background 0.18s ease;
-      line-height: 1;
-    }
-
-    #nav-links > li > a:hover,
-    #nav-links > li > button.nav-parent:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    #nav-links > li > a.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-chevron {
-      width: 14px;
-      height: 14px;
-      opacity: 0.5;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .nav-dropdown-wrap:hover .nav-chevron,
-    .nav-dropdown-wrap.open .nav-chevron {
-      transform: rotate(180deg);
-      opacity: 0.8;
-    }
-
-    .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-6px);
-      min-width: 180px;
-      background: var(--brand-bg, #ffffff);
-      border: 1px solid rgba(0,0,0,0.09);
-      border-radius: 10px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
-      padding: 0.5rem;
-      list-style: none;
-      margin: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .nav-dropdown-wrap:hover .nav-dropdown,
-    .nav-dropdown-wrap.open .nav-dropdown {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .nav-dropdown li a {
-      display: block;
-      padding: 0.55rem 0.9rem;
-      font-size: 0.855rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      transition: color 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    }
-
-    .nav-dropdown li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-dropdown li a.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #nav-cta {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.55rem 1.2rem;
-      font-size: 0.855rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--brand-accent, #cd3e2d);
-      border-radius: 7px;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
-      box-shadow: 0 2px 10px rgba(205, 62, 45, 0.25);
-      margin-left: auto;
-    }
-
-    #nav-cta:hover {
-      background: var(--brand-accent-2, #942d20);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(205, 62, 45, 0.35);
-    }
-
-    #nav-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 6px;
-      margin-left: auto;
-      border-radius: 6px;
-      transition: background 0.15s ease;
-    }
-
-    #nav-hamburger:hover {
-      background: rgba(0,0,0,0.05);
-    }
-
-    #nav-hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--brand-fg, #111111);
-      border-radius: 2px;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    #nav-hamburger.open span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-    #nav-hamburger.open span:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-    #nav-hamburger.open span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    #nav-mobile-panel {
-      display: none;
-      position: fixed;
-      top: 68px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--brand-bg, #ffffff);
-      overflow-y: auto;
-      padding: 1.5rem 1.5rem 2rem;
-      flex-direction: column;
-      gap: 0.25rem;
-      border-top: 1px solid rgba(0,0,0,0.07);
-    }
-
-    #nav-mobile-panel.open {
-      display: flex;
-    }
-
-    .nav-mobile-link,
-    .nav-mobile-parent {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 0.75rem 0.75rem;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 8px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-mobile-link:hover,
-    .nav-mobile-parent:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-mobile-link.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-mobile-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nav-mobile-parent {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-mobile-children {
-      display: none;
-      flex-direction: column;
-      padding-left: 1rem;
-      border-left: 2px solid rgba(205, 62, 45, 0.15);
-      margin-left: 0.75rem;
-      margin-top: 0.25rem;
-      margin-bottom: 0.25rem;
-      gap: 0;
-    }
-
-    .nav-mobile-children.open {
-      display: flex;
-    }
-
-    .nav-mobile-children a {
-      display: block;
-      padding: 0.6rem 0.75rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-mobile-children a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-mobile-children a.nav-active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #nav-mobile-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.85rem 1.5rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--brand-accent, #cd3e2d);
-      border-radius: 8px;
-      text-decoration: none;
-      margin-top: 1rem;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      transition: background 0.18s ease;
-    }
-
-    #nav-mobile-cta:hover {
-      background: var(--brand-accent-2, #942d20);
-    }
-
-    @media (max-width: 960px) {
-      #nav-links,
-      #nav-cta {
-        display: none;
-      }
-
-      #nav-hamburger {
-        display: flex;
-      }
-    }
-
-    @media (min-width: 961px) {
-      #nav-mobile-panel {
-        display: none !important;
-      }
-    }
-  </style>
 
   <div id="nav-inner">
-    <a id="nav-wordmark" href="/">RevX<span>Forge</span></a>
+    <div id="nav-brand">
+      <a id="nav-logo-link" href="index.html" aria-label="RevXForge — home">
+        <img id="nav-logo" src="assets/motm-logo.png" alt="MOTM Technologies" loading="eager">
+        <span id="nav-wordmark">RevX<span>Forge</span></span>
+      </a>
+      <span id="nav-divider" aria-hidden="true"></span>
+      <span id="nav-parent-tag">A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
 
     <ul id="nav-links">
-      <li><a href="/research">Research</a></li>
-      <li><a href="/benchmarks">Benchmarks</a></li>
-      <li><a href="/tools">Tools</a></li>
       <li class="nav-dropdown-wrap">
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
-          Resources
-          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          Research
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="nav-dropdown" role="menu">
-          <li><a href="/frameworks" role="menuitem">Frameworks</a></li>
-          <li><a href="/playbooks" role="menuitem">Playbooks</a></li>
-          <li><a href="/for-founders" role="menuitem">For Founders</a></li>
-          <li><a href="/insights" role="menuitem">Insights</a></li>
+          <li><a href="research.html" role="menuitem">Research Hub</a></li>
+          <li><a href="benchmarks.html" role="menuitem">Benchmarks</a></li>
+          <li><a href="reports.html" role="menuitem">Reports</a></li>
+          <li><a href="topics.html" role="menuitem">Topics / Resource Hub</a></li>
         </ul>
       </li>
-      <li><a href="/about">About</a></li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Tools
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="calculators.html" role="menuitem">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html" role="menuitem">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Learn
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="frameworks.html" role="menuitem">Frameworks</a></li>
+          <li><a href="playbooks.html" role="menuitem">Playbooks</a></li>
+          <li><a href="founder-education.html" role="menuitem">Founder Education</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="about.html" role="menuitem">About</a></li>
+          <li><a href="methodology.html" role="menuitem">Methodology</a></li>
+          <li><a href="editorial-standards.html" role="menuitem">Editorial Standards</a></li>
+          <li><a href="sources.html" role="menuitem">Sources</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
 
-    <a id="nav-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+    <a id="nav-cta" href="diagnostic.html">Run the Diagnostic</a>
 
     <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
   </div>
 
   <div id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
-    <a class="nav-mobile-link" href="/research">Research</a>
-    <a class="nav-mobile-link" href="/benchmarks">Benchmarks</a>
-    <a class="nav-mobile-link" href="/tools">Tools</a>
+    <div id="nav-mobile-tag">
+      <img src="assets/motm-logo.png" alt="" aria-hidden="true">
+      <span>A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
 
     <div class="nav-mobile-group">
-      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-resources">
-        Resources
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;">
-          <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-research">
+        Research
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="nav-mobile-children" id="nav-mobile-resources">
-        <a href="/frameworks">Frameworks</a>
-        <a href="/playbooks">Playbooks</a>
-        <a href="/for-founders">For Founders</a>
-        <a href="/insights">Insights</a>
+      <div class="nav-mobile-children" id="nav-mobile-research">
+        <a href="research.html">Research Hub</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="reports.html">Reports</a>
+        <a href="topics.html">Topics / Resource Hub</a>
       </div>
     </div>
 
-    <a class="nav-mobile-link" href="/about">About</a>
-    <a id="nav-mobile-cta" href="/diagnostic">Diagnose Your Revenue Engine</a>
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-tools">
+        Tools
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-tools">
+        <a href="calculators.html">Calculators &amp; Tools</a>
+        <a href="diagnostic.html">Revenue Engine Diagnostic</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-learn">
+        Learn
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-learn">
+        <a href="frameworks.html">Frameworks</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="founder-education.html">Founder Education</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-company">
+        Company
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-company">
+        <a href="about.html">About</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+
+    <a class="nav-mobile-link" href="contact.html">Contact</a>
+    <a id="nav-mobile-cta" href="diagnostic.html">Run the Diagnostic</a>
   </div>
 
   <script>
@@ -1330,18 +204,12 @@
       var hamburger = document.getElementById('nav-hamburger');
       var mobilePanel = document.getElementById('nav-mobile-panel');
 
-      // Scrolled state
       function checkScroll() {
-        if (window.scrollY > 12) {
-          nav.classList.add('scrolled');
-        } else {
-          nav.classList.remove('scrolled');
-        }
+        if (window.scrollY > 12) { nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
       }
       window.addEventListener('scroll', checkScroll, { passive: true });
       checkScroll();
 
-      // Hamburger toggle
       hamburger.addEventListener('click', function () {
         var isOpen = mobilePanel.classList.toggle('open');
         hamburger.classList.toggle('open', isOpen);
@@ -1349,37 +217,23 @@
         document.body.style.overflow = isOpen ? 'hidden' : '';
       });
 
-      // Desktop dropdown keyboard/click support
       var dropdownWraps = document.querySelectorAll('#nav-links .nav-dropdown-wrap');
       dropdownWraps.forEach(function (wrap) {
         var btn = wrap.querySelector('button.nav-parent');
         var dropdown = wrap.querySelector('.nav-dropdown');
         if (!btn || !dropdown) return;
-
         btn.addEventListener('click', function () {
           var isOpen = wrap.classList.toggle('open');
           btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
-
-        // Close on outside click
         document.addEventListener('click', function (e) {
-          if (!wrap.contains(e.target)) {
-            wrap.classList.remove('open');
-            btn.setAttribute('aria-expanded', 'false');
-          }
+          if (!wrap.contains(e.target)) { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
         });
-
-        // Close on Escape
         wrap.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') {
-            wrap.classList.remove('open');
-            btn.setAttribute('aria-expanded', 'false');
-            btn.focus();
-          }
+          if (e.key === 'Escape') { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
         });
       });
 
-      // Mobile dropdown toggles
       var mobileParents = document.querySelectorAll('#nav-mobile-panel .nav-mobile-parent');
       mobileParents.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -1393,17 +247,19 @@
         });
       });
 
-      // Active link detection
-      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      // Match by filename rather than full path so this works whether the
+      // site is opened via file://, from a nested folder, or through a
+      // clean-URL host — all give different window.location.pathname shapes.
+      var currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      if (currentFile === '') currentFile = 'index.html';
       var allLinks = document.querySelectorAll('#nav-links a, #nav-mobile-panel a, .nav-dropdown a');
       allLinks.forEach(function (a) {
-        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-        if (href === path) {
-          a.classList.add('nav-active');
-        }
+        var href = a.getAttribute('href');
+        if (!href || /^([a-z]+:)?\/\//i.test(href) || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+        var hrefFile = (href.split('/').pop().split('#')[0].split('?')[0] || 'index.html').toLowerCase();
+        if (hrefFile === currentFile) { a.classList.add('nav-active'); }
       });
 
-      // Close mobile menu when a link is clicked
       var mobileLinks = mobilePanel.querySelectorAll('a');
       mobileLinks.forEach(function (link) {
         link.addEventListener('click', function () {
@@ -1417,619 +273,354 @@
   </script>
 </nav>
 
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-  <a href="#main" class="skip-link">Skip to content</a>
-  <div class="env-layer" aria-hidden="true"></div>
-
-  <!-- SHARED HEADER INJECTED HERE -->
+  <div class="page-env" aria-hidden="true"></div>
 
   <main id="main" tabindex="-1">
 
-    <!-- HERO -->
+    <!-- ── HERO ─────────────────────────────────────────────────────── -->
     <section class="page-hero" aria-label="Hero">
-      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="page-hero-bg" style="background-image: url('assets/benchmarks-methodology.jpg');" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
           <p class="page-hero-kicker reveal">B2B Revenue Research</p>
-          <h1 class="reveal reveal-delay-1">
-            Revenue Research Built on <em>Evidence</em>,<br>Not Assertion
-          </h1>
+          <h1 class="reveal reveal-delay-1">Research Your Revenue. Find Your Growth Opportunities</h1>
           <div class="hero-body reveal reveal-delay-2">
-            <p>RevXForge Revenue Research covers the areas that determine whether a B2B revenue engine works: pipeline, conversion, sales productivity, GTM performance and revenue economics. Every piece of research carries its source, its methodology and its limitations — disclosed, not buried.</p>
-            <p>This is not a library of confident-sounding industry claims. It is a structured body of evidence-led analysis designed to give founders and revenue leaders the context they need to interpret their own numbers accurately — and to ask the right diagnostic questions before reaching for the wrong answer.</p>
+            <p>Good revenue research does more than publish a number. It explains the question, the dataset, the segment, the method, the uncertainty and what the finding means for a real revenue decision.</p>
           </div>
           <div class="page-hero-actions reveal reveal-delay-3">
-            <a href="/diagnostic" class="btn btn--primary btn--lg">Diagnose Your Revenue Engine</a>
-            <a href="/benchmarks" class="btn btn--ghost btn--lg">Explore Benchmarks</a>
-          </div>
-        </div>
-      </div>
-      <div class="hero-scroll-hint" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="5 8 10 13 15 8"></polyline>
-        </svg>
-      </div>
-    </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-track-inner">
-          <span class="marquee-item">B2B Pipeline Research</span>
-          <span class="marquee-item">Conversion Rate Analysis</span>
-          <span class="marquee-item">Sales Productivity</span>
-          <span class="marquee-item">GTM Performance</span>
-          <span class="marquee-item">Revenue Economics</span>
-          <span class="marquee-item">Methodology Transparency</span>
-          <span class="marquee-item">Source Attribution</span>
-          <span class="marquee-item">Benchmark Research</span>
-          <span class="marquee-item">Evidence-Led Analysis</span>
-          <span class="marquee-item">Pipeline Coverage</span>
-          <span class="marquee-item">Quota Attainment</span>
-          <span class="marquee-item">Win Rate Research</span>
-        </div>
-        <div class="marquee-track-inner" aria-hidden="true">
-          <span class="marquee-item">B2B Pipeline Research</span>
-          <span class="marquee-item">Conversion Rate Analysis</span>
-          <span class="marquee-item">Sales Productivity</span>
-          <span class="marquee-item">GTM Performance</span>
-          <span class="marquee-item">Revenue Economics</span>
-          <span class="marquee-item">Methodology Transparency</span>
-          <span class="marquee-item">Source Attribution</span>
-          <span class="marquee-item">Benchmark Research</span>
-          <span class="marquee-item">Evidence-Led Analysis</span>
-          <span class="marquee-item">Pipeline Coverage</span>
-          <span class="marquee-item">Quota Attainment</span>
-          <span class="marquee-item">Win Rate Research</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- RESEARCH PHILOSOPHY -->
-    <section class="section section--alt" id="research-philosophy" aria-labelledby="philosophy-heading">
-      <div class="container">
-        <div class="editorial-layout">
-          <div class="editorial-image-col split-image-col reveal">
-            <img src="assets/research-methodology.jpg" alt="Organized research desk with source documents, citation markers, and structured analysis notes" width="1200" height="900">
-          </div>
-          <div class="editorial-content-col">
-            <span class="section-kicker reveal">Our Approach</span>
-            <h2 class="section-heading reveal reveal-delay-1" id="philosophy-heading">Evidence Before Assertion</h2>
-            <div class="editorial-body reveal reveal-delay-2">
-              <p>The central editorial principle at RevXForge is straightforward: evidence before assertion. No finding is stated as fact unless the underlying source, population and context support that specific claim. Where evidence is directional rather than definitive, we say so. Where findings vary significantly by segment, deal size or GTM motion, we note that variation rather than collapsing it into a single figure.</p>
-              <p>We draw a clear distinction between third-party evidence and original analysis. When a finding originates from an external study, data provider or published source, it is attributed to that source. RevXForge does not use phrases such as "our research shows" to describe external findings — that kind of attribution conflates curation with authorship, and it obscures the provenance of the underlying data.</p>
-              <p>Where RevXForge contributes original analysis — applying a framework to a dataset, aggregating across sources, or identifying a pattern across multiple studies — that is identified as interpretation, not as settled evidence.</p>
-              <p>Uncertainty is stated when it exists. A conversion rate that varies widely across segments is not averaged into false precision. Methodology transparency is not a footnote — it is part of the research itself.</p>
-            </div>
-            <div class="editorial-principles reveal reveal-delay-3">
-              <div class="principle-item">
-                <div class="principle-icon" aria-hidden="true">1</div>
-                <div class="principle-text">Source, population and context disclosed for every finding — not buried in a footnote</div>
-              </div>
-              <div class="principle-item">
-                <div class="principle-icon" aria-hidden="true">2</div>
-                <div class="principle-text">Third-party evidence attributed to its origin. RevXForge does not claim authorship of external data</div>
-              </div>
-              <div class="principle-item">
-                <div class="principle-icon" aria-hidden="true">3</div>
-                <div class="principle-text">Original analysis identified as interpretation, not as settled evidence</div>
-              </div>
-              <div class="principle-item">
-                <div class="principle-icon" aria-hidden="true">4</div>
-                <div class="principle-text">Uncertainty stated when it exists. No false precision from averaging variable findings</div>
-              </div>
-            </div>
+            <a href="benchmarks.html" class="btn btn--primary btn--lg">Explore Revenue Benchmarks</a>
+            <a href="diagnostic.html" class="btn btn--ghost btn--lg">Run the Revenue Engine Diagnostic</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- COVERAGE AREAS -->
-    <section class="section" id="research-coverage" aria-labelledby="coverage-heading">
-      <div class="container">
-        <span class="section-kicker reveal">Coverage Areas</span>
-        <h2 class="section-heading reveal reveal-delay-1" id="coverage-heading">Research Coverage Areas</h2>
-        <p class="section-lede reveal reveal-delay-2">RevXForge Revenue Research is organized around the five domains that most directly determine B2B revenue performance. Each area is covered with source attribution, metric definitions and clear notes on where findings apply — and where they do not.</p>
-        <div class="coverage-grid">
-          <article class="coverage-card reveal">
-            <div class="coverage-card-number">01</div>
-            <h3 class="coverage-card-title">B2B Pipeline</h3>
-            <p class="coverage-card-text">Research on pipeline generation, pipeline coverage ratios, pipeline quality and the relationship between pipeline volume and revenue outcomes. Coverage ratios are defined with numerator, denominator and the GTM motion they reflect — a ratio appropriate for a high-velocity inbound model is not the same as one suited to an enterprise outbound motion.</p>
-          </article>
-          <article class="coverage-card reveal reveal-delay-1">
-            <div class="coverage-card-number">02</div>
-            <h3 class="coverage-card-title">Conversion Rates</h3>
-            <p class="coverage-card-text">Stage-by-stage and end-to-end conversion research across B2B sales motions, deal sizes and market segments. Where conversion benchmarks exist in the literature, they are presented with their original source and population context. Where a conversion figure depends heavily on definition, that dependency is made explicit.</p>
-          </article>
-          <article class="coverage-card reveal reveal-delay-2">
-            <div class="coverage-card-number">03</div>
-            <h3 class="coverage-card-title">Sales Productivity</h3>
-            <p class="coverage-card-text">Research on quota attainment, ramp time, revenue-per-head and the conditions under which productivity metrics are and are not comparable across companies. Sales productivity figures without segment and GTM context have limited diagnostic value — the research coverage reflects that constraint directly.</p>
-          </article>
-          <article class="coverage-card reveal">
-            <div class="coverage-card-number">04</div>
-            <h3 class="coverage-card-title">GTM Performance</h3>
-            <p class="coverage-card-text">Evidence on go-to-market efficiency, including CAC, payback periods, sales cycle length and win rate — across different GTM motions and market positions. The research distinguishes between GTM patterns that reflect structural advantages and those that reflect execution, so the findings are interpretable rather than merely descriptive.</p>
-          </article>
-          <article class="coverage-card reveal reveal-delay-1">
-            <div class="coverage-card-number">05</div>
-            <h3 class="coverage-card-title">Revenue Economics</h3>
-            <p class="coverage-card-text">Research on the underlying economics of B2B revenue engines: the relationship between pipeline, conversion, capacity, pricing and growth targets. Revenue economics research is particularly useful when a growth target appears ambitious — it provides the analytical basis for assessing whether the target is structurally achievable before committing resources to pursuing it.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- REPORTS LISTING -->
-    <section class="section section--alt" id="reports-listing" aria-labelledby="reports-heading">
+    <section aria-labelledby="copy-heading">
       <div class="container">
-        <span class="section-kicker reveal">Reports</span>
-        <h2 class="section-heading reveal reveal-delay-1" id="reports-heading">Research Reports</h2>
-        <p class="reports-intro reveal reveal-delay-2">RevXForge publishes research reports across the five coverage areas above. Each report carries transparent methodology: metric definitions, data sources, population and segment scope, time period, and known limitations. Reports are organized by coverage area so that a founder working through a specific constraint can locate directly relevant evidence without working through unrelated material.</p>
-        <div class="reports-list">
-          <div class="report-item reveal">
-            <div class="report-index">01</div>
-            <div class="report-body">
-              <div class="report-title">B2B Pipeline Research Reports</div>
-              <div class="report-text">Reports covering pipeline generation patterns, pipeline coverage benchmarks and the relationship between pipeline health and revenue outcomes, with source and segmentation detail for each finding.</div>
+        <div class="split-band">
+          <div class="split-content-col">
+            <span class="kicker reveal">What Counts as Research Here</span>
+            <h2 id="copy-heading" class="reveal reveal-delay-1">Question, Source, Method, Limitation</h2>
+            <div class="copy-block reveal reveal-delay-2">
+              <p>RevXForge research should identify the research question, data source, population or sample, segmentation, method, finding, limitations and practical implication.</p>
+              <p>Research may use proprietary datasets, first-party surveys, research partners, public datasets or published third-party studies. The source should always be identified rather than implying that all benchmarks come from one universal dataset.</p>
             </div>
-            <div class="report-badge">Pipeline</div>
+            <div class="policy-callout reveal reveal-delay-3">
+              <p>Say &ldquo;According to [source]&rdquo; and explain what the source actually measured.</p>
+            </div>
           </div>
-          <div class="report-item reveal reveal-delay-1">
-            <div class="report-index">02</div>
-            <div class="report-body">
-              <div class="report-title">Conversion Rate Research Reports</div>
-              <div class="report-text">Reports on B2B conversion patterns at each stage of the sales process, including the definitions, populations and GTM motions the figures reflect — so the data is interpretable, not just illustrative.</div>
-            </div>
-            <div class="report-badge">Conversion</div>
-          </div>
-          <div class="report-item reveal reveal-delay-2">
-            <div class="report-index">03</div>
-            <div class="report-body">
-              <div class="report-title">Sales Productivity Research Reports</div>
-              <div class="report-text">Reports on quota attainment rates, ramp timelines and revenue-per-head, with clear notes on the segment and deal-size conditions under which the figures apply.</div>
-            </div>
-            <div class="report-badge">Productivity</div>
-          </div>
-          <div class="report-item reveal reveal-delay-3">
-            <div class="report-index">04</div>
-            <div class="report-body">
-              <div class="report-title">GTM Performance Research Reports</div>
-              <div class="report-text">Reports covering CAC, payback, win rate and sales cycle length across different go-to-market motions, with methodology and source attribution for each data point.</div>
-            </div>
-            <div class="report-badge">GTM</div>
-          </div>
-          <div class="report-item reveal reveal-delay-4">
-            <div class="report-index">05</div>
-            <div class="report-body">
-              <div class="report-title">Revenue Economics Research Reports</div>
-              <div class="report-text">Reports on the structural economics of B2B revenue engines — how pipeline volume, conversion rates, sales capacity and pricing interact to determine whether a growth target is realistic given current conditions.</div>
-            </div>
-            <div class="report-badge">Economics</div>
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/research-methodology.jpg" alt="Analyst reviewing research methodology and source documentation" loading="lazy">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BRIDGE TO BENCHMARKS -->
-    <section class="section bridge-section" id="research-to-benchmarks-bridge" aria-labelledby="bridge-heading">
+    <section aria-labelledby="areas-heading">
       <div class="container">
-        <div class="bridge-inner">
-          <div class="bridge-content">
-            <span class="section-kicker reveal" style="color: rgba(205,62,45,0.8);">See Benchmarks</span>
-            <h2 class="section-heading reveal reveal-delay-1" id="bridge-heading">From Research to <em>Benchmarks</em></h2>
-            <div class="bridge-body reveal reveal-delay-2">
-              <p>Research findings inform the RevXForge benchmark database. Where a research report identifies a distribution of conversion rates, win rates, pipeline ratios or productivity figures across a defined population, those figures — with their source, segment, deal-size band, GTM motion, time period and limitations — are surfaced as benchmarks that can be used for direct comparison.</p>
-              <p>The connection between research and benchmarks is deliberate. A benchmark without its research foundation is just a number. A number without context — without knowing whether it applies to a 15-person outbound sales team or a 200-person inbound-led motion — is not useful for diagnosis.</p>
-              <p>The benchmark database maintains that connection explicitly: every benchmark entry traces back to its source, its population and the conditions under which the figure was observed.</p>
-            </div>
-            <div class="bridge-cta reveal reveal-delay-3">
-              <a href="/benchmarks" class="btn btn--primary btn--lg">Explore Revenue Benchmarks</a>
-            </div>
+        <div class="section-header reveal">
+          <span class="kicker">Core Content Areas</span>
+          <h2 id="areas-heading">What the Research Hub Covers</h2>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card reveal"><span class="pillar-number">01</span><h3>Pipeline Research</h3><p>Coverage, velocity, quality and leakage.</p></div>
+          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><h3>Conversion Research</h3><p>Stage-to-stage movement and win-rate drivers.</p></div>
+          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><h3>Sales Productivity</h3><p>Capacity, ramp, output and activity quality.</p></div>
+          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><h3>GTM Performance</h3><p>Comparisons between inbound, outbound, channel and hybrid motions where evidence supports the comparison.</p></div>
+          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><h3>Revenue Economics</h3><p>CAC, payback, acquisition efficiency and growth economics.</p></div>
+          <div class="pillar-card reveal reveal-delay-5"><span class="pillar-number">06</span><h3>Founder / Revenue-Leader Research</h3><p>Surveys only when a real first-party dataset exists.</p></div>
+        </div>
+        <div class="next-links reveal">
+          See how these findings translate into reference points on <a href="benchmarks.html">Benchmarks</a>, or check how evidence is sourced and weighted on the <a href="methodology.html">Methodology</a> page.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── FAQ ──────────────────────────────────────────────────────── -->
+    <section class="faq-section" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Frequently Asked</span>
+          <h2>Common Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <h3>What is B2B revenue research?</h3>
+            <p>B2B revenue research examines the factors that influence pipeline, conversion, sales productivity, GTM performance and revenue economics using documented evidence and a defined research method.</p>
           </div>
-          <div class="bridge-aside reveal reveal-delay-2">
-            <div class="bridge-stat-stack">
-              <div class="bridge-stat">
-                <div class="bridge-stat-label">What benchmarks carry</div>
-                <div class="bridge-stat-value">Source, population, segment, deal-size band, GTM motion, time period, and known limitations</div>
-              </div>
-              <div class="bridge-stat">
-                <div class="bridge-stat-label">The diagnostic purpose</div>
-                <div class="bridge-stat-value">Give your own pipeline, conversion, win rate, and cycle-length figures the external reference point they need to be interpretable</div>
-              </div>
-              <div class="bridge-stat">
-                <div class="bridge-stat-label">What a benchmark without context is</div>
-                <div class="bridge-stat-value">Just a number. RevXForge keeps the research provenance attached — always.</div>
-              </div>
-            </div>
+          <div class="faq-item reveal">
+            <h3>Where does B2B benchmark data come from?</h3>
+            <p>B2B benchmark data can come from proprietary datasets, surveys, research partners, public datasets or published third-party studies. The source and measurement method should be identified for each finding.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>How do you evaluate the quality of a revenue study?</h3>
+            <p>Check the research question, source, population or sample, metric definitions, segmentation, method, time period and limitations before treating a finding as applicable to your business.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>What makes a B2B research report credible?</h3>
+            <p>Credibility comes from transparent methodology, clearly defined metrics, appropriate segmentation, visible sources and dates, disclosed limitations and a clear distinction between observed findings and interpretation.</p>
+          </div>
+          <div class="faq-item reveal">
+            <h3>Can third-party research be used in RevXForge research?</h3>
+            <p>Yes. Third-party research can be summarized or analyzed when the source is clearly attributed and the RevXForge page does not present the finding as original research.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA BAND -->
-    <section class="section cta-band" id="research-cta" aria-labelledby="cta-heading">
-      <div class="container">
-        <div class="cta-band-inner">
-          <span class="section-kicker reveal">Run Diagnostic</span>
-          <h2 class="section-heading reveal reveal-delay-1" id="cta-heading">Turn Research Into <em>Diagnosis</em></h2>
-          <div class="cta-band-body reveal reveal-delay-2">
-            <p>Understanding what the evidence says about B2B pipeline, conversion and revenue economics is the starting point. The Revenue Engine Diagnostic applies that research to your specific situation — assessing pipeline volume, conversion, sales capacity and revenue economics to identify the most important constraint in your revenue engine.</p>
-            <p>The Diagnostic does not default to lead generation as the answer. It separates the four primary constraint types and identifies which one is actually limiting performance before drawing any conclusions.</p>
-          </div>
-          <div class="cta-band-actions reveal reveal-delay-3">
-            <a href="/diagnostic" class="btn btn--primary btn--lg">Diagnose Your Revenue Engine</a>
-            <a href="/research#research-coverage" class="btn btn--ghost btn--lg">Browse Coverage Areas</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT FORM -->
-    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-inner">
-          <div class="contact-details">
-            <span class="section-kicker reveal">Get in Touch</span>
-            <h2 class="section-heading reveal reveal-delay-1" id="contact-heading">Talk to <em>RevXForge</em></h2>
-            <p class="contact-tagline reveal reveal-delay-2">Whether you have a specific research question, a benchmarking need, or you want to start with the Revenue Engine Diagnostic — reach out and we'll respond directly.</p>
-            <div class="contact-info-item reveal reveal-delay-3">
-              <svg class="contact-info-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M3 5h14M3 10h14M3 15h8" stroke-linecap="round"/>
-              </svg>
-              <a href="mailto:hello@motm.tech" style="color: var(--brand-accent);">hello@motm.tech</a>
-            </div>
-          </div>
-          <div class="form-card reveal reveal-delay-2">
-            <form id="contact-form" novalidate aria-label="Contact form">
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="cf-name">Name</label>
-                  <input class="form-input" id="cf-name" name="name" type="text" placeholder="Your name" required autocomplete="name">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cf-email">Email</label>
-                  <input class="form-input" id="cf-email" name="email" type="email" placeholder="you@company.com" required autocomplete="email">
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="cf-phone">Phone</label>
-                  <input class="form-input" id="cf-phone" name="phone" type="tel" placeholder="Optional" autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cf-company">Company</label>
-                  <input class="form-input" id="cf-company" name="company" type="text" placeholder="Your company" autocomplete="organization">
-                </div>
-              </div>
-              <div class="form-group" style="margin-bottom: 24px;">
-                <label class="form-label" for="cf-message">Message</label>
-                <textarea class="form-textarea" id="cf-message" name="message" placeholder="What are you working on, or what specific research or benchmarks are most relevant to your situation?" required></textarea>
-              </div>
-              <button class="btn btn--primary btn--lg form-submit" type="submit">Send Message</button>
-              <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
-            </form>
-          </div>
+    <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
+    <section class="closing-cta-section" aria-label="Next step">
+      <div class="closing-cta-inner">
+        <span class="kicker reveal">Next Step</span>
+        <h2 class="reveal reveal-delay-1">Turn Research Into a Reference Point</h2>
+        <p class="reveal reveal-delay-2">There is no single correct B2B benchmark. The useful comparison depends on the funnel stage, sales motion, lead source, deal size, buyer complexity and definition of the metric being measured.</p>
+        <div class="cta-row reveal reveal-delay-3">
+          <a href="benchmarks.html" class="btn btn--primary btn--lg">Explore Revenue Benchmarks</a>
+            <a href="methodology.html" class="btn btn--ghost btn--lg">See the Methodology</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- SHARED FOOTER INJECTED HERE -->
+  <!-- ── CONTACT FORM MODAL (opened by in-page contact CTAs; header/footer "Contact" always link to /contact) ── -->
+  <div id="contact-modal" class="contact-modal" aria-hidden="true">
+    <div class="contact-modal-overlay" data-contact-modal-close></div>
+    <div class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="contact-modal-heading">
+      <button type="button" class="contact-modal-close" data-contact-modal-close aria-label="Close contact form">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <span class="kicker">Get in Touch</span>
+      <h2 id="contact-modal-heading">Talk to RevXForge</h2>
+      <p>Questions about the platform, a benchmark, or how RevXForge fits your situation — send a message and we will respond directly.</p>
+      <div class="contact-detail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+      </div>
+      <div class="contact-detail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <a href="tel:+918885831688">+91 8885831688</a>
+      </div>
+      <div class="form-status" id="modal-form-status" role="alert" aria-live="polite"></div>
+      <form id="modal-contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mcf-name">Name</label>
+            <input type="text" id="mcf-name" name="name" placeholder="Your name" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="mcf-email">Email</label>
+            <input type="email" id="mcf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mcf-company">Company</label>
+            <input type="text" id="mcf-company" name="company" placeholder="Optional" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label for="mcf-reason">Reason for contact</label>
+            <select id="mcf-reason" name="reason">
+              <option value="Research suggestion">Research suggestion</option>
+              <option value="Data collaboration">Data collaboration</option>
+              <option value="Benchmark question">Benchmark question</option>
+              <option value="Tool feedback">Tool feedback</option>
+              <option value="General question">General question</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mcf-message">Message</label>
+          <textarea id="mcf-message" name="message" placeholder="Tell us what you're working on…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center;">Send Message</button>
+      </form>
+    </div>
+  </div>
 
   <script>
     'use strict';
     const PROJECT_ID = "revxforge";
 
-    /* ── REVEAL ON SCROLL ── */
-    const revealEls = document.querySelectorAll('.reveal');
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          revealObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(el => revealObs.observe(el));
+    (function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
 
-    /* ── DRAWN LINES ── */
-    const drawnLines = document.querySelectorAll('.drawn-line');
-    const lineObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          lineObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    drawnLines.forEach(el => lineObs.observe(el));
-
-    /* ── PAUSE ANIMATIONS ON HIDDEN TAB ── */
     document.addEventListener('visibilitychange', () => {
       document.body.classList.toggle('paused', document.hidden);
     });
 
-    /* ── CONTACT FORM ── */
-    const form = document.getElementById('contact-form');
-    const statusEl = document.getElementById('form-status');
+    /* ── Contact form modal (triggered by in-page contact CTAs) ─────── */
+    (function initContactModal() {
+      const modal = document.getElementById('contact-modal');
+      if (!modal) return;
+      const panel = modal.querySelector('.contact-modal-panel');
+      let lastFocused = null;
 
-    function showStatus(type, msg) {
-      statusEl.className = 'form-status ' + type;
-      statusEl.textContent = msg;
-    }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      const data = {
-        projectId: PROJECT_ID,
-        name: form.cf_name ? form.cf_name.value.trim() : (form.querySelector('#cf-name') || {value:''}).value.trim(),
-        email: (form.querySelector('#cf-email') || {value:''}).value.trim(),
-        phone: (form.querySelector('#cf-phone') || {value:''}).value.trim(),
-        company: (form.querySelector('#cf-company') || {value:''}).value.trim(),
-        message: (form.querySelector('#cf-message') || {value:''}).value.trim()
-      };
-      if (!data.name || !data.email || !data.message) {
-        showStatus('error', 'Please fill in your name, email, and message.');
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      statusEl.className = 'form-status';
-      try {
-        const res = await fetch('https://studio.b2botix.ai/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        if (res.ok) {
-          showStatus('success', 'Message sent. We will be in touch shortly.');
-          form.reset();
-        } else {
-          let errMsg = 'Something went wrong. Please try again or email us directly.';
-          try {
-            const body = await res.json();
-            if (body && body.error) errMsg = body.error;
-          } catch (_) {}
-          showStatus('error', errMsg);
+      function onKeydown(e) {
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key === 'Tab') {
+          const focusable = panel.querySelectorAll('a[href], button:not([disabled]), input, select, textarea');
+          if (!focusable.length) return;
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         }
-      } catch (_) {
-        showStatus('error', 'Could not send the message. Please check your connection and try again.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Send Message';
       }
-    });
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        const firstField = modal.querySelector('#mcf-name');
+        if (firstField) firstField.focus();
+        document.addEventListener('keydown', onKeydown);
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        document.removeEventListener('keydown', onKeydown);
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      document.querySelectorAll('[data-contact-modal-open]').forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal();
+        });
+      });
+      modal.querySelectorAll('[data-contact-modal-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+      });
+
+      const modalForm = document.getElementById('modal-contact-form');
+      const modalStatus = document.getElementById('modal-form-status');
+      modalForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name    = modalForm.querySelector('#mcf-name').value.trim();
+        const email   = modalForm.querySelector('#mcf-email').value.trim();
+        const company = modalForm.querySelector('#mcf-company').value.trim();
+        const reason  = modalForm.querySelector('#mcf-reason').value;
+        const message = modalForm.querySelector('#mcf-message').value.trim();
+
+        modalStatus.className = 'form-status';
+        modalStatus.textContent = '';
+
+        if (!name || !email || !message) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Please fill in your name, email, and message.';
+          return;
+        }
+
+        const btn = modalForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+
+        try {
+          const res = await fetch('https://studio.b2botix.ai/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: PROJECT_ID, name, email, company, reason, message, source: 'contact-modal' })
+          });
+
+          if (res.ok) {
+            modalStatus.className = 'form-status success';
+            modalStatus.textContent = 'Message sent. We\'ll be in touch shortly.';
+            modalForm.reset();
+          } else {
+            let errMsg = 'Something went wrong. Please try again.';
+            try { const data = await res.json(); if (data && data.error) errMsg = data.error; } catch (_) {}
+            modalStatus.className = 'form-status error';
+            modalStatus.textContent = errMsg;
+          }
+        } catch (err) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Unable to send. Please email us directly at hello@motm.tech.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Message';
+        }
+      });
+    })();
+
+
+
+    (function handleReducedMotion() {
+      const mql = matchMedia('(prefers-reduced-motion: reduce)');
+      function applyReduced(reduced) { if (reduced) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); } }
+      applyReduced(mql.matches);
+      mql.addEventListener('change', e => applyReduced(e.matches));
+    })();
   </script>
 
-  <style>
-    body.paused *, body.paused *::before, body.paused *::after {
-      animation-play-state: paused !important;
-    }
-  </style>
-
 <footer id="footer">
-  <style>
-    #footer {
-      background: var(--brand-fg, #111111);
-      color: var(--brand-bg, #ffffff);
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      padding: 4rem 2rem 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #footer::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    #footer-top {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    #footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    #footer-wordmark {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--brand-bg, #ffffff);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-      display: inline-block;
-    }
-
-    #footer-wordmark span {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-tagline {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255,255,255,0.55);
-      max-width: 260px;
-      margin: 0;
-    }
-
-    #footer-contact {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.25rem;
-    }
-
-    .footer-contact-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.855rem;
-      color: rgba(255,255,255,0.55);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    a.footer-contact-item:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .footer-contact-item svg {
-      flex-shrink: 0;
-      opacity: 0.6;
-    }
-
-    .footer-col h4 {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-      margin: 0 0 1rem 0;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .footer-col ul li a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
-      transition: color 0.15s ease;
-      font-weight: 500;
-    }
-
-    .footer-col ul li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 2rem;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    #footer-copy {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.3);
-      margin: 0;
-    }
-
-    #footer-legal {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.3);
-    }
-
-    @media (max-width: 900px) {
-      #footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
-      }
-
-      #footer-brand {
-        grid-column: 1 / -1;
-      }
-
-      #footer-tagline {
-        max-width: 100%;
-      }
-    }
-
-    @media (max-width: 520px) {
-      #footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      #footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-      }
-    }
-  </style>
 
   <div id="footer-inner">
     <div id="footer-top">
       <div id="footer-brand">
-        <a id="footer-wordmark" href="/">RevX<span>Forge</span></a>
-        <p id="footer-tagline">Intelligence, frameworks, and diagnostics for founders who want their revenue engine to work harder.</p>
+        <a id="footer-wordmark" href="index.html">RevX<span>Forge</span></a>
+        <p id="footer-tagline">Evidence-led B2B revenue research — benchmarks, calculators and a practical revenue diagnostic. A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">MOTM Technologies</a>.</p>
         <div id="footer-contact">
           <a class="footer-contact-item" href="mailto:hello@motm.tech">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             hello@motm.tech
+          </a>
+          <a class="footer-contact-item" href="tel:+918885831688">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 1.5h2l1 3-1.5 1a8 8 0 004 4l1-1.5 3 1v2c0 .55-.45 1-1 1C5.5 12 2 8.5 1.5 2.5c0-.55.45-1 1-1z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            +91 8885831688
           </a>
         </div>
       </div>
 
       <div class="footer-col">
-        <h4>Explore</h4>
+        <h4>Research</h4>
         <ul>
-          <li><a href="/research">Research</a></li>
-          <li><a href="/benchmarks">Benchmarks</a></li>
-          <li><a href="/tools">Tools</a></li>
-          <li><a href="/about">About</a></li>
+          <li><a href="research.html">Research Hub</a></li>
+          <li><a href="benchmarks.html">Benchmarks</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="topics.html">Topics / Resource Hub</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>Tools</h4>
         <ul>
-          <li><a href="/frameworks">Frameworks</a></li>
-          <li><a href="/playbooks">Playbooks</a></li>
-          <li><a href="/for-founders">For Founders</a></li>
-          <li><a href="/insights">Insights</a></li>
+          <li><a href="calculators.html">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html">Revenue Engine Diagnostic</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Get Started</h4>
+        <h4>Learn</h4>
         <ul>
-          <li><a href="/diagnostic">Revenue Diagnostic</a></li>
-          <li><a href="/benchmarks">Benchmark Tool</a></li>
-          <li><a href="/for-founders">Founder Guides</a></li>
-          <li><a href="/about">Our Mission</a></li>
+          <li><a href="frameworks.html">Frameworks</a></li>
+          <li><a href="playbooks.html">Playbooks</a></li>
+          <li><a href="founder-education.html">Founder Education</a></li>
         </ul>
       </div>
     </div>
 
     <div id="footer-bottom">
       <p id="footer-copy">&copy; <span id="footer-year"></span> RevXForge. All rights reserved.</p>
-      <span id="footer-legal">For informational purposes only. No investment advice implied.</span>
+      <span id="footer-legal">
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </span>
     </div>
   </div>
 
@@ -2040,5 +631,11 @@
     })();
   </script>
 </footer>
+
+<!-- ── FLOATING BOOK-A-CALL CTA (fixed to viewport, site-wide) ── -->
+<a id="floating-book-call" class="btn btn--primary" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" target="_blank" rel="noopener noreferrer">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+  Book a call
+</a>
 </body>
 </html>
