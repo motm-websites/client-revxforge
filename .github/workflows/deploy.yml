@@ -1,0 +1,54 @@
+name: Deploy RevXForge
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: revxforge-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          port: ${{ secrets.VPS_SSH_PORT }}
+          key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          protocol: tcp4
+          script: |
+            set -e
+            cd /var/www/sites/revxforge
+
+            EXPECTED_REMOTE="client-revxforge.git"
+            CURRENT_REMOTE=$(git remote get-url origin)
+            case "$CURRENT_REMOTE" in
+              *"$EXPECTED_REMOTE") ;;
+              *) echo "Unexpected git remote: $CURRENT_REMOTE"; exit 1 ;;
+            esac
+
+            PREV_COMMIT=$(git rev-parse HEAD)
+            echo "Current commit before deploy: $PREV_COMMIT"
+
+            rollback() {
+              echo "Deployment failed. Rolling back to $PREV_COMMIT"
+              git reset --hard "$PREV_COMMIT"
+              exit 1
+            }
+            trap rollback ERR
+
+            git fetch origin
+            git reset --hard origin/main
+
+            if [ -n "$(git status --porcelain)" ]; then
+              echo "Working tree not clean after reset"
+              exit 1
+            fi
+
+            trap - ERR
+            echo "Deployment successful. New commit: $(git rev-parse HEAD)"
