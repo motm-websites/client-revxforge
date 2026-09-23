@@ -7,7 +7,7 @@
 <title>How Much Sales Pipeline Coverage Do You Need?</title>
 <meta name="description" content="Use the sales pipeline coverage calculator to measure current coverage, estimate required pipeline from win rate, and identify any revenue shortfall." />
 <link rel="canonical" href="https://revxforge.com/pseo-pages/sales-pipeline-coverage-calculator.html" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Much Sales Pipeline Coverage Do You Need?","description":"Use the sales pipeline coverage calculator to measure current coverage, estimate required pipeline from win rate, and identify any revenue shortfall.","datePublished":"2026-09-23T07:50:56.232Z","author":{"@type":"Organization","name":"B2B Revenue Benchmarks & Diagnostics | RevXForge"},"publisher":{"@type":"Organization","name":"B2B Revenue Benchmarks & Diagnostics | RevXForge"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Much Sales Pipeline Coverage Do You Need?","description":"Use the sales pipeline coverage calculator to measure current coverage, estimate required pipeline from win rate, and identify any revenue shortfall.","datePublished":"2026-09-23T10:31:53.987Z","author":{"@type":"Organization","name":"B2B Revenue Benchmarks & Diagnostics | RevXForge"},"publisher":{"@type":"Organization","name":"B2B Revenue Benchmarks & Diagnostics | RevXForge"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you keep track of your sales pipeline?","acceptedAnswer":{"@type":"Answer","text":"Keep track of your sales pipeline in a CRM using consistent qualification criteria, opportunity values, stages, owners, and expected close dates. Take regular period snapshots and review coverage by segment and stage so deleted, delayed, or stale opportunities do not obscure changes."}},{"@type":"Question","name":"Should pipeline coverage use weighted or unweighted pipeline?","acceptedAnswer":{"@type":"Answer","text":"Use unweighted qualified pipeline with a historical win-rate assumption for pipeline coverage. Applying win rate to an already probability-weighted pipeline can double-discount its value, although weighted pipeline can be analyzed separately for forecasting."}},{"@type":"Question","name":"Which win rate should I enter in the calculator?","acceptedAnswer":{"@type":"Answer","text":"Enter a recent, amount-based win rate for qualified opportunities that are comparable in segment, GTM motion, stage definition, and sales cycle. Avoid relying solely on a company-wide rate or external benchmark, since either may not represent the current opportunity cohort."}},{"@type":"Question","name":"Is 3x pipeline coverage enough?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. A 3x pipeline coverage ratio mathematically supports the target at a 33.3% win rate, but whether it is enough also depends on close timing, pipeline quality, segment mix, deal concentration, and whether coverage is calculated against the full or remaining target."}}]}</script>
 <link rel="stylesheet" href="https://revxforge.com/assets/css/styles.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" />
@@ -30,7 +30,7 @@
      fix — this uses a fixed, generous value in the same 7rem range rather
      than a detected one; on a site whose header is normal-flow (not fixed),
      this just reads as extra breathing room, not a bug. */
-  .pseo-generated-content { max-width: 760px; margin: 0 auto; padding: 7rem 1.5rem 4rem; font-size: 1.125rem; line-height: 1.75; font-family: 'Inter', system-ui, sans-serif; background-color: #ffffff; color: #111111; }
+  .pseo-generated-content { max-width: 760px; margin: 0 auto; padding: 7rem 1.5rem 4rem; font-size: 1.125rem; line-height: 1.75; font-family: 'Inter', system-ui, sans-serif; background-color: #fafaf9; color: #111111; }
   .pseo-generated-content .pseo-hero { border-left: 3px solid #cd3e2d; padding-left: 1rem; margin-bottom: 2.5rem; }
   /* font-weight is explicit on every heading rule below, not left to the
      browser default — confirmed on a real live page that the destination
@@ -90,6 +90,31 @@
   .pseo-generated-content th,
   .pseo-generated-content td { border: 1px solid #e2e8f0; padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
   .pseo-generated-content thead th { background: #f8fafc; font-weight: 700; }
+  /* Form-control reset — confirmed via real computed styles on a live page
+     (a contentWriter.js-generated illustrative calculator uses plain
+     semantic <form>/<fieldset>/<legend>/<input> markup, with no class of its
+     own for either this stylesheet or the destination site's own CSS to
+     target). Neither layer styles these tags at all, so they were rendering
+     with the raw browser default — confirmed on a real page: <fieldset>
+     computed to 'border: 2px groove rgb(240, 240, 240)' (no background —
+     the "light-gray panel" is this default groove border's own two-tone
+     bevel, not a fill color), reading as an unintended boxed panel with no
+     visual relationship to the destination site's own design. 'min-width: 0'
+     isn't decorative — it neutralizes <fieldset>'s own default
+     'min-width: min-content', a well-known browser layout quirk (can cause
+     overflow in a constrained container) unrelated to appearance.
+     'font: inherit' on the form-control tags is the same minimal,
+     non-opinionated normalize every common CSS reset (including the
+     destination site's own Tailwind Preflight) already applies elsewhere —
+     it only stops a control from rendering in the OS-default UI font
+     instead of matching the surrounding generated prose; no new visual
+     language is added anywhere in this block. */
+  .pseo-generated-content fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .pseo-generated-content legend { padding: 0; }
+  .pseo-generated-content input,
+  .pseo-generated-content select,
+  .pseo-generated-content textarea,
+  .pseo-generated-content button { font: inherit; }
 </style>
 </head>
 <body>
