@@ -17,3 +17,4 @@ User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://revxforge.com/sitemap.xml
+Sitemap: https://revxforge.com/pseo-sitemap.xml

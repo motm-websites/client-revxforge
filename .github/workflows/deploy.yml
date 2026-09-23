@@ -44,6 +44,7 @@ jobs:
             rollback() {
               echo "Deployment failed. Rolling back to $PREV_COMMIT"
               sudo -u deploy-svc git -C "$REPO_DIR" reset --hard "$PREV_COMMIT"
+              sudo -u deploy-svc sh "$REPO_DIR/scripts/generate-pseo-sitemap.sh" || true
               exit 1
             }
             trap rollback ERR
@@ -58,6 +59,8 @@ jobs:
               echo "Working tree not clean after reset"
               exit 1
             fi
+
+            sudo -u deploy-svc sh "$REPO_DIR/scripts/generate-pseo-sitemap.sh"
 
             trap - ERR
             echo "Deployment successful. New commit: $(sudo -u deploy-svc git -C "$REPO_DIR" rev-parse HEAD)"

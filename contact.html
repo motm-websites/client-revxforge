@@ -346,6 +346,10 @@
                   <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
                 </div>
               </div>
+              <div class="form-group">
+                <label for="cf-phone">Phone Number</label>
+                <input type="tel" id="cf-phone" name="phone" placeholder="Your contact number" autocomplete="tel" inputmode="tel" required>
+              </div>
               <div class="form-row">
                 <div class="form-group">
                   <label for="cf-company">Company</label>
@@ -451,6 +455,10 @@
             <input type="email" id="mcf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
           </div>
         </div>
+        <div class="form-group">
+          <label for="mcf-phone">Phone Number</label>
+          <input type="tel" id="mcf-phone" name="phone" placeholder="Your contact number" autocomplete="tel" inputmode="tel" required>
+        </div>
         <div class="form-row">
           <div class="form-group">
             <label for="mcf-company">Company</label>
@@ -544,6 +552,7 @@
         e.preventDefault();
         const name    = modalForm.querySelector('#mcf-name').value.trim();
         const email   = modalForm.querySelector('#mcf-email').value.trim();
+        const phone   = modalForm.querySelector('#mcf-phone').value.trim();
         const company = modalForm.querySelector('#mcf-company').value.trim();
         const reason  = modalForm.querySelector('#mcf-reason').value;
         const message = modalForm.querySelector('#mcf-message').value.trim();
@@ -557,6 +566,20 @@
           return;
         }
 
+        if (!phone) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Please enter your phone number.';
+          modalForm.querySelector('#mcf-phone').focus();
+          return;
+        }
+
+        if (!/^\+?[\d\s().-]{7,20}$/.test(phone) || phone.replace(/\D/g, '').length < 7) {
+          modalStatus.className = 'form-status error';
+          modalStatus.textContent = 'Please enter a valid phone number.';
+          modalForm.querySelector('#mcf-phone').focus();
+          return;
+        }
+
         const btn = modalForm.querySelector('button[type="submit"]');
         btn.disabled = true;
         btn.textContent = 'Sending…';
@@ -565,7 +588,7 @@
           const res = await fetch('https://studio.b2botix.ai/api/leads', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ projectId: PROJECT_ID, name, email, company, reason, message, source: 'contact-modal' })
+            body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, reason, message, source: 'contact-modal' })
           });
 
           if (res.ok) {
@@ -598,6 +621,7 @@
 
         const name    = form.querySelector('#cf-name').value.trim();
         const email   = form.querySelector('#cf-email').value.trim();
+        const phone   = form.querySelector('#cf-phone').value.trim();
         const company = form.querySelector('#cf-company').value.trim();
         const reason  = form.querySelector('#cf-reason').value;
         const message = form.querySelector('#cf-message').value.trim();
@@ -611,6 +635,20 @@
           return;
         }
 
+        if (!phone) {
+          statusEl.className = 'form-status error';
+          statusEl.textContent = 'Please enter your phone number.';
+          form.querySelector('#cf-phone').focus();
+          return;
+        }
+
+        if (!/^\+?[\d\s().-]{7,20}$/.test(phone) || phone.replace(/\D/g, '').length < 7) {
+          statusEl.className = 'form-status error';
+          statusEl.textContent = 'Please enter a valid phone number.';
+          form.querySelector('#cf-phone').focus();
+          return;
+        }
+
         const btn = form.querySelector('button[type="submit"]');
         btn.disabled = true;
         btn.textContent = 'Sending…';
@@ -619,7 +657,7 @@
           const res = await fetch('https://studio.b2botix.ai/api/leads', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ projectId: PROJECT_ID, name, email, company, reason, message })
+            body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, reason, message })
           });
 
           if (res.ok) {
