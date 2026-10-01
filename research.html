@@ -289,20 +289,25 @@
   <main id="main" tabindex="-1">
 
     <!-- ── HERO ─────────────────────────────────────────────────────── -->
-    <section class="page-hero" aria-label="Hero">
-      <div class="page-hero-bg" style="background-image: url('assets/benchmarks-methodology.jpg');" aria-hidden="true"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content container">
-        <div class="page-hero-inner">
-          <p class="page-hero-kicker reveal">B2B Revenue Research</p>
+    <section class="rs-hero" aria-label="Hero">
+      <div class="rs-hero-bg" style="background-image: url('assets/insights-hero-bg.jpg');" aria-hidden="true"></div>
+      <div class="rs-hero-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="rs-hero-content">
+          <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>B2B Revenue Research</p>
           <h1 class="reveal reveal-delay-1">Research Your Revenue Before You Restructure It</h1>
-          <div class="hero-body reveal reveal-delay-2">
+          <div class="rs-hero-body reveal reveal-delay-2">
             <p>B2B revenue research examines what actually drives pipeline, conversion, sales productivity and GTM economics — using named sources, disclosed methods and stated limitations, instead of unsourced “industry average” claims. The RevXForge Research Hub is where that evidence lives, organized by the question it answers rather than by content type.</p>
           </div>
-          <div class="page-hero-actions reveal reveal-delay-3">
-            <a href="benchmarks.html" class="btn btn--primary btn--lg">Browse the Benchmarks Library</a>
+          <div class="rs-hero-actions reveal reveal-delay-3">
+            <a href="benchmarks.html" class="btn btn--primary btn--lg">Browse the Benchmarks Library<svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a href="diagnostic.html" class="btn btn--ghost btn--lg">Run the Revenue Engine Diagnostic</a>
           </div>
+          <ul class="rs-hero-trust reveal reveal-delay-4" aria-hidden="true">
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Named sources</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Disclosed methods</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stated limitations</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -370,70 +375,132 @@
       </div>
     </section>
 
-    <section aria-labelledby="who-should-use-the-research-hub-heading">
+    <section class="rs-ed-section" aria-labelledby="who-should-use-the-research-hub-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="who-should-use-the-research-hub-heading">Who Should Use the Research Hub</h2>
+        <div class="rs-ed-mast reveal">
+          <div class="rs-ed-title">
+            <span class="rs-ed-rule" aria-hidden="true"></span>
+            <h2 id="who-should-use-the-research-hub-heading">Who Should Use the Research Hub</h2>
+          </div>
+          <div class="rs-ed-marks" aria-hidden="true">
+            <span class="rs-ed-line"></span>
+            <span class="rs-ed-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/><path d="M7 12l3-3 2 2 4-4"/></svg></span>
+            <span class="rs-ed-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></span>
+            <span class="rs-ed-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span>
+          </div>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
+        <div class="rs-ed-body reveal reveal-delay-1">
           <p>If you’re building an internal business case — for headcount, for a pricing change, for a new segment — the Research Hub gives you evidence you can put directly into a board deck without having to independently verify it first, because the sourcing is already visible on the page. If you’re a founder trying to sanity-check whether a number your team reported is normal, start with the closest matching research page and cross-check it against the <a href="benchmarks.html"><strong>Benchmarks</strong></a> page for the segmented comparison. And if you want the research translated into an action plan rather than just a finding, the <a href="frameworks.html"><strong>Frameworks</strong></a> and <a href="playbooks.html"><strong>Playbooks</strong></a> sections turn these same findings into a process your team can actually run.</p>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="a-note-on-what-this-hub-deliberately-avoids-heading">
+    <section class="rs-note-section" aria-labelledby="a-note-on-what-this-hub-deliberately-avoids-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="a-note-on-what-this-hub-deliberately-avoids-heading">A Note on What This Hub Deliberately Avoids</h2>
-        </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>The Research Hub does not publish sales pitches disguised as articles, does not push you toward “book a call” after every finding, and does not exist to justify a service RevXForge sells — because RevXForge doesn’t sell lead generation, ABM or outsourced sales services. That separation is what keeps a benchmark from being quietly shaped to make an outsourcing decision look better than an in-house one, or vice versa.</p>
+        <div class="rs-note-layout">
+          <div class="rs-note-head reveal">
+            <span class="rs-note-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h2 id="a-note-on-what-this-hub-deliberately-avoids-heading">A Note on What This Hub Deliberately Avoids</h2>
+            <span class="rs-note-rule" aria-hidden="true"></span>
+          </div>
+          <div class="rs-note-body reveal reveal-delay-1">
+            <svg class="rs-note-mark" viewBox="0 0 64 48" fill="currentColor" aria-hidden="true"><path d="M0 48V28C0 12.5 7.6 3.2 22.8 0l2.4 6.2C16.6 9 12.6 14.6 12.4 22H24v26H0zm36 0V28C36 12.5 43.6 3.2 58.8 0l2.4 6.2C52.6 9 48.6 14.6 48.4 22H60v26H36z"/></svg>
+            <p>The Research Hub does not publish sales pitches disguised as articles, does not push you toward “book a call” after every finding, and does not exist to justify a service RevXForge sells — because RevXForge doesn’t sell lead generation, ABM or outsourced sales services. That separation is what keeps a benchmark from being quietly shaped to make an outsourcing decision look better than an in-house one, or vice versa.</p>
+          </div>
         </div>
       </div>
     </section>
 
 
     <!-- ── FAQ ──────────────────────────────────────────────────────── -->
-    <section class="faq-section" aria-label="Frequently asked questions">
+    <section class="faq-section bm-faq-section" aria-label="Frequently asked questions">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">Frequently Asked</span>
-          <h2>Common Questions</h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item reveal">
-            <h3>What is B2B revenue research?</h3>
-            <p>B2B revenue research examines the factors that influence pipeline, conversion, sales productivity, GTM performance and revenue economics, using documented evidence, a named source and a stated method — rather than an unsourced “industry average” figure repeated across multiple sites.</p>
+        <div class="bm-faq-layout">
+          <div class="section-header bm-faq-header reveal">
+            <span class="kicker">Frequently Asked</span>
+            <h2>Common Questions</h2>
           </div>
-          <div class="faq-item reveal">
-            <h3>Where does RevXForge’s research data come from?</h3>
-            <p>Research on RevXForge draws from proprietary datasets, first-party surveys, research partners, public datasets and published third-party studies. Every finding names its source and measurement date rather than implying a single universal dataset.</p>
+          <div class="faq-list bm-faq-list" id="bm-faq-list">
+          <div class="faq-item bm-faq-item reveal">
+            <h3 class="bm-faq-q"><button type="button" class="bm-faq-trigger" id="bm-faq-q1" aria-expanded="true" aria-controls="bm-faq-a1"><span class="bm-faq-q-text">What is B2B revenue research?</span><span class="bm-faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path class="bm-faq-icon-v" d="M8 3v10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M3 8h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></h3>
+            <div class="bm-faq-panel" id="bm-faq-a1" role="region" aria-labelledby="bm-faq-q1">
+              <div class="bm-faq-panel-inner">
+                <p>B2B revenue research examines the factors that influence pipeline, conversion, sales productivity, GTM performance and revenue economics, using documented evidence, a named source and a stated method — rather than an unsourced “industry average” figure repeated across multiple sites.</p>
+              </div>
+            </div>
           </div>
-          <div class="faq-item reveal">
-            <h3>How can I tell if a revenue statistic online is trustworthy?</h3>
-            <p>Check whether the source names a dataset, a sample size, a time period and a method. A statistic with no named source, repeated across many unrelated sites with identical wording, is very likely a citation loop rather than an original finding.</p>
+          <div class="faq-item bm-faq-item reveal reveal-delay-1">
+            <h3 class="bm-faq-q"><button type="button" class="bm-faq-trigger" id="bm-faq-q2" aria-expanded="true" aria-controls="bm-faq-a2"><span class="bm-faq-q-text">Where does RevXForge’s research data come from?</span><span class="bm-faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path class="bm-faq-icon-v" d="M8 3v10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M3 8h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></h3>
+            <div class="bm-faq-panel" id="bm-faq-a2" role="region" aria-labelledby="bm-faq-q2">
+              <div class="bm-faq-panel-inner">
+                <p>Research on RevXForge draws from proprietary datasets, first-party surveys, research partners, public datasets and published third-party studies. Every finding names its source and measurement date rather than implying a single universal dataset.</p>
+              </div>
+            </div>
           </div>
-          <div class="faq-item reveal">
-            <h3>Does RevXForge use third-party research?</h3>
-            <p>Yes. Third-party research is summarized or analyzed with the source clearly attributed, and RevXForge never presents someone else’s finding as its own original research.</p>
+          <div class="faq-item bm-faq-item reveal reveal-delay-2">
+            <h3 class="bm-faq-q"><button type="button" class="bm-faq-trigger" id="bm-faq-q3" aria-expanded="true" aria-controls="bm-faq-a3"><span class="bm-faq-q-text">How can I tell if a revenue statistic online is trustworthy?</span><span class="bm-faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path class="bm-faq-icon-v" d="M8 3v10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M3 8h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></h3>
+            <div class="bm-faq-panel" id="bm-faq-a3" role="region" aria-labelledby="bm-faq-q3">
+              <div class="bm-faq-panel-inner">
+                <p>Check whether the source names a dataset, a sample size, a time period and a method. A statistic with no named source, repeated across many unrelated sites with identical wording, is very likely a citation loop rather than an original finding.</p>
+              </div>
+            </div>
           </div>
-          <div class="faq-item reveal">
-            <h3>How often is research on RevXForge updated?</h3>
-            <p>Research pages display a last-updated date, and figures are refreshed when newer, comparably sourced data becomes available. A page’s visible date should always be checked before citing a figure externally.</p>
+          <div class="faq-item bm-faq-item reveal reveal-delay-3">
+            <h3 class="bm-faq-q"><button type="button" class="bm-faq-trigger" id="bm-faq-q4" aria-expanded="true" aria-controls="bm-faq-a4"><span class="bm-faq-q-text">Does RevXForge use third-party research?</span><span class="bm-faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path class="bm-faq-icon-v" d="M8 3v10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M3 8h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></h3>
+            <div class="bm-faq-panel" id="bm-faq-a4" role="region" aria-labelledby="bm-faq-q4">
+              <div class="bm-faq-panel-inner">
+                <p>Yes. Third-party research is summarized or analyzed with the source clearly attributed, and RevXForge never presents someone else’s finding as its own original research.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item bm-faq-item reveal reveal-delay-4">
+            <h3 class="bm-faq-q"><button type="button" class="bm-faq-trigger" id="bm-faq-q5" aria-expanded="true" aria-controls="bm-faq-a5"><span class="bm-faq-q-text">How often is research on RevXForge updated?</span><span class="bm-faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path class="bm-faq-icon-v" d="M8 3v10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M3 8h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></h3>
+            <div class="bm-faq-panel" id="bm-faq-a5" role="region" aria-labelledby="bm-faq-q5">
+              <div class="bm-faq-panel-inner">
+                <p>Research pages display a last-updated date, and figures are refreshed when newer, comparably sourced data becomes available. A page’s visible date should always be checked before citing a figure externally.</p>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </div>
+      <script>
+        (function () {
+          var list = document.getElementById('bm-faq-list');
+          if (!list) return;
+          var triggers = list.querySelectorAll('.bm-faq-trigger');
+          function setOpen(btn, open) {
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.closest('.bm-faq-item').classList.toggle('is-open', open);
+          }
+          triggers.forEach(function (btn, i) {
+            setOpen(btn, i === 0);
+            btn.addEventListener('click', function () {
+              var willOpen = btn.getAttribute('aria-expanded') !== 'true';
+              triggers.forEach(function (other) { if (other !== btn) setOpen(other, false); });
+              setOpen(btn, willOpen);
+            });
+          });
+          list.classList.add('is-ready');
+        })();
+      </script>
     </section>
 
     <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
-    <section class="closing-cta-section" aria-label="Next step">
-      <div class="closing-cta-inner">
-        <span class="kicker reveal">Next Step</span>
-        <h2 class="reveal reveal-delay-1">Related Reading</h2>
-        <p class="reveal reveal-delay-2">Explore segmented figures on the <strong>Benchmarks</strong> page, work the numbers yourself with the <strong>Calculators &amp; Tools</strong>, or get a structured read on your own revenue engine with the <strong>Revenue Engine Diagnostic</strong>. For the rules this hub follows in every published finding, see <strong>Editorial Standards</strong> and <strong>Methodology</strong>.</p>
-        <div class="cta-row reveal reveal-delay-3">
-          <a href="benchmarks.html" class="btn btn--primary btn--lg">Browse the Benchmarks Library</a>
+    <section class="closing-cta-section bm-cta-section" aria-label="Next step">
+      <div class="bm-cta-bg" style="background-image: url('assets/benchmarks-hero-bg.jpg');" aria-hidden="true"></div>
+      <div class="bm-cta-overlay" aria-hidden="true"></div>
+      <div class="container bm-cta-container">
+        <div class="bm-cta-content">
+          <span class="kicker bm-cta-kicker reveal">Next Step</span>
+          <h2 class="reveal reveal-delay-1">Related Reading</h2>
+          <p class="reveal reveal-delay-2">Explore segmented figures on the <strong>Benchmarks</strong> page, work the numbers yourself with the <strong>Calculators &amp; Tools</strong>, or get a structured read on your own revenue engine with the <strong>Revenue Engine Diagnostic</strong>. For the rules this hub follows in every published finding, see <strong>Editorial Standards</strong> and <strong>Methodology</strong>.</p>
+          <div class="cta-row bm-cta-row reveal reveal-delay-3">
+            <a href="benchmarks.html" class="btn btn--primary btn--lg">Browse the Benchmarks Library<svg class="bm-cta-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a href="diagnostic.html" class="btn btn--ghost btn--lg">Run the Revenue Engine Diagnostic</a>
+          </div>
         </div>
       </div>
     </section>
