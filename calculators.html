@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K65WGQGM');</script>
+<!-- End Google Tag Manager -->
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7GQLWR7PB"></script>
   <script src="assets/crm-forward.js" defer></script>
@@ -82,6 +89,10 @@
 
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K65WGQGM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <nav id="nav">
 
   <div id="nav-inner">
@@ -290,37 +301,81 @@
   <main id="main" tabindex="-1">
 
     <!-- ── HERO ─────────────────────────────────────────────────────── -->
-    <section class="page-hero" aria-label="Hero">
-      <div class="page-hero-bg" style="background-image: url('assets/founders-hero-metrics-context.jpg');" aria-hidden="true"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content container">
-        <div class="page-hero-inner">
-          <p class="page-hero-kicker reveal">B2B Revenue Calculators</p>
-          <h1 class="reveal reveal-delay-1">Calculators Built for a Five-Minute Answer, Not a Lead Form</h1>
-          <div class="hero-body reveal reveal-delay-2">
+    <section class="rs-hero rs-hero--calculators rs-hero--split" aria-label="Hero">
+      <div class="rs-hero-bg" style="background-image: url('assets/founders-hero-metrics-context.jpg');" aria-hidden="true"></div>
+      <div class="rs-hero-overlay" aria-hidden="true"></div>
+      <div class="container rsr-hero-grid">
+        <div class="rs-hero-content">
+          <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>B2B Revenue Calculators</p>
+          <h1 class="reveal reveal-delay-1">Calculators Built for a <span class="rsr-h1-accent">Five-Minute Answer, Not a Lead Form</span></h1>
+          <div class="rs-hero-body reveal reveal-delay-2">
             <p>RevXForge’s calculators let you work your own pipeline, CAC, capacity and forecast numbers directly in the browser — free, without creating an account and without triggering a sales follow-up. Each tool shows its formula openly, so you can verify the math or rebuild it in a spreadsheet if you prefer.</p>
           </div>
-          <div class="page-hero-actions reveal reveal-delay-3">
-            <a href="#tool-library" class="btn btn--primary btn--lg">Open the Pipeline Coverage Calculator</a>
-            <a href="diagnostic.html" class="btn btn--ghost btn--lg">Run the Full Revenue Engine Diagnostic</a>
+          <div class="rs-hero-actions reveal reveal-delay-3">
+            <a href="#tool-library" class="btn btn--primary btn--lg" data-pcc-open>Open the Pipeline Coverage Calculator<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="diagnostic.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h2.5l1.5-4 2.5 8 1.5-4H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Run the Full Revenue Engine Diagnostic</a>
           </div>
         </div>
+        <!-- Decorative: a sample calculator readout with its formula shown, as every tool does. -->
+        <div class="rsr-record-wrap reveal reveal-delay-2" aria-hidden="true">
+        <div class="rsr-record">
+          <div class="rsr-record-head">
+            <span>Pipeline coverage</span>
+            <span class="rsr-record-stamp">No sign-up</span>
+          </div>
+          <dl class="ca-hero-inputs">
+            <div><dt>Open pipeline</dt><dd>$3.6M</dd></div>
+            <div><dt>Quarter quota</dt><dd>$1.2M</dd></div>
+          </dl>
+          <div class="ca-hero-result">
+            <span class="ca-hero-value">3.0&times;</span>
+            <span class="ca-hero-verdict">coverage</span>
+          </div>
+          <div class="ca-hero-meter"><span style="--w: 75%;"></span></div>
+          <p class="ca-hero-formula"><span>Formula</span>Coverage = Pipeline &divide; Quota</p>
+        </div>
+        </div>
       </div>
     </section>
 
 
-    <section aria-labelledby="why-a-calculator-beats-a-benchmark-for-some-ques-heading">
+    <section class="tp-why-section ca-why-section" aria-labelledby="why-a-calculator-beats-a-benchmark-for-some-ques-heading">
       <div class="container">
         <div class="section-header reveal">
+          <span class="kicker">Two Different Jobs</span>
           <h2 id="why-a-calculator-beats-a-benchmark-for-some-ques-heading">Why a Calculator Beats a Benchmark for Some Questions</h2>
+          <p>RevXForge treats the two as genuinely different jobs rather than blending them into one generic “revenue tool.”</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>A benchmark tells you what’s typical for a comparable company. A calculator tells you what’s true for your own numbers, right now. If you want to know whether your pipeline coverage ratio is enough to hit next quarter’s target, you don’t need an external comparison — you need your own required pipeline, calculated from your own win rate and average deal size. That’s a calculator problem, not a benchmark problem, and RevXForge treats the two as genuinely different jobs rather than blending them into one generic “revenue tool.”</p>
+        <div class="tp-why-grid reveal reveal-delay-1">
+          <article class="tp-why-card">
+            <p class="tp-why-label">Benchmark</p>
+            <h3>A benchmark tells you what’s typical for a comparable company.</h3>
+            <ul class="tp-why-flow" aria-label="What a benchmark draws on">
+              <li class="is-key">Compares against</li>
+              <li>Peers</li>
+              <li>Segment</li>
+              <li>Stage</li>
+            </ul>
+          </article>
+          <article class="tp-why-card tp-why-card--hub">
+            <p class="tp-why-label">Calculator <span>Your numbers</span></p>
+            <h3>A calculator tells you what’s true for your own numbers, right now.</h3>
+            <ul class="tp-why-flow" aria-label="What a calculator draws on">
+              <li class="is-key">Built from</li>
+              <li>Your win rate</li>
+              <li>Your deal size</li>
+              <li>Your target</li>
+            </ul>
+          </article>
+        </div>
+        <div class="ca-why-case reveal reveal-delay-2">
+          <p class="ca-why-q"><span class="tp-why-label">Example question</span>If you want to know whether your pipeline coverage ratio is enough to hit next quarter’s target, you don’t need an external comparison — you need your own required pipeline, calculated from your own win rate and average deal size.</p>
+          <a href="#tool-library" class="ca-why-verdict"><span>Verdict</span>That’s a calculator problem, not a benchmark problem&nbsp;&rarr;</a>
         </div>
       </div>
     </section>
 
-    <section id="tool-library" aria-labelledby="the-tool-library-heading">
+    <section id="tool-library" class="rp-series-section" aria-labelledby="the-tool-library-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="the-tool-library-heading">The Tool Library</h2>
@@ -335,7 +390,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="how-each-tool-is-built-heading">
+    <section class="rs-why-section rs-why-section--flip" aria-labelledby="how-each-tool-is-built-heading">
       <div class="container">
         <div class="split-band">
           <div class="split-image-col reveal">
@@ -351,39 +406,68 @@
       </div>
     </section>
 
-    <section aria-labelledby="a-worked-example-pipeline-coverage-heading">
+    <section class="fw-use-section" aria-labelledby="a-worked-example-pipeline-coverage-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="a-worked-example-pipeline-coverage-heading">A Worked Example: Pipeline Coverage</h2>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
+        <div class="copy-block fw-use-card reveal reveal-delay-1">
           <p>Say your quota is $500,000, your average deal size is $25,000, and your historical win rate is 20%. The generic advice — “keep 3x coverage” — would tell you to carry $1.5M in pipeline. But your actual required pipeline, calculated from your real win rate, is $2.5M, because at a 20% win rate you need five times the deal value in pipeline to close your target, not three. That’s the gap between a rule of thumb and your own number — and it’s exactly the kind of gap these tools are built to surface.</p>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="what-these-tools-are-not-heading">
+    <section class="tp-assign-section ca-not-section" aria-labelledby="what-these-tools-are-not-heading">
       <div class="container">
         <div class="section-header reveal">
+          <span class="kicker">Scope, Stated Plainly</span>
           <h2 id="what-these-tools-are-not-heading">What These Tools Are Not</h2>
+          <p>If you need an ongoing operational tool rather than a one-time calculation, that’s a different category of product than what this page provides.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>None of these calculators are lead-scoring or forecasting software, and none are meant to replace a CRM’s live pipeline reporting. They’re deliberately single-purpose: answer one specific question, fast, using inputs you already know, without asking you to connect a data source or start a trial. If you need an ongoing operational tool rather than a one-time calculation, that’s a different category of product than what this page provides, and trying to force a spreadsheet calculator into that role usually produces a tool nobody trusts enough to keep using past the first week.</p>
+        <div class="ca-not-grid reveal reveal-delay-1">
+          <div class="ca-not-card ca-not-card--no">
+            <p class="tp-why-label">Not</p>
+            <ul class="ca-not-list">
+              <li>Lead-scoring software</li>
+              <li>Forecasting software</li>
+              <li>A replacement for a CRM’s live pipeline reporting</li>
+            </ul>
+          </div>
+          <div class="ca-not-card ca-not-card--yes">
+            <p class="tp-why-label">Deliberately single-purpose</p>
+            <ul class="ca-not-list">
+              <li>Answers one specific question, fast</li>
+              <li>Uses inputs you already know</li>
+              <li>No data source to connect, no trial to start</li>
+            </ul>
+          </div>
+          <p class="ca-not-warn"><span class="ca-not-warn-icon" aria-hidden="true">!</span>Trying to force a spreadsheet calculator into that role usually produces a tool nobody trusts enough to keep using past the first week.</p>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="mobile-friendly-deliberately-simple-heading">
+    <section class="ca-mobile-section" aria-labelledby="mobile-friendly-deliberately-simple-heading">
       <div class="container">
-        <div class="split-band reverse">
-          <div class="split-content-col">
-            <h2 id="mobile-friendly-deliberately-simple-heading" class="reveal reveal-delay-1">Mobile-Friendly, Deliberately Simple</h2>
-            <div class="copy-block reveal reveal-delay-2">
-              <p>Every calculator on this page works on a phone as reliably as on a desktop, because the questions they answer often come up in the middle of a pipeline review, not at a desk with time to spare. There’s no multi-step wizard and no required field beyond what the formula actually needs — if a number changes the output, it’s asked for; if it doesn’t, it isn’t, which keeps each tool usable in the time it takes to walk between meetings.</p>
-            </div>
-          </div>
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/tools-diagnostic-bridge.jpg" alt="Calculator results feeding into a structured revenue diagnostic" loading="lazy">
+        <div class="ca-mobile-copy">
+          <span class="kicker reveal">Built for the Hallway</span>
+          <h2 id="mobile-friendly-deliberately-simple-heading" class="reveal reveal-delay-1">Mobile-Friendly, Deliberately Simple</h2>
+          <p class="reveal reveal-delay-2">Every calculator on this page works on a phone as reliably as on a desktop, because the questions they answer often come up in the middle of a pipeline review, not at a desk with time to spare.</p>
+          <ul class="ca-mobile-points reveal reveal-delay-3">
+            <li><strong>No multi-step wizard</strong>One screen, one answer.</li>
+            <li><strong>No required field beyond what the formula actually needs</strong>If a number changes the output, it’s asked for; if it doesn’t, it isn’t.</li>
+            <li><strong>Usable between meetings</strong>Each tool works in the time it takes to walk between meetings.</li>
+          </ul>
+        </div>
+        <!-- Decorative: the worked-example numbers on a phone-sized calculator. -->
+        <div class="ca-phone reveal reveal-delay-2" aria-hidden="true">
+          <div class="ca-phone-screen">
+            <span class="ca-phone-notch"></span>
+            <p class="ca-phone-title">Pipeline coverage</p>
+            <div class="ca-phone-field"><span>Quota</span><b>$500,000</b></div>
+            <div class="ca-phone-field"><span>Avg. deal size</span><b>$25,000</b></div>
+            <div class="ca-phone-field"><span>Win rate</span><b>20%</b></div>
+            <div class="ca-phone-result"><span>Required pipeline</span><b>$2.5M</b><small>5&times; coverage, not the generic 3&times;</small></div>
+            <p class="ca-phone-foot">3 inputs &middot; 1 answer &middot; no sign-up</p>
           </div>
         </div>
       </div>
@@ -391,46 +475,71 @@
 
 
     <!-- ── FAQ ──────────────────────────────────────────────────────── -->
-    <section class="faq-section" aria-label="Frequently asked questions">
+    <section class="faq-section rp-faq-section" aria-label="Frequently asked questions">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker">Frequently Asked</span>
           <h2>Common Questions</h2>
         </div>
         <div class="faq-list">
-          <div class="faq-item reveal">
-            <h3>Are RevXForge’s calculators free to use?</h3>
+          <details class="faq-item reveal" open>
+            <summary><h3>Are RevXForge’s calculators free to use?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>Yes. Every calculator on this page is free, requires no account creation, and does not trigger a sales call or email sequence after use.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>How is a calculator different from a benchmark?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>How is a calculator different from a benchmark?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>A benchmark shows what’s typical for a comparable segment of businesses. A calculator computes a result from your own inputs — your own deal size, win rate or acquisition cost — so it answers what’s true for your business specifically, not what’s typical elsewhere.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Does the Pipeline Coverage Calculator use the “3x pipeline” rule?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Does the Pipeline Coverage Calculator use the “3x pipeline” rule?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>No. It calculates required pipeline from your actual historical win rate and average deal size, which produces a more accurate figure than a fixed 3x rule that ignores your specific conversion performance.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Is my data stored when I use a RevXForge calculator?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Is my data stored when I use a RevXForge calculator?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>Inputs are processed in your browser for the calculation and are not stored or sent elsewhere unless you actively choose to save or export a result.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>What should I do if a calculator result looks worse than expected?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>What should I do if a calculator result looks worse than expected?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>Treat it as a starting question, not a final verdict. The Revenue Engine Diagnostic can help identify whether the underlying cause is a capacity, conversion, pipeline or economics issue before you act on a single number.</p>
-          </div>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
-    <section class="closing-cta-section" aria-label="Next step">
-      <div class="closing-cta-inner">
-        <span class="kicker reveal">Next Step</span>
-        <h2 class="reveal reveal-delay-1">From a Single Number to the Full Picture</h2>
-        <p class="reveal reveal-delay-2">A calculator answers one question in isolation — but revenue problems rarely live in just one metric. If your coverage calculation comes back short, the next useful step is understanding why: is it a capacity constraint, a conversion problem, or a genuinely under-resourced pipeline. That’s exactly what the <strong>Revenue Engine Diagnostic</strong> is built to untangle. And if you want to know whether your own calculated number is typical or unusual for a business like yours, cross-check it against the segmented figures on the <strong>Benchmarks</strong> page.</p>
-        <div class="cta-row reveal reveal-delay-3">
-          <a href="#tool-library" class="btn btn--primary btn--lg">Open the Pipeline Coverage Calculator</a>
-            <a href="diagnostic.html" class="btn btn--ghost btn--lg">Run the Full Revenue Engine Diagnostic</a>
+    <section class="closing-cta-section tp-cta-section" aria-labelledby="calc-cta-heading">
+      <div class="container">
+        <div class="tp-cta">
+          <div class="tp-cta-copy reveal">
+            <span class="kicker">Next Step</span>
+            <h2 id="calc-cta-heading">From a Single Number to the Full Picture</h2>
+            <p>A calculator answers one question in isolation — but revenue problems rarely live in just one metric.</p>
+            <a href="#tool-library" class="ca-cta-link" data-pcc-open>Open the Pipeline Coverage Calculator <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="tp-cta-readers reveal reveal-delay-1">
+            <p class="tp-cta-readers-lead">If your coverage calculation comes back short, the next useful step is understanding why: is it&hellip;</p>
+            <ul class="ca-cta-causes">
+              <li>a capacity constraint,</li>
+              <li>a conversion problem,</li>
+              <li>or a genuinely under-resourced pipeline?</li>
+            </ul>
+          </div>
+          <div class="tp-cta-paths reveal reveal-delay-2">
+            <p class="tp-cta-paths-title">Where to Go Next</p>
+            <a href="benchmarks.html" class="tp-path">
+              <span class="tp-path-label">Is my number typical?</span>
+              <span class="tp-path-title">Cross-Check on the Benchmarks Page</span>
+              <span class="tp-path-desc">See whether your own calculated number is typical or unusual for a business like yours, using the segmented figures.</span>
+              <svg class="tp-path-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <span class="tp-path-or" aria-hidden="true">or</span>
+            <a href="diagnostic.html" class="tp-path tp-path--primary">
+              <span class="tp-path-label">Why is it short?</span>
+              <span class="tp-path-title">Run the Full Revenue Engine Diagnostic</span>
+              <span class="tp-path-desc">That’s exactly what the Revenue Engine Diagnostic is built to untangle.</span>
+              <svg class="tp-path-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -495,6 +604,141 @@
       </form>
     </div>
   </div>
+
+  <!-- ── PIPELINE COVERAGE CALCULATOR POPUP (opened by [data-pcc-open]; result CTA hands off to the existing contact modal) ── -->
+  <div id="pcc-modal" class="contact-modal" aria-hidden="true">
+    <div class="contact-modal-overlay" data-pcc-close></div>
+    <div class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="pcc-heading">
+      <button type="button" class="contact-modal-close" data-pcc-close aria-label="Close pipeline coverage calculator">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <span class="kicker">Calculator</span>
+      <h2 id="pcc-heading">Pipeline Coverage Calculator</h2>
+      <p>See how much pipeline you have against quota, and how much you need at your required coverage ratio.</p>
+      <form id="pcc-form" novalidate>
+        <div class="form-group">
+          <label for="pcc-quota">Sales Quota ($)</label>
+          <input type="number" id="pcc-quota" min="1" step="any" inputmode="decimal" placeholder="e.g. 1000000" aria-describedby="pcc-quota-err">
+          <p class="pcc-error" id="pcc-quota-err"></p>
+        </div>
+        <div class="form-group">
+          <label for="pcc-pipeline">Open Pipeline Value ($)</label>
+          <input type="number" id="pcc-pipeline" min="0" step="any" inputmode="decimal" placeholder="e.g. 2500000" aria-describedby="pcc-pipeline-err">
+          <p class="pcc-error" id="pcc-pipeline-err"></p>
+        </div>
+        <div class="form-group">
+          <label for="pcc-ratio">Required Coverage Ratio (x)</label>
+          <input type="number" id="pcc-ratio" min="0.1" max="20" step="0.1" inputmode="decimal" value="3" aria-describedby="pcc-ratio-err">
+          <p class="pcc-error" id="pcc-ratio-err"></p>
+        </div>
+        <div class="pcc-result" id="pcc-result" aria-live="polite" hidden>
+          <dl>
+            <div><dt>Current coverage</dt><dd id="pcc-out-coverage"></dd></div>
+            <div><dt>Required pipeline</dt><dd id="pcc-out-required"></dd></div>
+            <div><dt id="pcc-out-gap-label">Pipeline gap</dt><dd id="pcc-out-gap"></dd></div>
+          </dl>
+          <p class="pcc-verdict" id="pcc-verdict"></p>
+          <a href="contact.html" class="btn btn--primary" data-contact-modal-open data-pcc-handoff style="width:100%; justify-content:center;">Talk to a Revenue Expert</a>
+        </div>
+        <button type="reset" class="btn btn--ghost pcc-reset">Reset</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+    /* ── Pipeline coverage calculator popup ── */
+    (function initPipelineCoverageCalc() {
+      const modal = document.getElementById('pcc-modal');
+      if (!modal) return;
+      const panel = modal.querySelector('.contact-modal-panel');
+      const form = document.getElementById('pcc-form');
+      const result = document.getElementById('pcc-result');
+      const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      const fields = {
+        quota:    { el: document.getElementById('pcc-quota'),    err: document.getElementById('pcc-quota-err'),    min: 1,   max: Infinity, msg: 'Enter a sales quota greater than 0.' },
+        pipeline: { el: document.getElementById('pcc-pipeline'), err: document.getElementById('pcc-pipeline-err'), min: 0,   max: Infinity, msg: 'Enter an open pipeline value of 0 or more.' },
+        ratio:    { el: document.getElementById('pcc-ratio'),    err: document.getElementById('pcc-ratio-err'),    min: 0.1, max: 20,       msg: 'Enter a coverage ratio between 0.1x and 20x.' }
+      };
+      let lastFocused = null;
+
+      // Returns the number, or null if invalid. An empty field only shows an error once it has been left.
+      function read(f) {
+        const raw = f.el.value.trim();
+        const n = Number(raw);
+        const ok = raw !== '' && Number.isFinite(n) && n >= f.min && n <= f.max;
+        const showErr = !ok && (raw !== '' || f.el.dataset.touched === '1');
+        f.err.textContent = showErr ? f.msg : '';
+        f.el.setAttribute('aria-invalid', showErr ? 'true' : 'false');
+        return ok ? n : null;
+      }
+
+      function calculate() {
+        const quota = read(fields.quota), pipeline = read(fields.pipeline), ratio = read(fields.ratio);
+        if (quota === null || pipeline === null || ratio === null) { result.hidden = true; return; }
+        const coverage = pipeline / quota;
+        const required = quota * ratio;
+        const gap = required - pipeline;
+        document.getElementById('pcc-out-coverage').textContent = coverage.toFixed(2) + 'x';
+        document.getElementById('pcc-out-required').textContent = money.format(required);
+        document.getElementById('pcc-out-gap-label').textContent = gap > 0 ? 'Pipeline gap' : 'Pipeline surplus';
+        document.getElementById('pcc-out-gap').textContent = money.format(Math.abs(gap));
+        document.getElementById('pcc-verdict').textContent = gap > 0
+          ? 'You are ' + (ratio - coverage).toFixed(2) + 'x short of your ' + ratio + 'x target — you need ' + money.format(gap) + ' more open pipeline.'
+          : 'You meet your ' + ratio + 'x coverage target. Coverage alone doesn’t guarantee the number — pipeline quality and win rate still decide it.';
+        result.hidden = false;
+      }
+
+      function onKeydown(e) {
+        if (e.key === 'Escape') { close(true); return; }
+        if (e.key === 'Tab') {
+          const focusable = Array.prototype.filter.call(panel.querySelectorAll('a[href], button:not([disabled]), input'), function (el) { return el.offsetParent !== null; });
+          if (!focusable.length) return;
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+
+      function open() {
+        lastFocused = document.activeElement;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        document.addEventListener('keydown', onKeydown);
+        fields.quota.el.focus();
+      }
+
+      function close(restoreFocus) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        document.removeEventListener('keydown', onKeydown);
+        if (restoreFocus && lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      document.querySelectorAll('[data-pcc-open]').forEach(function (t) { t.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
+      modal.querySelectorAll('[data-pcc-close]').forEach(function (el) { el.addEventListener('click', function () { close(true); }); });
+      Object.keys(fields).forEach(function (k) {
+        fields[k].el.addEventListener('input', calculate);
+        fields[k].el.addEventListener('blur', function () { fields[k].el.dataset.touched = '1'; calculate(); });
+      });
+      form.addEventListener('submit', function (e) { e.preventDefault(); calculate(); });
+      form.addEventListener('reset', function () {
+        // wait for the browser to restore default values (ratio back to 3)
+        setTimeout(function () {
+          Object.keys(fields).forEach(function (k) { delete fields[k].el.dataset.touched; fields[k].err.textContent = ''; fields[k].el.setAttribute('aria-invalid', 'false'); });
+          result.hidden = true;
+          fields.quota.el.focus();
+        }, 0);
+      });
+      // Registered before the contact modal's own listener, so focus is back on the opener when that modal records where to return.
+      modal.querySelector('[data-pcc-handoff]').addEventListener('click', function () {
+        close(false);
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      });
+    })();
+  </script>
 
   <script>
     'use strict';

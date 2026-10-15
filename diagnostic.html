@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K65WGQGM');</script>
+<!-- End Google Tag Manager -->
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7GQLWR7PB"></script>
   <script src="assets/crm-forward.js" defer></script>
@@ -82,6 +89,10 @@
 
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K65WGQGM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <nav id="nav">
 
   <div id="nav-inner">
@@ -290,26 +301,46 @@
   <main id="main" tabindex="-1">
 
     <!-- ── HERO ─────────────────────────────────────────────────────── -->
-    <section class="page-hero" aria-label="Hero">
-      <div class="page-hero-bg" style="background-image: url('assets/insights-hero-bg.jpg');" aria-hidden="true"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content container">
-        <div class="page-hero-inner">
-          <p class="page-hero-kicker reveal">Revenue Engine Diagnostic</p>
-          <h1 class="reveal reveal-delay-1">Stop Guessing Which Part of Your Revenue Engine Is Broken</h1>
-          <div class="hero-body reveal reveal-delay-2">
+    <section class="rs-hero rs-hero--diagnostic rs-hero--split" aria-label="Hero">
+      <div class="rs-hero-bg" style="background-image: url('assets/insights-hero-bg.jpg');" aria-hidden="true"></div>
+      <div class="rs-hero-overlay" aria-hidden="true"></div>
+      <div class="container rsr-hero-grid">
+        <div class="rs-hero-content">
+          <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>Revenue Engine Diagnostic</p>
+          <h1 class="reveal reveal-delay-1">Stop Guessing <span class="rsr-h1-accent">Which Part of Your Revenue Engine Is Broken</span></h1>
+          <div class="rs-hero-body reveal reveal-delay-2">
             <p>The Revenue Engine Diagnostic is a free, ten-minute structured assessment that looks at pipeline, conversion, capacity and economics together — so a symptom like “we need more leads” gets checked against the actual data before it becomes the plan. It produces a revenue health score with a prioritized list of what to investigate first.</p>
           </div>
-          <div class="page-hero-actions reveal reveal-delay-3">
-            <a href="#diagnostic-cta" class="btn btn--primary btn--lg">Start the Free Diagnostic</a>
-            <a href="benchmarks.html" class="btn btn--ghost btn--lg">See Segmented Benchmarks First</a>
+          <div class="rs-hero-actions reveal reveal-delay-3">
+            <a href="#diagnostic-cta" class="btn btn--primary btn--lg" data-dgx-open>Start My Revenue Diagnostic<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Talk to a Revenue Expert</a>
           </div>
+        </div>
+        <!-- Decorative: a sample result, a health score with the four areas checked together. -->
+        <div class="rsr-record-wrap reveal reveal-delay-2" aria-hidden="true">
+        <div class="rsr-record">
+          <div class="rsr-record-head">
+            <span>Revenue health score</span>
+            <span class="rsr-record-stamp">10 min</span>
+          </div>
+          <div class="dg-hero-score">
+            <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" pathLength="100" class="dg-hero-ring-bg"/><circle cx="40" cy="40" r="34" pathLength="100" class="dg-hero-ring" style="--score: 62;"/></svg>
+            <p><b>62</b><span>/ 100</span></p>
+          </div>
+          <ul class="dg-hero-areas">
+            <li><span>Pipeline</span><i style="--w: 78%;"></i></li>
+            <li class="is-flag"><span>Conversion</span><i style="--w: 38%;"></i><em>Investigate first</em></li>
+            <li><span>Capacity</span><i style="--w: 66%;"></i></li>
+            <li><span>Economics</span><i style="--w: 70%;"></i></li>
+            <li><span>Predictability</span><i style="--w: 55%;"></i></li>
+          </ul>
+        </div>
         </div>
       </div>
     </section>
 
 
-    <section aria-labelledby="the-question-this-diagnostic-actually-answers-heading">
+    <section class="rs-why-section" aria-labelledby="the-question-this-diagnostic-actually-answers-heading">
       <div class="container">
         <div class="split-band">
           <div class="split-content-col">
@@ -325,7 +356,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="what-the-diagnostic-measures-heading">
+    <section class="dg-measures-section" aria-labelledby="what-the-diagnostic-measures-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker">Core Content Areas</span>
@@ -341,7 +372,7 @@
       </div>
     </section>
 
-    <section id="diagnostic-cta" aria-labelledby="cta-form-heading">
+    <section id="diagnostic-cta" class="dg-form-section" aria-labelledby="cta-form-heading">
       <div class="container">
         <div class="contact-layout">
           <div class="contact-info">
@@ -393,92 +424,206 @@
       </div>
     </section>
 
-    <section aria-labelledby="what-you-get-at-the-end-heading">
+    <section class="dg-out-section" aria-labelledby="what-you-get-at-the-end-heading">
       <div class="container">
         <div class="section-header reveal">
+          <span class="kicker">Your Result</span>
           <h2 id="what-you-get-at-the-end-heading">What You Get at the End</h2>
+          <p>The output isn’t a single grade — it’s a revenue health score broken into the five input areas above, each flagged as on-track, worth investigating, or likely constraint.</p>
+          <ul class="dg-out-legend" aria-label="Flag types">
+            <li class="is-ok">On-track</li>
+            <li class="is-watch">Worth investigating</li>
+            <li class="is-risk">Likely constraint</li>
+          </ul>
+          <p class="dg-out-goal">The goal is a next step, not just a score to screenshot.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>The output isn’t a single grade — it’s a revenue health score broken into the five input areas above, each flagged as on-track, worth investigating, or likely constraint. Where an area is flagged, the result explains what specifically looks off (for example, “conversion from SQL to opportunity is below segment range, which is unusual for your stated deal size”) and points to the specific framework, playbook or calculator most relevant to investigating it further. The goal is a next step, not just a score to screenshot.</p>
+        <!-- Illustrative sample report; the copy beside it describes the real output. -->
+        <div class="dg-out-report reveal reveal-delay-1">
+          <div class="dg-out-head">
+            <span class="tp-why-label">Sample result</span>
+            <span class="dg-out-score"><b>62</b>/100</span>
+          </div>
+          <ul class="dg-out-rows">
+            <li class="is-ok"><span>Pipeline</span><em>On-track</em></li>
+            <li class="is-risk is-open">
+              <span>Conversion</span><em>Likely constraint</em>
+              <div class="dg-out-detail">
+                <p class="tp-why-label">What looks off</p>
+                <p>“Conversion from SQL to opportunity is below segment range, which is unusual for your stated deal size.”</p>
+                <p class="dg-out-next">Points to the specific framework, playbook or calculator most relevant to investigating it further.</p>
+              </div>
+            </li>
+            <li class="is-watch"><span>Capacity</span><em>Worth investigating</em></li>
+            <li class="is-ok"><span>Economics</span><em>On-track</em></li>
+            <li class="is-watch"><span>Predictability</span><em>Worth investigating</em></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="a-diagnostic-not-a-grade-heading">
+    <section class="dg-grade-section" aria-labelledby="a-diagnostic-not-a-grade-heading">
       <div class="container">
         <div class="section-header reveal">
+          <span class="kicker">Stated Plainly</span>
           <h2 id="a-diagnostic-not-a-grade-heading">A Diagnostic, Not a Grade</h2>
+          <p>It’s worth being explicit about what this tool is not.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>It’s worth being explicit about what this tool is not. It is not a financial audit, not a certified assessment, and not a guarantee that fixing a flagged area will produce a specific growth outcome — revenue has too many variables for any tool to promise that. It’s a structured way to prioritize where to look next, built so that a founder’s next move is based on where the data actually points rather than on whichever problem feels most urgent that week.</p>
+        <ul class="dg-grade-stamps reveal reveal-delay-1" aria-label="What this tool is not">
+          <li><span>Not a financial audit</span></li>
+          <li><span>Not a certified assessment</span></li>
+          <li><span>Not a guarantee</span><small>that fixing a flagged area will produce a specific growth outcome — revenue has too many variables for any tool to promise that.</small></li>
+        </ul>
+        <div class="dg-grade-is reveal reveal-delay-2">
+          <div>
+            <p class="tp-why-label">What it is</p>
+            <p class="dg-grade-statement">A structured way to prioritize where to look next.</p>
+          </div>
+          <div class="dg-grade-basis">
+            <p class="dg-grade-basis-lead">Built so that a founder’s next move is based on&hellip;</p>
+            <p class="is-yes">where the data actually points</p>
+            <p class="is-no">rather than whichever problem feels most urgent that week</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="why-pipeline-and-capacity-get-confused-so-often-heading">
+    <section class="tp-assign-section dg-mix-section" aria-labelledby="why-pipeline-and-capacity-get-confused-so-often-heading">
       <div class="container">
         <div class="section-header reveal">
+          <span class="kicker">Common Misdiagnosis</span>
           <h2 id="why-pipeline-and-capacity-get-confused-so-often-heading">Why Pipeline and Capacity Get Confused So Often</h2>
+          <p>One of the most common misdiagnoses the tool catches starts with a company seeing a shrinking pipeline.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>One of the most common misdiagnoses the tool catches: a company sees a shrinking pipeline and assumes the answer is more top-of-funnel activity, when the actual issue is that existing reps are already at capacity and can’t properly work the leads coming in — so new leads simply pile up unworked, making the pipeline problem look worse, not better. The diagnostic is specifically designed to catch this kind of interaction between inputs, which a single-metric dashboard structurally can’t see.</p>
+        <div class="dg-mix reveal reveal-delay-1">
+          <div class="dg-mix-symptom">
+            <p class="tp-why-label">Symptom</p>
+            <p class="dg-mix-title">The pipeline is shrinking</p>
+          </div>
+          <div class="dg-mix-fork">
+            <div class="dg-mix-path is-wrong">
+              <p class="tp-why-label">The assumed fix</p>
+              <p class="dg-mix-title">More top-of-funnel activity</p>
+              <p>New leads simply pile up unworked, making the pipeline problem look worse, not better.</p>
+            </div>
+            <div class="dg-mix-path is-right">
+              <p class="tp-why-label">The actual issue <span>Caught</span></p>
+              <p class="dg-mix-title">Reps are already at capacity</p>
+              <p>Existing reps can’t properly work the leads coming in.</p>
+            </div>
+          </div>
+          <p class="dg-mix-note">The diagnostic is specifically designed to catch this kind of interaction between inputs, which a single-metric dashboard structurally can’t see.</p>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="who-should-take-this-heading">
+    <section class="dg-who-section" aria-labelledby="who-should-take-this-heading">
       <div class="container">
         <div class="section-header reveal">
+          <span class="kicker">Who It’s For</span>
           <h2 id="who-should-take-this-heading">Who Should Take This</h2>
+          <p>The diagnostic is built for founders and revenue leaders at B2B companies roughly between early traction and Series B scale.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>The diagnostic is built for founders and revenue leaders at B2B companies roughly between early traction and Series B scale, where the revenue engine is established enough to have real data but not yet large enough to have a dedicated RevOps function running this analysis continuously. If you’re pre-revenue or very early stage, the <a href="founder-education.html"><strong>Founder Education</strong></a> track is a better starting point than a diagnostic that needs historical data to be meaningful.</p>
+        <ol class="dg-stage reveal reveal-delay-1" aria-label="Company stage">
+          <li><span>Pre-revenue / very early</span></li>
+          <li class="is-fit"><span>Early traction &rarr; Series B</span><em>Built for this range</em></li>
+          <li><span>Dedicated RevOps function</span></li>
+        </ol>
+        <div class="dg-who-grid reveal reveal-delay-2">
+          <div class="ca-not-card ca-not-card--yes">
+            <p class="tp-why-label">Good fit if your revenue engine is&hellip;</p>
+            <ul class="ca-not-list">
+              <li>Established enough to have real data</li>
+              <li>Not yet large enough to have a dedicated RevOps function running this analysis continuously</li>
+            </ul>
+          </div>
+          <div class="dg-who-early">
+            <p class="tp-why-label">Too early?</p>
+            <p>If you’re pre-revenue or very early stage, the <strong>Founder Education</strong> track is a better starting point than a diagnostic that needs historical data to be meaningful.</p>
+            <a href="founder-education.html" class="ca-cta-link">Go to Founder Education <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
       </div>
     </section>
 
 
     <!-- ── FAQ ──────────────────────────────────────────────────────── -->
-    <section class="faq-section" aria-label="Frequently asked questions">
+    <section class="faq-section rp-faq-section" aria-label="Frequently asked questions">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker">Frequently Asked</span>
           <h2>Common Questions</h2>
         </div>
         <div class="faq-list">
-          <div class="faq-item reveal">
-            <h3>What is a revenue health score?</h3>
+          <details class="faq-item reveal" open>
+            <summary><h3>What is a revenue health score?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>A revenue health score is a structured view of pipeline, conversion, capacity and economics compared against relevant benchmarks and your own history. It’s a diagnostic aid for prioritizing what to investigate, not a financial statement or a universal performance grade.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>How long does the Revenue Engine Diagnostic take?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>How long does the Revenue Engine Diagnostic take?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>About ten minutes. It asks for figures most revenue leaders already track — quota, pipeline value, win rate, rep headcount, average deal size and CAC — and does not require connecting a CRM.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Is the Revenue Engine Diagnostic free?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Is the Revenue Engine Diagnostic free?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>Yes, the diagnostic is free to take and does not require a paid account.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>What should I do if I don’t know what’s wrong with my revenue engine?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>What should I do if I don’t know what’s wrong with my revenue engine?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>Start with the Revenue Engine Diagnostic. It combines pipeline, conversion, capacity and economics inputs together, which stops a symptom such as “we need more leads” from being treated as the root cause by default.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Can a low pipeline number actually mean a capacity problem instead?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Can a low pipeline number actually mean a capacity problem instead?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
             <p>Yes. If reps are already at capacity, incoming leads go unworked and pipeline appears to shrink even though the top-of-funnel volume hasn’t actually dropped. The diagnostic is built to catch this specific interaction between capacity and pipeline metrics.</p>
-          </div>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
-    <section class="closing-cta-section" aria-label="Next step">
-      <div class="closing-cta-inner">
-        <span class="kicker reveal">Get Started</span>
-        <h2 class="reveal reveal-delay-1">Where to Go From Here</h2>
-        <p class="reveal reveal-delay-2">Once you have your result, the relevant <strong>Frameworks</strong> page turns a flagged area into a structured way of thinking about the fix, and the matching <strong>Playbook</strong> turns that framework into a step-by-step process your team can run. If you’d rather work one number manually before committing to the full assessment, the <strong>Calculators &amp; Tools</strong> page has standalone versions of the coverage, payback and capacity calculations used inside the diagnostic.</p>
-        <div class="cta-row reveal reveal-delay-3">
-          <a href="#diagnostic-cta" class="btn btn--primary btn--lg">Start the Free Diagnostic</a>
-            <a href="benchmarks.html" class="btn btn--ghost btn--lg">See Segmented Benchmarks First</a>
+    <section class="closing-cta-section tp-cta-section" aria-labelledby="dg-cta-heading">
+      <div class="container">
+        <div class="tp-cta">
+          <div class="tp-cta-copy reveal">
+            <span class="kicker">Get Started</span>
+            <h2 id="dg-cta-heading">Where to Go From Here</h2>
+            <div class="dg-cta-actions">
+              <a href="#diagnostic-cta" class="btn btn--primary btn--lg">Start the Free Diagnostic<svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="benchmarks.html" class="ca-cta-link">See Segmented Benchmarks First <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="tp-cta-readers reveal reveal-delay-1">
+            <a href="calculators.html" class="tp-path">
+              <span class="tp-path-label">Rather work one number first?</span>
+              <span class="tp-path-title">Calculators &amp; Tools</span>
+              <span class="tp-path-desc">If you’d rather work one number manually before committing to the full assessment, this page has standalone versions of the coverage, payback and capacity calculations used inside the diagnostic.</span>
+              <svg class="tp-path-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="tp-cta-paths dg-route-wrap reveal reveal-delay-2">
+            <p class="tp-cta-paths-title">Once you have your result</p>
+            <ol class="dg-route">
+              <li>
+                <a href="#diagnostic-cta">
+                  <span class="dg-route-num">01</span>
+                  <span class="tp-path-title">Diagnostic</span>
+                  <span class="tp-path-desc">Your result flags the area to investigate first.</span>
+                </a>
+              </li>
+              <li>
+                <a href="frameworks.html">
+                  <span class="dg-route-num">02</span>
+                  <span class="tp-path-title">Frameworks</span>
+                  <span class="tp-path-desc">The relevant Frameworks page turns a flagged area into a structured way of thinking about the fix.</span>
+                </a>
+              </li>
+              <li>
+                <a href="playbooks.html">
+                  <span class="dg-route-num">03</span>
+                  <span class="tp-path-title">Playbooks</span>
+                  <span class="tp-path-desc">The matching Playbook turns that framework into a step-by-step process your team can run.</span>
+                </a>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -543,6 +688,215 @@
       </form>
     </div>
   </div>
+
+  <!-- ── REVENUE DIAGNOSTIC POPUP (hero CTA → 5 questions → health score + prioritized recommendations) ── -->
+  <div id="dgx-modal" class="contact-modal" aria-hidden="true">
+    <div class="contact-modal-overlay" data-dgx-close></div>
+    <div class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="dgx-heading">
+      <button type="button" class="contact-modal-close" data-dgx-close aria-label="Close revenue diagnostic">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <span class="kicker">Revenue Engine Diagnostic</span>
+      <h2 id="dgx-heading">Start My Revenue Diagnostic</h2>
+      <div id="dgx-quiz">
+        <p class="as-progress-label" id="dgx-progress-label" aria-live="polite"></p>
+        <div class="as-progress" aria-hidden="true"><span id="dgx-progress-bar"></span></div>
+        <fieldset class="as-step" data-area="pipeline">
+          <legend><span class="dgx-area">Pipeline</span>How much open pipeline do you have against this period’s quota?</legend>
+          <label class="as-option"><input type="radio" name="dgx-q1" value="0"> Less than 1x quota</label>
+          <label class="as-option"><input type="radio" name="dgx-q1" value="1"> 1x–2x quota</label>
+          <label class="as-option"><input type="radio" name="dgx-q1" value="2"> 2x–3x quota</label>
+          <label class="as-option"><input type="radio" name="dgx-q1" value="3"> More than 3x quota</label>
+        </fieldset>
+        <fieldset class="as-step" data-area="conversion" hidden>
+          <legend><span class="dgx-area">Conversion</span>What is your win rate on qualified opportunities?</legend>
+          <label class="as-option"><input type="radio" name="dgx-q3" value="0"> Under 10% or don’t know</label>
+          <label class="as-option"><input type="radio" name="dgx-q3" value="1"> 10%–20%</label>
+          <label class="as-option"><input type="radio" name="dgx-q3" value="2"> 20%–30%</label>
+          <label class="as-option"><input type="radio" name="dgx-q3" value="3"> Over 30%</label>
+        </fieldset>
+        <fieldset class="as-step" data-area="conversion" hidden>
+          <legend><span class="dgx-area">Conversion</span>How often do forecasted deals slip past their close date?</legend>
+          <label class="as-option"><input type="radio" name="dgx-q4" value="0"> Most of them</label>
+          <label class="as-option"><input type="radio" name="dgx-q4" value="1"> About half</label>
+          <label class="as-option"><input type="radio" name="dgx-q4" value="2"> Some</label>
+          <label class="as-option"><input type="radio" name="dgx-q4" value="3"> Rarely</label>
+        </fieldset>
+        <fieldset class="as-step" data-area="capacity" hidden>
+          <legend><span class="dgx-area">Sales Capacity</span>What share of your reps hit quota last period?</legend>
+          <label class="as-option"><input type="radio" name="dgx-q5" value="0"> Under 25%</label>
+          <label class="as-option"><input type="radio" name="dgx-q5" value="1"> 25%–50%</label>
+          <label class="as-option"><input type="radio" name="dgx-q5" value="2"> 50%–75%</label>
+          <label class="as-option"><input type="radio" name="dgx-q5" value="3"> Over 75%</label>
+        </fieldset>
+        <fieldset class="as-step" data-area="economics" hidden>
+          <legend><span class="dgx-area">Revenue Economics</span>What is your CAC payback period?</legend>
+          <label class="as-option"><input type="radio" name="dgx-q7" value="0"> Over 24 months or don’t know</label>
+          <label class="as-option"><input type="radio" name="dgx-q7" value="1"> 18–24 months</label>
+          <label class="as-option"><input type="radio" name="dgx-q7" value="2"> 12–18 months</label>
+          <label class="as-option"><input type="radio" name="dgx-q7" value="3"> Under 12 months</label>
+        </fieldset>
+        <div class="as-nav">
+          <button type="button" class="btn btn--ghost" id="dgx-back">Back</button>
+          <button type="button" class="btn btn--primary" id="dgx-next" disabled>Next</button>
+        </div>
+      </div>
+      <div id="dgx-result" class="dgx-result" hidden>
+        <div class="dg-out-report">
+          <div class="dg-out-head">
+            <span class="tp-why-label">Your revenue health score</span>
+            <span class="dg-out-score"><b id="dgx-score"></b>/100</span>
+          </div>
+          <ol class="dg-out-rows" id="dgx-rows"></ol>
+        </div>
+        <p class="dgx-note">A directional score based on your answers, not a certified assessment. Areas are listed in priority order.</p>
+        <div class="as-nav">
+          <button type="button" class="btn btn--ghost" id="dgx-restart">Start Over</button>
+          <a href="contact.html" class="btn btn--primary" data-contact-modal-open data-dgx-handoff>Talk to a Revenue Expert</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+    /* ── Revenue diagnostic popup: each answer scores 0–3; area score = points / (questions × 3) × 100 ── */
+    (function initRevenueDiagnostic() {
+      const modal = document.getElementById('dgx-modal');
+      const opener = document.querySelector('[data-dgx-open]');
+      if (!modal || !opener) return;
+      const panel = modal.querySelector('.contact-modal-panel');
+      const quiz = document.getElementById('dgx-quiz');
+      const resultEl = document.getElementById('dgx-result');
+      const steps = modal.querySelectorAll('.as-step');
+      const back = document.getElementById('dgx-back');
+      const next = document.getElementById('dgx-next');
+      const label = document.getElementById('dgx-progress-label');
+      const bar = document.getElementById('dgx-progress-bar');
+      const AREAS = {
+        pipeline:   { name: 'Pipeline',          off: 'Pipeline volume or consistency is short of what your quota needs.',      rec: 'Size required pipeline from your real win rate, then set a weekly pipeline-creation target by source.', href: 'calculators.html', link: 'Use the Calculators & Tools' },
+        conversion: { name: 'Conversion',        off: 'Deals are being lost or slipping between stages.',                       rec: 'Tighten stage exit criteria and review your last 20 lost or slipped deals for the stage they stall in.', href: 'frameworks.html', link: 'See the Frameworks' },
+        capacity:   { name: 'Sales Capacity',    off: 'Too few reps are productive enough to carry the number.',                rec: 'Compare tenured-rep attainment with new-rep ramp time before adding headcount.',                        href: 'playbooks.html', link: 'See the Playbooks' },
+        economics:  { name: 'Revenue Economics', off: 'Growth is costing more than it returns, or the numbers aren’t tracked.', rec: 'Measure CAC payback and net revenue retention, and compare them to your segment before scaling spend.', href: 'benchmarks.html', link: 'Compare against Benchmarks' }
+      };
+      let current = 0;
+      let lastFocused = null;
+
+      function answered() { return !!steps[current].querySelector('input:checked'); }
+
+      function render() {
+        steps.forEach(function (s, i) { s.hidden = i !== current; });
+        label.textContent = 'Question ' + (current + 1) + ' of ' + steps.length;
+        bar.style.width = ((current + 1) / steps.length * 100) + '%';
+        back.disabled = current === 0;
+        next.textContent = current === steps.length - 1 ? 'See My Score' : 'Next';
+        next.disabled = !answered();
+      }
+
+      function flag(score) {
+        if (score >= 65) return { cls: 'is-ok', text: 'On-track' };
+        if (score >= 30) return { cls: 'is-watch', text: 'Worth investigating' };
+        return { cls: 'is-risk', text: 'Likely constraint' };
+      }
+
+      function el(tag, cls, text) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      }
+
+      function showResult() {
+        const points = {}, max = {};
+        steps.forEach(function (s) {
+          const a = s.dataset.area;
+          points[a] = (points[a] || 0) + Number(s.querySelector('input:checked').value);
+          max[a] = (max[a] || 0) + 3;
+        });
+        const ranked = Object.keys(AREAS).map(function (k) { return { key: k, score: Math.round(points[k] / max[k] * 100) }; })
+          .sort(function (a, b) { return a.score - b.score; }); // weakest first = highest priority
+        const overall = Math.round(ranked.reduce(function (s, r) { return s + r.score; }, 0) / ranked.length);
+        document.getElementById('dgx-score').textContent = overall;
+        const rows = document.getElementById('dgx-rows');
+        rows.textContent = '';
+        ranked.forEach(function (r, i) {
+          const area = AREAS[r.key], f = flag(r.score);
+          const li = el('li', f.cls + (i === 0 && f.cls !== 'is-ok' ? ' is-open' : ''));
+          li.appendChild(el('span', null, (i + 1) + '. ' + area.name + ' · ' + r.score));
+          li.appendChild(el('em', null, f.text));
+          if (f.cls !== 'is-ok') {
+            const d = el('div', 'dg-out-detail');
+            d.appendChild(el('p', 'tp-why-label', 'What looks off'));
+            d.appendChild(el('p', null, area.off));
+            const nextP = el('p', 'dg-out-next', area.rec + ' ');
+            const a = el('a', null, area.link);
+            a.href = area.href;
+            nextP.appendChild(a);
+            d.appendChild(nextP);
+            li.appendChild(d);
+          }
+          rows.appendChild(li);
+        });
+        quiz.hidden = true;
+        resultEl.hidden = false;
+        resultEl.querySelector('.dg-out-head').setAttribute('tabindex', '-1');
+        resultEl.querySelector('.dg-out-head').focus();
+      }
+
+      function reset() {
+        current = 0;
+        modal.querySelectorAll('input:checked').forEach(function (i) { i.checked = false; });
+        quiz.hidden = false;
+        resultEl.hidden = true;
+        render();
+        steps[0].querySelector('input').focus();
+      }
+
+      function onKeydown(e) {
+        if (e.key === 'Escape') { close(true); return; }
+        if (e.key === 'Tab') {
+          const focusable = Array.prototype.filter.call(panel.querySelectorAll('a[href], button:not([disabled]), input'), function (n) { return n.offsetParent !== null; });
+          if (!focusable.length) return;
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+
+      function open() {
+        lastFocused = document.activeElement;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        document.addEventListener('keydown', onKeydown);
+        reset();
+      }
+
+      function close(restoreFocus) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        document.removeEventListener('keydown', onKeydown);
+        if (restoreFocus && lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      opener.addEventListener('click', function (e) { e.preventDefault(); open(); });
+      modal.querySelectorAll('[data-dgx-close]').forEach(function (n) { n.addEventListener('click', function () { close(true); }); });
+      quiz.addEventListener('change', function () { next.disabled = !answered(); });
+      back.addEventListener('click', function () { if (current > 0) { current--; render(); } });
+      next.addEventListener('click', function () {
+        if (!answered()) return;
+        if (current < steps.length - 1) { current++; render(); steps[current].querySelector('input').focus(); return; }
+        showResult();
+      });
+      document.getElementById('dgx-restart').addEventListener('click', reset);
+      // Registered before the contact modal's own listener, so focus is back on the opener when that modal records where to return.
+      modal.querySelector('[data-dgx-handoff]').addEventListener('click', function () {
+        close(false);
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      });
+    })();
+  </script>
 
   <script>
     'use strict';

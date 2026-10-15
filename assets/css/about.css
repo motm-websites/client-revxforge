@@ -51,34 +51,80 @@
   gap: clamp(2.5rem, 6vw, 5rem); align-items: center;
 }
 .ab-hero .page-hero-inner { max-width: 680px; }
-.ab-hero .page-hero-kicker { background: rgba(205,62,45,0.14); border-color: var(--accent-border); }
+.ab-hero .page-hero-kicker {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: rgba(205,62,45,0.14); border-color: var(--accent-border);
+}
 .ab-hero h1 { color: #fff; letter-spacing: -0.02em; }
 .ab-hero .hero-body p { color: rgba(255,255,255,0.76); }
+.ab-hero .page-hero-actions .btn { border-radius: var(--radius-md); }
 .ab-hero .page-hero-actions .btn--primary { box-shadow: 0 10px 30px rgba(205,62,45,0.4); }
+.ab-hero .page-hero-actions .btn--primary:hover { transform: translateY(-2px); }
+.ab-hero .page-hero-actions .btn--primary:hover .rs-hero-arrow { transform: translateX(3px); }
 
-.ab-hero-collage { position: relative; padding: 1.5rem 0 3rem 3rem; }
+/* Arch portrait with a red halo; the four outputs stack down its left edge
+   like an index, and the second photo sits as a round badge bottom-right. */
+.ab-hero-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  padding-bottom: 1.5rem;
+}
 .ab-hc-main {
-  position: relative; width: 82%; margin-left: auto; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px;
-  box-shadow: 0 40px 90px rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.12);
+  grid-column: 2; grid-row: 1;
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: 999px 999px 24px 24px;
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow:
+    0 0 0 12px rgba(205,62,45,0.08),
+    0 0 0 13px rgba(205,62,45,0.4),
+    0 40px 90px rgba(0,0,0,0.55);
+}
+/* Landscape research photo in a portrait arch: keep the monitor and reports in frame. */
+.ab-hc-main img { object-position: 70% 50%; }
+/* Centre the badge crop on the diagram's red marker. */
+.ab-hc-sub img { object-position: 58% 52%; }
+.ab-hc-main::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(200deg, transparent 50%, rgba(205,62,45,0.28));
 }
 .ab-hc-sub {
-  position: absolute; left: 0; bottom: 0; width: 48%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px;
+  position: absolute; right: -0.75rem; bottom: 0; z-index: 3;
+  width: 36%; aspect-ratio: 1; overflow: hidden; border-radius: 50%;
   border: 4px solid rgba(255,255,255,0.92); box-shadow: 0 24px 60px rgba(0,0,0,0.5);
   animation: abBob 8s var(--ease-in-out) infinite alternate;
 }
 .ab-hero-collage:hover .ab-hc-main img { transform: scale(1.05); }
+.ab-hc-chips {
+  grid-column: 1; grid-row: 1;
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem;
+  margin-right: -3.25rem;
+  padding-left: 1.1rem;
+}
+/* Dashed spine linking the four chips. */
+.ab-hc-chips::before {
+  content: ''; position: absolute; left: 0; top: 0.9rem; bottom: 0.9rem;
+  border-left: 1px dashed rgba(255,255,255,0.3);
+}
 .ab-hc-chip {
-  position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 0.55rem;
-  padding: 0.55rem 0.95rem; border-radius: 99px; background: var(--brand-bg); color: var(--text-primary);
-  font-size: 0.8rem; font-weight: 700; box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  position: relative; display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.6rem 1rem; border-radius: 99px; background: var(--brand-bg); color: var(--text-primary);
+  font-size: 0.82rem; font-weight: 700; box-shadow: 0 16px 40px rgba(0,0,0,0.35);
   animation: abBob 6s var(--ease-in-out) infinite alternate;
+}
+.ab-hc-chip::before {
+  content: ''; position: absolute; left: -1.1rem; top: 50%; width: 1.1rem;
+  border-top: 1px dashed rgba(255,255,255,0.3);
 }
 .ab-t { display: inline-block; }
 .ab-t::first-letter { text-transform: uppercase; }
-.ab-hc-chip--a { top: 0.5rem; left: 8%; animation-delay: 0.4s; }
-.ab-hc-chip--b { top: 36%; left: 0; animation-delay: 1.2s; }
-.ab-hc-chip--c { top: 22%; right: -0.75rem; animation-delay: 2s; }
-.ab-hc-chip--d { bottom: 1.5rem; right: 6%; animation-delay: 0.8s; }
+.ab-hc-chip--a { animation-delay: 0.4s; }
+.ab-hc-chip--b { animation-delay: 1.2s; margin-left: 1.25rem; }
+.ab-hc-chip--c { animation-delay: 2s; margin-left: 1.25rem; }
+.ab-hc-chip--d { animation-delay: 0.8s; }
+.ab-hc-chip--b::before, .ab-hc-chip--c::before { left: -2.35rem; width: 2.35rem; }
 .ab-hc-chip.is-accent { background: var(--accent); color: #fff; }
 .ab-hc-chip.is-accent .ab-live { background: #fff; }
 .ab-hc-chip.is-accent .ab-live::after { border-color: #fff; }
@@ -420,9 +466,12 @@
   .about-page main > section.ab-independence { padding-block: 5.5rem; }
   .ab-hero .page-hero-actions { flex-direction: column; align-items: stretch; }
   .ab-hero .page-hero-actions .btn { width: 100%; }
-  .ab-hero-collage { padding: 1rem 0 2.5rem 1rem; }
-  .ab-hc-chip { font-size: 0.72rem; padding: 0.45rem 0.75rem; }
-  .ab-hc-chip--c { right: 0; }
+  .ab-hero-collage { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+  .ab-hc-main { grid-column: 1; aspect-ratio: 4 / 3; border-radius: 160px 160px 20px 20px; }
+  .ab-hc-sub { width: 30%; right: 0; bottom: auto; top: 0; }
+  .ab-hc-chips { grid-column: 1; grid-row: 2; flex-direction: row; flex-wrap: wrap; margin: 1.5rem 0 0; padding-left: 0; }
+  .ab-hc-chips::before, .ab-hc-chip::before { display: none; }
+  .ab-hc-chip, .ab-hc-chip--b, .ab-hc-chip--c { margin-left: 0; font-size: 0.75rem; padding: 0.45rem 0.8rem; }
   .ab-options { padding-bottom: 0; }
   .ab-option { position: relative; right: auto; bottom: auto !important; width: 100%; margin-top: 0.6rem; }
   .ab-rules, .ab-flow { padding: 0; }

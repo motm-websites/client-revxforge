@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K65WGQGM');</script>
+<!-- End Google Tag Manager -->
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7GQLWR7PB"></script>
   <script src="assets/crm-forward.js" defer></script>
@@ -82,6 +89,10 @@
 
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K65WGQGM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <nav id="nav">
 
   <div id="nav-inner">
@@ -287,40 +298,78 @@
 
   <div class="page-env" aria-hidden="true"></div>
 
-  <main id="main" tabindex="-1">
+  <main id="main" class="rp-main" tabindex="-1">
 
     <!-- ── HERO ─────────────────────────────────────────────────────── -->
-    <section class="rs-hero rs-hero--reports" aria-label="Hero">
+    <section class="rs-hero rs-hero--reports rs-hero--split" aria-label="Hero">
       <div class="rs-hero-bg" style="background-image: url('assets/hero-research.jpg');" aria-hidden="true"></div>
       <div class="rs-hero-overlay" aria-hidden="true"></div>
-      <div class="container">
+      <div class="container rsr-hero-grid">
         <div class="rs-hero-content">
           <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>B2B Benchmark Reports</p>
-          <h1 class="reveal reveal-delay-1">Original Research, Not a Repackaged Industry Average</h1>
+          <h1 class="reveal reveal-delay-1">Original Research, <span class="rsr-h1-accent">Not a Repackaged Industry Average</span></h1>
           <div class="rs-hero-body reveal reveal-delay-2">
             <p>RevXForge Reports are original, dated research publications on B2B pipeline, conversion, capacity and GTM economics, each disclosing its dataset, sample size, method and limitations — published on a defined cadence rather than reissued indefinitely under the same numbers.</p>
           </div>
           <div class="rs-hero-actions reveal reveal-delay-3">
-            <a href="#report-series" class="btn btn--primary btn--lg">Read the Latest State of B2B Pipeline Report<svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a href="diagnostic.html" class="btn btn--ghost btn--lg">Compare Your Own Numbers</a>
+            <a href="contact.html" class="btn btn--primary btn--lg" data-contact-modal-open>Get My Revenue Growth Insights<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Discuss My Growth Challenges</a>
+          </div>
+        </div>
+        <!-- Decorative: a sample report cover showing what every edition discloses. -->
+        <div class="rsr-record-wrap rp-cover-wrap reveal reveal-delay-2" aria-hidden="true">
+        <div class="rsr-record">
+          <div class="rsr-record-head">
+            <span>RevXForge Report</span>
+            <span class="rsr-record-stamp">Dated edition</span>
+          </div>
+          <p class="rp-cover-title">State of B2B Pipeline</p>
+          <svg class="rp-cover-chart" viewBox="0 0 240 70" fill="none" preserveAspectRatio="none">
+            <path d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14 L240 70 L0 70Z" fill="rgba(205,62,45,0.18)"/>
+            <path d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14" stroke="#cd3e2d" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M0 62 L40 60 L80 57 L120 52 L160 50 L200 44 L240 40" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          </svg>
+          <dl class="rsr-record-rows">
+            <div><dt>Dataset</dt><dd>Named &amp; documented</dd></div>
+            <div><dt>Sample</dt><dd>Stated upfront</dd></div>
+            <div><dt>Method</dt><dd>Disclosed in full</dd></div>
+            <div><dt>Limits</dt><dd>Listed, not buried</dd></div>
+          </dl>
+        </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="rp-vs-section" aria-labelledby="what-separates-a-report-from-a-blog-post-heading">
+      <div class="container rp-vs-grid">
+        <div class="rp-vs-copy">
+          <div class="section-header reveal">
+            <h2 id="what-separates-a-report-from-a-blog-post-heading">What Separates a Report From a Blog Post</h2>
+          </div>
+          <div class="copy-block reveal reveal-delay-1">
+            <p>A report on RevXForge is a distinct content type, not just a longer article. Every report is built around an original research question, uses a defined dataset (proprietary, partner-sourced or a documented public dataset), states its population and sample size upfront, and is version-dated so a reader always knows whether they’re looking at the current edition or an older one. A blog post can reference a report’s findings; it can’t substitute for the underlying disclosure a report is required to include.</p>
+          </div>
+        </div>
+        <div class="rp-vs-visual reveal reveal-delay-2" aria-hidden="true">
+          <div class="rp-vs-doc rp-vs-doc--blog">
+            <span class="rp-vs-tag">Blog post</span>
+            <span class="rp-vs-h"></span>
+            <span class="rp-vs-l"></span><span class="rp-vs-l"></span><span class="rp-vs-l rp-vs-l--s"></span><span class="rp-vs-l"></span><span class="rp-vs-l rp-vs-l--s"></span>
+          </div>
+          <span class="rp-vs-mid">vs</span>
+          <div class="rp-vs-doc rp-vs-doc--report">
+            <span class="rp-vs-tag">Report</span>
+            <span class="rp-vs-h"></span>
+            <span class="rp-vs-l"></span><span class="rp-vs-l rp-vs-l--s"></span>
+            <div class="rp-vs-chart"><b style="--h:45%"></b><b style="--h:60%"></b><b style="--h:52%"></b><b style="--h:80%"></b><b style="--h:92%"></b></div>
+            <div class="rp-vs-badges"><span class="rp-vs-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3M12 16.6h.01"/></svg></span><span class="rp-vs-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span><span class="rp-vs-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c2.6-.3 4.5 1.4 4.5 4"/></svg></span><span class="rp-vs-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></div>
           </div>
         </div>
       </div>
     </section>
 
-
-    <section aria-labelledby="what-separates-a-report-from-a-blog-post-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="what-separates-a-report-from-a-blog-post-heading">What Separates a Report From a Blog Post</h2>
-        </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>A report on RevXForge is a distinct content type, not just a longer article. Every report is built around an original research question, uses a defined dataset (proprietary, partner-sourced or a documented public dataset), states its population and sample size upfront, and is version-dated so a reader always knows whether they’re looking at the current edition or an older one. A blog post can reference a report’s findings; it can’t substitute for the underlying disclosure a report is required to include.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="report-series" aria-labelledby="current-report-series-heading">
+    <section id="report-series" class="rp-series-section" aria-labelledby="current-report-series-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker">Core Content Areas</span>
@@ -336,103 +385,172 @@
       </div>
     </section>
 
-    <section aria-labelledby="how-a-report-gets-built-heading">
+    <section class="rp-build-section" aria-labelledby="how-a-report-gets-built-heading">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header rp-build-head reveal">
           <h2 id="how-a-report-gets-built-heading">How a Report Gets Built</h2>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Each report follows a defined process before publication: the research question is scoped and documented, the dataset is assembled and its limitations identified upfront rather than after the fact, findings are checked against prior editions for consistency (and any discontinuity is explained, not hidden), the draft goes through the same fact-checking and source-verification process described on <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>, and the final report is dated with a clear “last updated” marker so older editions remain accessible but clearly distinguishable from the current one.</p>
+        <div class="rp-build-sheet reveal reveal-delay-1">
+          <span class="rp-build-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <div class="copy-block">
+            <p><span class="rp-build-lead">Each report follows a defined process before publication:</span> the research question is scoped and documented, the dataset is assembled and its limitations identified upfront rather than after the fact, findings are checked against prior editions for consistency (and any discontinuity is explained, not hidden), the draft goes through the same fact-checking and source-verification process described on <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>, and the final report is dated with a clear “last updated” marker so older editions remain accessible but clearly distinguishable from the current one.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="why-reports-are-dated-not-evergreen-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="why-reports-are-dated-not-evergreen-heading">Why Reports Are Dated, Not Evergreen</h2>
+    <section class="rp-dated-section" aria-labelledby="why-reports-are-dated-not-evergreen-heading">
+      <div class="container rp-dated-grid">
+        <div class="rp-dated-copy">
+          <div class="section-header reveal">
+            <h2 id="why-reports-are-dated-not-evergreen-heading">Why Reports Are Dated, Not Evergreen</h2>
+          </div>
+          <div class="copy-block reveal reveal-delay-1">
+            <p>A “2023 B2B Sales Benchmark Report” that’s still being linked to and cited in 2026 without an update is a common failure mode across the industry — buyer behavior, deal cycles and channel effectiveness all shift meaningfully over a few years, and citing a stale figure as current is misleading even when it was accurate at the time. RevXForge reports carry a visible publication date and, where a report series continues, a clear link to the current edition so a reader is never citing an outdated figure without knowing it.</p>
+          </div>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>A “2023 B2B Sales Benchmark Report” that’s still being linked to and cited in 2026 without an update is a common failure mode across the industry — buyer behavior, deal cycles and channel effectiveness all shift meaningfully over a few years, and citing a stale figure as current is misleading even when it was accurate at the time. RevXForge reports carry a visible publication date and, where a report series continues, a clear link to the current edition so a reader is never citing an outdated figure without knowing it.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="access-and-format-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="access-and-format-heading">Access and Format</h2>
-        </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Every report is available to read directly on the site, in full, without a gated download form or an email-capture wall in front of the findings. Where a report includes an underlying dataset extract, that’s noted on the report page itself along with any conditions on its use. This is a deliberate choice: gating original research behind a lead form treats the research as a marketing asset first and a knowledge resource second, which runs counter to what RevXForge is built to be.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="how-to-use-a-report-in-your-own-work-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="how-to-use-a-report-in-your-own-work-heading">How to Use a Report in Your Own Work</h2>
-        </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>If you’re citing a RevXForge report externally — in a board deck, an investor update or your own published content — cite the specific report title and publication date, not just “RevXForge,” since figures update between editions. Each report page includes a suggested citation format for exactly this purpose. If you want the same finding presented as a segmented comparison rather than a full report narrative, check whether the relevant figure is also indexed on the <a href="benchmarks.html"><strong>Benchmarks</strong></a> page, which is built for quick lookup rather than full-report reading.</p>
+        <div class="rp-dated-visual reveal reveal-delay-2" aria-hidden="true">
+          <div class="rp-ed rp-ed--old">
+            <span class="rp-ed-year">2023</span>
+            <span class="rp-ed-label">Edition</span>
+            <span class="rp-ed-lines"><i></i><i></i><i></i></span>
+          </div>
+          <span class="rp-ed-link"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="rp-ed rp-ed--new">
+            <span class="rp-ed-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg>Current</span>
+            <span class="rp-ed-year">2026</span>
+            <span class="rp-ed-label">Edition</span>
+            <span class="rp-ed-lines"><i></i><i></i><i></i></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="from-report-to-action-heading">
+    <section class="rp-access-section" aria-labelledby="access-and-format-heading">
+      <div class="container rp-access-grid">
+        <div class="rp-access-copy">
+          <div class="section-header reveal">
+            <h2 id="access-and-format-heading">Access and Format</h2>
+          </div>
+          <div class="copy-block reveal reveal-delay-1">
+            <p>Every report is available to read directly on the site, in full, without a gated download form or an email-capture wall in front of the findings. Where a report includes an underlying dataset extract, that’s noted on the report page itself along with any conditions on its use. This is a deliberate choice: gating original research behind a lead form treats the research as a marketing asset first and a knowledge resource second, which runs counter to what RevXForge is built to be.</p>
+          </div>
+        </div>
+        <div class="rp-access-visual reveal reveal-delay-2" aria-hidden="true">
+          <div class="rp-access-window">
+            <div class="rp-access-bar"><i></i><i></i><i></i><span></span></div>
+            <div class="rp-access-page">
+              <span class="rp-access-h"></span>
+              <span class="rp-access-l"></span><span class="rp-access-l"></span><span class="rp-access-l rp-access-l--short"></span>
+              <div class="rp-access-chart"><b style="--h:40%"></b><b style="--h:62%"></b><b style="--h:50%"></b><b style="--h:78%"></b><b style="--h:66%"></b><b style="--h:90%"></b></div>
+              <span class="rp-access-l"></span><span class="rp-access-l rp-access-l--short"></span>
+            </div>
+            <span class="rp-access-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 7.6-1.7"/><path d="M12 14.5v2.5"/></svg></span>
+          </div>
+          <div class="rp-access-gate">
+            <span class="rp-access-field"></span>
+            <span class="rp-access-btn"></span>
+            <svg class="rp-access-x" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 2L98 38M98 2L2 38" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rp-cite-section" aria-labelledby="how-to-use-a-report-in-your-own-work-heading">
+      <div class="container rp-cite-grid">
+        <div class="rp-cite-visual reveal reveal-delay-1" aria-hidden="true">
+          <div class="rp-cite-slide">
+            <div class="rp-cite-slide-top"><span class="rp-cite-kpi"></span><span class="rp-cite-sub"></span></div>
+            <svg class="rp-cite-chart" viewBox="0 0 300 100" fill="none" preserveAspectRatio="none">
+              <path d="M0 80 L50 70 L100 74 L150 52 L200 46 L250 30 L300 20 L300 100 L0 100Z" fill="rgba(205,62,45,0.12)"/>
+              <path d="M0 80 L50 70 L100 74 L150 52 L200 46 L250 30 L300 20" stroke="#cd3e2d" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="rp-cite-foot">
+              <span class="rp-cite-sup">1</span>
+              <span class="rp-cite-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/></svg></span><span class="rp-cite-bar rp-cite-bar--title"></span>
+              <span class="rp-cite-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="rp-cite-bar rp-cite-bar--date"></span>
+            </div>
+          </div>
+        </div>
+        <div class="rp-cite-copy">
+          <div class="section-header reveal">
+            <h2 id="how-to-use-a-report-in-your-own-work-heading">How to Use a Report in Your Own Work</h2>
+          </div>
+          <div class="copy-block reveal reveal-delay-1">
+            <p>If you’re citing a RevXForge report externally — in a board deck, an investor update or your own published content — cite the specific report title and publication date, not just “RevXForge,” since figures update between editions. Each report page includes a suggested citation format for exactly this purpose. If you want the same finding presented as a segmented comparison rather than a full report narrative, check whether the relevant figure is also indexed on the <a href="benchmarks.html"><strong>Benchmarks</strong></a> page, which is built for quick lookup rather than full-report reading.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rp-act-section" aria-labelledby="from-report-to-action-heading">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header rp-act-head reveal">
           <h2 id="from-report-to-action-heading">From Report to Action</h2>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
+        <div class="copy-block rp-act-copy reveal reveal-delay-1">
           <p>A report tells you what the evidence shows across a population of companies; it doesn’t tell you what to do about your own number specifically. Once you’ve read a relevant report, the <a href="diagnostic.html"><strong>Revenue Engine Diagnostic</strong></a> applies the same categories of analysis directly to your own data, and the matching <a href="frameworks.html"><strong>Framework</strong></a> or <a href="playbooks.html"><strong>Playbook</strong></a> turns a report finding into something your team can actually act on this quarter.</p>
+        </div>
+        <div class="rp-act-flow reveal reveal-delay-2" aria-hidden="true">
+          <div class="rp-act-node"><span class="rp-act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="rp-act-label">Report</span></div>
+          <span class="rp-act-link"><i></i></span>
+          <div class="rp-act-node"><span class="rp-act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l3.5-4.5"/><circle cx="12" cy="16" r="1.2"/></svg></span><span class="rp-act-label">Diagnostic</span></div>
+          <span class="rp-act-link"><i></i></span>
+          <div class="rp-act-node rp-act-node--end"><span class="rp-act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg></span><span class="rp-act-label">Framework / Playbook</span></div>
         </div>
       </div>
     </section>
 
 
     <!-- ── FAQ ──────────────────────────────────────────────────────── -->
-    <section class="faq-section" aria-label="Frequently asked questions">
+    <section class="faq-section rp-faq-section rp-faq--acc" aria-label="Frequently asked questions">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker">Frequently Asked</span>
           <h2>Common Questions</h2>
         </div>
         <div class="faq-list">
-          <div class="faq-item reveal">
-            <h3>What is a RevXForge Report?</h3>
+          <details class="faq-item rp-faq-item reveal" open>
+            <summary><span class="rp-faq-num" aria-hidden="true">01</span><h3>What is a RevXForge Report?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
             <p>A RevXForge Report is an original, dated research publication on a specific B2B revenue topic, built around a defined dataset, disclosed sample size, stated methodology and known limitations, distinct from a general blog article.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Are RevXForge reports free to read?</h3>
+          </details>
+          <details class="faq-item rp-faq-item reveal">
+            <summary><span class="rp-faq-num" aria-hidden="true">02</span><h3>Are RevXForge reports free to read?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
             <p>Yes. Reports are published in full on the site without a gated download form or an email-capture requirement in front of the findings.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>How often are new reports published?</h3>
+          </details>
+          <details class="faq-item rp-faq-item reveal">
+            <summary><span class="rp-faq-num" aria-hidden="true">03</span><h3>How often are new reports published?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
             <p>Publication cadence varies by report series — some are annual, others semi-annual or quarterly — and each report series page states its specific cadence and links to the current edition.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Why does the publication date on a report matter?</h3>
+          </details>
+          <details class="faq-item rp-faq-item reveal">
+            <summary><span class="rp-faq-num" aria-hidden="true">04</span><h3>Why does the publication date on a report matter?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
             <p>B2B buyer behavior and deal economics shift over time, so a report’s publication date indicates how current the underlying figures are. Citing an outdated edition as current can be misleading even if it was accurate when first published.</p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>How should I cite a RevXForge report externally?</h3>
+          </details>
+          <details class="faq-item rp-faq-item reveal">
+            <summary><span class="rp-faq-num" aria-hidden="true">05</span><h3>How should I cite a RevXForge report externally?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
             <p>Cite the specific report title and its publication date, not just “RevXForge” generally, since findings can change between editions. Each report page includes a suggested citation format.</p>
-          </div>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
-    <section class="closing-cta-section" aria-label="Next step">
-      <div class="closing-cta-inner">
-        <span class="kicker reveal">Next Step</span>
-        <h2 class="reveal reveal-delay-1">Why We Publish Even Findings That Don’t Flatter a Trend</h2>
-        <p class="reveal reveal-delay-2">Some editions of these reports have shown figures moving in a direction that doesn’t fit a tidy growth narrative — a rising CAC payback period, a shrinking pipeline coverage ratio across a segment. Those findings are published exactly as measured, not softened or reframed to sound more optimistic, because a report’s usefulness depends entirely on whether the reader can trust it even when the news isn’t good. A research library that only publishes flattering trends isn’t a research library — it’s marketing with footnotes.</p>
-        <div class="cta-row reveal reveal-delay-3">
-          <a href="#report-series" class="btn btn--primary btn--lg">Read the Latest State of B2B Pipeline Report</a>
-            <a href="diagnostic.html" class="btn btn--ghost btn--lg">Compare Your Own Numbers</a>
+    <section class="closing-cta-section rp-cta-section" aria-label="Next step">
+      <div class="container rp-cta-grid">
+        <div class="rp-cta-main">
+          <span class="kicker reveal">Next Step</span>
+          <h2 class="reveal reveal-delay-1">Why We Publish Even Findings That Don’t Flatter a Trend</h2>
+          <div class="cta-row reveal reveal-delay-3">
+            <a href="#report-series" class="btn btn--primary btn--lg">Read the Latest State of B2B Pipeline Report<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="diagnostic.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Compare Your Own Numbers</a>
+          </div>
+        </div>
+        <div class="rp-cta-card reveal reveal-delay-2">
+          <svg class="rp-cta-chart" viewBox="0 0 320 90" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 22 L50 18 L100 30 L150 26 L200 46 L250 52 L320 74 L320 90 L0 90Z" fill="rgba(205,62,45,0.16)"/>
+            <path d="M0 22 L50 18 L100 30 L150 26 L200 46 L250 52 L320 74" stroke="#cd3e2d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <p>Some editions of these reports have shown figures moving in a direction that doesn’t fit a tidy growth narrative — a rising CAC payback period, a shrinking pipeline coverage ratio across a segment. Those findings are published exactly as measured, not softened or reframed to sound more optimistic, because a report’s usefulness depends entirely on whether the reader can trust it even when the news isn’t good. <span class="rp-cta-quote">A research library that only publishes flattering trends isn’t a research library — it’s marketing with footnotes.</span></p>
         </div>
       </div>
     </section>
