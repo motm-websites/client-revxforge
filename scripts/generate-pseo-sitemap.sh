@@ -5,6 +5,8 @@
 #
 # A file is listed only if it is a top-level pseo-pages/*.html file with a
 # lowercase-hyphenated slug, is an HTML document, and is not marked noindex.
+# <lastmod> comes only from that page's own "pseo: " commits (see below), so
+# regenerating on every deploy yields the same dates for unchanged pages.
 
 set -eu
 
@@ -30,8 +32,15 @@ trap 'rm -f "$TMP_FILE"' EXIT
     grep -qi '<html' "$page" || continue
     grep -Eqi '<meta[^>]+noindex' "$page" && continue
 
-    # lastmod = date of the last commit touching the page, if git knows it.
-    lastmod=$(git -C "$ROOT_DIR" log -1 --format=%cs -- "pseo-pages/$file" 2>/dev/null || true)
+    # lastmod = date of the last *content* commit for this page: commits whose
+    # subject starts with "pseo: " (what the PSEO publisher writes on publish/
+    # update). Site-wide edits that happen to touch every page (GTM, canonical
+    # tags, nav, styles) don't use that prefix, so they never move these dates.
+    # To intentionally bump one page's date by hand, commit it as "pseo: ...".
+    lastmod=$(git -C "$ROOT_DIR" log -1 --format=%cs --grep='^pseo: ' -- "pseo-pages/$file" 2>/dev/null || true)
+    # No publisher commit (page added by hand): use the commit that first added it.
+    [ -n "$lastmod" ] || lastmod=$(git -C "$ROOT_DIR" log --diff-filter=A --format=%cs -- "pseo-pages/$file" 2>/dev/null | tail -n 1 || true)
+    # Still unknown (e.g. not committed yet): omit <lastmod> rather than guess.
     printf '%s' "$lastmod" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' || lastmod=""
 
     printf '  <url>\n'
