@@ -57,10 +57,34 @@
 }
 .ab-hero h1 { color: #fff; letter-spacing: -0.02em; }
 .ab-hero .hero-body p { color: rgba(255,255,255,0.76); }
-.ab-hero .page-hero-actions .btn { border-radius: var(--radius-md); }
-.ab-hero .page-hero-actions .btn--primary { box-shadow: 0 10px 30px rgba(205,62,45,0.4); }
-.ab-hero .page-hero-actions .btn--primary:hover { transform: translateY(-2px); }
-.ab-hero .page-hero-actions .btn--primary:hover .rs-hero-arrow { transform: translateX(3px); }
+/* Hero CTAs: same pill + arrow-chip design as the homepage hero (home.css isn't loaded here) */
+.ab-hero .page-hero-actions, .ab-closing .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.ab-hero .page-hero-actions .btn, .ab-closing .cta-row .btn {
+  border-radius: 999px; padding: 0.5rem 0.5rem 0.5rem 1.35rem; min-height: 52px; gap: 0.75rem;
+  font-size: 0.95rem; line-height: 1.25; text-align: left; justify-content: space-between;
+}
+.ab-hero .page-hero-actions .btn--primary, .ab-closing .cta-row .btn--primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  box-shadow: 0 10px 30px rgba(205,62,45,0.4), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.ab-hero .page-hero-actions .btn--primary:hover, .ab-closing .cta-row .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(205,62,45,0.5), inset 0 1px 0 rgba(255,255,255,0.22); }
+.ab-hero .page-hero-actions .btn--ghost, .ab-closing .cta-row .btn--ghost {
+  background: rgba(17,17,17,0.6); color: #fff; border: 1.5px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.ab-hero .page-hero-actions .btn--ghost:hover, .ab-closing .cta-row .btn--ghost:hover { background: rgba(17,17,17,0.78); border-color: rgba(255,255,255,0.6); color: #fff; transform: translateY(-2px); }
+.ab-cta-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 36px; height: 36px; border-radius: 50%;
+  transition: transform 0.25s var(--ease-out), background 0.25s var(--ease-out);
+}
+.btn--primary .ab-cta-icon { background: #fff; color: var(--accent); }
+.btn--ghost .ab-cta-icon { background: rgba(255,255,255,0.14); color: #fff; }
+.btn--ghost:hover .ab-cta-icon { background: var(--accent); }
+.ab-hero .page-hero-actions .btn:hover .ab-cta-icon, .ab-closing .cta-row .btn:hover .ab-cta-icon { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+  .ab-hero .page-hero-actions .btn:hover, .ab-closing .cta-row .btn:hover, .ab-hero .page-hero-actions .btn:hover .ab-cta-icon, .ab-closing .cta-row .btn:hover .ab-cta-icon { transform: none; }
+}
 
 /* Arch portrait with a red halo; the four outputs stack down its left edge
    like an index, and the second photo sits as a round badge bottom-right. */
@@ -425,8 +449,6 @@
 .ab-closing .closing-cta-inner { max-width: 680px; margin-inline: 0; }
 .ab-closing .closing-cta-inner p { margin-inline: 0; max-width: 60ch; }
 .ab-closing .closing-cta-inner p strong { color: #fff; }
-.ab-closing .cta-row { justify-content: flex-start; }
-.ab-closing .btn--primary { box-shadow: 0 10px 30px rgba(205,62,45,0.4); }
 .ab-routes { display: flex; flex-direction: column; gap: 0.75rem; }
 .ab-route {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 1rem 1.1rem; border-radius: 16px;
@@ -464,8 +486,7 @@
   .about-page main > section { padding-block: 4rem; }
   .about-page main > section.ab-hero { padding-block: calc(68px + 2rem) 3.5rem; }
   .about-page main > section.ab-independence { padding-block: 5.5rem; }
-  .ab-hero .page-hero-actions { flex-direction: column; align-items: stretch; }
-  .ab-hero .page-hero-actions .btn { width: 100%; }
+  .ab-hero .page-hero-actions, .ab-closing .cta-row { grid-template-columns: 1fr; }
   .ab-hero-collage { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
   .ab-hc-main { grid-column: 1; aspect-ratio: 4 / 3; border-radius: 160px 160px 20px 20px; }
   .ab-hc-sub { width: 30%; right: 0; bottom: auto; top: 0; }

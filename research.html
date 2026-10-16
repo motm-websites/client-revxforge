@@ -312,7 +312,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p>B2B revenue research examines what actually drives pipeline, conversion, sales productivity and GTM economics — using named sources, disclosed methods and stated limitations, instead of unsourced “industry average” claims. The RevXForge Research Hub is where that evidence lives, organized by the question it answers rather than by content type.</p>
           </div>
           <div class="rs-hero-actions reveal reveal-delay-3">
-            <a href="benchmarks.html" class="btn btn--primary btn--lg" data-assessment-open>Get My Revenue Assessment<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="contact.html" class="btn btn--primary btn--lg" data-contact-modal-open>Get My Revenue Assessment<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 11a5.5 5.5 0 1 1 11 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 11l2.5-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Talk to a Revenue Expert</a>
           </div>
           <ul class="rs-hero-trust reveal reveal-delay-4" aria-hidden="true">
@@ -577,8 +577,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="kicker reveal">Next Step</span>
             <h2 id="rs-read-heading" class="reveal reveal-delay-1">Related Reading</h2>
             <div class="rs-read-actions reveal reveal-delay-2">
-              <a href="benchmarks.html" class="btn btn--primary btn--lg"><span class="rs-read-btn-text"><small>Explore</small>Browse the Benchmarks Library</span><span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-              <a href="diagnostic.html" class="btn btn--ghost btn--lg"><span class="rs-read-btn-text"><small>Assess</small>Run the Revenue Engine Diagnostic</span><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 11a5.5 5.5 0 1 1 11 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 11l2.5-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+              <a href="contact.html" data-contact-modal-open class="btn btn--primary btn--lg"><span class="rs-read-btn-text"><small>Explore</small>Browse the Benchmarks Library</span><span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <a href="contact.html" data-contact-modal-open class="btn btn--ghost btn--lg"><span class="rs-read-btn-text"><small>Assess</small>Run the Revenue Engine Diagnostic</span><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 11a5.5 5.5 0 1 1 11 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 11l2.5-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
             </div>
           </div>
           <div class="rs-read-body reveal reveal-delay-2">
@@ -648,123 +648,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </form>
     </div>
   </div>
-
-  <!-- ── REVENUE ASSESSMENT POPUP (hero CTA → 4 questions → existing contact modal) ── -->
-  <div id="assessment-modal" class="contact-modal" aria-hidden="true">
-    <div class="contact-modal-overlay" data-assessment-close></div>
-    <div class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="assessment-heading">
-      <button type="button" class="contact-modal-close" data-assessment-close aria-label="Close revenue assessment">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
-      <span class="kicker">Revenue Assessment</span>
-      <h2 id="assessment-heading">Get My Revenue Assessment</h2>
-      <p class="as-progress-label" id="as-progress-label" aria-live="polite">Question 1 of 4</p>
-      <div class="as-progress" aria-hidden="true"><span id="as-progress-bar"></span></div>
-      <fieldset class="as-step">
-        <legend>What is your company’s annual revenue?</legend>
-        <label class="as-option"><input type="radio" name="as-q1" value="Under $1M"> Under $1M</label>
-        <label class="as-option"><input type="radio" name="as-q1" value="$1M–$10M"> $1M–$10M</label>
-        <label class="as-option"><input type="radio" name="as-q1" value="$10M–$50M"> $10M–$50M</label>
-        <label class="as-option"><input type="radio" name="as-q1" value="$50M+"> $50M+</label>
-      </fieldset>
-      <fieldset class="as-step" hidden>
-        <legend>Which revenue metric matters most to you right now?</legend>
-        <label class="as-option"><input type="radio" name="as-q2" value="Pipeline coverage"> Pipeline coverage</label>
-        <label class="as-option"><input type="radio" name="as-q2" value="Win rate"> Win rate</label>
-        <label class="as-option"><input type="radio" name="as-q2" value="CAC payback"> CAC payback</label>
-        <label class="as-option"><input type="radio" name="as-q2" value="Net revenue retention"> Net revenue retention</label>
-      </fieldset>
-      <fieldset class="as-step" hidden>
-        <legend>How do you benchmark your revenue performance today?</legend>
-        <label class="as-option"><input type="radio" name="as-q3" value="We don't benchmark"> We don’t benchmark yet</label>
-        <label class="as-option"><input type="radio" name="as-q3" value="Against our own history"> Against our own history</label>
-        <label class="as-option"><input type="radio" name="as-q3" value="Public industry reports"> Public industry reports</label>
-        <label class="as-option"><input type="radio" name="as-q3" value="Paid benchmark data"> Paid benchmark data</label>
-      </fieldset>
-      <fieldset class="as-step" hidden>
-        <legend>What is your biggest revenue challenge?</legend>
-        <label class="as-option"><input type="radio" name="as-q4" value="Not enough pipeline"> Not enough pipeline</label>
-        <label class="as-option"><input type="radio" name="as-q4" value="Deals stalling or slipping"> Deals stalling or slipping</label>
-        <label class="as-option"><input type="radio" name="as-q4" value="Inaccurate forecasts"> Inaccurate forecasts</label>
-        <label class="as-option"><input type="radio" name="as-q4" value="Churn or weak expansion"> Churn or weak expansion</label>
-      </fieldset>
-      <div class="as-nav">
-        <button type="button" class="btn btn--ghost" id="as-back">Back</button>
-        <button type="button" class="btn btn--primary" id="as-next" disabled>Next</button>
-      </div>
-      <button type="button" hidden data-contact-modal-open id="as-contact-trigger"></button>
-    </div>
-  </div>
-
-  <script>
-    'use strict';
-    /* ── Revenue assessment popup: one question per step, then hand off to the existing contact modal ── */
-    (function initAssessment() {
-      const modal = document.getElementById('assessment-modal');
-      const opener = document.querySelector('[data-assessment-open]');
-      if (!modal || !opener) return;
-      const panel = modal.querySelector('.contact-modal-panel');
-      const steps = modal.querySelectorAll('.as-step');
-      const back = document.getElementById('as-back');
-      const next = document.getElementById('as-next');
-      const label = document.getElementById('as-progress-label');
-      const bar = document.getElementById('as-progress-bar');
-      let current = 0;
-
-      function answered() { return !!steps[current].querySelector('input:checked'); }
-
-      function render() {
-        steps.forEach(function (s, i) { s.hidden = i !== current; });
-        label.textContent = 'Question ' + (current + 1) + ' of ' + steps.length;
-        bar.style.width = ((current + 1) / steps.length * 100) + '%';
-        back.disabled = current === 0;
-        next.textContent = current === steps.length - 1 ? 'Finish' : 'Next';
-        next.disabled = !answered();
-      }
-
-      function onKeydown(e) {
-        if (e.key === 'Escape') { close(true); return; }
-        if (e.key === 'Tab') {
-          const focusable = Array.prototype.filter.call(panel.querySelectorAll('button:not([disabled]), input'), function (el) { return el.offsetParent !== null; });
-          if (!focusable.length) return;
-          const first = focusable[0], last = focusable[focusable.length - 1];
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
-      }
-
-      function open() {
-        current = 0;
-        modal.querySelectorAll('input:checked').forEach(function (i) { i.checked = false; });
-        render();
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('contact-modal-open');
-        document.addEventListener('keydown', onKeydown);
-        steps[0].querySelector('input').focus();
-      }
-
-      function close(restoreFocus) {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('contact-modal-open');
-        document.removeEventListener('keydown', onKeydown);
-        if (restoreFocus) opener.focus();
-      }
-
-      opener.addEventListener('click', function (e) { e.preventDefault(); open(); });
-      modal.querySelectorAll('[data-assessment-close]').forEach(function (el) { el.addEventListener('click', function () { close(true); }); });
-      modal.addEventListener('change', function () { next.disabled = !answered(); });
-      back.addEventListener('click', function () { if (current > 0) { current--; render(); } });
-      next.addEventListener('click', function () {
-        if (!answered()) return;
-        if (current < steps.length - 1) { current++; render(); steps[current].querySelector('input').focus(); return; }
-        close(false);
-        opener.focus(); // so the contact modal returns focus to the hero CTA when it closes
-        document.getElementById('as-contact-trigger').click();
-      });
-    })();
-  </script>
 
   <script>
     'use strict';

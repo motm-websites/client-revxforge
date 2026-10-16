@@ -84,8 +84,32 @@
 .hx-hero .page-hero-kicker { background: rgba(205,62,45,0.14); border-color: var(--accent-border); }
 .hx-hero h1 { color: #fff; letter-spacing: -0.02em; font-size: clamp(2.2rem, 4.8vw, 3.6rem); }
 .hx-hero .hero-body p { color: rgba(255,255,255,0.74); }
-.hx-hero .page-hero-actions .btn--primary { box-shadow: 0 10px 30px rgba(205,62,45,0.4); }
-.hx-hero .page-hero-actions .btn--ghost { border-color: rgba(255,255,255,0.4); }
+/* Hero CTAs: pill buttons, arrow chip nudges right on hover */
+.hx-hero .page-hero-actions, .hx-closing .cta-row { gap: 1rem; flex-wrap: nowrap; }
+.hx-hero .page-hero-actions .btn, .hx-closing .cta-row .btn, .hx-feature-cta.btn, .hp-cta .btn, .hm-faq-ctas .btn, .hd-cta .btn, .hm-stage-cta .btn { border-radius: 999px; padding: 0.5rem 0.5rem 0.5rem 1.35rem; min-height: 52px; gap: 0.75rem; font-size: 0.95rem; white-space: nowrap; }
+.hx-hero .page-hero-actions .btn--primary, .hx-closing .cta-row .btn--primary, .hx-feature-cta.btn--primary, .hp-cta .btn--primary, .hm-faq-ctas .btn--primary, .hd-cta .btn--primary, .hm-stage-cta .btn--primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  box-shadow: 0 10px 30px rgba(205,62,45,0.4), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.hx-hero .page-hero-actions .btn--primary:hover, .hx-closing .cta-row .btn--primary:hover, .hx-feature-cta.btn--primary:hover, .hp-cta .btn--primary:hover, .hm-faq-ctas .btn--primary:hover, .hd-cta .btn--primary:hover, .hm-stage-cta .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(205,62,45,0.5), inset 0 1px 0 rgba(255,255,255,0.22); }
+.hx-hero .page-hero-actions .btn--ghost, .hx-closing .cta-row .btn--ghost {
+  background: rgba(17,17,17,0.6); color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.hx-hero .page-hero-actions .btn--ghost:hover, .hx-closing .cta-row .btn--ghost:hover { background: rgba(17,17,17,0.78); border-color: rgba(255,255,255,0.6); color: #fff; transform: translateY(-2px); }
+.hx-cta-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  transition: transform 0.25s var(--ease-out), background 0.25s var(--ease-out);
+}
+.btn--primary .hx-cta-icon { background: #fff; color: var(--accent); }
+.btn--ghost .hx-cta-icon { background: rgba(255,255,255,0.14); color: #fff; }
+.btn--ghost:hover .hx-cta-icon { background: var(--accent); }
+.hx-hero .page-hero-actions .btn:hover .hx-cta-icon, .hx-closing .cta-row .btn:hover .hx-cta-icon, .hx-feature-cta:hover .hx-cta-icon, .hp-cta .btn:hover .hx-cta-icon, .hm-faq-ctas .btn:hover .hx-cta-icon, .hd-cta .btn:hover .hx-cta-icon, .hm-stage-cta .btn:hover .hx-cta-icon { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+  .hx-hero .page-hero-actions .btn:hover, .hx-closing .cta-row .btn:hover, .hx-hero .page-hero-actions .btn:hover .hx-cta-icon, .hx-closing .cta-row .btn:hover .hx-cta-icon, .hx-feature-cta:hover, .hx-feature-cta:hover .hx-cta-icon, .hp-cta .btn:hover, .hm-faq-ctas .btn:hover, .hd-cta .btn:hover, .hp-cta .btn:hover .hx-cta-icon, .hm-faq-ctas .btn:hover .hx-cta-icon, .hd-cta .btn:hover .hx-cta-icon, .hm-stage-cta .btn:hover, .hm-stage-cta .btn:hover .hx-cta-icon { transform: none; }
+}
 
 /* Diagnostic console */
 .hx-console-wrap { position: relative; padding: 2.25rem 1rem 3rem 3rem; }
@@ -283,8 +307,13 @@
 .hp-dash[data-mode="needs"] .hp-gap-hole { flex: 0; opacity: 0; }
 .hp-dash[data-mode="needs"] .hp-gap-track i { background: var(--accent); }
 
-.hp-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
-.hp-cta .btn--primary { box-shadow: 0 10px 28px rgba(205,62,45,0.3); }
+/* two equal columns so both CTAs stay side by side; long labels wrap inside the pill */
+.hp-cta, .hm-faq-ctas, .hd-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+.hp-cta .btn, .hm-faq-ctas .btn, .hd-cta .btn { white-space: normal; line-height: 1.25; text-align: left; justify-content: space-between; }
+/* light section: ghost CTA gets an accent-tinted arrow chip instead of the hero's white one */
+.hp-cta .btn--ghost, .hm-faq-ctas .btn--ghost, .hd-cta .btn--ghost { background: var(--panel); }
+.hp-cta .btn--ghost .hx-cta-icon, .hm-faq-ctas .btn--ghost .hx-cta-icon, .hd-cta .btn--ghost .hx-cta-icon { background: var(--accent-subtle); color: var(--accent); }
+.hp-cta .btn--ghost:hover .hx-cta-icon, .hm-faq-ctas .btn--ghost:hover .hx-cta-icon, .hd-cta .btn--ghost:hover .hx-cta-icon { background: var(--accent); color: #fff; }
 
 @media (max-width: 960px) {
   .hp-grid { grid-template-columns: 1fr; }
@@ -300,7 +329,7 @@
   .hp-gap { grid-template-columns: 1fr 1fr; row-gap: 0.55rem; }
   .hp-gap-track { grid-column: 1 / -1; grid-row: 1; }
   .hp-gap > span:last-child { text-align: right; }
-  .hp-cta .btn { width: 100%; }
+  .hp-cta, .hm-faq-ctas, .hd-cta { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hp-face, .hp-gap-track i, .hp-gap-hole, .hp-toggle-thumb { transition: none; }
@@ -413,7 +442,7 @@
 .hx-f-diag p { padding: 0; font-size: 1.05rem; color: rgba(255,255,255,0.8); }
 .hx-f-diag p strong { color: #fff; font-family: var(--font-display); font-size: 1.45rem; display: block; margin-bottom: 0.5rem; line-height: 1.2; }
 .hx-f-diag:hover { border-color: var(--accent); box-shadow: 0 30px 70px rgba(17,17,17,0.3); }
-.hx-f-diag .hx-feature-cta { position: relative; z-index: 2; align-self: flex-start; margin-top: 1.5rem; box-shadow: 0 10px 30px rgba(205,62,45,0.4); }
+.hx-f-diag .hx-feature-cta { position: relative; z-index: 2; align-self: flex-start; margin-top: 1.5rem; }
 .hx-diag-meter { position: absolute; top: 2.3rem; right: 1.75rem; display: flex; gap: 5px; }
 .hx-diag-meter i { width: 26px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.4); }
 .hx-diag-meter i.is-flag { background: var(--accent); animation: hxBlink 1.6s var(--ease-in-out) infinite; }
@@ -617,8 +646,6 @@
 }
 .hd-summary span::first-letter { text-transform: uppercase; }
 .hd-summary span.is-dim { background: var(--accent); border-color: var(--accent); color: #fff; }
-.hd-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
-.hd-cta .btn--primary { box-shadow: 0 10px 28px rgba(205,62,45,0.32); }
 .hd-restart { margin-top: 1rem; }
 
 @media (max-width: 960px) {
@@ -633,7 +660,6 @@
   .hd-challenges { grid-template-columns: 1fr; gap: 0.6rem; }
   .hd-challenge { padding: 0.85rem; }
   .hd-trust { grid-template-columns: 1fr; padding: 1.2rem; }
-  .hd-cta .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.3; }
   .hd-panel-actions .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -815,7 +841,6 @@
 }
 .hm-stage-cta::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
 .hm-stage-cta .next-links { margin: 0; padding: 0; border: none; font-size: 0.93rem; line-height: 1.65; }
-.hm-stage-cta .btn { white-space: nowrap; box-shadow: 0 8px 24px rgba(205,62,45,0.3); }
 .hm-stage-cta { grid-template-columns: 1fr; }
 .hm-stage-cta .btn { justify-self: start; }
 .hm-stage-cta .next-links h3 { margin-bottom: 0.4rem; }
@@ -852,7 +877,7 @@
   .home-areas .pillars-grid.hm-dim-list { grid-template-columns: 1fr; gap: 0.7rem; }
   .hm-stage-cta { padding: 1.1rem; }
   .hm-stage-cta::before { display: none; }
-  .hm-stage-cta .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.3; }
+  .hm-stage-cta .btn { width: 100%; white-space: normal; text-align: left; line-height: 1.3; justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hm-stage-img { transform: none !important; }
@@ -935,7 +960,6 @@
 .hm-faq-visual.in .hm-faq-meters b::after { transform: scaleX(1); }
 .hm-faq-meters li.is-flag { color: #fff; }
 .hm-faq-meters li.is-flag b::after { background: var(--accent); }
-.hm-faq-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* Timeline accordion */
 .home-faq .faq-list {
@@ -1034,7 +1058,6 @@
   .hm-faq-ring { width: 46px; height: 46px; }
   .hm-faq-meters li { grid-template-columns: 70px 1fr; font-size: 0.68rem; }
   .hm-faq-chip { left: 0.75rem; top: 0.75rem; }
-  .hm-faq-ctas .btn { width: 100%; }
   .home-faq .faq-list { padding-left: 44px; gap: 0.7rem; }
   .home-faq .faq-list::before, .home-faq .faq-list::after { left: 15px; top: 22px; }
   .home-faq .faq-list::after { height: max(0px, calc(var(--fill) - 22px)); }
@@ -1087,8 +1110,6 @@ section.closing-cta-section.home-closing {
 }
 .hx-closing .closing-cta-inner p { margin-inline: 0; }
 .hx-closing h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
-.hx-closing .cta-row { justify-content: flex-start; }
-.hx-closing .btn--primary { box-shadow: 0 10px 30px rgba(205,62,45,0.4); }
 
 .hx-check-wrap { position: relative; padding: 0 0 2.5rem 3rem; }
 .hx-check-photo {
@@ -1156,6 +1177,7 @@ section.closing-cta-section.home-closing {
   .home section.home-hero { padding-block: calc(68px + 2rem) 3.5rem; }
   .home .page-hero-actions { flex-direction: column; align-items: stretch; }
   .home .page-hero-actions .btn { width: 100%; }
+  .hx-hero .page-hero-actions .btn, .hx-closing .cta-row .btn { justify-content: space-between; }
   .hx-console-wrap { padding: 1.5rem 0 0; }
   .hx-console { padding: 1rem 1rem 0.9rem; }
   .hx-console-body { grid-template-columns: 1fr; justify-items: center; gap: 1.1rem; }
@@ -1170,8 +1192,9 @@ section.closing-cta-section.home-closing {
   .hx-f-diag { min-height: 460px; padding: 1.4rem; }
   .hx-f-diag .hx-feature-icon { top: 1.4rem; left: 1.4rem; }
   .hx-diag-meter { top: 1.95rem; right: 1.4rem; }
-  .hx-f-diag .hx-feature-cta { align-self: stretch; white-space: normal; text-align: center; line-height: 1.3; }
+  .hx-f-diag .hx-feature-cta { align-self: stretch; white-space: normal; text-align: left; line-height: 1.3; justify-content: space-between; }
   .hx-check-wrap { padding: 0 0 2rem 1.25rem; }
+  .hx-closing .cta-row { flex-direction: column; align-items: stretch; }
   .home .cta-row .btn { width: 100%; }
 }
 
