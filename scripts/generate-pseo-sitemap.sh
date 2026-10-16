@@ -16,6 +16,13 @@ PAGES_DIR="$ROOT_DIR/pseo-pages"
 OUT_FILE="$ROOT_DIR/pseo-sitemap.xml"
 TMP_FILE="$OUT_FILE.tmp.$$"
 
+# In a shallow clone the oldest fetched commit appears to add every page, so
+# every <lastmod> would collapse to that one date. Keep the existing sitemap.
+if [ "$(git -C "$ROOT_DIR" rev-parse --is-shallow-repository 2>/dev/null || true)" = "true" ]; then
+  echo "Refusing to generate $OUT_FILE: shallow git clone (run 'git fetch --unshallow')." >&2
+  exit 1
+fi
+
 trap 'rm -f "$TMP_FILE"' EXIT
 
 {

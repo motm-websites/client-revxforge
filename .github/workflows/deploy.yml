@@ -49,8 +49,14 @@ jobs:
             }
             trap rollback ERR
 
+            # The PSEO sitemap dates pages from git history, so the server clone must not be shallow.
+            FETCH_ARGS="origin"
+            if [ "$(sudo -u deploy-svc git -C "$REPO_DIR" rev-parse --is-shallow-repository)" = "true" ]; then
+              FETCH_ARGS="--unshallow origin"
+            fi
+
             AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_FETCH_TOKEN" | base64 | tr -d '\n')"
-            sudo -u deploy-svc env GH_FETCH_TOKEN="$GH_FETCH_TOKEN" git -C "$REPO_DIR" -c "http.https://github.com/.extraheader=$AUTH_HEADER" fetch origin
+            sudo -u deploy-svc env GH_FETCH_TOKEN="$GH_FETCH_TOKEN" git -C "$REPO_DIR" -c "http.https://github.com/.extraheader=$AUTH_HEADER" fetch $FETCH_ARGS
             unset AUTH_HEADER GH_FETCH_TOKEN
 
             sudo -u deploy-svc git -C "$REPO_DIR" reset --hard origin/main
