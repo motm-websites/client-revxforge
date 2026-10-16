@@ -44,6 +44,7 @@ jobs:
             rollback() {
               echo "Deployment failed. Rolling back to $PREV_COMMIT"
               sudo -u deploy-svc git -C "$REPO_DIR" reset --hard "$PREV_COMMIT"
+              sudo -u deploy-svc sh "$REPO_DIR/scripts/add-gtm-to-pseo.sh" || true
               sudo -u deploy-svc sh "$REPO_DIR/scripts/generate-pseo-sitemap.sh" || true
               exit 1
             }
@@ -66,6 +67,8 @@ jobs:
               exit 1
             fi
 
+            # The PSEO publisher's template has no GTM; add it to any page that lacks it.
+            sudo -u deploy-svc sh "$REPO_DIR/scripts/add-gtm-to-pseo.sh"
             sudo -u deploy-svc sh "$REPO_DIR/scripts/generate-pseo-sitemap.sh"
 
             trap - ERR
