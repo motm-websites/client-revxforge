@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="https://revxforge.com/" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recycling Business Cost Estimator</title>
+<meta name="description" content="Use this recycling business cost estimator to model collection, processing, labor, transport, contamination, recovery value and margin per tonne." />
+<link rel="canonical" href="https://revxforge.com/pseo-pages/recycling-business-cost-estimator.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Recycling Business Cost Estimator","description":"Use this recycling business cost estimator to model collection, processing, labor, transport, contamination, recovery value and margin per tonne.","datePublished":"2026-10-19T05:50:07.328Z","author":{"@type":"Organization","name":"B2B Revenue Benchmarks, Diagnostics & Research | RevXForge"},"publisher":{"@type":"Organization","name":"B2B Revenue Benchmarks, Diagnostics & Research | RevXForge"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What data should I collect before using a recycling cost estimator?","acceptedAnswer":{"@type":"Answer","text":"Before using a recycling cost estimator, collect tonnes received and sold, collection and transport records, labor hours and rates, energy use, maintenance, facility overhead, residue disposal costs, contamination rate, and material revenue. Make sure every input covers the same time period, and document your operating sources so measured, quoted, and estimated figures are clear."}},{"@type":"Question","name":"Should material sales revenue be included in recycling cost per tonne?","acceptedAnswer":{"@type":"Answer","text":"No. Keep material sales revenue separate from operating cost per tonne, then subtract cost per tonne from revenue per tonne to calculate margin per tonne. This makes cost-control and pricing decisions easier to interpret, especially when material prices change independently of processing costs."}},{"@type":"Question","name":"How often should a recycling company update its cost per tonne?","acceptedAnswer":{"@type":"Answer","text":"Update cost per tonne whenever a meaningful operating or market input changes, and review it on a regular operating cadence, such as monthly or alongside your management reporting cycle. Recalculate after route changes, labor, fuel or energy shifts, disposal-charge changes, downtime, contamination levels, or buyer-pricing movements, and document your operating sources so estimates remain traceable."}},{"@type":"Question","name":"Can this estimator compare two recycling collection routes?","acceptedAnswer":{"@type":"Answer","text":"Yes. Run each recycling collection route as a separate scenario with its own distance, crew time, fuel, vehicle cost, payload and collected tonnes, then compare the resulting cost per tonne and route economics. Do not average routes with materially different collection density or payload characteristics, as that can hide the true cost drivers."}}]}</script>
+<link rel="stylesheet" href="https://revxforge.com/assets/css/styles.css" />
+<link rel="stylesheet" href="https://revxforge.com/assets/css/home.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" />
+<style>
+  /* Only the generated-content region is styled here — the site's own
+     linked stylesheet(s) above already style the captured header/footer,
+     and this must never override that (no :root/body-level rules here,
+     unlike the fallback template below). */
+  /* FIX (H1 hidden behind the destination site's own header): the captured
+     headerHtml/navHtml above is rendered as a real sibling element directly
+     before this <main>, and on a real site that header is very often
+     position:fixed/sticky in the SITE'S OWN linked stylesheet — confirmed
+     the exact same failure mode renderPage.js already had to fix for
+     internally-hosted pages (see that file's buildContainerStyle(), which
+     uses this same 7rem value for this same reason). The previous 3rem here
+     was never enough clearance for a real fixed header, so the H1 rendered
+     partly or fully underneath it. readSite/websiteSnapshot don't measure a
+     captured header's actual rendered height (no reliable way to do that
+     from markup alone), so — matching renderPage.js's own already-proven
+     fix — this uses a fixed, generous value in the same 7rem range rather
+     than a detected one; on a site whose header is normal-flow (not fixed),
+     this just reads as extra breathing room, not a bug. */
+  .pseo-generated-content { max-width: 760px; margin: 0 auto; padding: 7rem 1.5rem 4rem; font-size: 1.125rem; line-height: 1.75; font-family: 'Inter', system-ui, sans-serif; background-color: #fafaf9; color: #111111; }
+  .pseo-generated-content .pseo-hero { border-left: 3px solid #cd3e2d; padding-left: 1rem; margin-bottom: 2.5rem; }
+  /* font-weight is explicit on every heading rule below, not left to the
+     browser default — confirmed on a real live page that the destination
+     site's OWN linked stylesheet (Tailwind's Preflight base layer) sets
+     h1-h6 { font-weight: inherit }, which silently strips the default bold
+     weight from every heading in this content region. A class-qualified
+     selector here already wins on specificity over that bare-tag Preflight
+     rule, so declaring the weight explicitly is enough — no !important
+     needed. */
+  .pseo-generated-content .pseo-hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; margin: 0 0 1rem; font-family: 'Space Grotesk', system-ui, sans-serif; }
+  /* Paragraph spacing — confirmed missing on a real live page (quickicp.com):
+     the destination site's own stylesheet zeroes paragraph margin entirely
+     (p{margin:0;padding:0}, part of the same Tailwind reset that strips
+     heading bold-weight), so generated paragraphs ran together with no
+     visible gap between them at all. This is the one rule that was missing
+     from this fix the first time — headings/tables were covered, plain <p>
+     spacing wasn't. */
+  .pseo-generated-content p { margin: 0 0 0.85rem; }
+  /* List spacing — confirmed missing entirely (no rule at all previously):
+     the same destination-site reset that zeroes paragraph margin typically
+     also strips list margin/padding, so a generated <ul>/<ol> ran together
+     with no indent and no gap from surrounding paragraphs. */
+  .pseo-generated-content ul,
+  .pseo-generated-content ol { margin: 0 0 0.85rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; }
+  .pseo-generated-content .pseo-section { margin: 2.5rem 0; }
+  .pseo-generated-content .pseo-section h2 { font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
+  .pseo-generated-content .pseo-section h3 { font-size: 1.2rem; font-weight: 700; }
+  .pseo-generated-content .pseo-faq { margin-top: 3rem; }
+  .pseo-generated-content .pseo-references { margin-top: 3rem; }
+  /* FAQ + CTA heading font-weight — confirmed missing on a real live page:
+     the earlier heading fix only covered .pseo-section h2/h3, not these two
+     other headings (same "Frequently Asked Questions"/CTA headline text,
+     just living under a different class), so both were still silently
+     stripped of bold weight by the same Preflight h1-h6{font-weight:inherit}
+     reset described above. */
+  .pseo-generated-content .pseo-faq h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .faq-item { border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
+  .pseo-generated-content .faq-item summary { cursor: pointer; font-weight: 600; }
+  .pseo-generated-content .faq-answer { margin-top: 0.6rem; }
+  .pseo-generated-content .pseo-cta { margin-top: 3rem; padding: 2rem; border-radius: 1rem; background: rgba(205, 62, 45, 0.08); text-align: center; }
+  .pseo-generated-content .pseo-cta h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .pseo-cta-button { display: inline-block; margin-top: 1rem; padding: 0.7rem 1.6rem; border-radius: 999px; background: #cd3e2d; color: #fff; text-decoration: none; font-weight: 600; cursor: pointer; transition: opacity 0.2s ease; }
+  .pseo-generated-content .pseo-cta-button:hover { opacity: 0.9; }
+  .pseo-generated-content .pseo-resource-cta { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; }
+  .pseo-generated-content .pseo-resource-cta p { margin: 0; }
+  .pseo-generated-content .pseo-resource-cta-button { display: inline-block; padding: 0.3rem 0.85rem; margin: 0 0.15rem; border-radius: 999px; border: 1.5px solid #cd3e2d; color: #cd3e2d; font-weight: 600; font-size: 0.9em; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .pseo-generated-content .pseo-resource-cta-button:hover { background-color: #cd3e2d; color: #fff; }
+  /* Table CSS — confirmed missing entirely before this change. The
+     destination site's own stylesheet (Tailwind Preflight) sets a bare
+     table { border-collapse: collapse } with no visible border/padding of
+     its own, so an AI-written <table> (already correct, semantic
+     <thead>/<tbody>/<th>/<td> markup — contentWriter.js needs no change)
+     rendered completely bare without these rules. */
+  .pseo-generated-content table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+  .pseo-generated-content th,
+  .pseo-generated-content td { border: 1px solid #e2e8f0; padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content thead th { background: #f8fafc; font-weight: 700; }
+  /* Form-control reset — confirmed via real computed styles on a live page
+     (a contentWriter.js-generated illustrative calculator uses plain
+     semantic <form>/<fieldset>/<legend>/<input> markup, with no class of its
+     own for either this stylesheet or the destination site's own CSS to
+     target). Neither layer styles these tags at all, so they were rendering
+     with the raw browser default — confirmed on a real page: <fieldset>
+     computed to 'border: 2px groove rgb(240, 240, 240)' (no background —
+     the "light-gray panel" is this default groove border's own two-tone
+     bevel, not a fill color), reading as an unintended boxed panel with no
+     visual relationship to the destination site's own design. 'min-width: 0'
+     isn't decorative — it neutralizes <fieldset>'s own default
+     'min-width: min-content', a well-known browser layout quirk (can cause
+     overflow in a constrained container) unrelated to appearance.
+     'font: inherit' on the form-control tags is the same minimal,
+     non-opinionated normalize every common CSS reset (including the
+     destination site's own Tailwind Preflight) already applies elsewhere —
+     it only stops a control from rendering in the OS-default UI font
+     instead of matching the surrounding generated prose; no new visual
+     language is added anywhere in this block. */
+  .pseo-generated-content fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .pseo-generated-content legend { padding: 0; }
+  .pseo-generated-content input,
+  .pseo-generated-content select,
+  .pseo-generated-content textarea,
+  .pseo-generated-content button { font: inherit; }
+
+  .pseo-generated-content section:not(.pseo-cta) { padding: 0; background: transparent; }
+  .pseo-generated-content .pseo-section { margin: 0; }
+  .pseo-generated-content p { margin: 0 0 1.25rem; max-width: none; color: #111111; }
+  .pseo-generated-content ul, .pseo-generated-content ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; color: #111111; }
+  .pseo-generated-content li::marker { color: #cd3e2d; }
+  .pseo-generated-content h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 700; line-height: 1.25; margin: 3rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e2e8f0; font-family: 'Space Grotesk', system-ui, sans-serif; color: #111111; }
+  .pseo-generated-content h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 600; line-height: 1.35; margin: 2.25rem 0 0.75rem; font-family: 'Space Grotesk', system-ui, sans-serif; color: #111111; }
+  .pseo-generated-content h4 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; margin: 1.75rem 0 0.5rem; color: #111111; }
+  .pseo-generated-content .pseo-faq h2, .pseo-generated-content .pseo-references h2 { margin-top: 3rem; }
+  .pseo-generated-content .pseo-cta h2 { margin-top: 0; padding-bottom: 0; border-bottom: none; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button) { color: #cd3e2d; text-decoration: underline; text-underline-offset: 2px; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button):hover { opacity: 0.85; }
+  .pseo-generated-content th, .pseo-generated-content td { border: 1px solid #e2e8f0; padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content table p { margin: 0; }
+  @media (max-width: 640px) { .pseo-generated-content table { display: block; overflow-x: auto; } }
+  .pseo-generated-content .pseo-references ul { list-style: none; padding-left: 0; margin: 0; }
+  .pseo-generated-content .pseo-references a { font-weight: 500; }
+
+  .pseo-generated-content:has(.pseo-layout) { max-width: 1200px; }
+.pseo-generated-content .pseo-layout-shell{container-type:inline-size;width:100%}
+.pseo-generated-content .pseo-layout{display:grid;gap:2.5rem;align-items:start;max-width:1180px;margin:0 auto}
+.pseo-generated-content .pseo-layout--left{grid-template-columns:240px minmax(0,1fr)}
+.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr) 240px}
+.pseo-generated-content .pseo-layout--right > .pseo-aside{order:2}
+.pseo-generated-content .pseo-main{min-width:0}
+.pseo-generated-content .pseo-aside{position:sticky;top:6rem;display:flex;flex-direction:column;gap:1rem;max-height:calc(100vh - 7.5rem);overflow:auto}
+.pseo-generated-content .pseo-toc-nav{flex:0 1 auto;min-height:0;overflow:auto;border:1px solid #e5e7eb;border-radius:10px;padding:1rem 1.1rem;background:#fff}
+.pseo-generated-content .pseo-toc-title{margin:0 0 .6rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
+.pseo-generated-content .pseo-toc-nav ol{margin:0;padding-left:1.1rem;list-style:decimal}
+.pseo-generated-content .pseo-toc-nav li{margin:.35rem 0;font-size:.9rem;line-height:1.4}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a{color:inherit;text-decoration:none}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a:hover{color:#cd3e2d;text-decoration:underline}
+.pseo-generated-content .pseo-aside-cta{flex:none}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button{display:block;padding:.85rem 1rem;border-radius:10px;background:#cd3e2d;color:#fff;font-weight:700;font-size:.95rem;line-height:1.35;text-align:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button:hover{filter:brightness(1.08);text-decoration:none}
+.pseo-generated-content .pseo-cta-card,.pseo-generated-content .pseo-cta-interactive{border:1px solid #e5e7eb;border-radius:10px;padding:1.1rem 1.2rem;background:#f9fafb}
+.pseo-generated-content .pseo-cta-interactive{margin-top:3rem;padding:2rem}
+.pseo-generated-content .pseo-cta-card-title{margin:0 0 .5rem;font-weight:700;font-size:1.05rem;line-height:1.35}
+.pseo-generated-content .pseo-cta-card-body p{margin:0 0 .6rem;font-size:.92rem;line-height:1.55}
+.pseo-generated-content a.pseo-cta-card-button.pseo-cta-card-button{display:inline-block;margin-top:.75rem;padding:.65rem 1.25rem;border-radius:9999px;background:#cd3e2d;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.pseo-generated-content .pseo-cta-question{margin:.9rem 0}
+.pseo-generated-content .pseo-cta-q{margin:0 0 .45rem;font-weight:600;font-size:.95rem}
+.pseo-generated-content .pseo-cta-choices{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.pseo-generated-content .pseo-cta-choices.pseo-cta-choices a{display:inline-block;padding:.35rem .8rem;border:1.5px solid #cd3e2d;border-radius:9999px;color:#cd3e2d;font-size:.85rem;font-weight:600;text-decoration:none}
+.pseo-generated-content h2[id],.pseo-generated-content h3[id],.pseo-generated-content h4[id]{scroll-margin-top:6rem}
+@container (max-width: 860px){.pseo-generated-content .pseo-layout,.pseo-generated-content .pseo-layout--left,.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr)}.pseo-generated-content .pseo-layout--right > .pseo-aside{order:0}.pseo-generated-content .pseo-aside{position:static;max-height:none}.pseo-generated-content .pseo-aside-cta{display:none}.pseo-generated-content .pseo-toc-nav{overflow:visible}}
+a.pseo-floating-cta.pseo-floating-cta{position:fixed !important;left:1.25rem !important;right:auto !important;bottom:1.25rem !important;top:auto !important;z-index:2147483000 !important;display:inline-block !important;max-width:calc(100vw - 2.5rem);padding:.85rem 1.4rem;border-radius:9999px;background:#cd3e2d;color:#fff;font-weight:700;font-size:.95rem;line-height:1.3;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem !important}
+@media (max-width: 640px){a.pseo-floating-cta.pseo-floating-cta,a.pseo-floating-cta.pseo-floating-cta--right{left:1rem !important;right:1rem !important;text-align:center}}
+
+</style>
+</head>
+<body>
+<nav id="nav">
+
+  <div id="nav-inner">
+    <div id="nav-brand">
+      <a id="nav-logo-link" href="index.html" aria-label="RevXForge — home">
+        <img id="nav-logo" src="assets/motm-logo.png" alt="MOTM Technologies" loading="eager">
+        <span id="nav-wordmark">RevX<span>Forge</span></span>
+      </a>
+      <span id="nav-divider" aria-hidden="true"></span>
+      <span id="nav-parent-tag">A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
+
+    <ul id="nav-links">
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Research
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="research.html" role="menuitem">Research Hub</a></li>
+          <li><a href="benchmarks.html" role="menuitem">Benchmarks</a></li>
+          <li><a href="reports.html" role="menuitem">Reports</a></li>
+          <li><a href="topics.html" role="menuitem">Topics / Resource Hub</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Tools
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="calculators.html" role="menuitem">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html" role="menuitem">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Learn
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="frameworks.html" role="menuitem">Frameworks</a></li>
+          <li><a href="playbooks.html" role="menuitem">Playbooks</a></li>
+          <li><a href="founder-education.html" role="menuitem">Founder Education</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="about.html" role="menuitem">About</a></li>
+          <li><a href="methodology.html" role="menuitem">Methodology</a></li>
+          <li><a href="editorial-standards.html" role="menuitem">Editorial Standards</a></li>
+          <li><a href="sources.html" role="menuitem">Sources</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <a id="nav-cta" href="contact.html" data-contact-modal-open="">Run the Diagnostic</a>
+
+    <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
+    <div id="nav-mobile-tag">
+      <img src="assets/motm-logo.png" alt="MOTM Technologies" aria-hidden="true">      <span>A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-research">
+        Research
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-research">
+        <a href="research.html">Research Hub</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="reports.html">Reports</a>
+        <a href="topics.html">Topics / Resource Hub</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-tools">
+        Tools
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-tools">
+        <a href="calculators.html">Calculators &amp; Tools</a>
+        <a href="diagnostic.html">Revenue Engine Diagnostic</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-learn">
+        Learn
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-learn">
+        <a href="frameworks.html">Frameworks</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="founder-education.html">Founder Education</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-company">
+        Company
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-company">
+        <a href="about.html">About</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+
+    <a class="nav-mobile-link" href="contact.html">Contact</a>
+    <a id="nav-mobile-cta" href="contact.html" data-contact-modal-open="">Run the Diagnostic</a>
+  </div>
+
+  
+</nav>
+<main class="pseo-generated-content prose">
+  <div class="pseo-hero">
+    <h1>Recycling Business Cost Estimator</h1>
+  </div>
+  <div class="pseo-layout-shell"><div class="pseo-layout pseo-layout--left"><aside class="pseo-aside"><nav class="pseo-toc-nav" aria-label="On this page"><p class="pseo-toc-title">On this page</p><ol><li><a href="/pseo-pages/recycling-business-cost-estimator.html#estimate-recycling-cost-per-tonne-before-you-set-a-price">Estimate recycling cost per tonne before you set a price</a></li><li><a href="/pseo-pages/recycling-business-cost-estimator.html#enter-the-costs-that-change-the-economics-of-a-recycling-operation">Enter the costs that change the economics of a recycling operation</a></li><li><a href="/pseo-pages/recycling-business-cost-estimator.html#collection-and-transport-costs-need-their-own-model">Collection and transport costs need their own model</a></li><li><a href="/pseo-pages/recycling-business-cost-estimator.html#model-processing-recovery-and-contamination-by-material-stream">Model processing, recovery and contamination by material stream</a></li><li><a href="/pseo-pages/recycling-business-cost-estimator.html#calculate-margin-per-tonne-and-test-the-decisions-behind-it">Calculate margin per tonne and test the decisions behind it</a></li><li><a href="/pseo-pages/recycling-business-cost-estimator.html#use-estimates-carefully-and-keep-assumptions-current">Use estimates carefully and keep assumptions current</a></li></ol></nav><div class="pseo-aside-cta"><a class="pseo-aside-cta-button" href="/contact.html">Need to identify the economics constraint in your revenue engine?</a></div></aside><div class="pseo-main"><section class="pseo-section">
+<h2 id="estimate-recycling-cost-per-tonne-before-you-set-a-price">Estimate recycling cost per tonne before you set a price</h2>
+<p>Use this recycling business cost estimator to separate the costs behind your price, rather than relying on one blended figure.</p>
+
+<form aria-label="Recycling cost estimator">
+ <fieldset>
+ <legend>Enter your operating assumptions</legend>
+ <label>Tonnes processed <input type="number" min="0" step="0.1" placeholder="0"></label>
+ <label>Collection cost <input type="number" min="0" step="0.01" placeholder="0"></label>
+ <label>Transport cost <input type="number" min="0" step="0.01" placeholder="0"></label>
+ <label>Sorting and processing cost <input type="number" min="0" step="0.01" placeholder="0"></label>
+ <label>Labor, overhead and disposal cost <input type="number" min="0" step="0.01" placeholder="0"></label>
+ <label>Material sales, gate fees and other income <input type="number" min="0" step="0.01" placeholder="0"></label>
+ <button type="reset">Reset inputs</button>
+ </fieldset>
+</form>
+
+<p>Recycling cost per tonne equals total collection, transport, sorting, processing, labor, overhead and disposal costs, divided by tonnes processed. Enter income separately to calculate contribution margin per tonne after operating costs.</p><figure class="pseo-figure" style="margin:2rem 0;"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/pseo/b2b-revenue-benchmarks-diagnostics-resea/a9c8f39a-bf77-49c8-a746-490224ac7bee/recycling-business-cost-estimator-estimate-recycling-cost-per-tonne-before-you-set-a.webp?v=1792389003500" alt="Recycling operations manager reviewing costs beside a sorting line and collected materials." width="1344" height="768" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;" /></figure>
+
+<p><strong>Example only, not an industry benchmark:</strong> $12,000 total costs ÷ 300 tonnes = $40 per tonne. If income is $52 per tonne, contribution margin is $12 per tonne.</p>
+
+<p>Outputs are planning estimates, not universal benchmarks. Local contracts, site design, material quality and market conditions can materially change results. <a href="/methodology.html">See the RevXForge methodology</a> for calculation definitions and limitations.</p>
+</section>
+<section class="pseo-section">
+<h2 id="enter-the-costs-that-change-the-economics-of-a-recycling-operation">Enter the costs that change the economics of a recycling operation</h2>
+<p>Choose a reporting period first, monthly or annual, then enter tonnes received and processed for that same period. This keeps the recycling business cost estimator from mixing annual bills with per-load costs and produces a comparable recycling cost per tonne.</p>
+
+<ul>
+ <li><strong>Fixed costs:</strong> facility lease (currency per period), salaried management (currency per period), insurance and baseline software. These do not move directly with tonnes processed.</li>
+ <li><strong>Variable processing costs:</strong> sorting consumables and baling wire (currency per tonne), plus residue disposal (currency per tonne).</li>
+ <li><strong>Collection and transport:</strong> fuel (litres or gallons per route), distance (kilometres or miles per route) and collection costs (currency per route).</li>
+ <li><strong>Labor and energy:</strong> operator labor hours, hourly wage, and electricity use (kWh per period or tonne).</li>
+ <li><strong>Maintenance and overhead:</strong> repairs (currency per period), commercial overhead (currency per period), tonnes processed, and contamination percentage.</li>
+</ul>
+
+<p>Variable costs generally rise with activity, including fuel, hourly labor, electricity and disposal. Capture quoted, measured and estimated inputs separately where possible. For other no-signup business tools, <a href="/calculators.html">explore RevXForge calculators</a>.</p>
+</section>
+<section class="pseo-section">
+<h2 id="collection-and-transport-costs-need-their-own-model">Collection and transport costs need their own model</h2>
+<p>Plant costs do not explain the full margin. Recycling collection costs depend on what happens before material reaches the gate, while recycling transport costs can change again when baled or processed material leaves the site.</p>
+
+<ul>
+ <li>Include driver and crew time, vehicle operating cost, fuel, route distance, tipping or loading time, and route-level overhead.</li>
+ <li>Divide total route cost by tonnes collected or delivered to calculate cost per tonne.</li>
+ <li>Keep inbound collection and outbound transport separate when their vehicles, payloads, distances, or handling requirements differ.</li>
+</ul>
+
+<p>For an illustrative route only, assume 140 km travelled, 14 combined crew hours at $28 per hour, vehicle operating cost of $77, fuel of $34, and $57 for tipping and route overhead. Total route cost is $560. If the route collects 14 tonnes, the allocated collection cost is $40 per tonne. This is a fictional scenario, not a market benchmark.</p>
+
+<p>Use the recycling business cost estimator to test route density, average payload, and empty running as scenario variables. Do not model transport as a flat share of revenue. <a href="/methodology.html">See the RevXForge methodology</a> for transparent assumptions and derived calculations.</p>
+</section>
+<section class="pseo-section">
+<h2 id="model-processing-recovery-and-contamination-by-material-stream">Model processing, recovery and contamination by material stream</h2>
+<p>Do not blend streams with different labour, residue and commodity assumptions. Create separate estimator tabs or scenario rows for cardboard and paper, plastics, metals, glass, mixed recyclables and any custom material stream.</p>
+
+<p>Recycling plant operating costs can include receiving, pre-sorting, mechanical sorting, baling or densification, quality control, storage and outbound loading. Contamination is non-target or unacceptable material: it reduces saleable output while adding handling and disposal exposure.</p>
+
+<ul>
+ <li><strong>Illustrative cardboard:</strong> 100 inbound tonnes, 95 recovered saleable tonnes, 5 residue tonnes, 95% recovery. Low sorting effort produces a different recycling profitability by material than mixed loads.</li>
+ <li><strong>Illustrative mixed plastics:</strong> 100 inbound tonnes, 68 recovered saleable tonnes, 32 residue tonnes, 68% recovery. Higher sorting effort and disposal costs apply to the residue.</li>
+ <li><strong>Illustrative metal:</strong> 100 inbound tonnes, 90 recovered saleable tonnes, 10 residue tonnes, 90% recovery. Enter its own recovery value rather than applying a cardboard price.</li>
+</ul>
+
+<p>Calculate margin from recovered saleable tonnes, not inbound tonnes. Record commodity-price, disposal-fee and operating assumptions, and <a href="/sources.html">document your operating sources</a> for each scenario.</p>
+</section>
+<section class="pseo-section">
+<h2 id="calculate-margin-per-tonne-and-test-the-decisions-behind-it">Calculate margin per tonne and test the decisions behind it</h2>
+<p>Start with gross revenue per tonne from material sales, gate fees and other entered income. Subtract total cost per tonne, including collection, transport, processing and residue disposal, to calculate waste management margin per tonne.</p>
+
+<p>For a fictional mixed-plastics stream, hold every assumption constant except contamination. At 8% contamination, revenue is $180 per tonne and total cost is $145, leaving a $35 margin. At 14%, lower saleable output and higher disposal costs reduce margin to $17 per tonne.</p>
+
+<p>Use the recycling processing cost calculator to test one change at a time:</p>
+<ul>
+ <li>Throughput, labor hours, energy, fuel and transport cost</li>
+ <li>Contamination and recovery rates, material price and disposal charges</li>
+</ul>
+
+<p>A lower processing cost does not automatically improve profitability if it reduces recovery quality, raises residue or limits throughput. Use the result to ask whether to renegotiate collection terms, tighten acceptance specifications, invest in equipment, change staffing or prioritize higher-quality feedstock. B2B leaders can also <a href="/diagnostic.html">assess your revenue engine constraints</a> across commercial economics, capacity, pipeline and conversion.</p>
+</section>
+<section class="pseo-section">
+<h2 id="use-estimates-carefully-and-keep-assumptions-current">Use estimates carefully and keep assumptions current</h2>
+<p>A recycling business cost estimator is a planning model, not a local operating benchmark. It cannot replace site-level accounting, contract review, equipment engineering, regulatory advice, or current local market quotes. Treat recycling cost per tonne and waste management margin per tonne outputs as assumptions to test before setting prices, capacity plans, or investment decisions.</p>
+
+<p>Refresh the recycling processing cost calculator after route changes, equipment downtime, labor-rate changes, utility-price changes, disposal-fee changes, or material-quality shifts. Recycling collection costs and recycling transport costs can become outdated quickly when payload, density, fuel use, or backhaul availability changes.</p>
+
+<p>Keep a dated assumptions log for every input. Record the unit, effective date, and whether each figure is measured, quoted, budgeted, or estimated. Use evidence such as:</p>
+
+<ul>
+ <li>Supplier invoices and disposal statements</li>
+ <li>Payroll records and staffing schedules</li>
+ <li>Weighbridge data and inbound quality reports</li>
+ <li>Route telemetry and fuel records</li>
+ <li>Equipment logs and maintenance reports</li>
+ <li>Current buyer quotes for recovered material</li>
+</ul>
+
+<p>Compare modeled recycling profitability by material with actual results, then replace estimates with measured figures where possible. To support clear inputs, <a href="/sources.html">document your operating sources</a>. Readers who value transparent evidence can <a href="/research.html">review sourced revenue research</a>, or <a href="/">visit RevXForge</a> for an overview of the free research library.</p>
+</section>
+
+    <section class="pseo-faq">
+      <h2>Frequently Asked Questions</h2>
+      
+      <details class="faq-item">
+        <summary><strong>What data should I collect before using a recycling cost estimator?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Before using a recycling cost estimator, collect tonnes received and sold, collection and transport records, labor hours and rates, energy use, maintenance, facility overhead, residue disposal costs, contamination rate, and material revenue. Make sure every input covers the same time period, and <a href="/sources.html">document your operating sources</a> so measured, quoted, and estimated figures are clear.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>Should material sales revenue be included in recycling cost per tonne?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">No. Keep material sales revenue separate from operating cost per tonne, then subtract cost per tonne from revenue per tonne to calculate margin per tonne. This makes cost-control and pricing decisions easier to interpret, especially when material prices change independently of processing costs.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>How often should a recycling company update its cost per tonne?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Update cost per tonne whenever a meaningful operating or market input changes, and review it on a regular operating cadence, such as monthly or alongside your management reporting cycle. Recalculate after route changes, labor, fuel or energy shifts, disposal-charge changes, downtime, contamination levels, or buyer-pricing movements, and <a href="/sources.html">document your operating sources</a> so estimates remain traceable.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>Can this estimator compare two recycling collection routes?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Yes. Run each recycling collection route as a separate scenario with its own distance, crew time, fuel, vehicle cost, payload and collected tonnes, then compare the resulting cost per tonne and route economics. Do not average routes with materially different collection density or payload characteristics, as that can hide the true cost drivers.</p></div>
+      </details>
+    </section>
+
+    <section class="pseo-section">
+      <h2>Conclusion</h2>
+      <p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">A recycling business cost estimator is most useful when it turns assumptions about collection, processing, labor, equipment, transportation, and material revenue into a clear view of operating economics. The result is not just a total cost, but a practical basis for testing viability, pricing decisions, and the drivers most likely to affect profitability.</p><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">For B2B teams evaluating the wider revenue implications of those economics, RevXForge's Revenue Engine Diagnostic helps examine whether the limiting constraint sits in economics, capacity, pipeline, or conversion.</p>
+    </section>
+
+    <section class="pseo-cta">
+      <h2>Connect unit economics to the revenue constraint</h2>
+      <p>Use the Revenue Engine Diagnostic to examine whether your B2B growth constraint sits in economics, capacity, pipeline or conversion, before investing in a fix.</p>
+      <a class="pseo-cta-button" href="/contact.html">Learn more</a>
+    </section></div></div></div>
+  
+  
+  
+  
+  
+</main>
+<script>document.querySelectorAll('.pseo-toc-nav a[href*="#"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',location.pathname+location.search+h.slice(h.indexOf('#')));});</script>
+<footer id="footer">
+
+  <div id="footer-inner">
+    <div id="footer-top">
+      <div id="footer-brand">
+        <a id="footer-wordmark" href="index.html">RevX<span>Forge</span></a>
+        <p id="footer-tagline">Evidence-led B2B revenue research — benchmarks, calculators and a practical revenue diagnostic. A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">MOTM Technologies</a>.</p>
+        <div id="footer-contact">
+          <a class="footer-contact-item" href="mailto:hello@motm.tech">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            hello@motm.tech
+          </a>
+          <a class="footer-contact-item" href="tel:+918885831688">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 1.5h2l1 3-1.5 1a8 8 0 004 4l1-1.5 3 1v2c0 .55-.45 1-1 1C5.5 12 2 8.5 1.5 2.5c0-.55.45-1 1-1z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            +91 8885831688
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="research.html">Research Hub</a></li>
+          <li><a href="benchmarks.html">Benchmarks</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="topics.html">Topics / Resource Hub</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="calculators.html">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="frameworks.html">Frameworks</a></li>
+          <li><a href="playbooks.html">Playbooks</a></li>
+          <li><a href="founder-education.html">Founder Education</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">© <span id="footer-year"></span> RevXForge. All rights reserved.</p>
+      <span id="footer-legal">
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </span>
+    </div>
+  </div>
+
+  
+</footer>
+</body>
+</html>
