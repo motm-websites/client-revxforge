@@ -3299,6 +3299,35 @@ section.rs-steps-section {
   letter-spacing: -0.02em;
 }
 .rs-steps-section .section-header p { color: rgba(255, 255, 255, 0.68); font-size: 1.05rem; }
+/* heading: title left, intro + rule count right */
+.rs-steps-section .rs-steps-head {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end;
+  max-width: none; margin-bottom: 0; padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.rs-steps-kicker {
+  display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1.1rem; padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  border-radius: 99px; background: rgba(205,62,45,0.12); border: 1px solid rgba(205,62,45,0.35);
+}
+.rs-steps-kicker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(205,62,45,0.2); }
+.rs-steps-section .rs-steps-head h2 { margin: 0; max-width: 16ch; }
+.rs-steps-section .rs-steps-head h2 span {
+  position: relative; display: inline-block; color: var(--accent);
+  background: linear-gradient(90deg, #ff6a50, var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.rs-steps-section .rs-steps-head h2 span::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -0.1em; height: 0.09em; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), rgba(205,62,45,0));
+}
+.rs-steps-aside { display: flex; align-items: flex-end; gap: 1.5rem; }
+.rs-steps-section .rs-steps-aside p { margin: 0; max-width: 34ch; line-height: 1.6; }
+.rs-steps-count { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.14); }
+.rs-steps-count strong { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: #fff; }
+.rs-steps-count span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.35; color: rgba(255,255,255,0.55); }
+@media (max-width: 900px) { .rs-steps-section .rs-steps-head { grid-template-columns: 1fr; align-items: start; } }
+@media (max-width: 600px) {
+  .rs-steps-aside { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .rs-steps-count { padding-left: 0; border-left: 0; }
+}
 .rs-steps-section .pillars-grid { gap: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
 .rs-steps-section .pillar-card {
   background: transparent;
@@ -6643,7 +6672,7 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
   padding-bottom: 0;
   background: none;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -6657,3 +6686,128 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 /* Centred sections keep the heading centred. */
 #main.rp-main > .rp-build-section h2,
 #main.rp-main > .rp-act-section h2 { margin-inline: auto; }
+
+/* ── Research page: slightly smaller main headings ─────────────────────── */
+.page-research .rs-hero h1 { font-size: clamp(1.9rem, 3.9vw, 3rem); }
+.page-research .rs-why-section h2,
+.page-research .rs-steps-section .section-header h2,
+.page-research .rs-rule-section .section-header h2,
+.page-research .rs-pillars-section .section-header h2,
+.page-research .rs-ed-mast h2,
+.page-research .rs-note-head h2,
+.page-research .rs-read-section .rs-read-head h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+.page-research .bm-faq-header h2 { font-size: clamp(1.45rem, 2.6vw, 2.05rem); }
+
+/* ── Research page: shared heading treatment (pill kicker, accent phrase, count) ── */
+.rs-kpill {
+  display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1.1rem; padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  border-radius: 99px; background: var(--accent-subtle); border: 1px solid var(--accent-border);
+}
+.rs-kpill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(205,62,45,0.15); }
+.rs-accent {
+  position: relative; display: inline-block; color: var(--accent);
+  background: linear-gradient(90deg, #e2523b, var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.rs-accent::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -0.1em; height: 0.09em; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), rgba(205,62,45,0));
+}
+.rs-head-count { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+.rs-head-count strong { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--text-primary); }
+.rs-head-count span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.35; color: var(--text-secondary); }
+.rs-head-meta { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.25rem; }
+.rs-head-meta p { margin: 0; max-width: 26ch; font-size: 0.98rem; line-height: 1.55; color: var(--text-secondary); }
+.rs-head-meta .rs-head-count { padding-left: 1.25rem; border-left: 1px solid var(--panel-border); }
+
+/* pillars: title left, line + count right, divider under */
+.rs-pillars-section .rs-head2 {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end;
+  max-width: none; padding-bottom: clamp(1.5rem, 3vw, 2rem); border-bottom: 1px solid var(--panel-border);
+}
+.rs-pillars-section .rs-head2 h2 { margin: 0; }
+.rs-head2-aside { display: flex; align-items: flex-end; gap: 1.5rem; }
+.rs-head2-aside p { margin: 0; max-width: 34ch; font-size: 1rem; line-height: 1.6; color: var(--text-secondary); }
+.rs-head2-aside .rs-head-count { padding-left: 1.5rem; border-left: 1px solid var(--panel-border); }
+
+/* "Who it's for" mast and FAQ header */
+.rs-ed-mast h2 { margin-bottom: 0; }
+.rs-faq-head h2 { margin-bottom: 0; }
+.bm-faq-header.rs-faq-head::after { display: none; }
+
+@media (max-width: 900px) { .rs-pillars-section .rs-head2 { grid-template-columns: 1fr; align-items: start; } }
+@media (max-width: 600px) {
+  .rs-head2-aside { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .rs-head2-aside .rs-head-count { padding-left: 0; border-left: 0; }
+}
+
+/* ── Benchmarks page: slightly smaller main headings ───────────────────── */
+.page-benchmarks .bm-hero h1 { font-size: clamp(1.85rem, 3.75vw, 2.95rem); }
+.page-benchmarks section h2 { font-size: clamp(1.4rem, 2.6vw, 2.05rem); }
+.page-benchmarks .bm-cta-section h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); }
+
+/* ── Benchmarks page: heading treatment (reuses .rs-kpill / .rs-accent) ── */
+.page-benchmarks .bm-fp-header .rs-kpill { margin-inline: auto; }
+.page-benchmarks .bm-read-intro-inner .rs-kpill { margin-bottom: 1.1rem; }
+/* dark closing banner: pill reads on the photo */
+.closing-cta-section .bm-cta-kicker.rs-kpill { background: rgba(205,62,45,0.16); border-color: rgba(205,62,45,0.45); color: #fff; }
+.closing-cta-section .bm-cta-kicker.rs-kpill::before { width: 8px; height: 8px; border-radius: 50%; }
+@media (max-width: 600px) { .page-benchmarks .bm-fp-header .rs-kpill { margin-inline: 0; } }
+
+/* ── Main inner pages (body.page-std): one consistent heading scale ─────────
+   :not(#_) adds id-level specificity so this scale wins over the many
+   section-specific heading sizes; the contact pop-up sits outside <section>. */
+.page-std section h1:not(#_) { font-size: clamp(1.85rem, 3.4vw, 3rem); line-height: 1.08; }
+.page-std section h2:not(#_) { font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1.12; }
+.page-std .es-rule h2:not(#_) { font-size: clamp(1.3rem, 1.9vw, 1.7rem); line-height: 1.2; }
+
+/* ── Reports page: pill labels (beats the #main.rp-main kicker rule's spacing) ── */
+#main.rp-main > section:not(.rs-hero) .kicker.rs-kpill { display: inline-flex; margin-bottom: 1.1rem; font-size: 0.72rem; letter-spacing: 0.1em; }
+
+/* ── Topics: "If you're not sure" diagnostic CTA ─────────────────────── */
+.tp-unsure-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.75rem; }
+.tp-unsure-btn.btn {
+  gap: 0.9rem; min-height: 56px; padding: 0.45rem 0.45rem 0.45rem 1.5rem; border-radius: 999px;
+  font-size: 0.98rem; font-weight: 600;
+  background: linear-gradient(135deg, #e2523b 0%, var(--accent) 55%, var(--accent-hover) 100%);
+  box-shadow: 0 14px 34px rgba(205,62,45,0.42), inset 0 1px 0 rgba(255,255,255,0.22);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+.tp-unsure-btn.btn:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(205,62,45,0.55), inset 0 1px 0 rgba(255,255,255,0.22); }
+.tp-unsure-btn.btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.tp-unsure-btn .rsr-btn-icon { width: 44px; height: 44px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+.tp-unsure-btn:hover .rsr-btn-icon { transform: translateX(3px); }
+.tp-unsure-note { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.62); }
+.tp-unsure-note svg { width: 16px; height: 16px; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .tp-unsure-btn.btn, .tp-unsure-btn.btn:hover, .tp-unsure-btn:hover .rsr-btn-icon { transform: none; transition: none; }
+}
+
+/* Pill labels: don't stretch inside flex columns; drop the old short bar where the accent underline replaces it */
+.split-content-col > .rs-kpill, .fe-scope-side > .rs-kpill { align-self: flex-start; margin-bottom: -0.1rem; }
+.fw-use-section .section-header h2:has(.rs-accent),
+.rs-why-section h2:has(.rs-accent),
+.tp-cta-copy h2:has(.rs-accent),
+.dg-form-section .contact-info h2:has(.rs-accent),
+.rp-chapter .section-header h2:has(.rs-accent),
+.fw-evidence-section.fw-evidence--trail .section-header h2:has(.rs-accent),
+.fe-scope-side h2:has(.rs-accent),
+.mt-hier-head h2:has(.rs-accent),
+.src-cat-section .section-header h2:has(.rs-accent) { background: none; padding-bottom: 0.25rem; }
+
+/* Frameworks: let the first heading use its column's full width (was capped at 16ch) */
+#why-a-framework-and-a-playbook-are-not-the-same--heading,
+#a-playbook-assumes-you-already-know-the-problem-heading,
+#built-to-survive-contact-with-a-real-team-heading,
+#sequencing-matters-more-than-people-expect-heading,
+#who-this-track-is-actually-for-heading,
+#from-fundamentals-to-application-heading,
+#why-plain-language-isn-t-a-compromise-heading,
+#the-evidence-hierarchy-heading,
+#our-ai-use-policy-heading,
+#what-happens-when-standards-aren-t-met-heading,
+#why-a-standalone-sources-page-in-addition-to-inl-heading,
+#categories-of-sources-referenced-heading,
+#how-sources-are-vetted-for-inclusion-heading,
+#updates-to-this-index-heading,
+#how-to-use-this-page-responsibly-heading,
+#a-note-on-source-independence-heading { max-width: none; }

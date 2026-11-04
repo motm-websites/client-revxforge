@@ -188,46 +188,6 @@
     });
   }
 
-  /* "The Problem With Revenue Dashboards": dashboard-vs-context console.
-     The toggle flips every tile between what the dashboard shows and the
-     context behind it; it auto-alternates while in view until the visitor
-     interacts. Hovering (or tapping) a single tile flips just that tile. */
-  var hpDash = document.querySelector('.hp-dash');
-  if (hpDash) {
-    var hpButtons = hpDash.querySelectorAll('.hp-toggle button');
-    var hpTimer = null, hpVisible = false, hpHover = false, hpManual = false;
-    var hpSet = function (mode) {
-      hpDash.setAttribute('data-mode', mode);
-      hpButtons.forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-mode') === mode); });
-    };
-    var hpStop = function () { clearInterval(hpTimer); hpTimer = null; };
-    var hpStart = function () {
-      if (reduced || hpManual || hpHover || !hpVisible || hpTimer) return;
-      hpTimer = setInterval(function () {
-        hpSet(hpDash.getAttribute('data-mode') === 'shows' ? 'needs' : 'shows');
-      }, 4200);
-    };
-    hpButtons.forEach(function (b) {
-      b.addEventListener('click', function () { hpManual = true; hpStop(); hpSet(b.getAttribute('data-mode')); });
-    });
-    hpDash.addEventListener('mouseenter', function () { hpHover = true; hpStop(); });
-    hpDash.addEventListener('mouseleave', function () {
-      hpHover = false; hpStart();
-      hpDash.querySelectorAll('.hp-tile.is-peek').forEach(function (t) { t.classList.remove('is-peek'); });
-    });
-    hpDash.querySelectorAll('.hp-tile').forEach(function (t) {
-      t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') t.classList.add('is-peek'); });
-      t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') t.classList.remove('is-peek'); });
-      t.addEventListener('click', function (e) { if (e.pointerType === 'mouse') return; hpManual = true; hpStop(); t.classList.toggle('is-peek'); });
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        hpVisible = entries[0].isIntersecting;
-        if (hpVisible) { hpStart(); } else { hpStop(); }
-      }, { threshold: 0.4 }).observe(hpDash);
-    }
-  }
-
   /* Cursor spotlight on cards */
   document.querySelectorAll('.hm-spot').forEach(function (el) {
     el.addEventListener('pointermove', function (e) {

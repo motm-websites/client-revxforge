@@ -512,3 +512,6 @@
   .ab-option, .ab-rules-list li, .ab-pipeline li { opacity: 1; transform: none; }
   .ab-strike li span::after { transform: scaleX(1); }
 }
+
+/* even out two-line headings so the accented phrase never sits alone on a line */
+.about-page section h2 { text-wrap: balance; }

@@ -349,7 +349,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div class="hx-float hx-float--flag"><span class="hm-live"></span><span>Capacity</span></div>
-            <figure class="hx-float hx-float--photo"><img src="assets/home/home-industrial-plant-pipeline.jpg" alt="" loading="eager"></figure>
           </div>
         </div>
       </div>
@@ -363,114 +362,69 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <!-- ── THE PROBLEM (dashboard vs. context) ──────────────────────── -->
+    <!-- ── THE PROBLEM (dashboard says vs. reality) ─────────────────── -->
     <section class="home-problem hx-problem hp" aria-labelledby="intro-heading">
       <div class="hp-bg" aria-hidden="true"></div>
       <div class="container">
-        <div class="hp-grid">
-          <div class="hp-copy">
-            <div class="section-header reveal">
-              <span class="kicker">The Problem</span>
-              <h2 id="intro-heading">The Problem With Revenue Dashboards</h2>
-            </div>
-            <div class="copy-block reveal reveal-delay-1">
-              <p>Every revenue team has a dashboard. Almost none of them have context. A pipeline figure that looks strong on Monday can be one slipped renewal away from a miss. A “healthy” conversion rate can be quietly propped up by three legacy accounts that will never repeat. Numbers, on their own, don’t tell you what to fix — they only tell you that something is happening.</p>
-              <p>That gap between seeing a number and understanding it is where most GTM budget gets wasted. Teams hire more SDRs to fix a lead problem that was actually a qualification problem. They rebuild messaging to fix a conversion dip that was actually a capacity ceiling. RevXForge exists to close that gap — with sourced benchmarks, free tools, and a diagnostic that treats your revenue engine as a system, not a scoreboard.</p>
-            </div>
-          </div>
+        <div class="hp-head reveal">
+          <span class="kicker">The Problem</span>
+          <h2 id="intro-heading">The Problem With Revenue Dashboards</h2>
+          <p class="hp-lead">Every revenue team has a dashboard. <span>Almost none of them have context.</span></p>
+          <p>Numbers, on their own, don’t tell you what to fix — they only tell you that something is happening.</p>
+        </div>
 
-          <div class="hp-stage reveal reveal-delay-1">
-            <div class="hp-dash" data-mode="shows" aria-hidden="true">
-              <div class="hp-dash-photo" style="background-image: url('assets/home/home-revenue-analytics-dashboard.jpg');"></div>
-              <div class="hp-dash-head">
-                <span class="hx-dots"><i></i><i></i><i></i></span>
-                <div class="hp-toggle">
-                  <span class="hp-toggle-thumb"></span>
-                  <button type="button" tabindex="-1" data-mode="shows" class="is-on">What the dashboard shows</button>
-                  <button type="button" tabindex="-1" data-mode="needs">What leaders actually need to know</button>
-                </div>
-              </div>
+        <ul class="hp-cards" aria-label="What the dashboard shows versus what leaders need to know">
+          <li class="hp-card reveal" style="--i:0">
+            <div class="hp-card-head"><span class="hp-num">01</span><span class="hp-metric">Pipeline</span></div>
+            <div class="hp-says"><span class="hp-tag">Dashboard says</span><strong>Looks strong</strong></div>
+            <div class="hp-viz" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="hp-ok" d="M0 54 C40 50 70 40 100 32 S150 18 150 18"/><path class="hp-bad" d="M150 18 C170 26 185 40 200 52"/></svg></div>
+            <div class="hp-reality"><span class="hp-tag">Reality</span><p>One slipped renewal away from a miss.</p></div>
+          </li>
+          <li class="hp-card reveal" style="--i:1">
+            <div class="hp-card-head"><span class="hp-num">02</span><span class="hp-metric">Conversion rate</span></div>
+            <div class="hp-says"><span class="hp-tag">Dashboard says</span><strong>“Healthy”</strong></div>
+            <div class="hp-viz" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><rect class="hp-bad-fill" x="4" y="14" width="24" height="46" rx="3"/><rect x="38" y="42" width="24" height="18" rx="3"/><rect class="hp-bad-fill" x="72" y="10" width="24" height="50" rx="3"/><rect x="106" y="44" width="24" height="16" rx="3"/><rect x="140" y="40" width="24" height="20" rx="3"/><rect class="hp-bad-fill" x="172" y="6" width="24" height="54" rx="3"/></svg></div>
+            <div class="hp-reality"><span class="hp-tag">Reality</span><p>Quietly propped up by three legacy accounts that will never repeat.</p></div>
+          </li>
+          <li class="hp-card reveal" style="--i:2">
+            <div class="hp-card-head"><span class="hp-num">03</span><span class="hp-metric">Lead problem</span></div>
+            <div class="hp-says"><span class="hp-tag">Dashboard says</span><strong>Hire more SDRs</strong></div>
+            <div class="hp-viz" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M10 4 H190 L152 22 H48 Z"/><path class="hp-bad-fill" d="M48 26 H152 L128 42 H72 Z"/><path d="M72 46 H128 L118 58 H82 Z"/></svg></div>
+            <div class="hp-reality"><span class="hp-tag">Reality</span><p>It was actually a qualification problem.</p></div>
+          </li>
+          <li class="hp-card reveal" style="--i:3">
+            <div class="hp-card-head"><span class="hp-num">04</span><span class="hp-metric">Conversion dip</span></div>
+            <div class="hp-says"><span class="hp-tag">Dashboard says</span><strong>Rebuild messaging</strong></div>
+            <div class="hp-viz" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><rect x="6" y="36" width="26" height="24" rx="3"/><rect x="46" y="26" width="26" height="34" rx="3"/><rect x="86" y="14" width="26" height="46" rx="3"/><rect class="hp-bad-fill" x="126" y="14" width="26" height="46" rx="3"/><rect class="hp-bad-fill" x="166" y="14" width="26" height="46" rx="3"/><line class="hp-ceil" x1="0" y1="10" x2="200" y2="10"/></svg></div>
+            <div class="hp-reality"><span class="hp-tag">Reality</span><p>It was actually a capacity ceiling.</p></div>
+          </li>
+        </ul>
 
-              <div class="hp-tiles">
-                <div class="hp-tile" style="--i:0">
-                  <div class="hp-face hp-face--shows">
-                    <div class="hp-tile-top"><span class="hp-tile-label">Pipeline</span><em class="hp-pill is-good">looks strong</em></div>
-                    <svg class="hp-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><path class="hp-area" d="M0 62 C30 58 50 50 80 44 S130 30 160 22 S190 12 200 8 L200 70 L0 70Z"/><path class="hp-line" d="M0 62 C30 58 50 50 80 44 S130 30 160 22 S190 12 200 8"/></svg>
-                  </div>
-                  <div class="hp-face hp-face--needs">
-                    <div class="hp-tile-top"><span class="hp-tile-label">Pipeline</span><span class="hp-flag"></span></div>
-                    <p>one slipped renewal away from a miss</p>
-                    <svg class="hp-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><path class="hp-line hp-line--muted" d="M0 62 C30 58 50 50 80 44 S130 30 160 22"/><path class="hp-line hp-line--risk" d="M160 22 C175 30 185 46 200 58"/><line class="hp-target" x1="0" y1="34" x2="200" y2="34"/></svg>
-                  </div>
-                </div>
-
-                <div class="hp-tile" style="--i:1">
-                  <div class="hp-face hp-face--shows">
-                    <div class="hp-tile-top"><span class="hp-tile-label">Conversion rate</span><em class="hp-pill is-good">“healthy”</em></div>
-                    <svg class="hp-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><rect x="6" y="22" width="22" height="48" rx="3"/><rect x="38" y="18" width="22" height="52" rx="3"/><rect x="70" y="24" width="22" height="46" rx="3"/><rect x="102" y="16" width="22" height="54" rx="3"/><rect x="134" y="20" width="22" height="50" rx="3"/><rect x="166" y="14" width="22" height="56" rx="3"/></svg>
-                  </div>
-                  <div class="hp-face hp-face--needs">
-                    <div class="hp-tile-top"><span class="hp-tile-label">Conversion rate</span><span class="hp-flag"></span></div>
-                    <p>quietly propped up by three legacy accounts that will never repeat</p>
-                    <svg class="hp-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><rect class="is-risk" x="6" y="22" width="22" height="48" rx="3"/><rect x="38" y="52" width="22" height="18" rx="3"/><rect class="is-risk" x="70" y="24" width="22" height="46" rx="3"/><rect x="102" y="50" width="22" height="20" rx="3"/><rect x="134" y="54" width="22" height="16" rx="3"/><rect class="is-risk" x="166" y="14" width="22" height="56" rx="3"/></svg>
-                  </div>
-                </div>
-
-                <div class="hp-tile" style="--i:2">
-                  <div class="hp-face hp-face--shows">
-                    <div class="hp-tile-top"><span class="hp-tile-label">Lead problem</span><em class="hp-pill">hire more SDRs</em></div>
-                    <svg class="hp-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><path class="hp-funnel" d="M10 8 H190 L150 30 H50 Z"/><path class="hp-funnel" d="M50 36 H150 L128 52 H72 Z"/><path class="hp-funnel" d="M72 58 H128 L118 68 H82 Z"/></svg>
-                  </div>
-                  <div class="hp-face hp-face--needs">
-                    <div class="hp-tile-top"><span class="hp-tile-label">Lead problem</span><span class="hp-flag"></span></div>
-                    <p>actually a qualification problem</p>
-                    <svg class="hp-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><path class="hp-funnel hp-funnel--muted" d="M10 8 H190 L150 30 H50 Z"/><path class="hp-funnel is-risk" d="M50 36 H150 L128 52 H72 Z"/><path class="hp-funnel hp-funnel--muted" d="M72 58 H128 L118 68 H82 Z"/></svg>
-                  </div>
-                </div>
-
-                <div class="hp-tile" style="--i:3">
-                  <div class="hp-face hp-face--shows">
-                    <div class="hp-tile-top"><span class="hp-tile-label">Conversion dip</span><em class="hp-pill">rebuild messaging</em></div>
-                    <svg class="hp-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><path class="hp-line" d="M0 20 C30 18 50 22 80 26 S120 44 150 50 S185 52 200 54"/></svg>
-                  </div>
-                  <div class="hp-face hp-face--needs">
-                    <div class="hp-tile-top"><span class="hp-tile-label">Conversion dip</span><span class="hp-flag"></span></div>
-                    <p>actually a capacity ceiling</p>
-                    <svg class="hp-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><rect x="8" y="40" width="24" height="30" rx="3"/><rect x="46" y="30" width="24" height="40" rx="3"/><rect x="84" y="22" width="24" height="48" rx="3"/><rect class="is-risk" x="122" y="22" width="24" height="48" rx="3"/><rect class="is-risk" x="160" y="22" width="24" height="48" rx="3"/><line class="hp-ceiling" x1="0" y1="20" x2="200" y2="20"/></svg>
-                  </div>
-                </div>
-              </div>
-
-              <div class="hp-gap">
-                <span>seeing a number</span>
-                <div class="hp-gap-track"><i class="hp-gap-left"></i><b class="hp-gap-hole"></b><i class="hp-gap-right"></i></div>
-                <span>understanding it</span>
-              </div>
-            </div>
-
-            <div class="hp-cta">
-              <button type="button" class="btn btn--primary btn--lg" data-contact-modal-open><span>Identify My Revenue Gaps</span><span class="hx-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-              <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span>Get a Free Assessment</span><span class="hx-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            </div>
+        <div class="hp-gapband reveal">
+          <div class="hp-gapband-scale" aria-hidden="true"><span>Seeing a number</span><i></i><span>Understanding it</span></div>
+          <p><strong>That gap between seeing a number and understanding it is where most GTM budget gets wasted.</strong> RevXForge exists to close that gap — with sourced benchmarks, free tools, and a diagnostic that treats your revenue engine as a system, not a scoreboard.</p>
+          <div class="hp-cta">
+            <button type="button" class="btn btn--primary btn--lg" data-contact-modal-open><span>Identify My Revenue Gaps</span><span class="hx-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span>Get a Free Assessment</span><span class="hx-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </div>
         </div>
 
         <nav class="hm-paths hx-paths reveal reveal-delay-2" aria-label="RevXForge resources">
           <a class="hm-path hm-spot" href="research.html">
             <span class="hm-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
-            <span class="hm-path-label">Research Hub</span>
+            <span class="hm-path-label">Research Hub<small>Sourced GTM research</small></span>
           </a>
           <a class="hm-path hm-spot" href="benchmarks.html">
             <span class="hm-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-            <span class="hm-path-label">Benchmarks</span>
+            <span class="hm-path-label">Benchmarks<small>See how you compare</small></span>
           </a>
           <a class="hm-path hm-spot" href="calculators.html">
             <span class="hm-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></span>
-            <span class="hm-path-label">Calculators &amp; Tools</span>
+            <span class="hm-path-label">Calculators &amp; Tools<small>Free revenue models</small></span>
           </a>
           <a class="hm-path hm-path--primary hm-spot" href="contact.html" data-contact-modal-open>
             <span class="hm-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-            <span class="hm-path-label">Revenue Engine Diagnostic</span>
+            <span class="hm-path-label">Revenue Engine Diagnostic<small>Find your real constraint</small></span>
           </a>
         </nav>
       </div>
@@ -482,10 +436,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="container">
         <div class="hx-find-head">
           <div class="section-header reveal">
-            <h2 id="find-heading">What You’ll Actually Find Here</h2>
+            <span class="kicker hx-find-kicker"><span class="hm-live" aria-hidden="true"></span>What’s Inside</span>
+            <h2 id="find-heading">What You’ll <span class="hx-find-accent">Actually<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C50 3 120 2 197 7"/></svg></span> Find Here</h2>
           </div>
-          <div class="copy-block reveal reveal-delay-1">
+          <div class="hx-find-pitch reveal reveal-delay-1">
             <p>RevXForge is built around a simple idea: give founders and revenue leaders the same evidence base that consultants charge five figures for, minus the sales pitch.</p>
+            <ul class="hx-find-tags" aria-label="What that means">
+              <li>Consultant-grade evidence</li><li>No sales pitch</li>
+            </ul>
           </div>
         </div>
         <ul class="hx-find-grid">
@@ -531,14 +489,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="hd-grid">
 
           <div class="hd-intro">
-            <div class="section-header reveal">
-              <h2 id="decide-heading">Built for the Way Revenue Leaders Actually Decide</h2>
+            <div class="section-header hd-heading reveal">
+              <span class="kicker hd-kicker"><span class="hm-live" aria-hidden="true"></span>How We Publish</span>
+              <h2 id="decide-heading">Built for the Way Revenue Leaders <span class="hd-accent">Actually Decide</span></h2>
             </div>
             <div class="copy-block">
-              <p class="hd-lead reveal reveal-delay-1">Nobody opens a 40-page report before a Monday pipeline review. Every page here is built to answer the real question first — in the opening two sentences — and back it up underneath with the method, the source and the limitations. Read only the top of a page and you still leave with a usable answer. Read the whole thing and you leave with the reasoning behind it.</p>
+              <p class="hd-lead reveal reveal-delay-1">No one reads a 40-page report before a Monday pipeline review. So every page leads with the answer in two sentences, then backs it up with the method, sources and limitations. Skim the top for a usable answer. Read on for the reasoning.</p>
               <div class="hd-trust reveal reveal-delay-2">
                 <span class="hd-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-                <p>We’re also deliberately narrow about what we publish. RevXForge doesn’t sell lead generation, ABM or outsourced SDR services — that keeps the research honest, since there’s no commercial incentive pulling a benchmark in one direction. Where a finding comes from a third party, we say so and link to it; where a number is derived rather than measured, we label it that way. Full detail lives on the <a href="methodology.html"><strong>Methodology</strong></a> and <a href="editorial-standards.html"><strong>Editorial Standards</strong></a> pages.</p>
+                <p>RevXForge doesn’t sell lead generation, ABM or outsourced SDR services, so no commercial interest shapes our benchmarks. Third-party findings are credited and linked, and derived numbers are labelled as derived. See our <a href="methodology.html"><strong>Methodology</strong></a> and <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>.</p>
               </div>
             </div>
           </div>
@@ -616,7 +575,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="hd-next">
                   <span class="hd-next-label">Recommended next step</span>
                   <p class="hd-next-framework"></p>
-                  <p class="hd-next-diagnostic">Start with the Revenue Engine Diagnostic. It’s designed to stop a symptom — like “we need more leads” — from being treated as the root cause before pipeline, conversion, capacity and economics have actually been checked together.</p>
+                  <p class="hd-next-diagnostic">Start with the Revenue Engine Diagnostic. It checks pipeline, conversion, capacity and economics together, so a symptom like “we need more leads” isn’t mistaken for the root cause.</p>
                   <div class="hd-summary" aria-hidden="true"></div>
                 </div>
                 <div class="hd-cta">
@@ -636,15 +595,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="home-areas" aria-labelledby="areas-heading">
       <div class="hm-areas-texture" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">Core Content Areas</span>
-          <h2 id="areas-heading">Six Dimensions of the Revenue Engine</h2>
+        <div class="section-header hm-areas-head reveal">
+          <div class="hm-areas-title">
+            <span class="kicker hm-areas-kicker"><span class="hm-live" aria-hidden="true"></span>Core Content Areas</span>
+            <h2 id="areas-heading">Six Dimensions of the <span class="hm-areas-accent">Revenue Engine</span></h2>
+          </div>
+          <div class="hm-areas-aside">
+            <p>Every revenue problem traces back to one of these six areas. Pick one to see what to measure.</p>
+            <div class="hm-areas-count" aria-hidden="true"><strong>06</strong><span>areas<br>1 system</span></div>
+          </div>
         </div>
 
         <div class="hm-explorer" data-active="1">
           <div class="pillars-grid hm-dim-list">
             <div class="pillar-card hm-dim reveal is-active" data-dim="1" tabindex="0">
-              <span class="hm-dim-thumb" style="background-image: url('assets/home/home-industrial-plant-pipeline.jpg');" aria-hidden="true"></span>
+              <span class="hm-dim-thumb" style="background-image: url('assets/insights-topics-grid.jpg');" aria-hidden="true"></span>
               <div class="hm-dim-meta"><span class="pillar-number">01</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V18l-4 2v-7.5z"/></svg></span></div>
               <div class="hm-dim-text"><h3>Pipeline</h3><p>Coverage, velocity and pipeline quality.</p></div>
               <span class="hm-dim-arrow" aria-hidden="true"></span>
@@ -672,7 +637,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <span class="hm-dim-progress" aria-hidden="true"><i></i></span>
             </div>
             <div class="pillar-card hm-dim reveal reveal-delay-4" data-dim="5" tabindex="0">
-              <span class="hm-dim-thumb" style="background-image: url('assets/home/home-logistics-market.jpg');" aria-hidden="true"></span>
+              <span class="hm-dim-thumb" style="background-image: url('assets/home/home-b2b-strategy-team.jpg');" aria-hidden="true"></span>
               <div class="hm-dim-meta"><span class="pillar-number">05</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span></div>
               <div class="hm-dim-text"><h3>Market</h3><p>ICP fit, segment selection and GTM-motion choices.</p></div>
               <span class="hm-dim-arrow" aria-hidden="true"></span>
@@ -689,11 +654,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="hm-stage reveal reveal-delay-2">
             <div class="hm-stage-visual" aria-hidden="true">
-              <div class="hm-stage-img is-active" data-dim="1" style="background-image: url('assets/home/home-industrial-plant-pipeline.jpg');"></div>
+              <div class="hm-stage-img is-active" data-dim="1" style="background-image: url('assets/insights-topics-grid.jpg');"></div>
               <div class="hm-stage-img" data-dim="2" style="background-image: url('assets/home/home-b2b-deal-conversion.jpg');"></div>
               <div class="hm-stage-img" data-dim="3" style="background-image: url('assets/home/home-sales-team-capacity.jpg');"></div>
               <div class="hm-stage-img" data-dim="4" style="background-image: url('assets/home/home-gtm-economics-dashboard.jpg');"></div>
-              <div class="hm-stage-img" data-dim="5" style="background-image: url('assets/home/home-logistics-market.jpg');"></div>
+              <div class="hm-stage-img" data-dim="5" style="background-image: url('assets/home/home-b2b-strategy-team.jpg');"></div>
               <div class="hm-stage-img" data-dim="6" style="background-image: url('assets/home/home-forecast-predictability.jpg');"></div>
               <div class="hm-stage-shade"></div>
 
@@ -721,7 +686,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="hm-stage-cta">
               <div class="next-links">
                 <h3>Where To Start</h3>
-                Already know your revenue engine is underperforming but not why? Start with the <a href="diagnostic.html"><strong>Revenue Engine Diagnostic</strong></a> — about ten minutes, and it gives you a prioritized view of the actual constraint. Want to sanity-check one number — a conversion rate, a sales cycle, a CAC payback period? Go straight to <a href="benchmarks.html"><strong>Benchmarks</strong></a>. Building an internal case? The <a href="research.html"><strong>Research Hub</strong></a> and <a href="reports.html"><strong>Reports</strong></a> give you sourced evidence for a deck without having to caveat it yourself. Prefer to work the number live? <a href="calculators.html"><strong>Calculators &amp; Tools</strong></a> has standalone tools that need no signup.
+                Underperforming but not sure why? The <a href="diagnostic.html"><strong>Revenue Engine Diagnostic</strong></a> pinpoints your real constraint in about ten minutes. Checking a single number, like conversion rate or CAC payback? Use <a href="benchmarks.html"><strong>Benchmarks</strong></a>. Building an internal case? The <a href="research.html"><strong>Research Hub</strong></a> and <a href="reports.html"><strong>Reports</strong></a> give you sourced, deck-ready evidence. Want to model it yourself? <a href="calculators.html"><strong>Calculators &amp; Tools</strong></a> work instantly, no signup.
               </div>
               <a href="contact.html" class="btn btn--primary btn--lg" data-contact-modal-open><span>Diagnose Your Revenue Engine</span><span class="hx-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             </div>
@@ -737,9 +702,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="container">
         <div class="home-faq-grid">
           <div class="home-faq-aside">
-            <div class="section-header reveal">
-              <span class="kicker">Frequently Asked</span>
-              <h2>Common Questions</h2>
+            <div class="section-header hm-faq-head reveal">
+              <span class="kicker hm-faq-kicker"><span class="hm-live" aria-hidden="true"></span>Frequently Asked</span>
+              <h2>Common <span class="hm-faq-accent">Questions</span></h2>
+              <div class="hm-faq-sub">
+                <p>Straight answers on what RevXForge is, where the data comes from and where to start.</p>
+                <span class="hm-faq-count" aria-hidden="true"><strong>05</strong>answers</span>
+              </div>
             </div>
             <div class="hm-faq-visual reveal reveal-delay-1">
               <img src="assets/home/home-b2b-strategy-team.jpg" alt="B2B revenue team mapping strategy on a whiteboard during a working session" width="1400" height="933" loading="lazy">
