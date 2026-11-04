@@ -20,26 +20,6 @@
     update();
   }
 
-  /* Hero console: subtle pointer parallax (mouse only) */
-  var consoleWrap = document.querySelector('.hx-console-wrap');
-  var heroSection = document.querySelector('.hx-hero');
-  if (consoleWrap && heroSection && !reduced) {
-    var layers = [
-      [consoleWrap.querySelector('.hx-console'), 10],
-      [consoleWrap.querySelector('.hx-float--flag'), -16],
-      [consoleWrap.querySelector('.hx-float--photo'), 18]
-    ];
-    heroSection.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var r = heroSection.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      layers.forEach(function (l) { if (l[0]) l[0].style.translate = (px * l[1]).toFixed(1) + 'px ' + (py * l[1]).toFixed(1) + 'px'; });
-    });
-    heroSection.addEventListener('pointerleave', function () {
-      layers.forEach(function (l) { if (l[0]) l[0].style.translate = ''; });
-    });
-  }
-
   /* "Built for the Way Revenue Leaders Actually Decide": interactive
      bottleneck finder. Choose a challenge → explore it (accordion + quick
      check) → recommended next step → existing contact popup (pre-filled).
