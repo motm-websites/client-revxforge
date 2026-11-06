@@ -21,10 +21,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RevXForge Sources &amp; Benchmark References</title>
-  <meta name="description" content="A transparent index of the external datasets, research partners and third-party studies RevXForge references throughout its benchmarks and research.">
+  <meta name="description" content="The external benchmark sources and research references behind RevXForge content, with dates, metrics and how each is used.">
   <link rel="canonical" href="https://revxforge.com/sources.html">
   <meta property="og:title" content="RevXForge Sources &amp; Benchmark References">
-  <meta property="og:description" content="A transparent index of the external datasets, research partners and third-party studies RevXForge references throughout its benchmarks and research.">
+  <meta property="og:description" content="The external benchmark sources and research references behind RevXForge content, with dates, metrics and how each is used.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: set og:url and og:image to the live absolute URL -->
   <meta property="og:url" content="">
@@ -36,47 +36,96 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "Where does RevXForge get its benchmark data?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "RevXForge draws on proprietary aggregated data, first-party surveys, research-partner datasets, public datasets and published third-party studies, with each source identified individually on this index and at the point of use."
+      "@type": "CollectionPage",
+      "@id": "https://revxforge.com/sources.html#webpage",
+      "url": "https://revxforge.com/sources.html",
+      "name": "RevXForge Sources and Benchmark References",
+      "description": "The external benchmark sources and research references behind RevXForge content, with dates, metrics and how each is used.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "RevXForge",
+        "url": "https://revxforge.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "RevXForge",
+        "url": "https://revxforge.com/",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "MOTM Technologies",
+          "url": "https://www.motm.tech/"
+        }
+      },
+      "breadcrumb": {
+        "@id": "https://revxforge.com/sources.html#breadcrumb"
       }
     },
     {
-      "@type": "Question",
-      "name": "Why does RevXForge publish a standalone Sources page?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It gives readers a transparent, single-place index of every external source referenced across the site, complementing the inline attribution already provided on individual research and benchmark pages."
-      }
+      "@type": "BreadcrumbList",
+      "@id": "https://revxforge.com/sources.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://revxforge.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sources",
+          "item": "https://revxforge.com/sources.html"
+        }
+      ]
     },
     {
-      "@type": "Question",
-      "name": "How are sources vetted before RevXForge uses them?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A source is checked for documented collection methodology, disclosed population and sample size, reasonable currency for the claim being supported, and the ability to link directly to the original rather than a secondary summary."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens to a source RevXForge no longer uses?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Retired sources remain listed with a note indicating they’re no longer active, so citations referencing them stay traceable instead of becoming dead links."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use a RevXForge benchmark as a universal target for my own business?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. A benchmark is a reference point for comparison against a genuinely similar segment, not automatically a target — the Sources index helps you trace a figure back to its origin, but interpreting it for your own situation still requires reading the specific benchmark page’s context."
-      }
+      "@type": "FAQPage",
+      "@id": "https://revxforge.com/sources.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where does RevXForge get its benchmark sources?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From proprietary datasets, first-party surveys, research partners, public datasets, industry reports and published third-party analysis. We identify the source for each finding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does RevXForge publish a sources page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It gives you one transparent index of the external research behind the site. Individual pages still carry their own attribution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does every RevXForge benchmark cite a source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every externally derived benchmark will identify its source and give enough context to understand what that source actually measured. Illustrative figures that aren’t drawn from a source are labelled as illustrative."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I interpret a benchmark source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Read the original metric definition, population, period, segmentation and method before deciding whether the finding applies to your business."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a RevXForge benchmark as a universal target?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A benchmark is a reference point, not a target. Read it alongside comparable businesses and your own history."
+          }
+        }
+      ]
     }
   ]
 }
@@ -86,6 +135,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    /* Page-only: source-entry field list, source-types intro and CTA link. */
+    .src-field-list { display: grid; gap: 0.55rem; margin: 1rem 0 0; }
+    .src-field-list li { position: relative; padding-left: 1.4rem; line-height: 1.6; color: var(--text-primary); }
+    .src-field-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
+    .src-cat-section .section-header p { margin-top: 1rem; font-size: 1rem; line-height: 1.7; color: var(--text-secondary); }
+    .fw-cta-body a { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
 
 </head>
 <body class="page-std">
@@ -307,13 +364,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="container rsr-hero-grid">
         <div class="rs-hero-content">
           <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>Sources</p>
-          <h1 class="reveal reveal-delay-1">Where Every Number on This Site <span class="rsr-h1-accent">Actually Comes From</span></h1>
+          <h1 class="reveal reveal-delay-1">RevXForge Sources and <span class="rsr-h1-accent">Benchmark References</span></h1>
           <div class="rs-hero-body reveal reveal-delay-2">
             <p>The Sources page is a transparent index of every external dataset, research partner and third-party study referenced across RevXForge’s benchmarks, research and reports — a discovery layer that complements, but doesn’t replace, the inline citation given at the exact point each source is used.</p>
           </div>
           <div class="rs-hero-actions reveal reveal-delay-3">
-            <a href="contact.html" class="btn btn--primary btn--lg" data-contact-modal-open>Explore Our Research Sources<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 4.5C6.6 3.4 4.6 3 2.5 3v9.5c2.1 0 4.1.4 5.5 1.5 1.4-1.1 3.4-1.5 5.5-1.5V3c-2.1 0-4.1.4-5.5 1.5zM8 4.5V14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Request Research Support</a>
+            <a href="methodology.html" class="btn btn--primary btn--lg">Read Our Methodology<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="benchmarks.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 4.5C6.6 3.4 4.6 3 2.5 3v9.5c2.1 0 4.1.4 5.5 1.5 1.4-1.1 3.4-1.5 5.5-1.5V3c-2.1 0-4.1.4-5.5 1.5zM8 4.5V14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Explore Benchmarks</a>
           </div>
         </div>
         <!-- Decorative: datasets, partners and studies indexed and linked back to one hub. -->
@@ -347,7 +404,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </svg>
         </div>
         <div class="copy-block reveal reveal-delay-1">
-          <p>Every individual figure on RevXForge already cites its source at the point of use — that’s covered under <a href="editorial-standards.html"><strong>Editorial Standards</strong></a> and <a href="methodology.html"><strong>Methodology</strong></a>. This page exists for a different purpose: letting a reader see, in one place, the full range of external sources the site draws on, without having to visit every individual page. It’s useful for anyone evaluating RevXForge’s overall credibility before relying on it heavily, or for a researcher trying to identify whether a specific dataset is used anywhere on the site.</p>
+          <p>This page indexes the external benchmark sources used across RevXForge. Each benchmark also links to its source where it appears, so you never have to come here to find where a number came from.</p>
+          <p>Every externally derived figure on RevXForge should cite its source at the point of use, as set out in <a href="editorial-standards.html"><strong>Editorial Standards</strong></a> and <a href="methodology.html"><strong>Methodology</strong></a>. This page exists for a different purpose: letting a reader see, in one place, the full range of external sources the site draws on, without having to visit every individual page. It’s useful for anyone evaluating RevXForge’s overall credibility before relying on it heavily, or for a researcher trying to identify whether a specific dataset is used anywhere on the site.</p>
         </div>
       </div>
     </section>
@@ -356,10 +414,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker rs-kpill">What’s Recorded</span>
-          <h2 id="what-each-source-record-includes-heading">What Each <span class="rs-accent">Source Record</span> Includes</h2>
+          <h2 id="what-each-source-record-includes-heading">What Each <span class="rs-accent">Source Entry</span> Tells You</h2>
         </div>
         <div class="copy-block fw-use-card reveal reveal-delay-1">
-          <p>Every entry in this index captures the source name and a direct link to it, the publication or data collection date, the specific metric or metrics drawn from it, the population or sample it covers, any relevant segmentation available within it, and a short note on how RevXForge actually uses that source — whether as a primary input to a benchmark, a comparison point, or supporting context for a research finding.</p>
+          <p>This page helps you discover sources and see how we work. It doesn’t replace the attribution next to each number. Every entry shows enough to tell what was measured, when, and how we used it.</p>
+          <ul class="src-field-list">
+            <li>Source name and link</li>
+            <li>Publication or data date</li>
+            <li>Metrics used</li>
+            <li>Population or sample</li>
+            <li>Relevant segmentation</li>
+            <li>How we use it in RevXForge content</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="rp-chapter" aria-labelledby="source-list-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker rs-kpill">The Index</span>
+          <h2 id="source-list-heading">Source <span class="rs-accent">List</span></h2>
+        </div>
+        <div class="copy-block reveal reveal-delay-1">
+          <p>No external benchmark sources are listed yet. Entries will appear here, grouped by topic and sorted by date, as sourced benchmarks are published.</p>
         </div>
       </div>
     </section>
@@ -367,24 +445,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="src-cat-section" aria-labelledby="categories-of-sources-referenced-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="kicker rs-kpill">Core Content Areas</span>
-          <h2 id="categories-of-sources-referenced-heading">Categories of <span class="rs-accent">Sources</span> Referenced</h2>
+          <span class="kicker rs-kpill">Source Types</span>
+          <h2 id="categories-of-sources-referenced-heading">Types of <span class="rs-accent">Sources</span> We May Use</h2>
+          <p>Each type is listed so you know how it would be treated. Not every type is in use today.</p>
         </div>
         <ol class="src-cat-list">
           <li class="src-cat reveal">
             <span class="src-cat-num">01</span>
             <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span>
-            <div class="src-cat-text"><h3>Proprietary RevXForge data</h3><p>aggregated, anonymized data from tool and diagnostic usage across the site, used only in forms that can’t be tied back to an identifiable company.</p></div>
+            <div class="src-cat-text"><h3>Proprietary RevXForge datasets</h3><p>our own datasets, used only where the collection method is documented and the data can’t be tied back to an identifiable company.</p></div>
           </li>
           <li class="src-cat reveal reveal-delay-1">
             <span class="src-cat-num">02</span>
             <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10.5l1.75 1.75L14.5 8.5"/><path d="M9 16.5h6"/></svg></span>
-            <div class="src-cat-text"><h3>First-party surveys</h3><p>original surveys run directly by RevXForge with disclosed sample size and methodology, used only where a genuine survey exists behind a claim.</p></div>
+            <div class="src-cat-text"><h3>First-party surveys</h3><p>surveys we run ourselves, used only where a real survey with a disclosed sample and method sits behind a claim.</p></div>
           </li>
           <li class="src-cat reveal reveal-delay-2">
             <span class="src-cat-num">03</span>
             <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg></span>
-            <div class="src-cat-text"><h3>Research-partner datasets</h3><p>data shared under formal arrangements with named research partners, disclosed as such wherever used.</p></div>
+            <div class="src-cat-text"><h3>Research-partner datasets</h3><p>where we work with a research partner, the partner is named and the arrangement is disclosed wherever its data is used.</p></div>
           </li>
           <li class="src-cat reveal reveal-delay-3">
             <span class="src-cat-num">04</span>
@@ -394,7 +473,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li class="src-cat reveal reveal-delay-4">
             <span class="src-cat-num">05</span>
             <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span>
-            <div class="src-cat-text"><h3>Third-party industry reports and studies</h3><p>published research from other organizations, always attributed directly with a link to the original, never restated as RevXForge’s own finding.</p></div>
+            <div class="src-cat-text"><h3>Industry reports</h3><p>published reports from industry bodies and research firms, attributed directly with a link to the original.</p></div>
+          </li>
+          <li class="src-cat reveal reveal-delay-5">
+            <span class="src-cat-num">06</span>
+            <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg></span>
+            <div class="src-cat-text"><h3>Published third-party analysis</h3><p>analysis by other organizations, always attributed and never restated as RevXForge’s own finding.</p></div>
           </li>
         </ol>
       </div>
@@ -419,7 +503,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="updates-to-this-index-heading">Updates to <span class="rs-accent">This Index</span></h2>
         </div>
         <div class="copy-block reveal reveal-delay-1">
-          <p>As new research is published or new sources are incorporated, this index is updated to reflect them. Where a source is retired — for instance, a dataset that’s no longer maintained or a report series that’s been discontinued — it remains listed with a note indicating it’s no longer an active source, so historical citations referencing it remain traceable rather than becoming dead links.</p>
+          <p>As new research is published or new sources are incorporated, this index is updated to reflect them. Where a source is retired — for instance, a dataset that’s no longer maintained or a report series that’s been discontinued — it remains listed with a note indicating it’s no longer an active source, so historical citations referencing it remain traceable rather than becoming dead links. Each entry shows its publication or data date, so you can see how current it is.</p>
         </div>
       </div>
     </section>
@@ -439,12 +523,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="fw-evidence-section" aria-labelledby="a-note-on-source-independence-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="kicker rs-kpill">Independence</span>
-          <h2 id="a-note-on-source-independence-heading">A Note on <span class="rs-accent">Source Independence</span></h2>
+          <span class="kicker rs-kpill">Disclosure</span>
+          <h2 id="a-note-on-source-independence-heading">A Note on <span class="rs-accent">Source Selection</span></h2>
           <div class="fw-evidence-stack" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
         <div class="copy-block fw-evidence-card reveal reveal-delay-1">
-          <p>None of the sources listed here were selected or weighted to produce a conclusion favorable to a specific service or outcome — a structural point that connects back to why RevXForge doesn’t sell lead generation, ABM or outsourced sales services in the first place, as explained on <a href="about.html"><strong>About</strong></a>. A source is included because it meets the vetting criteria above, not because of where it points a reader afterward.</p>
+          <p>RevXForge is part of MOTM Technologies, as explained on <a href="about.html"><strong>About</strong></a>. Sources are chosen because they meet the vetting criteria above, not because of where they point a reader, and any relationship with a source is disclosed where it’s used.</p>
         </div>
       </div>
     </section>
@@ -463,7 +547,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
         <div class="copy-block reveal reveal-delay-1">
-          <p>For the process used to rank and apply these sources when building a benchmark, see <a href="methodology.html"><strong>Methodology</strong></a>. For the broader principles governing sourcing, corrections and disclosure, see <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>. To see these sources applied directly to a live figure, visit <a href="benchmarks.html"><strong>Benchmarks</strong></a> or the <a href="research.html"><strong>Research Hub</strong></a>.</p>
+          <p>For the process used to rank and apply these sources when building a benchmark, see <a href="methodology.html"><strong>Methodology</strong></a>. For the broader principles governing sourcing, corrections and disclosure, see <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>. To see these sources applied directly to a live figure, visit <a href="benchmarks.html"><strong>Benchmarks</strong></a> or the <a href="research.html"><strong>Research Hub</strong></a>, and for original studies, see <a href="reports.html"><strong>Reports</strong></a>.</p>
         </div>
       </div>
     </section>
@@ -478,24 +562,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq-list">
           <details class="faq-item reveal" open>
-            <summary><h3>Where does RevXForge get its benchmark data?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>RevXForge draws on proprietary aggregated data, first-party surveys, research-partner datasets, public datasets and published third-party studies, with each source identified individually on this index and at the point of use.</p>
+            <summary><h3>Where does RevXForge get its benchmark sources?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>From proprietary datasets, first-party surveys, research partners, public datasets, industry reports and published third-party analysis. We identify the source for each finding.</p>
           </details>
           <details class="faq-item reveal">
-            <summary><h3>Why does RevXForge publish a standalone Sources page?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>It gives readers a transparent, single-place index of every external source referenced across the site, complementing the inline attribution already provided on individual research and benchmark pages.</p>
+            <summary><h3>Why does RevXForge publish a sources page?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>It gives you one transparent index of the external research behind the site. Individual pages still carry their own attribution.</p>
           </details>
           <details class="faq-item reveal">
-            <summary><h3>How are sources vetted before RevXForge uses them?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>A source is checked for documented collection methodology, disclosed population and sample size, reasonable currency for the claim being supported, and the ability to link directly to the original rather than a secondary summary.</p>
+            <summary><h3>Does every RevXForge benchmark cite a source?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>Every externally derived benchmark will identify its source and give enough context to understand what that source actually measured. Illustrative figures that aren’t drawn from a source are labelled as illustrative.</p>
           </details>
           <details class="faq-item reveal">
-            <summary><h3>What happens to a source RevXForge no longer uses?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>Retired sources remain listed with a note indicating they’re no longer active, so citations referencing them stay traceable instead of becoming dead links.</p>
+            <summary><h3>How should I interpret a benchmark source?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>Read the original metric definition, population, period, segmentation and method before deciding whether the finding applies to your business.</p>
           </details>
           <details class="faq-item reveal">
-            <summary><h3>Can I use a RevXForge benchmark as a universal target for my own business?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>No. A benchmark is a reference point for comparison against a genuinely similar segment, not automatically a target — the Sources index helps you trace a figure back to its origin, but interpreting it for your own situation still requires reading the specific benchmark page’s context.</p>
+            <summary><h3>Can I use a RevXForge benchmark as a universal target?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>No. A benchmark is a reference point, not a target. Read it alongside comparable businesses and your own history.</p>
           </details>
         </div>
       </div>
@@ -509,11 +593,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="src-cta-heading" class="reveal reveal-delay-1">Suggesting a Source <span class="rs-accent">We’re Missing</span></h2>
         </div>
         <div class="fw-cta-body reveal reveal-delay-2">
-          <p>If you know of a dataset, research partner or published study that would strengthen a specific benchmark or research area on RevXForge, the partnership and data-sharing channel on <strong>Contact</strong> is the right place to raise it. Every suggestion is evaluated against the same vetting criteria described above before it’s incorporated — being suggested doesn’t guarantee inclusion, but every genuine lead is reviewed.</p>
+          <p>If you know of a dataset, research partner or published study that would strengthen a specific benchmark or research area on RevXForge, the partnership and data-sharing channel on <a href="contact.html#form-heading"><strong>Contact</strong></a> is the right place to raise it. Every suggestion is evaluated against the same vetting criteria described above before it’s incorporated — being suggested doesn’t guarantee inclusion, but every genuine lead is reviewed.</p>
         </div>
         <div class="fw-cta-actions reveal reveal-delay-2">
-          <button type="button" class="btn btn--primary btn--lg" data-contact-modal-open><span>Suggest a Source</span><span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-          <button type="button" class="btn btn--ghost btn--lg" data-contact-modal-open><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span>Ask a Revenue Question</span></button>
+          <a href="contact.html#form-heading" class="btn btn--primary btn--lg"><span>Suggest a Source</span><span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="benchmarks.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span>Explore Benchmarks</span></a>
         </div>
       </div>
     </section>

@@ -20,11 +20,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B2B Revenue Reports &amp; Original Research | RevXForge</title>
-  <meta name="description" content="Original, sourced B2B revenue reports on pipeline, conversion and GTM economics — full methodology disclosed, published on a regular cadence.">
+  <title>B2B Revenue Benchmark Reports | RevXForge</title>
+  <meta name="description" content="Research reports on B2B pipeline, conversion, sales productivity, GTM performance and revenue economics, with transparent methodology.">
   <link rel="canonical" href="https://revxforge.com/reports.html">
-  <meta property="og:title" content="B2B Revenue Reports &amp; Original Research | RevXForge">
-  <meta property="og:description" content="Original, sourced B2B revenue reports on pipeline, conversion and GTM economics — full methodology disclosed, published on a regular cadence.">
+  <meta property="og:title" content="B2B Revenue Benchmark Reports | RevXForge">
+  <meta property="og:description" content="Research reports on B2B pipeline, conversion, sales productivity, GTM performance and revenue economics, with transparent methodology.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: set og:url and og:image to the live absolute URL -->
   <meta property="og:url" content="">
@@ -36,47 +36,96 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "What is a RevXForge Report?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A RevXForge Report is an original, dated research publication on a specific B2B revenue topic, built around a defined dataset, disclosed sample size, stated methodology and known limitations, distinct from a general blog article."
+      "@type": "CollectionPage",
+      "@id": "https://revxforge.com/reports.html#webpage",
+      "url": "https://revxforge.com/reports.html",
+      "name": "B2B Revenue Benchmark Reports",
+      "description": "Research reports on B2B pipeline, conversion, sales productivity, GTM performance and revenue economics, with transparent methodology.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "RevXForge",
+        "url": "https://revxforge.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "RevXForge",
+        "url": "https://revxforge.com/",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "MOTM Technologies",
+          "url": "https://www.motm.tech/"
+        }
+      },
+      "breadcrumb": {
+        "@id": "https://revxforge.com/reports.html#breadcrumb"
       }
     },
     {
-      "@type": "Question",
-      "name": "Are RevXForge reports free to read?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Reports are published in full on the site without a gated download form or an email-capture requirement in front of the findings."
-      }
+      "@type": "BreadcrumbList",
+      "@id": "https://revxforge.com/reports.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://revxforge.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reports",
+          "item": "https://revxforge.com/reports.html"
+        }
+      ]
     },
     {
-      "@type": "Question",
-      "name": "How often are new reports published?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Publication cadence varies by report series — some are annual, others semi-annual or quarterly — and each report series page states its specific cadence and links to the current edition."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why does the publication date on a report matter?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "B2B buyer behavior and deal economics shift over time, so a report’s publication date indicates how current the underlying figures are. Citing an outdated edition as current can be misleading even if it was accurate when first published."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How should I cite a RevXForge report externally?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Cite the specific report title and its publication date, not just “RevXForge” generally, since findings can change between editions. Each report page includes a suggested citation format."
-      }
+      "@type": "FAQPage",
+      "@id": "https://revxforge.com/reports.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What makes a B2B benchmark report useful?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It defines the population and metrics, explains the method, segments the data properly, states its limitations, and shows how the findings can inform decisions without treating one average as universal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should an annual B2B revenue benchmark report contain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A research question, methodology, sources, population, metric definitions, segmentation, findings, limitations, charts, authorship, publication and update dates, and a suggested citation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should a revenue benchmark report be updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As often as the underlying data allows. A report shouldn’t imply freshness or a regular research cycle unless data collection and review really work that way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are segmented benchmark reports better than one average?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Segmenting by industry, deal size, sales motion and buyer complexity avoids misleading comparisons, because those variables can change revenue metrics a great deal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When will RevXForge publish an annual benchmark report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once we have a documented dataset strong enough to support meaningful segmentation and year-on-year comparison. We’d rather publish late than publish thin."
+          }
+        }
+      ]
     }
   ]
 }
@@ -86,6 +135,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    /* Page-only: intro line on the dark report list, "Not yet published" label, contents list, closing related links. */
+    #report-series .section-header p { color: rgba(255, 255, 255, 0.68); font-size: 1.05rem; line-height: 1.75; max-width: 62ch; margin-top: 1rem; }
+    #report-series .pillar-card .kicker { display: inline-block; margin-bottom: 0.6rem; }
+    .rp-contains-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 2rem; margin: 1rem 0 1.5rem; }
+    .rp-contains-list li { position: relative; padding-left: 1.5rem; font-size: clamp(1rem, 1.35vw, 1.08rem); line-height: 1.6; color: var(--text-primary); }
+    .rp-contains-list li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+    @media (max-width: 640px) { .rp-contains-list { grid-template-columns: minmax(0, 1fr); } }
+    .rp-cta-section .rp-cta-card p.rp-cta-related { margin-top: 1.25rem; }
+    .rp-cta-related a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  </style>
 
 </head>
 <body class="page-std">
@@ -307,13 +367,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="container rsr-hero-grid">
         <div class="rs-hero-content">
           <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>B2B Benchmark Reports</p>
-          <h1 class="reveal reveal-delay-1">Original Research, <span class="rsr-h1-accent">Not a Repackaged Industry Average</span></h1>
+          <h1 class="reveal reveal-delay-1">B2B Revenue Trends, <span class="rsr-h1-accent">Benchmarks and Insights</span></h1>
           <div class="rs-hero-body reveal reveal-delay-2">
-            <p>RevXForge Reports are original, dated research publications on B2B pipeline, conversion, capacity and GTM economics, each disclosing its dataset, sample size, method and limitations — published on a defined cadence rather than reissued indefinitely under the same numbers.</p>
+            <p>RevXForge Reports are original, dated research publications on B2B pipeline, conversion, capacity and GTM economics, each disclosing its dataset, sample size, method and limitations.</p>
           </div>
           <div class="rs-hero-actions reveal reveal-delay-3">
-            <a href="contact.html" class="btn btn--primary btn--lg" data-contact-modal-open>Get My Revenue Growth Insights<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Discuss My Growth Challenges</a>
+            <a href="benchmarks.html" class="btn btn--primary btn--lg">Explore Benchmarks<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="methodology.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Read Our Methodology</a>
           </div>
         </div>
         <!-- Decorative: a sample report cover showing what every edition discloses. -->
@@ -323,7 +383,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span>RevXForge Report</span>
             <span class="rsr-record-stamp">Dated edition</span>
           </div>
-          <p class="rp-cover-title">State of B2B Pipeline</p>
+          <p class="rp-cover-title">What every report discloses</p>
           <svg class="rp-cover-chart" viewBox="0 0 240 70" fill="none" preserveAspectRatio="none">
             <path d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14 L240 70 L0 70Z" fill="rgba(205,62,45,0.18)"/>
             <path d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14" stroke="#cd3e2d" stroke-width="2" stroke-linejoin="round"/>
@@ -349,6 +409,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h2 id="what-separates-a-report-from-a-blog-post-heading">What Separates a <span class="rs-accent">Report</span> From a Blog Post</h2>
           </div>
           <div class="copy-block reveal reveal-delay-1">
+            <p>A useful benchmark report names the population it measured, defines every metric, explains its method, segments the data properly and shows how to apply the findings without pretending one average fits every company.</p>
             <p>A report on RevXForge is a distinct content type, not just a longer article. Every report is built around an original research question, uses a defined dataset (proprietary, partner-sourced or a documented public dataset), states its population and sample size upfront, and is version-dated so a reader always knows whether they’re looking at the current edition or an older one. A blog post can reference a report’s findings; it can’t substitute for the underlying disclosure a report is required to include.</p>
           </div>
         </div>
@@ -373,15 +434,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section id="report-series" class="rp-series-section" aria-labelledby="current-report-series-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="kicker rs-kpill">Core Content Areas</span>
-          <h2 id="current-report-series-heading">Current <span class="rs-accent">Report Series</span></h2>
+          <span class="kicker rs-kpill">Our Reports</span>
+          <h2 id="current-report-series-heading">Reports We <span class="rs-accent">Publish</span></h2>
+          <p>We publish a report when we have enough data to support it. We don’t announce an annual report, or any industry-specific one, unless the evidence supports meaningful segmentation.</p>
         </div>
         <div class="pillars-grid cols-2">
-          <div class="pillar-card reveal"><span class="pillar-number">01</span><h3>The State of B2B Pipeline Report</h3><p>an annual look at pipeline coverage, source mix and stage distribution across company sizes and motions, tracking how these figures shift year over year rather than presenting a single static snapshot.</p></div>
-          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><h3>The Conversion Benchmark Report</h3><p>a semi-annual breakdown of stage-to-stage conversion rates segmented by deal size and lead source, with a specific focus on where the most value is typically lost between stages.</p></div>
-          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><h3>The Sales Capacity Report</h3><p>a study of realistic rep ramp time, activity volume and quota attainment, built to correct planning assumptions that are often based on comp-plan targets rather than observed performance.</p></div>
-          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><h3>The GTM Economics Report</h3><p>a quarterly look at CAC, payback period and acquisition efficiency trends across deal-size bands, tracking how rising or falling acquisition costs are actually distributed rather than reported as one average.</p></div>
-          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><h3>The Founder Sentiment Survey</h3><p>a first-party survey of B2B founders on how they perceive their own revenue engine’s health, published only in years where a genuine survey with disclosed sample size and methodology has been run.</p></div>
+          <div class="pillar-card reveal"><span class="pillar-number">01</span><div><span class="kicker">Not yet published</span><h3>Annual B2B Revenue Benchmark Report</h3><p>a broad view of pipeline, conversion, sales productivity and revenue economics, published once the dataset supports meaningful segmentation and year-on-year comparison.</p></div></div>
+          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><div><span class="kicker">Not yet published</span><h3>Pipeline &amp; Conversion Report</h3><p>pipeline coverage, source mix and stage distribution, with stage-to-stage conversion rates segmented by deal size and lead source, focusing on where value is lost between stages.</p></div></div>
+          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><div><span class="kicker">Not yet published</span><h3>Sales Capacity Report</h3><p>realistic rep ramp time, activity volume and quota attainment, built to test planning assumptions that rest on comp-plan targets rather than observed performance.</p></div></div>
+          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><div><span class="kicker">Not yet published</span><h3>GTM Economics Report</h3><p>CAC, payback period and acquisition efficiency across deal-size bands, showing how acquisition costs are distributed rather than reported as one average.</p></div></div>
+          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><div><span class="kicker">Not yet published</span><h3>Industry-specific reports</h3><p>published only where the data supports meaningful segmentation by industry.</p></div></div>
         </div>
       </div>
     </section>
@@ -389,13 +451,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="rp-build-section" aria-labelledby="how-a-report-gets-built-heading">
       <div class="container">
         <div class="section-header rp-build-head reveal">
-          <span class="kicker rs-kpill">Our Process</span>
-          <h2 id="how-a-report-gets-built-heading">How a Report <span class="rs-accent">Gets Built</span></h2>
+          <span class="kicker rs-kpill">What’s Inside</span>
+          <h2 id="how-a-report-gets-built-heading">What Every Report <span class="rs-accent">Contains</span></h2>
         </div>
         <div class="rp-build-sheet reveal reveal-delay-1">
           <span class="rp-build-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
           <div class="copy-block">
-            <p><span class="rp-build-lead">Each report follows a defined process before publication:</span> the research question is scoped and documented, the dataset is assembled and its limitations identified upfront rather than after the fact, findings are checked against prior editions for consistency (and any discontinuity is explained, not hidden), the draft goes through the same fact-checking and source-verification process described on <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>, and the final report is dated with a clear “last updated” marker so older editions remain accessible but clearly distinguishable from the current one.</p>
+            <p><span class="rp-build-lead">Every RevXForge report includes:</span></p>
+            <ul class="rp-contains-list">
+              <li>Research question, methodology and data sources</li>
+              <li>Sample or population, definitions and segmentation</li>
+              <li>Findings, limitations and original charts where the data supports them</li>
+              <li>Author and reviewer information</li>
+              <li>Publication date and update history</li>
+              <li>A suggested citation</li>
+            </ul>
+            <p>Before publication, the dataset’s limitations are identified upfront, findings are checked against any earlier edition (with any discontinuity explained), and the draft goes through the fact-checking and source-verification process described on <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>.</p>
           </div>
         </div>
       </div>
@@ -409,7 +480,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h2 id="why-reports-are-dated-not-evergreen-heading">Why Reports Are <span class="rs-accent">Dated</span>, Not Evergreen</h2>
           </div>
           <div class="copy-block reveal reveal-delay-1">
-            <p>A “2023 B2B Sales Benchmark Report” that’s still being linked to and cited in 2026 without an update is a common failure mode across the industry — buyer behavior, deal cycles and channel effectiveness all shift meaningfully over a few years, and citing a stale figure as current is misleading even when it was accurate at the time. RevXForge reports carry a visible publication date and, where a report series continues, a clear link to the current edition so a reader is never citing an outdated figure without knowing it.</p>
+            <p>A “2023 B2B Sales Benchmark Report” that’s still being linked to and cited in 2026 without an update can mislead, because buyer behavior, deal cycles and channel effectiveness can shift meaningfully over a few years, and citing a stale figure as current is misleading even when it was accurate at the time. RevXForge reports carry a visible publication date and, where a report series continues, a clear link to the current edition so a reader is never citing an outdated figure without knowing it.</p>
           </div>
         </div>
         <div class="rp-dated-visual reveal reveal-delay-2" aria-hidden="true">
@@ -429,36 +500,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <section class="rp-access-section" aria-labelledby="access-and-format-heading">
-      <div class="container rp-access-grid">
-        <div class="rp-access-copy">
-          <div class="section-header reveal">
-            <span class="kicker rs-kpill">Availability</span>
-            <h2 id="access-and-format-heading"><span class="rs-accent">Access</span> and Format</h2>
-          </div>
-          <div class="copy-block reveal reveal-delay-1">
-            <p>Every report is available to read directly on the site, in full, without a gated download form or an email-capture wall in front of the findings. Where a report includes an underlying dataset extract, that’s noted on the report page itself along with any conditions on its use. This is a deliberate choice: gating original research behind a lead form treats the research as a marketing asset first and a knowledge resource second, which runs counter to what RevXForge is built to be.</p>
-          </div>
-        </div>
-        <div class="rp-access-visual reveal reveal-delay-2" aria-hidden="true">
-          <div class="rp-access-window">
-            <div class="rp-access-bar"><i></i><i></i><i></i><span></span></div>
-            <div class="rp-access-page">
-              <span class="rp-access-h"></span>
-              <span class="rp-access-l"></span><span class="rp-access-l"></span><span class="rp-access-l rp-access-l--short"></span>
-              <div class="rp-access-chart"><b style="--h:40%"></b><b style="--h:62%"></b><b style="--h:50%"></b><b style="--h:78%"></b><b style="--h:66%"></b><b style="--h:90%"></b></div>
-              <span class="rp-access-l"></span><span class="rp-access-l rp-access-l--short"></span>
-            </div>
-            <span class="rp-access-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 7.6-1.7"/><path d="M12 14.5v2.5"/></svg></span>
-          </div>
-          <div class="rp-access-gate">
-            <span class="rp-access-field"></span>
-            <span class="rp-access-btn"></span>
-            <svg class="rp-access-x" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 2L98 38M98 2L2 38" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="rp-cite-section" aria-labelledby="how-to-use-a-report-in-your-own-work-heading">
       <div class="container rp-cite-grid">
@@ -482,7 +523,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h2 id="how-to-use-a-report-in-your-own-work-heading">How to Use a Report in <span class="rs-accent">Your Own Work</span></h2>
           </div>
           <div class="copy-block reveal reveal-delay-1">
-            <p>If you’re citing a RevXForge report externally — in a board deck, an investor update or your own published content — cite the specific report title and publication date, not just “RevXForge,” since figures update between editions. Each report page includes a suggested citation format for exactly this purpose. If you want the same finding presented as a segmented comparison rather than a full report narrative, check whether the relevant figure is also indexed on the <a href="benchmarks.html"><strong>Benchmarks</strong></a> page, which is built for quick lookup rather than full-report reading.</p>
+            <p>If you’re citing a RevXForge report externally — in a board deck, an investor update or your own published content — cite the specific report title and publication date, not just “RevXForge,” since figures update between editions. Each report includes a suggested citation for exactly this purpose. If you want the same finding presented as a segmented comparison rather than a full report narrative, check whether the relevant figure is also indexed on the <a href="benchmarks.html"><strong>Benchmarks</strong></a> page, which is built for quick lookup rather than full-report reading.</p>
           </div>
         </div>
       </div>
@@ -494,7 +535,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="from-report-to-action-heading">From Report to Action</h2>
         </div>
         <div class="copy-block rp-act-copy reveal reveal-delay-1">
-          <p>A report tells you what the evidence shows across a population of companies; it doesn’t tell you what to do about your own number specifically. Once you’ve read a relevant report, the <a href="diagnostic.html"><strong>Revenue Engine Diagnostic</strong></a> applies the same categories of analysis directly to your own data, and the matching <a href="frameworks.html"><strong>Framework</strong></a> or <a href="playbooks.html"><strong>Playbook</strong></a> turns a report finding into something your team can actually act on this quarter.</p>
+          <p>A report tells you what the evidence shows across a population of companies; it doesn’t tell you what to do about your own number specifically. Once you’ve read a relevant report, the <a href="diagnostic.html"><strong>Revenue Engine Diagnostic</strong></a> helps you see which area of your own revenue engine to look at first, and the matching <a href="frameworks.html"><strong>Framework</strong></a> or <a href="playbooks.html"><strong>Playbook</strong></a> turns a report finding into steps your team can act on.</p>
         </div>
         <div class="rp-act-flow reveal reveal-delay-2" aria-hidden="true">
           <div class="rp-act-node"><span class="rp-act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="rp-act-label">Report</span></div>
@@ -516,24 +557,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq-list">
           <details class="faq-item rp-faq-item reveal" open>
-            <summary><span class="rp-faq-num" aria-hidden="true">01</span><h3>What is a RevXForge Report?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
-            <p>A RevXForge Report is an original, dated research publication on a specific B2B revenue topic, built around a defined dataset, disclosed sample size, stated methodology and known limitations, distinct from a general blog article.</p>
+            <summary><span class="rp-faq-num" aria-hidden="true">01</span><h3>What makes a B2B benchmark report useful?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
+            <p>It defines the population and metrics, explains the method, segments the data properly, states its limitations, and shows how the findings can inform decisions without treating one average as universal.</p>
           </details>
           <details class="faq-item rp-faq-item reveal">
-            <summary><span class="rp-faq-num" aria-hidden="true">02</span><h3>Are RevXForge reports free to read?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
-            <p>Yes. Reports are published in full on the site without a gated download form or an email-capture requirement in front of the findings.</p>
+            <summary><span class="rp-faq-num" aria-hidden="true">02</span><h3>What should an annual B2B revenue benchmark report contain?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
+            <p>A research question, methodology, sources, population, metric definitions, segmentation, findings, limitations, charts, authorship, publication and update dates, and a suggested citation.</p>
           </details>
           <details class="faq-item rp-faq-item reveal">
-            <summary><span class="rp-faq-num" aria-hidden="true">03</span><h3>How often are new reports published?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
-            <p>Publication cadence varies by report series — some are annual, others semi-annual or quarterly — and each report series page states its specific cadence and links to the current edition.</p>
+            <summary><span class="rp-faq-num" aria-hidden="true">03</span><h3>How often should a revenue benchmark report be updated?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
+            <p>As often as the underlying data allows. A report shouldn’t imply freshness or a regular research cycle unless data collection and review really work that way.</p>
           </details>
           <details class="faq-item rp-faq-item reveal">
-            <summary><span class="rp-faq-num" aria-hidden="true">04</span><h3>Why does the publication date on a report matter?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
-            <p>B2B buyer behavior and deal economics shift over time, so a report’s publication date indicates how current the underlying figures are. Citing an outdated edition as current can be misleading even if it was accurate when first published.</p>
+            <summary><span class="rp-faq-num" aria-hidden="true">04</span><h3>Why are segmented benchmark reports better than one average?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
+            <p>Segmenting by industry, deal size, sales motion and buyer complexity avoids misleading comparisons, because those variables can change revenue metrics a great deal.</p>
           </details>
           <details class="faq-item rp-faq-item reveal">
-            <summary><span class="rp-faq-num" aria-hidden="true">05</span><h3>How should I cite a RevXForge report externally?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
-            <p>Cite the specific report title and its publication date, not just “RevXForge” generally, since findings can change between editions. Each report page includes a suggested citation format.</p>
+            <summary><span class="rp-faq-num" aria-hidden="true">05</span><h3>When will RevXForge publish an annual benchmark report?</h3><span class="rp-faq-toggle" aria-hidden="true"></span></summary>
+            <p>Once we have a documented dataset strong enough to support meaningful segmentation and year-on-year comparison. We’d rather publish late than publish thin.</p>
           </details>
         </div>
       </div>
@@ -546,8 +587,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker rs-kpill reveal">Next Step</span>
           <h2 class="reveal reveal-delay-1">Why We Publish Even Findings That <span class="rs-accent">Don’t Flatter a Trend</span></h2>
           <div class="cta-row reveal reveal-delay-3">
-            <a href="#report-series" class="btn btn--primary btn--lg">Read the Latest State of B2B Pipeline Report<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a href="contact.html" data-contact-modal-open class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Compare Your Own Numbers</a>
+            <a href="benchmarks.html" class="btn btn--primary btn--lg">Explore Benchmarks<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="methodology.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Read Our Methodology</a>
           </div>
         </div>
         <div class="rp-cta-card reveal reveal-delay-2">
@@ -555,7 +596,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <path d="M0 22 L50 18 L100 30 L150 26 L200 46 L250 52 L320 74 L320 90 L0 90Z" fill="rgba(205,62,45,0.16)"/>
             <path d="M0 22 L50 18 L100 30 L150 26 L200 46 L250 52 L320 74" stroke="#cd3e2d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
           </svg>
-          <p>Some editions of these reports have shown figures moving in a direction that doesn’t fit a tidy growth narrative — a rising CAC payback period, a shrinking pipeline coverage ratio across a segment. Those findings are published exactly as measured, not softened or reframed to sound more optimistic, because a report’s usefulness depends entirely on whether the reader can trust it even when the news isn’t good. <span class="rp-cta-quote">A research library that only publishes flattering trends isn’t a research library — it’s marketing with footnotes.</span></p>
+          <p>When we publish a report, its findings appear exactly as measured, including figures that move in a direction that doesn’t fit a tidy growth narrative, such as a rising CAC payback period or a shrinking pipeline coverage ratio. We won’t soften or reframe them to sound more optimistic, because a report’s usefulness depends on whether the reader can trust it even when the news isn’t good. We’d rather publish late than publish thin. <span class="rp-cta-quote">A research library that only publishes flattering trends isn’t a research library — it’s marketing with footnotes.</span></p>
+          <p class="rp-cta-related">Keep exploring: <a href="research.html"><strong>Research Hub</strong></a>, <a href="sources.html"><strong>Sources</strong></a> and <a href="topics.html"><strong>Topics</strong></a>.</p>
         </div>
       </div>
     </section>

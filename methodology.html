@@ -20,11 +20,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RevXForge Methodology | How Benchmarks &amp; Research Are Built</title>
-  <meta name="description" content="How RevXForge sources, segments, verifies and dates every benchmark and research finding — the evidence hierarchy, data handling and update process explained.">
+  <title>RevXForge Methodology | How We Build Benchmarks</title>
+  <meta name="description" content="See how RevXForge defines metrics, weighs sources, segments benchmarks and states limitations, so you can judge every number.">
   <link rel="canonical" href="https://revxforge.com/methodology.html">
-  <meta property="og:title" content="RevXForge Methodology | How Benchmarks &amp; Research Are Built">
-  <meta property="og:description" content="How RevXForge sources, segments, verifies and dates every benchmark and research finding — the evidence hierarchy, data handling and update process explained.">
+  <meta property="og:title" content="RevXForge Methodology | How We Build Benchmarks">
+  <meta property="og:description" content="See how RevXForge defines metrics, weighs sources, segments benchmarks and states limitations, so you can judge every number.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: set og:url and og:image to the live absolute URL -->
   <meta property="og:url" content="">
@@ -36,47 +36,96 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "What methodology does RevXForge use for its benchmarks?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Every benchmark follows a defined process: sourcing against a ranked evidence hierarchy, segmentation by deal size, industry or motion where available, disclosure of population and sample size, human verification, and a visible publish and update date."
+      "@type": "WebPage",
+      "@id": "https://revxforge.com/methodology.html#webpage",
+      "url": "https://revxforge.com/methodology.html",
+      "name": "How RevXForge Builds Revenue Evidence",
+      "description": "See how RevXForge defines metrics, weighs sources, segments benchmarks and states limitations, so you can judge every number.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "RevXForge",
+        "url": "https://revxforge.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "RevXForge",
+        "url": "https://revxforge.com/",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "MOTM Technologies",
+          "url": "https://www.motm.tech/"
+        }
+      },
+      "breadcrumb": {
+        "@id": "https://revxforge.com/methodology.html#breadcrumb"
       }
     },
     {
-      "@type": "Question",
-      "name": "What is RevXForge’s evidence hierarchy?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It ranks data sources from strongest to weakest: proprietary data and first-party surveys, research-partner datasets, high-quality public sources, third-party analysis and industry reports, and derived or illustrative calculations, which are always explicitly labeled."
-      }
+      "@type": "BreadcrumbList",
+      "@id": "https://revxforge.com/methodology.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://revxforge.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Methodology",
+          "item": "https://revxforge.com/methodology.html"
+        }
+      ]
     },
     {
-      "@type": "Question",
-      "name": "How does RevXForge handle two sources that disagree on the same figure?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Both figures are disclosed, along with the likely reason for the discrepancy where it can be identified — most often a difference in metric definition, population or time period — rather than silently averaging or picking one as authoritative."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is data used in RevXForge research anonymized?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Aggregated tool and diagnostic usage data is anonymized before use in any published finding, and it is never tied to an identifiable company without explicit consent."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How often is RevXForge’s methodology itself reviewed?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The methodology described on this page is reviewed periodically alongside the site’s editorial standards, and any material change to the process is reflected here with an updated date."
-      }
+      "@type": "FAQPage",
+      "@id": "https://revxforge.com/methodology.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How should a B2B benchmark be evaluated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check its metric definition, source, population, time period, segmentation, method and limitations before comparing it with your business."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What methodology should a revenue benchmark use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It should define the metric, document its data source and population, explain the calculation and segmentation, state the measurement period and disclose limitations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the RevXForge evidence hierarchy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It runs from documented proprietary data and first-party surveys, through partner datasets and high-quality public sources, to third-party analysis and, last, derived or illustrative calculations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does benchmark segmentation matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deal size, industry, sales motion and buyer complexity can change revenue outcomes a lot. A mixed average can mislead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is false precision in benchmarking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It’s presenting a benchmark as more exact or more universal than the evidence allows. When evidence is limited, a range or directional reading is the honest choice."
+          }
+        }
+      ]
     }
   ]
 }
@@ -86,6 +135,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    /* Page-only: six evidence tiers (shared styles stop at five), the recorded-fields list and CTA links. */
+    .mt-tier:nth-child(6) { --step: 5; }
+    .mt-tier:nth-child(5)::after { --strength-n: 32; opacity: 0.35; }
+    .mt-tier:nth-child(6)::after { --strength-n: 16; opacity: 0.25; }
+    .mt-record-list { display: grid; gap: 0.55rem; margin: 0.25rem 0 1.25rem; }
+    .mt-record-list li { position: relative; padding-left: 1.4rem; line-height: 1.6; color: var(--text-primary); }
+    .mt-record-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
+    .fw-cta-body a { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
 
 </head>
 <body class="page-std">
@@ -307,13 +366,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="container rsr-hero-grid">
         <div class="rs-hero-content">
           <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>Methodology</p>
-          <h1 class="reveal reveal-delay-1">How a Number <span class="rsr-h1-accent">Gets to Publish on RevXForge</span></h1>
+          <h1 class="reveal reveal-delay-1">How RevXForge Builds <span class="rsr-h1-accent">Revenue Evidence</span></h1>
           <div class="rs-hero-body reveal reveal-delay-2">
             <p>Every figure published on RevXForge goes through the same process: sourcing against a defined evidence hierarchy, segmentation to avoid misleading blended averages, disclosure of population and method, human verification, and a visible publish and update date. This page documents that process in full.</p>
           </div>
           <div class="rs-hero-actions reveal reveal-delay-3">
-            <a href="contact.html" class="btn btn--primary btn--lg" data-contact-modal-open>Discuss Our Research Method<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 4.5C6.6 3.4 4.6 3 2.5 3v9.5c2.1 0 4.1.4 5.5 1.5 1.4-1.1 3.4-1.5 5.5-1.5V3c-2.1 0-4.1.4-5.5 1.5zM8 4.5V14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Talk to a Revenue Expert</a>
+            <a href="benchmarks.html" class="btn btn--primary btn--lg">See Benchmarks<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="editorial-standards.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 4.5C6.6 3.4 4.6 3 2.5 3v9.5c2.1 0 4.1.4 5.5 1.5 1.4-1.1 3.4-1.5 5.5-1.5V3c-2.1 0-4.1.4-5.5 1.5zM8 4.5V14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Read Editorial Standards</a>
           </div>
         </div>
         <!-- Decorative: a number moving through source, segment, disclose, verify and publish. -->
@@ -324,21 +383,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
 
+    <section class="es-rule" aria-labelledby="what-we-record-for-every-benchmark-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="what-we-record-for-every-benchmark-heading">What We Record for Every Benchmark</h2>
+        </div>
+        <div class="copy-block reveal reveal-delay-1">
+          <p>Before you compare any B2B benchmark with your business, check the metric definition, source, population, time period, segmentation, method and limitations. This page shows how we do that for ours.</p>
+          <ul class="mt-record-list">
+            <li>Source and link</li>
+            <li>Data period</li>
+            <li>Sample or population</li>
+            <li>Metric definition</li>
+            <li>Segmentation and method</li>
+            <li>Limitations, last-reviewed date, and author or reviewer</li>
+          </ul>
+          <p>Where a sample is small enough to limit confidence in a finding, that limitation is stated next to the figure, not buried in a footnote a reader is unlikely to reach.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="mt-hier-section" aria-labelledby="the-evidence-hierarchy-heading">
       <div class="container">
         <div class="mt-hier-head reveal">
           <span class="kicker rs-kpill">Source Ranking</span>
-          <h2 id="the-evidence-hierarchy-heading">The <span class="rs-accent">Evidence Hierarchy</span></h2>
-          <p class="mt-hier-intro">Not every source of data carries equal weight, and RevXForge ranks them explicitly when more than one source could support a claim.</p>
+          <h2 id="the-evidence-hierarchy-heading">How We Rank <span class="rs-accent">Our Evidence</span></h2>
+          <p class="mt-hier-intro">When sources disagree or vary in quality, we prefer them in this order.</p>
         </div>
         <div class="mt-hier-body">
           <ol class="mt-tiers">
-            <li class="mt-tier reveal"><p>Proprietary datasets and first-party surveys with disclosed methodology sit at the top, since their collection process is fully known and controlled.</p></li>
-            <li class="mt-tier reveal reveal-delay-1"><p>Research-partner data comes next, where the source is named and its collection process can be reasonably verified.</p></li>
-            <li class="mt-tier reveal reveal-delay-2"><p>High-quality public datasets follow — government data, well-documented industry surveys, academic datasets with accessible methodology.</p></li>
-            <li class="mt-tier reveal reveal-delay-3"><p>Third-party analysis and published industry reports come after that, cited with clear attribution.</p></li>
-            <li class="mt-tier reveal reveal-delay-4"><p>Derived or illustrative calculations sit at the bottom of the hierarchy and are always explicitly labeled as such — never presented as measured fact.</p></li>
+            <li class="mt-tier reveal"><p><strong>A proprietary RevXForge dataset with documented methodology.</strong> Its collection process is fully known and controlled.</p></li>
+            <li class="mt-tier reveal reveal-delay-1"><p><strong>A first-party survey.</strong> Run with disclosed methodology, so the sample and questions are known.</p></li>
+            <li class="mt-tier reveal reveal-delay-2"><p><strong>A research-partner dataset.</strong> The source is named and its collection process can be reasonably verified.</p></li>
+            <li class="mt-tier reveal reveal-delay-3"><p><strong>A high-quality public dataset or industry report.</strong> Government data, well-documented industry surveys and academic datasets with accessible methodology.</p></li>
+            <li class="mt-tier reveal reveal-delay-4"><p><strong>Published third-party analysis.</strong> Cited with clear attribution.</p></li>
+            <li class="mt-tier reveal reveal-delay-5"><p><strong>A derived model or illustrative calculation.</strong> Always labelled as such, never presented as measured fact.</p></li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="es-rule" aria-labelledby="handling-conflicting-sources-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="handling-conflicting-sources-heading">Handling Conflicting Sources</h2>
+        </div>
+        <div class="copy-block reveal reveal-delay-1">
+          <p>When two credible sources report meaningfully different figures for what appears to be the same metric, RevXForge does not simply average them or silently pick one. The page discloses both figures, explains the likely reason for the discrepancy where it can be identified (commonly a difference in metric definition, population or time period), and lets the reader weigh the two with that context rather than presenting one arbitrarily as more authoritative.</p>
         </div>
       </div>
     </section>
@@ -350,28 +441,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="copy-block reveal reveal-delay-1">
           <p>A number without segmentation is often more misleading than no number at all. Before any benchmark is published, the underlying data is checked for whether a meaningful segment breakdown is available — by deal size, industry, GTM motion or buyer complexity — and that breakdown is published wherever it exists, even when a single blended figure would be simpler to headline. Where segmentation isn’t available in the underlying dataset, that absence is stated directly on the page rather than left implicit.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="es-rule" aria-labelledby="how-population-and-sample-size-are-disclosed-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="how-population-and-sample-size-are-disclosed-heading">How Population and Sample Size Are Disclosed</h2>
-        </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Every research or benchmark page states, at minimum, the type of population measured (company size range, industry scope, geography where relevant) and the sample size behind the figure. Where a sample size is small enough that it meaningfully limits confidence in the finding, that limitation is stated directly next to the figure — not buried in a methodology footnote a reader is unlikely to reach.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="es-rule" aria-labelledby="data-handling-and-privacy-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="data-handling-and-privacy-heading">Data Handling and Privacy</h2>
-        </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Where RevXForge research draws on aggregated tool or diagnostic usage data, that data is anonymized and aggregated before it’s used in any published finding — never tied to an identifiable company without explicit consent. First-party survey data follows the same principle: individual responses are never published in a way that could identify a respondent unless that respondent has explicitly agreed to attribution.</p>
         </div>
       </div>
     </section>
@@ -393,30 +462,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="how-figures-are-updated-over-time-heading">How Figures Are Updated Over Time</h2>
         </div>
         <div class="copy-block reveal reveal-delay-1">
-          <p>Revenue data ages, and RevXForge figures are refreshed on a defined basis rather than left static indefinitely. Each research and benchmark page displays a last-updated date. Where a figure changes meaningfully between updates, the previous figure and update date remain referenceable rather than silently overwritten, so a reader citing an older figure externally can understand what changed and why. Reports specifically follow a defined publication cadence described on the <a href="reports.html"><strong>Reports</strong></a> page.</p>
+          <p>Revenue data ages, so every benchmark shows a last-reviewed date, and figures are refreshed as often as the underlying data allows rather than on a schedule we can’t keep. Where a figure changes meaningfully between updates, the previous figure and update date remain referenceable rather than silently overwritten, so a reader citing an older figure externally can understand what changed and why. Reports are published when the data supports them, as explained on the <a href="reports.html"><strong>Reports</strong></a> page.</p>
         </div>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="handling-conflicting-sources-heading">
+    <section class="es-rule" aria-labelledby="data-handling-and-privacy-heading">
       <div class="container">
         <div class="section-header reveal">
-          <h2 id="handling-conflicting-sources-heading">Handling Conflicting Sources</h2>
+          <h2 id="data-handling-and-privacy-heading">Data Handling and Privacy</h2>
         </div>
         <div class="copy-block reveal reveal-delay-1">
-          <p>When two credible sources report meaningfully different figures for what appears to be the same metric, RevXForge does not simply average them or silently pick one. The page discloses both figures, explains the likely reason for the discrepancy where it can be identified (commonly a difference in metric definition, population or time period), and lets the reader weigh the two with that context rather than presenting one arbitrarily as more authoritative.</p>
+          <p>If RevXForge research uses company or survey data, it is aggregated and anonymized before it’s used in any published finding, and never tied to an identifiable company or respondent without explicit consent.</p>
         </div>
       </div>
     </section>
 
-    <section class="fw-use-section" aria-labelledby="what-methodology-doesn-t-guarantee-heading">
+    <section class="fw-use-section" aria-labelledby="when-the-evidence-is-thin-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker rs-kpill">Its Limits</span>
-          <h2 id="what-methodology-doesn-t-guarantee-heading">What Methodology <span class="rs-accent">Doesn’t Guarantee</span></h2>
+          <h2 id="when-the-evidence-is-thin-heading">When the Evidence <span class="rs-accent">Is Thin</span></h2>
         </div>
         <div class="copy-block fw-use-card reveal reveal-delay-1">
-          <p>Following a rigorous methodology reduces the risk of a misleading figure, but it doesn’t eliminate the inherent uncertainty in any research based on a sample rather than a full population, and it doesn’t make a benchmark automatically applicable to every reader’s specific situation. This page describes the process used to make every figure as reliable and transparent as the underlying evidence allows — it is not a claim that every figure is precise to the decimal point, and where precision is limited, the relevant page will say so directly rather than implying more certainty than the data supports.</p>
+          <p>If the evidence can’t support an exact benchmark, we give a range or a directional reading and explain why. We don’t invent segments to make a page look more authoritative.</p>
+          <p>A rigorous method reduces the risk of a misleading figure, but it doesn’t remove the uncertainty in research based on a sample, and it doesn’t make a benchmark automatically apply to your situation. It isn’t a claim that every figure is precise to the decimal point.</p>
         </div>
       </div>
     </section>
@@ -431,24 +501,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq-list">
           <details class="faq-item reveal" open>
-            <summary><h3>What methodology does RevXForge use for its benchmarks?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>Every benchmark follows a defined process: sourcing against a ranked evidence hierarchy, segmentation by deal size, industry or motion where available, disclosure of population and sample size, human verification, and a visible publish and update date.</p>
+            <summary><h3>How should a B2B benchmark be evaluated?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>Check its metric definition, source, population, time period, segmentation, method and limitations before comparing it with your business.</p>
           </details>
           <details class="faq-item reveal">
-            <summary><h3>What is RevXForge’s evidence hierarchy?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>It ranks data sources from strongest to weakest: proprietary data and first-party surveys, research-partner datasets, high-quality public sources, third-party analysis and industry reports, and derived or illustrative calculations, which are always explicitly labeled.</p>
+            <summary><h3>What methodology should a revenue benchmark use?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>It should define the metric, document its data source and population, explain the calculation and segmentation, state the measurement period and disclose limitations.</p>
           </details>
           <details class="faq-item reveal">
-            <summary><h3>How does RevXForge handle two sources that disagree on the same figure?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>Both figures are disclosed, along with the likely reason for the discrepancy where it can be identified — most often a difference in metric definition, population or time period — rather than silently averaging or picking one as authoritative.</p>
+            <summary><h3>What is the RevXForge evidence hierarchy?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>It runs from documented proprietary data and first-party surveys, through partner datasets and high-quality public sources, to third-party analysis and, last, derived or illustrative calculations.</p>
           </details>
           <details class="faq-item reveal">
-            <summary><h3>Is data used in RevXForge research anonymized?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>Yes. Aggregated tool and diagnostic usage data is anonymized before use in any published finding, and it is never tied to an identifiable company without explicit consent.</p>
+            <summary><h3>Why does benchmark segmentation matter?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>Deal size, industry, sales motion and buyer complexity can change revenue outcomes a lot. A mixed average can mislead.</p>
           </details>
           <details class="faq-item reveal">
-            <summary><h3>How often is RevXForge’s methodology itself reviewed?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
-            <p>The methodology described on this page is reviewed periodically alongside the site’s editorial standards, and any material change to the process is reflected here with an updated date.</p>
+            <summary><h3>What is false precision in benchmarking?</h3><span class="tp-faq-icon" aria-hidden="true"></span></summary>
+            <p>It’s presenting a benchmark as more exact or more universal than the evidence allows. When evidence is limited, a range or directional reading is the honest choice.</p>
           </details>
         </div>
       </div>
@@ -462,11 +532,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="mt-cta-heading" class="reveal reveal-delay-1">Where to Go for <span class="rs-accent">More Detail</span></h2>
         </div>
         <div class="fw-cta-body reveal reveal-delay-2">
-          <p>For the broader editorial principles governing tone, corrections and disclosure across the site, see <strong>Editorial Standards</strong>. For the specific index of external sources referenced throughout RevXForge, see <strong>Sources</strong>. And to see the evidence hierarchy and segmentation principles applied directly to a live set of figures, visit <strong>Benchmarks</strong>.</p>
+          <p>For the broader editorial principles governing tone, corrections and disclosure across the site, see <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>. For the index of external sources referenced throughout RevXForge, see <a href="sources.html"><strong>Sources</strong></a>. To see the evidence hierarchy and segmentation applied to a live set of figures, visit <a href="benchmarks.html"><strong>Benchmarks</strong></a>. For how reports are built and when they’re published, see <a href="reports.html"><strong>Reports</strong></a>, and for who we are, see <a href="about.html"><strong>About</strong></a>.</p>
         </div>
         <div class="fw-cta-actions reveal reveal-delay-2">
-          <a href="contact.html" data-contact-modal-open class="btn btn--primary btn--lg"><span>Get Expert Guidance</span><span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Ask a Revenue Question</a>
+          <a href="benchmarks.html" class="btn btn--primary btn--lg"><span>See Benchmarks</span><span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="editorial-standards.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Read Editorial Standards</a>
         </div>
       </div>
     </section>

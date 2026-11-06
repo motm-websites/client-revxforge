@@ -20,11 +20,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About RevXForge | B2B Revenue Research &amp; Diagnostics</title>
-  <meta name="description" content="RevXForge is an independent B2B revenue research library — no lead-gen services, no sales pitch, just sourced benchmarks, tools and a revenue diagnostic.">
+  <title>About RevXForge | B2B Revenue Research Platform</title>
+  <meta name="description" content="RevXForge is a B2B revenue research, benchmarking and diagnostics platform from MOTM Technologies, built on transparency and evidence.">
   <link rel="canonical" href="https://revxforge.com/about.html">
-  <meta property="og:title" content="About RevXForge | B2B Revenue Research &amp; Diagnostics">
-  <meta property="og:description" content="RevXForge is an independent B2B revenue research library — no lead-gen services, no sales pitch, just sourced benchmarks, tools and a revenue diagnostic.">
+  <meta property="og:title" content="About RevXForge | B2B Revenue Research Platform">
+  <meta property="og:description" content="RevXForge is a B2B revenue research, benchmarking and diagnostics platform from MOTM Technologies, built on transparency and evidence.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: set og:url and og:image to the live absolute URL -->
   <meta property="og:url" content="">
@@ -36,47 +36,104 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "Does RevXForge sell lead generation or sales outsourcing services?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. RevXForge does not sell lead generation, ABM, appointment setting or outsourced sales development services. It is an independent research and diagnostic resource."
+      "@type": "AboutPage",
+      "@id": "https://revxforge.com/about.html#webpage",
+      "url": "https://revxforge.com/about.html",
+      "name": "About RevXForge | B2B Revenue Research Platform",
+      "description": "RevXForge is a B2B revenue research, benchmarking and diagnostics platform from MOTM Technologies, built on transparency and evidence.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "RevXForge",
+        "url": "https://revxforge.com/"
+      },
+      "about": {
+        "@id": "https://revxforge.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://revxforge.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://revxforge.com/about.html#breadcrumb"
       }
     },
     {
-      "@type": "Question",
-      "name": "How is RevXForge funded if it doesn’t sell services?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Detail on how RevXForge sustains its research and tools is disclosed transparently rather than hidden, and any commercial relationship that could affect how a piece of content should be read is noted directly on the relevant page."
+      "@type": "Organization",
+      "@id": "https://revxforge.com/#organization",
+      "name": "RevXForge",
+      "url": "https://revxforge.com/",
+      "description": "RevXForge is a B2B revenue research, benchmarking and diagnostics platform, part of MOTM Technologies. It helps founders and revenue leaders understand their performance, compare it with relevant evidence and find the constraints worth fixing.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "MOTM Technologies",
+        "url": "https://www.motm.tech/"
       }
     },
     {
-      "@type": "Question",
-      "name": "Who writes RevXForge’s research and reports?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Content is produced through a combination of human research and AI-assisted drafting, with every piece going through human fact-checking and editorial review before publication. See Editorial Standards for the full process."
-      }
+      "@type": "BreadcrumbList",
+      "@id": "https://revxforge.com/about.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://revxforge.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About",
+          "item": "https://revxforge.com/about.html"
+        }
+      ]
     },
     {
-      "@type": "Question",
-      "name": "Is RevXForge’s research reviewed for accuracy before publishing?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Findings are checked against their underlying source, metric definition, population, time period and limitations before publication, and material errors are corrected transparently after the fact."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What makes RevXForge different from other B2B revenue content sites?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "RevXForge does not sell any commercial service related to the topics it covers, which removes the incentive to shade a benchmark or recommendation toward a particular paid outcome, and every published figure discloses its source, method and limitations."
-      }
+      "@type": "FAQPage",
+      "@id": "https://revxforge.com/about.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is RevXForge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RevXForge is a B2B revenue research, benchmarking and diagnostics platform within MOTM Technologies. It helps revenue leaders understand performance, compare it with evidence and identify constraints worth addressing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is RevXForge an independent company?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. RevXForge is part of MOTM Technologies. We earn credibility through transparency, evidence and clear methodology."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does RevXForge do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RevXForge teaches, benchmarks and diagnoses B2B revenue performance through research, benchmarks, calculators, a diagnostic, frameworks and playbooks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is RevXForge different from a B2B sales agency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We focus on evidence, explanation, benchmarking and diagnosis. Hands-on execution and specialist commercial services sit with other properties in the MOTM ecosystem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does RevXForge handle third-party benchmarks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We attribute them to their original sources and explain the definitions, time period, segmentation and limits. We never present them as our own research."
+          }
+        }
+      ]
     }
   ]
 }
@@ -87,6 +144,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/about.css">
+  <style>
+    /* Page-only: "We focus on" panel shows ticks instead of the strike-through it used for "doesn't sell". */
+    .ab-strike--focus li span::after { display: none; }
+    .ab-strike--focus li i::after { display: none; }
+    .ab-strike--focus li i::before { width: 10px; height: 5px; background: none; border: solid var(--accent); border-width: 0 0 2px 2px; border-radius: 0; transform: translate(-50%, -65%) rotate(-45deg); }
+    .ab-rules-list li:nth-child(6) { transition-delay: 0.5s; }
+    .ab-commit-list { display: grid; gap: 0.55rem; margin: 0.25rem 0 1.1rem; }
+    .ab-commit-list li { position: relative; padding-left: 1.4rem; line-height: 1.6; }
+    .ab-commit-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
+    .ab-closing .closing-cta-inner p a { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
 
 </head>
 <body class="page-std about-page">
@@ -311,13 +379,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="ab-hero-layout">
           <div class="page-hero-inner">
             <p class="page-hero-kicker reveal"><span class="ab-live" aria-hidden="true"></span>About RevXForge</p>
-            <h1 class="reveal reveal-delay-1">Why RevXForge Exists</h1>
+            <h1 class="reveal reveal-delay-1">We Help B2B Companies Build Predictable Growth</h1>
             <div class="hero-body reveal reveal-delay-2">
-              <p>RevXForge is an independent B2B revenue research resource — benchmarks, calculators, frameworks and a diagnostic — built specifically because most revenue advice online is either unsourced or written by a company trying to sell you the fix it’s recommending. RevXForge doesn’t sell lead generation, ABM or outsourced sales services.</p>
+              <p>RevXForge is a B2B revenue research, benchmarking and diagnostics platform, part of MOTM Technologies. It helps founders and revenue leaders understand their performance, compare it with relevant evidence and find the constraints worth fixing.</p>
             </div>
             <div class="page-hero-actions reveal reveal-delay-3">
-              <a href="contact.html" data-contact-modal-open class="btn btn--primary btn--lg"><span>Discuss Your Research Needs</span><span class="ab-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-              <a href="contact.html" data-contact-modal-open class="btn btn--ghost btn--lg"><span>Share Your Perspective</span><span class="ab-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <a href="methodology.html" class="btn btn--primary btn--lg"><span>See How We Work</span><span class="ab-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <a href="contact.html" class="btn btn--ghost btn--lg"><span>Contact Us</span><span class="ab-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             </div>
           </div>
 
@@ -345,7 +413,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <h2 id="the-problem-we-set-out-to-fix-heading">The Problem We Set Out to <span class="rs-accent">Fix</span></h2>
             </div>
             <div class="copy-block reveal reveal-delay-1">
-              <p>Search for almost any B2B revenue question and the results split into two disappointing categories. The first is unsourced content — confident claims, no data behind them, the same recycled “average conversion rate” repeated across hundreds of sites. The second is sourced, but compromised: a benchmark published by a company that also happens to sell the service the benchmark conveniently justifies. Neither gives a founder or revenue leader something they can actually trust when the decision involves real budget and real headcount. RevXForge was built to be a third option: evidence-based, sourced, and structurally unable to have a stake in which conclusion you reach.</p>
+              <p>Search for almost any B2B revenue question and the results split into two disappointing categories. The first is unsourced content — confident claims, no data behind them, the same recycled “average conversion rate” repeated from site to site. The second is sourced, but compromised: a benchmark published by a company that also happens to sell the service the benchmark conveniently justifies. Neither gives a founder or revenue leader something they can actually trust when the decision involves real budget and real headcount. RevXForge was built to be a third option: evidence-based, sourced, and open about who we are and how each finding was reached.</p>
             </div>
           </div>
           <div class="ab-options reveal reveal-delay-1" aria-hidden="true">
@@ -358,29 +426,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- ── WHAT INDEPENDENCE ACTUALLY MEANS HERE ─────────────────────── -->
-    <section class="ab-independence" aria-labelledby="what-independence-actually-means-here-heading">
+    <!-- ── WHERE WE FIT ──────────────────────────────────────────────── -->
+    <section class="ab-independence" aria-labelledby="where-we-fit-heading">
       <div class="ab-ind-bg" style="background-image: url('assets/home/home-engineering-sparks.jpg');" aria-hidden="true"></div>
       <div class="container">
         <div class="ab-ind-layout">
           <div class="ab-ind-copy">
             <div class="section-header reveal">
-              <span class="kicker rs-kpill">Our Independence</span>
-              <h2 id="what-independence-actually-means-here-heading">What <span class="rs-accent">Independence</span> Actually Means Here</h2>
+              <span class="kicker rs-kpill">Where We Fit</span>
+              <h2 id="where-we-fit-heading">Where We <span class="rs-accent">Fit</span></h2>
             </div>
             <div class="copy-block reveal reveal-delay-1">
-              <p>RevXForge doesn’t sell lead generation, appointment setting, ABM services or outsourced sales development. That’s not a marketing claim — it’s a structural choice that removes the incentive to shade a benchmark, a framework or a diagnostic result toward a particular commercial outcome. When a report on this site says capacity is a more common constraint than lead volume, there’s no service line here that benefits either way from which answer is true. That separation is also why RevXForge won’t ever host a “book a strategy call” CTA after a research finding — the business model doesn’t depend on it, and the editorial process is built to stay that way.</p>
+              <p>RevXForge sits between generic advice and commercial execution. We focus on evidence, explanation, benchmarking and diagnosis. When you need hands-on help, we point you to the right specialist within MOTM Technologies.</p>
+              <p>We’re part of MOTM Technologies, and we say so. What earns your trust is how openly we work, not a claim to be separate from our parent company.</p>
             </div>
           </div>
           <div class="ab-ind-panel reveal reveal-delay-2" aria-hidden="true">
-            <div class="ab-ind-head"><span class="ab-live"></span>RevXForge doesn’t sell</div>
-            <ul class="ab-strike">
-              <li><i></i><span>lead generation</span></li>
-              <li><i></i><span>appointment setting</span></li>
-              <li><i></i><span>ABM services</span></li>
-              <li><i></i><span>outsourced sales development</span></li>
+            <div class="ab-ind-head"><span class="ab-live"></span>We focus on</div>
+            <ul class="ab-strike ab-strike--focus">
+              <li><i></i><span>evidence</span></li>
+              <li><i></i><span>explanation</span></li>
+              <li><i></i><span>benchmarking</span></li>
+              <li><i></i><span>diagnosis</span></li>
             </ul>
-            <div class="ab-ind-foot"><i></i><span class="ab-t">no service line here</span></div>
+            <div class="ab-ind-foot"><i></i><span class="ab-t">Hands-on help: an MOTM specialist</span></div>
           </div>
         </div>
       </div>
@@ -415,34 +484,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <h2 id="what-we-actually-build-heading">What We <span class="rs-accent">Actually Build</span></h2>
             </div>
             <div class="copy-block reveal reveal-delay-1">
-              <p>The site is organized around a few connected content types, each doing a distinct job: <a href="research.html" data-key="research"><strong>Research</strong></a> answers open questions with disclosed sourcing. <a href="benchmarks.html" data-key="benchmarks"><strong>Benchmarks</strong></a> let you compare your own number to a genuinely comparable segment. <a href="calculators.html" data-key="calculators"><strong>Calculators</strong></a> turn your own inputs into your own answer, with the formula shown. <a href="frameworks.html" data-key="frameworks"><strong>Frameworks</strong></a> give you a structured way to reason through a specific class of decision. <a href="playbooks.html" data-key="playbooks"><strong>Playbooks</strong></a> turn that reasoning into an ordered sequence your team can run. <a href="reports.html" data-key="reports"><strong>Reports</strong></a> publish original, dated findings across defined cadences. And the <a href="diagnostic.html" data-key="diagnostic"><strong>Revenue Engine Diagnostic</strong></a> ties all of it together into one structured look at your own revenue engine.</p>
+              <p>The site is organized around a few connected content types, each doing a distinct job: <a href="research.html" data-key="research"><strong>Research</strong></a> answers open questions with disclosed sourcing. <a href="benchmarks.html" data-key="benchmarks"><strong>Benchmarks</strong></a> let you compare your own number to a genuinely comparable segment. <a href="calculators.html" data-key="calculators"><strong>Calculators</strong></a> turn your own inputs into your own answer, with the formula shown. <a href="frameworks.html" data-key="frameworks"><strong>Frameworks</strong></a> give you a structured way to reason through a specific class of decision. <a href="playbooks.html" data-key="playbooks"><strong>Playbooks</strong></a> turn that reasoning into an ordered sequence your team can run. <a href="reports.html" data-key="reports"><strong>Reports</strong></a> publish original, dated findings when the data supports them. And the <a href="diagnostic.html" data-key="diagnostic"><strong>Revenue Engine Diagnostic</strong></a> helps you see which area of your own revenue engine to look at first.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── OUR EDITORIAL PRINCIPLES ──────────────────────────────────── -->
-    <section class="ab-principles" aria-labelledby="our-editorial-principles-heading">
+    <!-- ── WHAT WE COMMIT TO ─────────────────────────────────────────── -->
+    <section class="ab-principles" aria-labelledby="what-we-commit-to-heading">
       <div class="container">
         <div class="ab-split ab-split--reverse">
           <div class="ab-split-copy">
             <div class="section-header reveal">
               <span class="kicker rs-kpill">How We Work</span>
-              <h2 id="our-editorial-principles-heading">Our <span class="rs-accent">Editorial Principles</span></h2>
+              <h2 id="what-we-commit-to-heading">What We <span class="rs-accent">Commit To</span></h2>
             </div>
             <div class="copy-block reveal reveal-delay-1">
-              <p>A handful of rules govern everything published on RevXForge, and they’re non-negotiable rather than aspirational. Evidence comes before assertion — a claim without a traceable source doesn’t get published as fact. Every important metric is defined explicitly, because “conversion rate” measured two different ways produces two different numbers. Dates are always visible, since revenue data ages. Material errors are corrected transparently, with the correction noted rather than silently edited away. And any commercial relationship that could plausibly affect how a reader should interpret a piece of content is disclosed on the page itself. The full detail behind each of these lives on <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>.</p>
+              <ul class="ab-commit-list">
+                <li>We source external benchmarks.</li>
+                <li>We explain our method whenever we publish proprietary research.</li>
+                <li>We label derived analysis.</li>
+                <li>We state limitations and uncertainty.</li>
+                <li>We keep publication and update dates visible.</li>
+                <li>We correct material errors openly.</li>
+              </ul>
+              <p>The full detail behind each commitment lives on <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>.</p>
             </div>
           </div>
           <div class="ab-rules reveal reveal-delay-1" aria-hidden="true">
             <figure class="ab-rules-photo"><img src="assets/home/home-leader-review.jpg" alt="RevXForge business leaders reviewing research and analysis" loading="lazy"></figure>
             <ol class="ab-rules-list">
-              <li><i></i><span>Evidence comes before assertion</span></li>
-              <li><i></i><span>Every important metric is defined explicitly</span></li>
-              <li><i></i><span>Dates are always visible</span></li>
-              <li><i></i><span>Material errors are corrected transparently</span></li>
-              <li><i></i><span>disclosed on the page itself</span></li>
+              <li><i></i><span>We source external benchmarks</span></li>
+              <li><i></i><span>We explain our method</span></li>
+              <li><i></i><span>We label derived analysis</span></li>
+              <li><i></i><span>We state limitations</span></li>
+              <li><i></i><span>Dates stay visible</span></li>
+              <li><i></i><span>We correct errors openly</span></li>
             </ol>
           </div>
         </div>
@@ -458,7 +536,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <h2 id="what-we-re-not-heading">What We’re <span class="rs-accent">Not</span></h2>
           </div>
           <div class="copy-block reveal reveal-delay-1">
-            <p>RevXForge is not a lead-generation agency, not a sales-outsourcing provider, not a marketing consultancy, and not a certification or training program. It’s also not a place to find unsourced “best practices” dressed up as research — if a claim on this site can’t be traced back to a defined source or a stated method, it doesn’t belong here, and we’d rather leave a gap in a page than fill it with something that sounds authoritative but isn’t.</p>
+            <p>RevXForge is not a lead-generation agency, not a sales-outsourcing provider, not a marketing consultancy, and not a certification or training program. Hands-on execution and specialist commercial services sit with other properties in the MOTM ecosystem. RevXForge is also not a place to find unsourced “best practices” dressed up as research — if a claim on this site can’t be traced back to a defined source or a stated method, it doesn’t belong here, and we’d rather leave a gap in a page than fill it with something that sounds authoritative but isn’t.</p>
           </div>
         </div>
         <div class="ab-not-grid" aria-hidden="true">
@@ -480,7 +558,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <h2 id="where-the-research-comes-from-heading">Where the Research <span class="rs-accent">Comes From</span></h2>
             </div>
             <div class="copy-block reveal reveal-delay-1">
-              <p>RevXForge research draws on proprietary datasets built from tool and diagnostic usage (always aggregated and never tied to an identifiable company without consent), first-party surveys run with disclosed methodology, data-sharing arrangements with research partners, high-quality public datasets, and published third-party studies that are always properly attributed rather than restated as original findings. The full index of external sources used across the site is maintained on the <a href="sources.html"><strong>Sources</strong></a> page.</p>
+              <p>We may draw on our own datasets, first-party surveys, research partners, public datasets or published third-party studies. We always name the source. We won’t suggest that every benchmark comes from one universal dataset, because it doesn’t.</p>
+              <p>When the evidence is someone else’s, we attribute it to its original source and explain the definitions, time period, segmentation and limits. We never present third-party benchmarks as our own research. The full index of external sources used across the site is maintained on the <a href="sources.html"><strong>Sources</strong></a> page.</p>
             </div>
           </div>
           <div class="ab-flow reveal reveal-delay-1" aria-hidden="true">
@@ -534,24 +613,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq-list">
           <div class="faq-item reveal">
-            <h3>Does RevXForge sell lead generation or sales outsourcing services?</h3>
-            <p>No. RevXForge does not sell lead generation, ABM, appointment setting or outsourced sales development services. It is an independent research and diagnostic resource.</p>
+            <h3>What is RevXForge?</h3>
+            <p>RevXForge is a B2B revenue research, benchmarking and diagnostics platform within MOTM Technologies. It helps revenue leaders understand performance, compare it with evidence and identify constraints worth addressing.</p>
           </div>
           <div class="faq-item reveal reveal-delay-1">
-            <h3>How is RevXForge funded if it doesn’t sell services?</h3>
-            <p>Detail on how RevXForge sustains its research and tools is disclosed transparently rather than hidden, and any commercial relationship that could affect how a piece of content should be read is noted directly on the relevant page.</p>
+            <h3>Is RevXForge an independent company?</h3>
+            <p>No. RevXForge is part of MOTM Technologies. We earn credibility through transparency, evidence and clear methodology.</p>
           </div>
           <div class="faq-item reveal reveal-delay-2">
-            <h3>Who writes RevXForge’s research and reports?</h3>
-            <p>Content is produced through a combination of human research and AI-assisted drafting, with every piece going through human fact-checking and editorial review before publication. See Editorial Standards for the full process.</p>
+            <h3>What does RevXForge do?</h3>
+            <p>RevXForge teaches, benchmarks and diagnoses B2B revenue performance through research, benchmarks, calculators, a diagnostic, frameworks and playbooks.</p>
           </div>
           <div class="faq-item reveal reveal-delay-3">
-            <h3>Is RevXForge’s research reviewed for accuracy before publishing?</h3>
-            <p>Yes. Findings are checked against their underlying source, metric definition, population, time period and limitations before publication, and material errors are corrected transparently after the fact.</p>
+            <h3>How is RevXForge different from a B2B sales agency?</h3>
+            <p>We focus on evidence, explanation, benchmarking and diagnosis. Hands-on execution and specialist commercial services sit with other properties in the MOTM ecosystem.</p>
           </div>
           <div class="faq-item reveal reveal-delay-4">
-            <h3>What makes RevXForge different from other B2B revenue content sites?</h3>
-            <p>RevXForge does not sell any commercial service related to the topics it covers, which removes the incentive to shade a benchmark or recommendation toward a particular paid outcome, and every published figure discloses its source, method and limitations.</p>
+            <h3>How does RevXForge handle third-party benchmarks?</h3>
+            <p>We attribute them to their original sources and explain the definitions, time period, segmentation and limits. We never present them as our own research.</p>
           </div>
         </div>
       </div>
@@ -565,10 +644,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="closing-cta-inner">
             <span class="kicker rs-kpill reveal">Get Started</span>
             <h2 class="reveal reveal-delay-1">How to Use <span class="rs-accent">This Site</span></h2>
-            <p class="reveal reveal-delay-2">If you’re trying to answer a specific question about your own numbers, start with <strong>Benchmarks</strong> or the <strong>Calculators</strong>. If you’re building an internal case and need sourced evidence, start with the <strong>Research Hub</strong> or <strong>Reports</strong>. If you genuinely don’t know where your revenue engine is underperforming, start with the <strong>Revenue Engine Diagnostic</strong> — it’s built to be the fastest path to a useful, prioritized answer, and it’s still free.</p>
+            <p class="reveal reveal-delay-2">If you’re trying to answer a specific question about your own numbers, start with <a href="benchmarks.html"><strong>Benchmarks</strong></a> or the <a href="calculators.html"><strong>Calculators</strong></a>. If you’re building an internal case and need sourced evidence, start with the <a href="research.html"><strong>Research Hub</strong></a> or <a href="reports.html"><strong>Reports</strong></a>. If you don’t know where your revenue engine is underperforming, start with the <a href="diagnostic.html"><strong>Revenue Engine Diagnostic</strong></a>. To see how we work, read our <a href="methodology.html"><strong>Methodology</strong></a>, <a href="editorial-standards.html"><strong>Editorial Standards</strong></a> and <a href="sources.html"><strong>Sources</strong></a>, or <a href="contact.html"><strong>contact us</strong></a>.</p>
             <div class="cta-row reveal reveal-delay-3">
-              <a href="contact.html" data-contact-modal-open class="btn btn--primary btn--lg"><span>Get Expert Guidance</span><span class="ab-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-              <a href="contact.html" data-contact-modal-open class="btn btn--ghost btn--lg"><span>Ask a Revenue Question</span><span class="ab-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <a href="methodology.html" class="btn btn--primary btn--lg"><span>See How We Work</span><span class="ab-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <a href="contact.html" class="btn btn--ghost btn--lg"><span>Contact Us</span><span class="ab-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             </div>
           </div>
           <div class="ab-routes reveal reveal-delay-2" aria-hidden="true">

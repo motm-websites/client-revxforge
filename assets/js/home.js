@@ -31,38 +31,38 @@
       pipeline: {
         name: 'Pipeline', captures: ['Coverage ratio', 'source mix', 'stage distribution'],
         why: 'Reveals whether there’s genuinely enough opportunity in motion',
-        cluster: ['Pipeline', 'brings together the Pipeline Sufficiency Framework, the Pipeline Coverage Calculator, the Pipeline Recovery Playbook, the State of B2B Pipeline Report, and every relevant benchmark on coverage ratios and stage distribution.'],
-        next: 'Start with the Pipeline Sufficiency Framework if a target feels unreachable and you’re not sure whether it’s a volume or quality issue.'
+        cluster: ['Pipeline', 'brings together pipeline research, coverage benchmarks, the Pipeline Coverage Calculator, the Pipeline Framework and the Pipeline Generation Playbook.'],
+        next: 'Start with the Pipeline dimension of the Revenue Engine Model if a target feels unreachable and you’re not sure whether it’s a volume, quality or timing problem. The live Pipeline Coverage Calculator sizes the pipeline your target needs.'
       },
       conversion: {
         name: 'Conversion', captures: ['Stage-to-stage win rates', 'cycle length'],
         why: 'Shows where deals are actually being lost',
-        cluster: ['Conversion', 'groups the Conversion Diagnosis Framework, the Conversion Improvement Playbook, the Conversion Benchmark Report, and stage-by-stage conversion benchmarks segmented by deal size and lead source.'],
-        next: 'The Conversion Diagnosis Framework breaks a funnel into discrete stage transitions and provides a structured way to identify which specific transition is underperforming, instead of treating “conversion rate” as one number that hides where the actual leak is.'
+        cluster: ['Conversion', 'connects stage-conversion research, relevant benchmarks, the Conversion Calculator (coming soon) and funnel diagnostics.'],
+        next: 'The Conversion dimension of the Revenue Engine Model breaks the funnel into discrete stage transitions to find which one is underperforming, instead of treating “conversion rate” as one number that hides where the leak is.'
       },
       capacity: {
         name: 'Capacity', captures: ['Rep count', 'ramp time', 'activity volume'],
         why: 'Tests whether the team can process the pipeline that exists',
-        cluster: ['Capacity', 'connects the Capacity Planning Framework, the Sales Capacity Calculator, the Capacity Rebalancing Playbook, the New Rep Ramp Playbook, and the Sales Capacity Report.'],
-        next: 'Start with the Capacity Planning Framework if you’re deciding whether to hire before hiring against revenue math alone.'
+        cluster: ['Capacity', 'connects sales productivity research, capacity benchmarks, the Sales Capacity Calculator (coming soon) and Founder Education on sales leadership.'],
+        next: 'Look at the Capacity dimension of the Revenue Engine Model if you’re deciding whether to hire, before hiring against revenue math alone.'
       },
       economics: {
         name: 'Economics', captures: ['CAC', 'payback period', 'deal-size mix'],
         why: 'Checks whether growth is efficient enough to sustain',
-        cluster: ['Economics', 'links the Unit Economics Framework, the CAC Payback Calculator, CAC and payback benchmarks by ACV band, and the GTM Economics Report.'],
-        next: 'The Unit Economics Framework connects CAC, payback period and deal-size mix to growth sustainability, so a company can tell the difference between growing efficiently and growing in a way that’s quietly increasing the cost of every new dollar of revenue.'
+        cluster: ['Economics', 'connects CAC and payback research, relevant benchmarks, the GTM Economics Calculator (coming soon) and the GTM Economics Report (not yet published).'],
+        next: 'The Economics dimension of the Revenue Engine Model connects CAC, payback period and deal-size mix to growth sustainability, so you can tell efficient growth from growth that quietly raises the cost of every new dollar of revenue.'
       },
       market: {
         name: 'Market', captures: ['ICP fit', 'segment selection', 'GTM-motion choices'],
         why: null,
-        cluster: ['GTM Motion', 'ties together the GTM-Motion Fit Framework, the GTM-Motion Transition Playbook, and comparative research on inbound, outbound, channel and hybrid performance.'],
-        next: 'Start with the GTM-Motion Fit Framework if you’re questioning whether your current acquisition channel actually fits your buyer, rather than assuming the motion itself is fixed.'
+        cluster: ['Market and GTM', 'brings together ICP research, the ICP and GTM Motion Frameworks, benchmark studies, and the B2B GTM and New-Market GTM Playbooks.'],
+        next: 'Start with the GTM Motion Framework if you’re questioning whether your current acquisition channel actually fits your buyer, rather than assuming the motion itself is fixed.'
       },
       predictability: {
-        name: 'Predictability', captures: ['Forecast accuracy over recent periods'],
+        name: 'Predictability', captures: ['Forecast inputs', 'stage criteria', 'pipeline confidence'],
         why: 'Flags whether inputs are even measured consistently enough to trust',
-        cluster: ['Forecasting', 'groups the Forecast Confidence Framework, the Forecast Accuracy Calculator, and the Forecast Accuracy Playbook.'],
-        next: 'The Forecast Confidence Framework distinguishes between a forecast built on verified stage criteria and one built on rep optimism, and gives a structured way to weight pipeline by actual confidence level rather than face value.'
+        cluster: ['Predictability', 'groups forecasting research, the Revenue Operating Model and pipeline-to-forecast analysis.'],
+        next: 'The Predictability dimension of the Revenue Engine Model distinguishes a forecast built on verified stage criteria from one built on rep optimism, and weights pipeline by confidence rather than face value.'
       }
     };
 
