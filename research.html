@@ -395,91 +395,103 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <section class="rs-why-section rs-why--loop" aria-labelledby="good-research-explains-more-heading">
       <div class="container">
-        <div class="split-band">
-          <div class="split-content-col">
+        <div class="rs-why-head">
+          <div>
             <p class="rs-why-eyebrow reveal">The problem</p>
             <h2 id="good-research-explains-more-heading" class="reveal reveal-delay-1">Good Research Explains <span>More Than the Number</span></h2>
-            <div class="copy-block reveal reveal-delay-2">
-              <p>A statistic on its own isn’t much use. You need to know what was asked, who was measured, how, and what the result can’t tell you. That’s how we write up every study.</p>
-              <p>A figure repeated from site to site with no named dataset behind it is a <strong>citation loop</strong>, not a finding. Every RevXForge study names its source, so you can check it before you rely on it.</p>
-            </div>
           </div>
-          <!-- Decorative: the citation loop vs. the six questions a real finding answers (both stated in the copy). -->
-          <div class="rs-why-visual reveal reveal-delay-2" aria-hidden="true">
-            <div class="rs-loop">
-              <div class="rs-loop-head"><span>Citation loop</span><span class="rs-loop-tag rs-loop-tag--bad">No dataset</span></div>
-              <svg class="rs-loop-svg" viewBox="0 0 320 150" fill="none">
-                <defs><marker id="rsLoopArrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
-                <path d="M96 40 C140 14 180 14 224 40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#rsLoopArrow)"/>
-                <path d="M250 70 C250 100 238 118 216 122" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#rsLoopArrow)"/>
-                <path d="M130 122 C100 120 70 100 70 70" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#rsLoopArrow)"/>
-                <g class="rs-loop-node"><rect x="20" y="36" width="100" height="32" rx="16"/><text x="70" y="56">Blog post A</text></g>
-                <g class="rs-loop-node"><rect x="200" y="36" width="100" height="32" rx="16"/><text x="250" y="56">Blog post B</text></g>
-                <g class="rs-loop-node"><rect x="110" y="106" width="100" height="32" rx="16"/><text x="160" y="126">Blog post C</text></g>
-                <text class="rs-loop-center" x="160" y="84">“industry average”</text>
-              </svg>
-            </div>
-            <div class="rs-real">
-              <div class="rs-loop-head"><span>Real finding</span><span class="rs-loop-tag">Answers all six</span></div>
-              <ol class="rs-real-list">
-                <li>The question</li>
-                <li>Data source</li>
-                <li>Sample or population</li>
-                <li>Segmentation</li>
-                <li>Method</li>
-                <li>Finding &amp; limits</li>
-              </ol>
-            </div>
+          <div class="copy-block reveal reveal-delay-2">
+            <p>A statistic on its own isn’t much use. You need to know what was asked, who was measured, how, and what the result can’t tell you. That’s how we write up every study.</p>
+            <p>A figure repeated from site to site with no named dataset behind it is a <strong>citation loop</strong>, not a finding. Every RevXForge study names its source, so you can check it before you rely on it.</p>
+          </div>
+        </div>
+        <!-- Decorative: the citation loop vs. a finding that carries its context (both stated in the copy). -->
+        <div class="rs-why-compare reveal reveal-delay-2" aria-hidden="true">
+          <div class="rs-loop">
+            <div class="rs-loop-head"><span>Citation loop</span><span class="rs-loop-tag rs-loop-tag--bad">No dataset</span></div>
+            <svg class="rs-loop-svg" viewBox="0 0 320 150" fill="none">
+              <defs><marker id="rsLoopArrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+              <path d="M96 40 C140 14 180 14 224 40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#rsLoopArrow)"/>
+              <path d="M250 70 C250 100 238 118 216 122" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#rsLoopArrow)"/>
+              <path d="M130 122 C100 120 70 100 70 70" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#rsLoopArrow)"/>
+              <g class="rs-loop-node"><rect x="20" y="36" width="100" height="32" rx="16"/><text x="70" y="56">Blog post A</text></g>
+              <g class="rs-loop-node"><rect x="200" y="36" width="100" height="32" rx="16"/><text x="250" y="56">Blog post B</text></g>
+              <g class="rs-loop-node"><rect x="110" y="106" width="100" height="32" rx="16"/><text x="160" y="126">Blog post C</text></g>
+              <text class="rs-loop-center" x="160" y="84">“industry average”</text>
+            </svg>
+            <p class="rs-loop-foot">Each post cites the next. None cites a dataset.</p>
+          </div>
+          <span class="rs-why-vs">vs</span>
+          <div class="rs-real">
+            <div class="rs-loop-head"><span>Real finding</span><span class="rs-loop-tag">Source named</span></div>
+            <p class="rs-real-stat">The number, <em>plus</em> what you need to check it</p>
+            <ul class="rs-real-list">
+              <li><span>Question</span>What was asked</li>
+              <li><span>Source</span>Named dataset</li>
+              <li><span>Sample</span>Who was measured</li>
+              <li><span>Method</span>How it was measured</li>
+              <li><span>Limits</span>What it can’t tell you</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
     <section class="rs-steps-section" aria-labelledby="what-each-study-includes-heading">
-      <div class="container">
+      <div class="container rs-steps-layout">
         <div class="section-header rs-steps-head reveal">
-          <div class="rs-steps-title">
-            <span class="kicker rs-steps-kicker">Our Standard</span>
-            <h2 id="what-each-study-includes-heading">What Each <span>Study Includes</span></h2>
-          </div>
-          <div class="rs-steps-aside">
-            <p>Every study states the same things, whatever the topic, so you can judge whether a finding applies to your business.</p>
-            <div class="rs-steps-count" aria-hidden="true"><strong>06</strong><span>parts<br>every study</span></div>
-          </div>
+          <span class="kicker rs-steps-kicker">Our Standard</span>
+          <h2 id="what-each-study-includes-heading">What Each <span>Study Includes</span></h2>
+          <p>Every study states the same things, whatever the topic, so you can judge whether a finding applies to your business.</p>
+          <div class="rs-steps-count" aria-hidden="true"><strong>06</strong><span>parts<br>every study</span></div>
         </div>
-        <div class="pillars-grid">
-          <div class="pillar-card reveal"><span class="pillar-number">01</span><h3>The research question.</h3><p>What the study set out to answer, stated up front.</p></div>
-          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><h3>The data source.</h3><p>Named and dated, whether it’s our own dataset, a survey, a research partner, a public dataset or a published third-party study.</p></div>
-          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><h3>The sample or population.</h3><p>Who or what was measured, so you can see whether it looks like your business.</p></div>
-          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><h3>How the data was segmented.</h3><p>The splits behind the numbers, such as deal size, sales motion or buyer type, where the data supports them.</p></div>
-          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><h3>The method.</h3><p>How each metric was defined and calculated.</p></div>
-          <div class="pillar-card reveal reveal-delay-5"><span class="pillar-number">06</span><h3>The finding and its limits.</h3><p>What the result shows, what it can’t tell you, and what it means for a real revenue decision.</p></div>
-        </div>
+        <ol class="rs-study-list">
+            <li class="reveal"><span class="rs-study-num" aria-hidden="true">01</span><div><h3>The research question.</h3><p>What the study set out to answer, stated up front.</p></div></li>
+            <li class="reveal"><span class="rs-study-num" aria-hidden="true">02</span><div><h3>The data source.</h3><p>Named and dated, whether it’s our own dataset, a survey, a research partner, a public dataset or a published third-party study.</p></div></li>
+            <li class="reveal"><span class="rs-study-num" aria-hidden="true">03</span><div><h3>The sample or population.</h3><p>Who or what was measured, so you can see whether it looks like your business.</p></div></li>
+            <li class="reveal"><span class="rs-study-num" aria-hidden="true">04</span><div><h3>How the data was segmented.</h3><p>The splits behind the numbers, such as deal size, sales motion or buyer type, where the data supports them.</p></div></li>
+            <li class="reveal"><span class="rs-study-num" aria-hidden="true">05</span><div><h3>The method.</h3><p>How each metric was defined and calculated.</p></div></li>
+            <li class="reveal"><span class="rs-study-num" aria-hidden="true">06</span><div><h3>The finding and its limits.</h3><p>What the result shows, what it can’t tell you, and what it means for a real revenue decision.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <section class="rs-rule-section rs-rule--words" aria-labelledby="where-our-data-comes-from-heading">
+    <section class="rs-src-section" aria-labelledby="where-our-data-comes-from-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="rs-rule-badge">Non-negotiable</span>
-          <h2 id="where-our-data-comes-from-heading">Where Our <span>Data Comes From</span></h2>
-        </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>We may draw on our own datasets, first-party surveys, research partners, public datasets or published third-party studies. We always name the source. We won’t suggest that every benchmark comes from one universal dataset, because it doesn’t.</p>
-          <p>When the evidence is someone else’s, we say “According to [source]” and explain what that source actually measured. We don’t call it “our research.”</p>
-        </div>
-        <!-- Decorative: the rule as a never/always phrase pair (stated in the copy above). -->
-        <div class="rs-words reveal reveal-delay-2" aria-hidden="true">
-          <div class="rs-words-card rs-words-card--never">
-            <span class="rs-words-label"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Never write</span>
-            <p class="rs-words-phrase"><s>“Our research shows…”</s></p>
-            <p class="rs-words-note">when the evidence is third-party</p>
+        <div class="rs-src-head">
+          <div class="reveal">
+            <span class="rs-rule-badge">Non-negotiable</span>
+            <h2 id="where-our-data-comes-from-heading">Where Our <span>Data Comes From</span></h2>
           </div>
-          <span class="rs-words-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="rs-words-card rs-words-card--always">
-            <span class="rs-words-label"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Always write</span>
-            <p class="rs-words-phrase">“According to <mark>[source]</mark>…”</p>
-            <p class="rs-words-note">+ precisely what that source measured</p>
+          <p class="rs-src-lead reveal reveal-delay-1">We may draw on our own datasets, first-party surveys, research partners, public datasets or published third-party studies. We always name the source. We won’t suggest that every benchmark comes from one universal dataset, because it doesn’t.</p>
+        </div>
+        <div class="rs-src-body">
+          <!-- Decorative: the five source types from the paragraph above. -->
+          <div class="rs-src-card reveal reveal-delay-1" aria-hidden="true">
+            <div class="rs-src-card-head"><span>Possible sources</span><span>Always named</span></div>
+            <ul class="rs-src-list">
+              <li><span class="rs-src-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="5" rx="6" ry="2.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg></span><span class="rs-src-name">Our own datasets</span><span class="rs-src-tag rs-src-tag--ours">Ours</span></li>
+              <li><span class="rs-src-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="12" height="15" rx="2"/><path d="M7 3V2h6v1M7 8h6M7 11.5h6M7 15h3.5"/></svg></span><span class="rs-src-name">First-party surveys</span><span class="rs-src-tag rs-src-tag--ours">Ours</span></li>
+              <li><span class="rs-src-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.5"/><circle cx="13.5" cy="7" r="2.5"/><path d="M2.5 16c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M10.5 12.6c.9-.4 1.9-.6 3-.6 2.1 0 3.6 1.4 4 4"/></svg></span><span class="rs-src-name">Research partners</span><span class="rs-src-tag">Third-party</span></li>
+              <li><span class="rs-src-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2 2.8 4.4 2.8 7s-.8 5-2.8 7c-2-2-2.8-4.4-2.8-7S8 5 10 3"/></svg></span><span class="rs-src-name">Public datasets</span><span class="rs-src-tag">Third-party</span></li>
+              <li><span class="rs-src-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5c2.5-1 5-1 7 .5v11.5c-2-1.5-4.5-1.5-7-.5zM17 4.5c-2.5-1-5-1-7 .5v11.5c2-1.5 4.5-1.5 7-.5z"/></svg></span><span class="rs-src-name">Published third-party studies</span><span class="rs-src-tag">Third-party</span></li>
+            </ul>
+          </div>
+          <div class="rs-src-rule reveal reveal-delay-2">
+            <p>When the evidence is someone else’s, we say “According to [source]” and explain what that source actually measured. We don’t call it “our research.”</p>
+            <!-- Decorative: the rule as a never/always phrase pair (stated in the copy above). -->
+            <div class="rs-words" aria-hidden="true">
+              <div class="rs-words-card rs-words-card--never">
+                <span class="rs-words-label"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Never write</span>
+                <p class="rs-words-phrase"><s>“Our research shows…”</s></p>
+                <p class="rs-words-note">when the evidence is third-party</p>
+              </div>
+              <div class="rs-words-card rs-words-card--always">
+                <span class="rs-words-label"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Always write</span>
+                <p class="rs-words-phrase">“According to <mark>[source]</mark>…”</p>
+                <p class="rs-words-note">+ precisely what that source measured</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -511,8 +523,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="rs-ed-section" aria-labelledby="who-should-use-the-research-hub-heading">
       <div class="container">
         <div class="rs-ed-mast reveal">
-          <span class="kicker rs-kpill">Who it’s for</span>
-          <h2 id="who-should-use-the-research-hub-heading">Who Should Use the <span class="rs-accent">Research Hub</span></h2>
+          <div>
+            <span class="kicker rs-kpill">Who it’s for</span>
+            <h2 id="who-should-use-the-research-hub-heading">Who Should Use the <span class="rs-accent">Research Hub</span></h2>
+          </div>
           <div class="rs-head-meta">
             <p>Three ways revenue teams put it to work.</p>
             <div class="rs-head-count" aria-hidden="true"><strong>03</strong><span>use<br>cases</span></div>
@@ -523,32 +537,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="rs-ed-card-top" aria-hidden="true"><span class="rs-ed-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/><path d="M7 12l3-3 2 2 4-4"/></svg></span><span class="rs-ed-num">01</span></div>
             <h3>Business-case builders</h3>
             <p>If you’re building an internal business case — for headcount, for a pricing change, for a new segment — the Research Hub gives you evidence with the source, sample and method visible on the page, so you can check it before it goes into a board deck.</p>
+            <div class="rs-ed-route"><span>Start with</span><strong>This hub’s research pages</strong></div>
           </article>
-          <article class="rs-ed-card reveal reveal-delay-2">
+          <article class="rs-ed-card rs-ed-card--dark reveal reveal-delay-2">
             <div class="rs-ed-card-top" aria-hidden="true"><span class="rs-ed-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></span><span class="rs-ed-num">02</span></div>
             <h3>Founders checking a number</h3>
-            <p>If you’re a founder trying to sanity-check whether a number your team reported is normal, start with the closest matching research page and cross-check it against the <a href="benchmarks.html"><strong>Benchmarks</strong></a> page for the segmented comparison.</p>
+            <p>If you’re a founder trying to sanity-check whether a number your team reported is normal, start with the closest matching research page and cross-check it against the Benchmarks page for the segmented comparison.</p>
+            <div class="rs-ed-route"><span>Then go to</span><a href="benchmarks.html">Benchmarks<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
           <article class="rs-ed-card reveal reveal-delay-3">
             <div class="rs-ed-card-top" aria-hidden="true"><span class="rs-ed-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span class="rs-ed-num">03</span></div>
             <h3>Teams ready to act</h3>
-            <p>If you want the research translated into an action plan rather than just a finding, the <a href="frameworks.html"><strong>Frameworks</strong></a> and <a href="playbooks.html"><strong>Playbooks</strong></a> sections turn these same findings into a process your team can actually run.</p>
+            <p>If you want the research translated into an action plan rather than just a finding, the Frameworks and Playbooks sections turn these same findings into a process your team can actually run.</p>
+            <div class="rs-ed-route"><span>Then go to</span><a href="frameworks.html">Frameworks<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="playbooks.html">Playbooks<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
         </div>
       </div>
     </section>
 
     <section class="rs-note-section" aria-labelledby="disclosure-heading">
-      <div class="container">
+      <div class="container rs-note-layout">
         <div class="rs-note-head reveal">
-          <span class="rs-note-kicker">Disclosure</span>
-          <h2 id="disclosure-heading">Who Publishes <span>This Research</span></h2>
-        </div>
-        <div class="rs-note-body reveal reveal-delay-2">
-          <span class="rs-note-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2 2 4-4"/></svg>
-          </span>
+          <span class="kicker rs-kpill">Disclosure</span>
+          <h2 id="disclosure-heading">Who Publishes <span class="rs-accent">This Research</span></h2>
           <p>RevXForge is part of <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer"><strong>MOTM Technologies</strong></a>, and we say so. We attribute every source to its original publisher and never present third-party research as our own. See <a href="about.html"><strong>About</strong></a> and <a href="editorial-standards.html"><strong>Editorial Standards</strong></a> for how we work.</p>
+        </div>
+        <!-- Decorative: the disclosure above as a label (every fact is stated in the paragraph). -->
+        <div class="rs-note-label reveal reveal-delay-2" aria-hidden="true">
+          <div class="rs-note-label-head">
+            <span class="rs-note-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><strong>Publisher disclosure</strong><span>Applies to every page on this hub</span></div>
+          </div>
+          <dl class="rs-note-rows">
+            <div><dt>Published by</dt><dd>RevXForge</dd></div>
+            <div><dt>Part of</dt><dd>MOTM Technologies</dd></div>
+            <div><dt>Third-party sources</dt><dd>Credited to the original publisher</dd></div>
+            <div><dt>Presented as our own</dt><dd class="is-no">Never</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -637,15 +662,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="container">
         <div class="rs-read">
           <div class="rs-read-head">
-            <span class="kicker reveal">Next Step</span>
-            <h2 id="rs-read-heading" class="reveal reveal-delay-1">Related Reading</h2>
+            <div>
+              <span class="kicker rs-kpill reveal">Next Step</span>
+              <h2 id="rs-read-heading" class="reveal reveal-delay-1">Related Reading</h2>
+            </div>
             <div class="rs-read-actions reveal reveal-delay-2">
               <a href="benchmarks.html" class="btn btn--primary btn--lg"><span class="rs-read-btn-text"><small>Explore</small>Browse the Benchmarks Library</span><span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
               <a href="diagnostic.html" class="btn btn--ghost btn--lg"><span class="rs-read-btn-text"><small>Assess</small>Run the Revenue Engine Diagnostic</span><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 11a5.5 5.5 0 1 1 11 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 11l2.5-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
             </div>
           </div>
-          <div class="rs-read-body reveal reveal-delay-2">
-            <p>Explore segmented figures on the <a class="rs-read-link" href="benchmarks.html"><strong>Benchmarks</strong></a> page, read full studies in <a class="rs-read-link" href="reports.html"><strong>Reports</strong></a>, or browse everything by problem in <a class="rs-read-link" href="topics.html"><strong>Topics</strong></a>. Work the numbers yourself with the <a class="rs-read-link" href="calculators.html"><strong>Calculators &amp; Tools</strong></a>, or get a structured read on your own revenue engine with the <a class="rs-read-link" href="diagnostic.html"><strong>Revenue Engine Diagnostic</strong></a>. For how we work, see <a class="rs-read-link" href="methodology.html"><strong>Methodology</strong></a>, <a class="rs-read-link" href="editorial-standards.html"><strong>Editorial Standards</strong></a> and <a class="rs-read-link" href="sources.html"><strong>Sources</strong></a>.</p>
+          <div class="rs-read-body">
+            <div class="rs-read-group reveal reveal-delay-1">
+              <h3>Explore the data</h3>
+              <ul>
+                <li><a class="rs-read-tile" href="benchmarks.html"><span><strong>Benchmarks</strong><small>Segmented figures</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a class="rs-read-tile" href="reports.html"><span><strong>Reports</strong><small>Full studies</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a class="rs-read-tile" href="topics.html"><span><strong>Topics</strong><small>Everything, by problem</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+            </div>
+            <div class="rs-read-group reveal reveal-delay-2">
+              <h3>Work it yourself</h3>
+              <ul>
+                <li><a class="rs-read-tile" href="calculators.html"><span><strong>Calculators &amp; Tools</strong><small>Work the numbers yourself</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a class="rs-read-tile" href="diagnostic.html"><span><strong>Revenue Engine Diagnostic</strong><small>A structured read on your own revenue engine</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+            </div>
+            <div class="rs-read-group reveal reveal-delay-3">
+              <h3>How we work</h3>
+              <ul>
+                <li><a class="rs-read-tile" href="methodology.html"><span><strong>Methodology</strong><small>How studies are built</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a class="rs-read-tile" href="editorial-standards.html"><span><strong>Editorial Standards</strong><small>What we will and won’t publish</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a class="rs-read-tile" href="sources.html"><span><strong>Sources</strong><small>Where the evidence comes from</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>

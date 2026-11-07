@@ -139,10 +139,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* Page-only: intro line on the dark report list, "Not yet published" label, contents list, closing related links. */
     #report-series .section-header p { color: rgba(255, 255, 255, 0.68); font-size: 1.05rem; line-height: 1.75; max-width: 62ch; margin-top: 1rem; }
     #report-series .pillar-card .kicker { display: inline-block; margin-bottom: 0.6rem; }
-    .rp-contains-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 2rem; margin: 1rem 0 1.5rem; }
-    .rp-contains-list li { position: relative; padding-left: 1.5rem; font-size: clamp(1rem, 1.35vw, 1.08rem); line-height: 1.6; color: var(--text-primary); }
-    .rp-contains-list li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
-    @media (max-width: 640px) { .rp-contains-list { grid-template-columns: minmax(0, 1fr); } }
     .rp-cta-section .rp-cta-card p.rp-cta-related { margin-top: 1.25rem; }
     .rp-cta-related a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   </style>
@@ -362,7 +358,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- ── HERO ─────────────────────────────────────────────────────── -->
     <section class="rs-hero rs-hero--reports rs-hero--split" aria-label="Hero">
-      <div class="rs-hero-bg" style="background-image: url('assets/hero-research.jpg');" aria-hidden="true"></div>
       <div class="rs-hero-overlay" aria-hidden="true"></div>
       <div class="container rsr-hero-grid">
         <div class="rs-hero-content">
@@ -402,48 +397,99 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
     <section class="rp-vs-section" aria-labelledby="what-separates-a-report-from-a-blog-post-heading">
-      <div class="container rp-vs-grid">
-        <div class="rp-vs-copy">
-          <div class="section-header reveal">
+      <div class="container">
+        <div class="rp-vs-head">
+          <div class="reveal">
             <span class="kicker rs-kpill">Our Format</span>
             <h2 id="what-separates-a-report-from-a-blog-post-heading">What Separates a <span class="rs-accent">Report</span> From a Blog Post</h2>
           </div>
-          <div class="copy-block reveal reveal-delay-1">
-            <p>A useful benchmark report names the population it measured, defines every metric, explains its method, segments the data properly and shows how to apply the findings without pretending one average fits every company.</p>
+          <p class="rp-vs-lead reveal reveal-delay-1">A useful benchmark report names the population it measured, defines every metric, explains its method, segments the data properly and shows how to apply the findings without pretending one average fits every company.</p>
+        </div>
+        <div class="rp-vs-body">
+          <div class="rp-vs-copy reveal reveal-delay-1">
             <p>A report on RevXForge is a distinct content type, not just a longer article. Every report is built around an original research question, uses a defined dataset (proprietary, partner-sourced or a documented public dataset), states its population and sample size upfront, and is version-dated so a reader always knows whether they’re looking at the current edition or an older one. A blog post can reference a report’s findings; it can’t substitute for the underlying disclosure a report is required to include.</p>
           </div>
-        </div>
-        <div class="rp-vs-visual reveal reveal-delay-2" aria-hidden="true">
-          <div class="rp-vs-doc rp-vs-doc--blog">
-            <span class="rp-vs-tag">Blog post</span>
-            <span class="rp-vs-h"></span>
-            <span class="rp-vs-l"></span><span class="rp-vs-l"></span><span class="rp-vs-l rp-vs-l--s"></span><span class="rp-vs-l"></span><span class="rp-vs-l rp-vs-l--s"></span>
-          </div>
-          <span class="rp-vs-mid">vs</span>
-          <div class="rp-vs-doc rp-vs-doc--report">
-            <span class="rp-vs-tag">Report</span>
-            <span class="rp-vs-h"></span>
-            <span class="rp-vs-l"></span><span class="rp-vs-l rp-vs-l--s"></span>
-            <div class="rp-vs-chart"><b style="--h:45%"></b><b style="--h:60%"></b><b style="--h:52%"></b><b style="--h:80%"></b><b style="--h:92%"></b></div>
-            <div class="rp-vs-badges"><span class="rp-vs-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3M12 16.6h.01"/></svg></span><span class="rp-vs-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span><span class="rp-vs-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c2.6-.3 4.5 1.4 4.5 4"/></svg></span><span class="rp-vs-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></div>
+          <!-- Decorative: the paragraph beside it as a comparison table. -->
+          <div class="rp-vs-table reveal reveal-delay-2" aria-hidden="true">
+            <div class="rp-vs-row rp-vs-row--head">
+              <span></span>
+              <span class="rp-vs-cell rp-vs-cell--blog">Blog post</span>
+              <span class="rp-vs-cell rp-vs-cell--report">Report</span>
+            </div>
+              <div class="rp-vs-row">
+                <span class="rp-vs-attr"><span class="rp-vs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3M12 16.6h.01"/></svg></span>Research question</span>
+                <span class="rp-vs-cell rp-vs-cell--blog">Not required</span>
+                <span class="rp-vs-cell rp-vs-cell--report">Original</span>
+              </div>
+              <div class="rp-vs-row">
+                <span class="rp-vs-attr"><span class="rp-vs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span>Dataset</span>
+                <span class="rp-vs-cell rp-vs-cell--blog">Not required</span>
+                <span class="rp-vs-cell rp-vs-cell--report">Defined and named</span>
+              </div>
+              <div class="rp-vs-row">
+                <span class="rp-vs-attr"><span class="rp-vs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c2.6-.3 4.5 1.4 4.5 4"/></svg></span>Population &amp; sample</span>
+                <span class="rp-vs-cell rp-vs-cell--blog">Not required</span>
+                <span class="rp-vs-cell rp-vs-cell--report">Stated upfront</span>
+              </div>
+              <div class="rp-vs-row">
+                <span class="rp-vs-attr"><span class="rp-vs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Edition</span>
+                <span class="rp-vs-cell rp-vs-cell--blog">Not required</span>
+                <span class="rp-vs-cell rp-vs-cell--report">Version-dated</span>
+              </div>
+              <div class="rp-vs-row">
+                <span class="rp-vs-attr"><span class="rp-vs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>Full disclosure</span>
+                <span class="rp-vs-cell rp-vs-cell--blog">Not required</span>
+                <span class="rp-vs-cell rp-vs-cell--report">Required</span>
+              </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="report-series" class="rp-series-section" aria-labelledby="current-report-series-heading">
+    <section id="report-series" class="rp-shelf-section" aria-labelledby="current-report-series-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker rs-kpill">Our Reports</span>
-          <h2 id="current-report-series-heading">Reports We <span class="rs-accent">Publish</span></h2>
-          <p>We publish a report when we have enough data to support it. We don’t announce an annual report, or any industry-specific one, unless the evidence supports meaningful segmentation.</p>
+        <div class="rp-shelf-head reveal">
+          <div>
+            <span class="kicker rs-kpill">Our Reports</span>
+            <h2 id="current-report-series-heading">Reports We <span class="rs-accent">Publish</span></h2>
+          </div>
+          <div class="rp-shelf-aside">
+            <p>We publish a report when we have enough data to support it. We don’t announce an annual report, or any industry-specific one, unless the evidence supports meaningful segmentation.</p>
+            <div class="rp-shelf-count" aria-hidden="true"><strong>05</strong><span>in the<br>series</span></div>
+          </div>
         </div>
-        <div class="pillars-grid cols-2">
-          <div class="pillar-card reveal"><span class="pillar-number">01</span><div><span class="kicker">Not yet published</span><h3>Annual B2B Revenue Benchmark Report</h3><p>a broad view of pipeline, conversion, sales productivity and revenue economics, published once the dataset supports meaningful segmentation and year-on-year comparison.</p></div></div>
-          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><div><span class="kicker">Not yet published</span><h3>Pipeline &amp; Conversion Report</h3><p>pipeline coverage, source mix and stage distribution, with stage-to-stage conversion rates segmented by deal size and lead source, focusing on where value is lost between stages.</p></div></div>
-          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><div><span class="kicker">Not yet published</span><h3>Sales Capacity Report</h3><p>realistic rep ramp time, activity volume and quota attainment, built to test planning assumptions that rest on comp-plan targets rather than observed performance.</p></div></div>
-          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><div><span class="kicker">Not yet published</span><h3>GTM Economics Report</h3><p>CAC, payback period and acquisition efficiency across deal-size bands, showing how acquisition costs are distributed rather than reported as one average.</p></div></div>
-          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><div><span class="kicker">Not yet published</span><h3>Industry-specific reports</h3><p>published only where the data supports meaningful segmentation by industry.</p></div></div>
+        <div class="rp-shelf-grid">
+          <article class="rp-shelf-card rp-shelf-card--feature reveal">
+            <div class="rp-shelf-top"><span class="rp-shelf-num" aria-hidden="true">01</span><span class="rp-shelf-status">Not yet published</span></div>
+            <!-- Decorative: a blank report cover. -->
+            <div class="rp-shelf-cover" aria-hidden="true">
+              <span class="rp-shelf-cover-tag">RevXForge Report</span>
+              <span class="rp-shelf-cover-line"></span><span class="rp-shelf-cover-line rp-shelf-cover-line--s"></span>
+              <svg viewBox="0 0 240 70" fill="none" preserveAspectRatio="none"><path d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14 L240 70 L0 70Z" fill="rgba(205,62,45,0.18)"/><path d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14" stroke="#cd3e2d" stroke-width="2" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Annual B2B Revenue Benchmark Report</h3>
+            <p>A broad view of pipeline, conversion, sales productivity and revenue economics, published once the dataset supports meaningful segmentation and year-on-year comparison.</p>
+          </article>
+          <article class="rp-shelf-card reveal reveal-delay-1">
+            <div class="rp-shelf-top"><span class="rp-shelf-num" aria-hidden="true">02</span><span class="rp-shelf-status">Not yet published</span></div>
+            <h3>Pipeline &amp; Conversion Report</h3>
+            <p>Pipeline coverage, source mix and stage distribution, with stage-to-stage conversion rates segmented by deal size and lead source, focusing on where value is lost between stages.</p>
+          </article>
+          <article class="rp-shelf-card reveal reveal-delay-2">
+            <div class="rp-shelf-top"><span class="rp-shelf-num" aria-hidden="true">03</span><span class="rp-shelf-status">Not yet published</span></div>
+            <h3>Sales Capacity Report</h3>
+            <p>Realistic rep ramp time, activity volume and quota attainment, built to test planning assumptions that rest on comp-plan targets rather than observed performance.</p>
+          </article>
+          <article class="rp-shelf-card reveal reveal-delay-3">
+            <div class="rp-shelf-top"><span class="rp-shelf-num" aria-hidden="true">04</span><span class="rp-shelf-status">Not yet published</span></div>
+            <h3>GTM Economics Report</h3>
+            <p>CAC, payback period and acquisition efficiency across deal-size bands, showing how acquisition costs are distributed rather than reported as one average.</p>
+          </article>
+          <article class="rp-shelf-card reveal reveal-delay-4">
+            <div class="rp-shelf-top"><span class="rp-shelf-num" aria-hidden="true">05</span><span class="rp-shelf-status">Not yet published</span></div>
+            <h3>Industry-specific reports</h3>
+            <p>Published only where the data supports meaningful segmentation by industry.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -454,19 +500,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker rs-kpill">What’s Inside</span>
           <h2 id="how-a-report-gets-built-heading">What Every Report <span class="rs-accent">Contains</span></h2>
         </div>
-        <div class="rp-build-sheet reveal reveal-delay-1">
-          <span class="rp-build-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-          <div class="copy-block">
-            <p><span class="rp-build-lead">Every RevXForge report includes:</span></p>
+        <div class="rp-build-grid">
+          <div class="rp-toc reveal reveal-delay-1">
+            <div class="rp-toc-head">
+              <span class="rp-build-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+              <div><span class="rp-toc-label">Contents</span><p class="rp-build-lead">Every RevXForge report includes:</p></div>
+            </div>
             <ul class="rp-contains-list">
-              <li>Research question, methodology and data sources</li>
-              <li>Sample or population, definitions and segmentation</li>
-              <li>Findings, limitations and original charts where the data supports them</li>
-              <li>Author and reviewer information</li>
-              <li>Publication date and update history</li>
-              <li>A suggested citation</li>
+              <li><span class="rp-toc-num" aria-hidden="true">01</span><span class="rp-toc-text">Research question, methodology and data sources</span></li>
+              <li><span class="rp-toc-num" aria-hidden="true">02</span><span class="rp-toc-text">Sample or population, definitions and segmentation</span></li>
+              <li><span class="rp-toc-num" aria-hidden="true">03</span><span class="rp-toc-text">Findings, limitations and original charts where the data supports them</span></li>
+              <li><span class="rp-toc-num" aria-hidden="true">04</span><span class="rp-toc-text">Author and reviewer information</span></li>
+              <li><span class="rp-toc-num" aria-hidden="true">05</span><span class="rp-toc-text">Publication date and update history</span></li>
+              <li><span class="rp-toc-num" aria-hidden="true">06</span><span class="rp-toc-text">A suggested citation</span></li>
             </ul>
-            <p>Before publication, the dataset’s limitations are identified upfront, findings are checked against any earlier edition (with any discontinuity explained), and the draft goes through the fact-checking and source-verification process described on <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>.</p>
+          </div>
+          <div class="rp-check reveal reveal-delay-2">
+            <span class="rp-toc-label">Before publication</span>
+            <ol class="rp-check-list">
+              <li><span>The dataset’s limitations are identified upfront.</span></li>
+              <li><span>Findings are checked against any earlier edition, with any discontinuity explained.</span></li>
+              <li><span>The draft goes through the fact-checking and source-verification process described on <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>.</span></li>
+            </ol>
           </div>
         </div>
       </div>
