@@ -127,6 +127,234 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <style>
     /* Page-only: underline the new inline links in the closing section. */
     .hx-closing .closing-cta-inner p a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ── Hero (home only) ── */
+    .hx-hero .page-hero-bg { overflow: hidden; }
+    .hx-hero .page-hero-bg img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 35%; }
+    @media (max-width: 1199px) {
+      .hx-hero .page-hero-bg { display: none; }
+      .home section.home-hero { background: radial-gradient(120% 70% at 100% 0%, rgba(205,62,45,0.08) 0%, rgba(205,62,45,0) 60%), linear-gradient(180deg, #ffffff 0%, var(--canvas) 70%, #f4f1ee 100%); }
+    }
+    /* accent-hover passes 4.5:1 on the tinted pill; base accent was ~4.2:1 */
+    .hx-hero .page-hero-kicker { color: var(--accent-hover); }
+    .hx-hero h1 { line-height: 1.08; text-wrap: balance; }
+    .hx-hero .hero-body p { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem); line-height: 1.7; }
+    .hx-hero .page-hero-inner .hero-body { margin-bottom: 2.25rem; }
+    /* light hero: the frosted blur only cost paint time */
+    .hx-hero .page-hero-actions .btn--ghost { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .hx-hero .page-hero-actions .btn:focus-visible { outline: 3px solid var(--accent-hover); outline-offset: 3px; }
+    @media (max-width: 600px) {
+      .hx-hero .page-hero-actions .btn { white-space: normal; text-align: left; line-height: 1.3; }
+    }
+    /* gradient-clipped text turns invisible in Windows high-contrast mode */
+    @media (forced-colors: active) {
+      .hx-h1-accent { background: none; -webkit-text-fill-color: currentColor; }
+    }
+
+    /* ── "Built for the Way Revenue Leaders Actually Decide" (home only) ──
+       Centred header, then one wide tool card (dark step sidebar + light panel), then a trust strip. */
+    /* below the fold: skip its layout/paint until it nears the viewport */
+    .home section.hx-decide.hd { content-visibility: auto; contain-intrinsic-size: auto 1250px; padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+    .hd-head { max-width: 780px; margin: 0 auto clamp(2.25rem, 4vw, 3.5rem); text-align: center; }
+    .hd-head .section-header { max-width: none; margin: 0 0 1.1rem; }
+    .hd-heading h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); text-wrap: balance; margin-bottom: 0; }
+    .hd-accent { padding: 0; }
+    .hd-head .hd-lead { margin: 0 auto; max-width: 62ch; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem); line-height: 1.7; color: var(--text-secondary); }
+    /* accent-hover keeps small red text above 4.5:1 on the tinted pills; base accent was ~4.2:1 */
+    .hd-kicker, .hd-next-label, .hd-chosen, .hd-chip[aria-pressed="true"] { color: var(--accent-hover); }
+
+    /* Tool: dark sidebar + light panel */
+    .hd-tool { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); max-width: 1120px; margin-inline: auto; border-radius: 28px; }
+    .hd-tool-head { display: flex; flex-direction: column; padding: 2rem 1.75rem; }
+    .hd-tool-head::after { background: linear-gradient(180deg, rgba(17,17,17,0.94) 0%, rgba(17,17,17,0.82) 55%, rgba(17,17,17,0.95) 100%); }
+    .hd-tool-title { align-items: flex-start; margin-bottom: 2.25rem; }
+    .hd-tool-title .hm-live { margin-top: 0.6em; }
+    .hd-tool-title h3 { font-size: clamp(1.3rem, 2vw, 1.55rem); line-height: 1.2; }
+    .hd-steps { grid-template-columns: 1fr; gap: 0; margin: 0; }
+    .hd-steps li { position: relative; gap: 0.85rem; padding-bottom: 1.75rem; font-size: 0.92rem; color: rgba(255,255,255,0.62); }
+    .hd-steps li:last-child { padding-bottom: 0; }
+    .hd-steps li span { width: 28px; height: 28px; }
+    .hd-steps li:not(:last-child)::before { content: ''; position: absolute; left: 13px; top: 32px; bottom: 4px; width: 2px; border-radius: 2px; background: rgba(255,255,255,0.16); transition: background 0.3s ease; }
+    .hd-steps li.is-done::before { background: var(--accent); }
+    .hd-progress { display: none; }
+    .hd-tool-body { padding: 2rem; min-height: 440px; }
+
+    /* Challenge cards: 3 x 2 grid, icon on top */
+    .hd-challenges { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    .hd-challenge { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; gap: 1rem; height: 100%; padding: 1.25rem 1.15rem 1.3rem; border-radius: 16px; }
+    .hd-challenge[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--accent) inset; }
+    .hd-ch-arrow { position: absolute; top: 1.35rem; right: 1.15rem; }
+    .hd-ch-text strong { font-size: 1.05rem; }
+    .hd-ch-text span { font-size: 0.85rem; line-height: 1.5; }
+
+    /* Trust strip */
+    .hd-trust { max-width: 1120px; margin: 1.25rem auto 0; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 1.1rem; padding: 1.25rem 1.6rem; border-radius: 20px; }
+    .hd-trust p { margin: 0; max-width: none; font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.78); }
+
+    .hd-challenge:focus-visible, .hd-chip:focus-visible, .hd-acc-btn:focus-visible, .hd-link-btn:focus-visible { outline: 3px solid var(--accent-hover); outline-offset: 3px; }
+    .hd-trust p a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
+    @media (pointer: coarse) { .hd-link-btn { min-height: 44px; } }
+
+    @media (max-width: 1100px) {
+      .hd-tool { grid-template-columns: minmax(0, 250px) minmax(0, 1fr); }
+      .hd-challenges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    /* stacked: dark bar on top with the original horizontal steps + progress bar */
+    @media (max-width: 860px) {
+      .home section.hx-decide.hd { contain-intrinsic-size: auto 1700px; }
+      .hd-tool { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
+      .hd-tool-head { padding: 1.5rem 1.5rem 1.4rem; }
+      .hd-tool-title { margin-bottom: 1.25rem; }
+      .hd-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+      .hd-steps li { padding-bottom: 0; font-size: 0.8rem; }
+      .hd-steps li:not(:last-child)::before { display: none; }
+      .hd-progress { display: block; }
+      .hd-tool-body { padding: 1.5rem; min-height: 0; }
+    }
+    @media (max-width: 600px) {
+      .home section.hx-decide.hd { padding-block: 3.5rem 4rem; contain-intrinsic-size: auto 1750px; }
+      .hd-head { text-align: left; margin-bottom: 2rem; }
+      .hd-tool { border-radius: 18px; }
+      .hd-tool-head { padding: 1.2rem 1.15rem 1.1rem; }
+      .hd-tool-title { margin-bottom: 1rem; }
+      .hd-tool-title .hm-live { margin-top: 0.5em; }
+      .hd-steps li { font-size: 0.72rem; line-height: 1.25; }
+      .hd-tool-body { padding: 1.15rem; }
+      .hd-challenges { grid-template-columns: 1fr; gap: 0.5rem; }
+      .hd-challenge { grid-template-columns: 36px minmax(0, 1fr) 12px; gap: 0.75rem; padding: 0.8rem 0.85rem; border-radius: 12px; }
+      .hd-ch-icon { width: 36px; height: 36px; border-radius: 10px; }
+      .hd-ch-icon svg { width: 18px; height: 18px; }
+      .hd-ch-text strong { font-size: 0.98rem; }
+      .hd-ch-text span { font-size: 0.82rem; line-height: 1.4; }
+      .hd-ch-arrow { position: relative; top: auto; right: auto; align-self: center; width: 12px; }
+      .hd-ch-arrow::after { left: 0; }
+      .hd-next { padding: 1.1rem 1.15rem; }
+      .hd-trust { grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: 0.85rem; padding: 1.15rem; border-radius: 16px; }
+      .hd-trust-icon { width: 36px; height: 36px; border-radius: 10px; }
+      .hd-trust-icon svg { width: 18px; height: 18px; }
+      .hd-trust p { font-size: 0.92rem; line-height: 1.65; }
+    }
+
+    /* ── "Six Dimensions of the Revenue Engine" (home only) ──
+       Six static cards: what it is, what to measure, where to go next. No hidden state, no auto-rotation. */
+    .home section.home-areas { content-visibility: auto; contain-intrinsic-size: auto 1150px; padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+    /* light red for small text on the dark background; base accent is ~3:1 there */
+    .home-areas .hm-areas-kicker { color: #ff7a63; }
+    .home-areas .hm-areas-head h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); text-wrap: balance; }
+    @media (forced-colors: active) { .hm-areas-accent { background: none; -webkit-text-fill-color: currentColor; } }
+
+    .hm-areas-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .hm-area {
+      position: relative; display: flex; flex-direction: column; gap: 0.7rem; padding: 1.5rem 1.5rem 1.35rem;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px;
+      transition: opacity 0.65s var(--ease-out), transform 0.3s var(--ease-out), background 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+    }
+    .hm-area:hover { background: rgba(255,255,255,0.07); border-color: rgba(205,62,45,0.5); transform: translateY(-3px); }
+    .hm-area-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.3rem; }
+    .hm-area-num { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; color: #ff7a63; }
+    .home-areas .hm-area .home-card-icon { width: 42px; height: 42px; border-radius: 11px; }
+    .home-areas .hm-area .home-card-icon svg { width: 20px; height: 20px; }
+    .hm-area:hover .home-card-icon { background: var(--accent); color: #fff; }
+    .hm-area h3 { margin: 0; color: #fff; font-size: 1.2rem; }
+    .hm-area > p { margin: 0; max-width: none; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.74); }
+    .hm-area-measure { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .hm-area-label { display: block; margin-bottom: 0.55rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
+    .hm-area-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .hm-area-chips li { padding: 0.3rem 0.7rem; border-radius: 99px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); font-size: 0.8rem; line-height: 1.4; color: rgba(255,255,255,0.88); }
+    .hm-area-link { display: inline-flex; align-items: center; gap: 0.6rem; align-self: flex-start; margin-top: 0.5rem; font-size: 0.92rem; font-weight: 600; color: #fff; }
+    /* whole card is the click target; the link text stays the accessible name */
+    .hm-area-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+    .hm-area-link:focus-visible { outline: 3px solid #ff7a63; outline-offset: 4px; border-radius: 6px; }
+    .hm-area-arrow { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); transition: transform 0.25s var(--ease-out); }
+    .hm-area:hover .hm-area-arrow { transform: translateX(3px); }
+
+    /* CTA strip (existing "Where To Start" copy + button) */
+    .home-areas .hm-stage-cta { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; margin-top: 1.25rem; padding: 1.35rem 1.35rem 1.35rem 1.75rem; border-radius: 20px; }
+    .home-areas .hm-stage-cta .btn { justify-self: end; }
+    .home-areas .hm-stage-cta .next-links { max-width: 72ch; }
+
+    @media (max-width: 1024px) {
+      .home section.home-areas { contain-intrinsic-size: auto 1600px; }
+      .hm-areas-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .home-areas .hm-stage-cta { grid-template-columns: 1fr; gap: 1rem; }
+      .home-areas .hm-stage-cta .btn { justify-self: start; }
+    }
+    @media (max-width: 600px) {
+      .home section.home-areas { padding-block: 3.5rem 4rem; contain-intrinsic-size: auto 2300px; }
+      .home-areas .hm-areas-aside { flex-direction: row; align-items: center; }
+      .home-areas .hm-areas-count { padding-left: 1rem; border-left: 1px solid rgba(255,255,255,0.14); }
+      .home-areas .hm-areas-count strong { font-size: 2rem; }
+      .hm-areas-list { grid-template-columns: 1fr; gap: 0.75rem; }
+      .hm-area { padding: 1.15rem 1.15rem 1.1rem; gap: 0.55rem; border-radius: 16px; }
+      .hm-area-measure { padding-top: 0.8rem; }
+      .home-areas .hm-stage-cta { padding: 1.15rem; border-radius: 16px; }
+      .home-areas .hm-stage-cta .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hm-area:hover, .hm-area:hover .hm-area-arrow { transform: none; }
+    }
+
+    /* ── "Start With the Revenue Engine Diagnostic" closing CTA (home only) ──
+       Full-width warm "ember" band (distinct from the light FAQ above and the #111 footer below):
+       copy + CTAs left, the four diagnostic areas as a 2x2 grid right. */
+    section.closing-cta-section.home-closing {
+      content-visibility: auto; contain-intrinsic-size: auto 640px;
+      padding-block: clamp(4.5rem, 9vw, 7rem); text-align: left;
+      background:
+        radial-gradient(ellipse 50% 70% at 90% 110%, rgba(205,62,45,0.45), transparent 70%),
+        radial-gradient(ellipse 40% 60% at 0% 0%, rgba(232,120,40,0.14), transparent 70%),
+        linear-gradient(120deg, #170e0c 0%, #24120f 55%, #321510 100%);
+    }
+    /* engine rings, decorative */
+    .home-closing::before {
+      display: block; content: ''; position: absolute; inset: auto -180px -320px auto; width: 760px; height: 760px; border-radius: 50%; z-index: -1;
+      background: repeating-radial-gradient(circle, transparent 0 46px, rgba(255,255,255,0.06) 46px 47px);
+      -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%); mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    }
+    .home-closing::after { display: block; }
+    .hx-closing .hx-closing-grid-bg { display: block; }
+    .hx-closing .hx-closing-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+    .hx-closing .closing-cta-inner { max-width: 640px; margin-inline: 0; }
+    .hx-closing .kicker { display: inline-flex; align-items: center; padding: 0.4rem 0.9rem; border-radius: 99px; background: rgba(205,62,45,0.14); border: 1px solid rgba(205,62,45,0.4); color: #ff7a63; }
+    .hx-closing h2 { color: #fff; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
+    .hx-closing .closing-cta-inner p { margin-inline: 0; max-width: 60ch; color: rgba(255,255,255,0.78); font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem); line-height: 1.7; }
+    .hx-closing .closing-cta-inner p a { color: #fff; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+    .hx-closing .cta-row { justify-content: flex-start; flex-wrap: wrap; margin-bottom: 0; }
+    .hx-closing .closing-cta-inner p a:focus-visible, .hx-closing .cta-row .btn:focus-visible { outline: 3px solid #ff7a63; outline-offset: 3px; }
+
+    /* the four diagnostic areas, 2x2 */
+    .hx-closing .hx-check-wrap { width: 100%; max-width: 460px; justify-self: end; padding: 0; }
+    .hx-closing .hx-check-photo { display: none; }
+    .hx-closing .hx-check {
+      position: static; width: 100%; padding: 1.25rem; animation: none;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px;
+      -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+    .hx-closing .hx-check-head { margin-bottom: 0.9rem; color: rgba(255,255,255,0.85); }
+    .hx-closing .hx-check ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+    .hx-closing .hx-check li {
+      grid-template-columns: 22px minmax(0, 1fr); row-gap: 0.7rem; padding: 0.9rem 0.95rem;
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.88);
+    }
+    .hx-closing .hx-check li b { grid-column: 1 / -1; height: 4px; background: rgba(255,255,255,0.16); }
+    .hx-closing .hx-check li.is-flag { background: rgba(205,62,45,0.16); border-color: rgba(205,62,45,0.55); color: #fff; }
+
+    @media (max-width: 960px) {
+      section.closing-cta-section.home-closing { contain-intrinsic-size: auto 900px; }
+      .hx-closing .hx-closing-layout { grid-template-columns: minmax(0, 1fr); }
+      .hx-closing .hx-check-wrap { justify-self: start; max-width: 520px; }
+    }
+    @media (max-width: 600px) {
+      section.closing-cta-section.home-closing { padding-block: 3.5rem 4rem; }
+      .hx-closing .hx-closing-layout { gap: 2rem; }
+      .hx-closing .hx-check { padding: 1rem; border-radius: 18px; }
+      .hx-closing .hx-check li { padding: 0.7rem 0.75rem; font-size: 0.84rem; }
+    }
+
+    /* Section headings (everything below the hero): one smaller size. Kept last so it wins over the per-section sizes above and in home.css. */
+    .hp-head h2, .hx-find-head .section-header h2, .hd-heading h2, .home-areas .hm-areas-head h2, .hm-faq-head h2, .hx-closing h2 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.15; }
   </style>
 
 </head>
@@ -345,8 +573,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hm-progress" aria-hidden="true"><span></span></div>
 
     <!-- ── HERO ─────────────────────────────────────────────────────── -->
-    <section class="page-hero home-hero hx-hero" aria-label="Hero">
-      <div class="page-hero-bg" style="background-image: url('assets/hero-research.jpg');" aria-hidden="true"></div>
+    <section class="page-hero home-hero hx-hero" aria-labelledby="hero-heading">
+      <!-- Real <img> so the browser finds it early; below 1200px the photo sat almost invisible under the scrim, so a 1px placeholder skips the download -->
+      <div class="page-hero-bg" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 1199px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <img src="assets/hero-research-1376.webp" srcset="assets/hero-research-1024.webp 1024w, assets/hero-research-1376.webp 1376w" sizes="58vw" width="1376" height="768" alt="" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="hx-hero-grid" aria-hidden="true"></div>
       <div class="hx-hero-glow" aria-hidden="true"></div>
@@ -354,7 +588,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="hx-hero-layout">
           <div class="page-hero-inner">
             <p class="page-hero-kicker">B2B Revenue Benchmarks &amp; Diagnostics</p>
-            <h1>Find What’s Blocking Your <span class="hx-h1-accent">B2B Revenue Growth</span></h1>
+            <h1 id="hero-heading">Find What’s Blocking Your <span class="hx-h1-accent">B2B Revenue Growth</span></h1>
             <div class="hero-body">
               <p>Most B2B revenue problems are misdiagnosed. A “lead gen problem” is often a capacity problem; a “capacity problem” is often a conversion problem. RevXForge is a free, evidence-based research library — benchmarks, calculators and a revenue diagnostic — built to identify the actual constraint before you spend on a fix.</p>
             </div>
@@ -500,21 +734,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="hx-decide hd" aria-labelledby="decide-heading">
       <div class="hd-bg" aria-hidden="true"></div>
       <div class="container">
-        <div class="hd-grid">
-
-          <div class="hd-intro">
+          <header class="hd-head">
             <div class="section-header hd-heading reveal">
               <span class="kicker hd-kicker"><span class="hm-live" aria-hidden="true"></span>How We Publish</span>
               <h2 id="decide-heading">Built for the Way Revenue Leaders <span class="hd-accent">Actually Decide</span></h2>
             </div>
-            <div class="copy-block">
-              <p class="hd-lead reveal reveal-delay-1">No one reads a 40-page report before a Monday pipeline review. So every page leads with the answer in two sentences, then backs it up with the method, sources and limitations. Skim the top for a usable answer. Read on for the reasoning.</p>
-              <div class="hd-trust reveal reveal-delay-2">
-                <span class="hd-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-                <p>Every important external figure on RevXForge links to its source. When we use evidence, we show the date, the method and the limits. When a number is directional rather than exact, we say so. RevXForge is part of MOTM Technologies, and we say so. See our <a href="methodology.html"><strong>Methodology</strong></a> and <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>.</p>
-              </div>
-            </div>
-          </div>
+            <p class="hd-lead reveal reveal-delay-1">No one reads a 40-page report before a Monday pipeline review. So every page leads with the answer in two sentences, then backs it up with the method, sources and limitations. Skim the top for a usable answer. Read on for the reasoning.</p>
+          </header>
 
           <div class="hd-tool reveal reveal-delay-1" data-step="1">
             <div class="hd-tool-head">
@@ -601,7 +827,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </div>
 
-        </div>
+          <div class="hd-trust reveal reveal-delay-2">
+            <span class="hd-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+            <p>Every important external figure on RevXForge links to its source. When we use evidence, we show the date, the method and the limits. When a number is directional rather than exact, we say so. RevXForge is part of MOTM Technologies, and we say so. See our <a href="methodology.html"><strong>Methodology</strong></a> and <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>.</p>
+          </div>
       </div>
     </section>
 
@@ -620,91 +849,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="hm-explorer" data-active="1">
-          <div class="pillars-grid hm-dim-list">
-            <div class="pillar-card hm-dim reveal is-active" data-dim="1" tabindex="0">
-              <span class="hm-dim-thumb" style="background-image: url('assets/insights-topics-grid.jpg');" aria-hidden="true"></span>
-              <div class="hm-dim-meta"><span class="pillar-number">01</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V18l-4 2v-7.5z"/></svg></span></div>
-              <div class="hm-dim-text"><h3>Pipeline</h3><p>Coverage, velocity and the quality of the opportunities you have.</p></div>
-              <span class="hm-dim-arrow" aria-hidden="true"></span>
-              <span class="hm-dim-progress" aria-hidden="true"><i></i></span>
+        <ol class="hm-areas-list">
+          <li class="hm-area reveal">
+            <div class="hm-area-top"><span class="hm-area-num" aria-hidden="true">01</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V18l-4 2v-7.5z"/></svg></span></div>
+            <h3>Pipeline</h3>
+            <p>Coverage, velocity and the quality of the opportunities you have.</p>
+            <div class="hm-area-measure">
+              <span class="hm-area-label">What to measure</span>
+              <ul class="hm-area-chips"><li>Coverage ratio</li><li>Source mix</li><li>Stage distribution</li></ul>
             </div>
-            <div class="pillar-card hm-dim reveal reveal-delay-1" data-dim="2" tabindex="0">
-              <span class="hm-dim-thumb" style="background-image: url('assets/home/home-b2b-deal-conversion.jpg');" aria-hidden="true"></span>
-              <div class="hm-dim-meta"><span class="pillar-number">02</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span></div>
-              <div class="hm-dim-text"><h3>Conversion</h3><p>How deals move from stage to stage, and where they leak.</p></div>
-              <span class="hm-dim-arrow" aria-hidden="true"></span>
-              <span class="hm-dim-progress" aria-hidden="true"><i></i></span>
+            <a class="hm-area-link" href="topics.html#topic-pipeline">Explore Pipeline<span class="hm-area-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </li>
+          <li class="hm-area reveal reveal-delay-2">
+            <div class="hm-area-top"><span class="hm-area-num" aria-hidden="true">02</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span></div>
+            <h3>Conversion</h3>
+            <p>How deals move from stage to stage, and where they leak.</p>
+            <div class="hm-area-measure">
+              <span class="hm-area-label">What to measure</span>
+              <ul class="hm-area-chips"><li>Stage-to-stage win rates</li><li>Cycle length</li></ul>
             </div>
-            <div class="pillar-card hm-dim reveal reveal-delay-2" data-dim="3" tabindex="0">
-              <span class="hm-dim-thumb" style="background-image: url('assets/home/home-sales-team-capacity.jpg');" aria-hidden="true"></span>
-              <div class="hm-dim-meta"><span class="pillar-number">03</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span></div>
-              <div class="hm-dim-text"><h3>Capacity</h3><p>Rep capacity, ramp time and the output your target requires.</p></div>
-              <span class="hm-dim-arrow" aria-hidden="true"></span>
-              <span class="hm-dim-progress" aria-hidden="true"><i></i></span>
+            <a class="hm-area-link" href="topics.html#topic-conversion">Explore Conversion<span class="hm-area-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </li>
+          <li class="hm-area reveal reveal-delay-3">
+            <div class="hm-area-top"><span class="hm-area-num" aria-hidden="true">03</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span></div>
+            <h3>Capacity</h3>
+            <p>Rep capacity, ramp time and the output your target requires.</p>
+            <div class="hm-area-measure">
+              <span class="hm-area-label">What to measure</span>
+              <ul class="hm-area-chips"><li>Rep count</li><li>Ramp time</li><li>Activity volume</li></ul>
             </div>
-            <div class="pillar-card hm-dim reveal reveal-delay-3" data-dim="4" tabindex="0">
-              <span class="hm-dim-thumb" style="background-image: url('assets/home/home-gtm-economics-dashboard.jpg');" aria-hidden="true"></span>
-              <div class="hm-dim-meta"><span class="pillar-number">04</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span></div>
-              <div class="hm-dim-text"><h3>Economics</h3><p>CAC, payback and overall go-to-market efficiency.</p></div>
-              <span class="hm-dim-arrow" aria-hidden="true"></span>
-              <span class="hm-dim-progress" aria-hidden="true"><i></i></span>
+            <a class="hm-area-link" href="topics.html#topic-capacity">Explore Capacity<span class="hm-area-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </li>
+          <li class="hm-area reveal">
+            <div class="hm-area-top"><span class="hm-area-num" aria-hidden="true">04</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span></div>
+            <h3>Economics</h3>
+            <p>CAC, payback and overall go-to-market efficiency.</p>
+            <div class="hm-area-measure">
+              <span class="hm-area-label">What to measure</span>
+              <ul class="hm-area-chips"><li>CAC</li><li>Payback period</li><li>Deal-size mix</li></ul>
             </div>
-            <div class="pillar-card hm-dim reveal reveal-delay-4" data-dim="5" tabindex="0">
-              <span class="hm-dim-thumb" style="background-image: url('assets/home/home-b2b-strategy-team.jpg');" aria-hidden="true"></span>
-              <div class="hm-dim-meta"><span class="pillar-number">05</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span></div>
-              <div class="hm-dim-text"><h3>Market</h3><p>Ideal customer profile, segment and sales-motion choices.</p></div>
-              <span class="hm-dim-arrow" aria-hidden="true"></span>
-              <span class="hm-dim-progress" aria-hidden="true"><i></i></span>
+            <a class="hm-area-link" href="topics.html#topic-economics">Explore Economics<span class="hm-area-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </li>
+          <li class="hm-area reveal reveal-delay-2">
+            <div class="hm-area-top"><span class="hm-area-num" aria-hidden="true">05</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span></div>
+            <h3>Market</h3>
+            <p>Ideal customer profile, segment and sales-motion choices.</p>
+            <div class="hm-area-measure">
+              <span class="hm-area-label">What to measure</span>
+              <ul class="hm-area-chips"><li>ICP fit</li><li>Segment selection</li><li>GTM-motion choices</li></ul>
             </div>
-            <div class="pillar-card hm-dim reveal reveal-delay-5" data-dim="6" tabindex="0">
-              <span class="hm-dim-thumb" style="background-image: url('assets/home/home-forecast-predictability.jpg');" aria-hidden="true"></span>
-              <div class="hm-dim-meta"><span class="pillar-number">06</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></span></div>
-              <div class="hm-dim-text"><h3>Predictability</h3><p>The inputs behind your forecast and how far you can trust it.</p></div>
-              <span class="hm-dim-arrow" aria-hidden="true"></span>
-              <span class="hm-dim-progress" aria-hidden="true"><i></i></span>
+            <a class="hm-area-link" href="topics.html#topic-gtm-motion">Explore Market<span class="hm-area-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </li>
+          <li class="hm-area reveal reveal-delay-3">
+            <div class="hm-area-top"><span class="hm-area-num" aria-hidden="true">06</span><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></span></div>
+            <h3>Predictability</h3>
+            <p>The inputs behind your forecast and how far you can trust it.</p>
+            <div class="hm-area-measure">
+              <span class="hm-area-label">What to measure</span>
+              <ul class="hm-area-chips"><li>Forecast inputs</li><li>Stage criteria</li><li>Pipeline confidence</li></ul>
             </div>
-          </div>
+            <a class="hm-area-link" href="topics.html#topic-forecasting">Explore Predictability<span class="hm-area-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </li>
+        </ol>
 
-          <div class="hm-stage reveal reveal-delay-2">
-            <div class="hm-stage-visual" aria-hidden="true">
-              <div class="hm-stage-img is-active" data-dim="1" style="background-image: url('assets/insights-topics-grid.jpg');"></div>
-              <div class="hm-stage-img" data-dim="2" style="background-image: url('assets/home/home-b2b-deal-conversion.jpg');"></div>
-              <div class="hm-stage-img" data-dim="3" style="background-image: url('assets/home/home-sales-team-capacity.jpg');"></div>
-              <div class="hm-stage-img" data-dim="4" style="background-image: url('assets/home/home-gtm-economics-dashboard.jpg');"></div>
-              <div class="hm-stage-img" data-dim="5" style="background-image: url('assets/home/home-b2b-strategy-team.jpg');"></div>
-              <div class="hm-stage-img" data-dim="6" style="background-image: url('assets/home/home-forecast-predictability.jpg');"></div>
-              <div class="hm-stage-shade"></div>
-
-              <div class="hm-stage-steps"><i class="is-active" data-dim="1"></i><i data-dim="2"></i><i data-dim="3"></i><i data-dim="4"></i><i data-dim="5"></i><i data-dim="6"></i></div>
-              <div class="hm-stage-num">
-                <span class="is-active" data-dim="1">01</span><span data-dim="2">02</span><span data-dim="3">03</span><span data-dim="4">04</span><span data-dim="5">05</span><span data-dim="6">06</span>
-              </div>
-
-              <div class="hm-glass hm-stage-panel">
-                <div class="hm-stage-panel-head">
-                  <span class="hm-live"></span>
-                  <span class="hm-stage-label is-active" data-dim="1">Pipeline</span><span class="hm-stage-label" data-dim="2">Conversion</span><span class="hm-stage-label" data-dim="3">Capacity</span><span class="hm-stage-label" data-dim="4">Economics</span><span class="hm-stage-label" data-dim="5">Market</span><span class="hm-stage-label" data-dim="6">Predictability</span>
-                </div>
-                <div class="hm-charts">
-                  <svg class="hm-chart hm-chart--funnel is-active" data-dim="1" viewBox="0 0 400 170"><rect x="20" y="10" width="360" height="26" rx="13"/><rect x="60" y="50" width="280" height="26" rx="13"/><rect x="105" y="90" width="190" height="26" rx="13"/><rect class="is-accent" x="150" y="130" width="100" height="26" rx="13"/></svg>
-                  <svg class="hm-chart hm-chart--bars" data-dim="2" viewBox="0 0 400 170"><line class="hm-c-base" x1="0" y1="160" x2="400" y2="160"/><rect x="20" y="20" width="52" height="140" rx="6"/><rect x="100" y="55" width="52" height="105" rx="6"/><rect x="180" y="85" width="52" height="75" rx="6"/><rect x="260" y="110" width="52" height="50" rx="6"/><rect class="is-accent" x="340" y="132" width="52" height="28" rx="6"/><path class="hm-c-leak" d="M46 20 L126 55 L206 85 L286 110 L366 132"/></svg>
-                  <svg class="hm-chart hm-chart--bars" data-dim="3" viewBox="0 0 400 170"><line class="hm-c-base" x1="0" y1="160" x2="400" y2="160"/><rect class="hm-c-req" x="16" y="40" width="24" height="120" rx="5"/><rect x="44" y="50" width="24" height="110" rx="5"/><rect class="hm-c-req" x="82" y="40" width="24" height="120" rx="5"/><rect x="110" y="44" width="24" height="116" rx="5"/><rect class="hm-c-req" x="148" y="40" width="24" height="120" rx="5"/><rect class="is-accent" x="176" y="96" width="24" height="64" rx="5"/><rect class="hm-c-req" x="214" y="40" width="24" height="120" rx="5"/><rect x="242" y="48" width="24" height="112" rx="5"/><rect class="hm-c-req" x="280" y="40" width="24" height="120" rx="5"/><rect x="308" y="58" width="24" height="102" rx="5"/><rect class="hm-c-req" x="346" y="40" width="24" height="120" rx="5"/><rect x="374" y="52" width="24" height="108" rx="5"/></svg>
-                  <svg class="hm-chart hm-chart--line" data-dim="4" viewBox="0 0 400 170"><line class="hm-c-grid" x1="0" y1="40" x2="400" y2="40"/><line class="hm-c-grid" x1="0" y1="80" x2="400" y2="80"/><line class="hm-c-zero" x1="0" y1="110" x2="400" y2="110"/><path class="hm-c-area" d="M0 160 C80 158 140 140 200 110 S300 50 400 24 L400 170 L0 170Z"/><path class="hm-c-line" d="M0 160 C80 158 140 140 200 110 S300 50 400 24"/><circle class="hm-c-ping" cx="200" cy="110" r="6"/><circle class="hm-c-dot" cx="200" cy="110" r="6"/></svg>
-                  <svg class="hm-chart hm-chart--segments" data-dim="5" viewBox="0 0 400 170"><rect x="0" y="22" width="150" height="26" rx="13"/><rect x="156" y="22" width="110" height="26" rx="13"/><rect x="272" y="22" width="80" height="26" rx="13"/><rect x="358" y="22" width="42" height="26" rx="13"/><rect class="is-accent" x="0" y="72" width="200" height="26" rx="13"/><rect x="206" y="72" width="94" height="26" rx="13"/><rect x="306" y="72" width="60" height="26" rx="13"/><rect x="372" y="72" width="28" height="26" rx="13"/><rect x="0" y="122" width="120" height="26" rx="13"/><rect x="126" y="122" width="124" height="26" rx="13"/><rect x="256" y="122" width="100" height="26" rx="13"/><rect x="362" y="122" width="38" height="26" rx="13"/></svg>
-                  <svg class="hm-chart hm-chart--line" data-dim="6" viewBox="0 0 400 170"><line class="hm-c-grid" x1="0" y1="40" x2="400" y2="40"/><line class="hm-c-grid" x1="0" y1="80" x2="400" y2="80"/><line class="hm-c-grid" x1="0" y1="120" x2="400" y2="120"/><path class="hm-c-band" d="M240 88 C290 70 340 52 400 30 L400 100 C340 98 290 96 240 96Z"/><path class="hm-c-line" d="M0 140 C50 132 90 146 140 116 S220 100 240 92"/><path class="hm-c-forecast" d="M240 92 C290 84 340 74 400 64"/><line class="hm-c-now" x1="240" y1="0" x2="240" y2="170"/><circle class="hm-c-dot" cx="240" cy="92" r="6"/></svg>
-                </div>
-              </div>
-            </div>
-
-            <div class="hm-stage-cta">
-              <div class="next-links">
+        <div class="hm-stage-cta reveal">
+          <div class="next-links">
                 <h3>Where To Start</h3>
                 If something feels off but you can’t pin it down, run the <a href="diagnostic.html"><strong>Revenue Engine Diagnostic</strong></a>. If you want to check one specific metric, start with <a href="benchmarks.html"><strong>Benchmarks</strong></a>. If you need to size a gap, use the <a href="calculators.html"><strong>Calculators</strong></a>.
               </div>
               <a href="contact.html" class="btn btn--primary btn--lg" data-contact-modal-open><span>Diagnose Your Revenue Engine</span><span class="hx-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -771,14 +984,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
-    <section class="closing-cta-section home-closing hx-closing" aria-label="Next step">
-      <div class="home-closing-bg" style="background-image: url('assets/home/home-forge-welding.jpg');" aria-hidden="true"></div>
+    <section class="closing-cta-section home-closing hx-closing" aria-labelledby="closing-heading">
       <div class="hx-closing-grid-bg" aria-hidden="true"></div>
       <div class="container">
         <div class="hx-closing-layout">
           <div class="closing-cta-inner">
             <span class="kicker reveal">Get Started</span>
-            <h2 class="reveal reveal-delay-1">Start With the Revenue Engine Diagnostic</h2>
+            <h2 id="closing-heading" class="reveal reveal-delay-1">Start With the Revenue Engine Diagnostic</h2>
             <p class="reveal reveal-delay-2">If something feels off but you can’t pin it down, the Diagnostic looks at pipeline, conversion, capacity and economics together. To browse resources by problem, see <a href="topics.html"><strong>Topics</strong></a>, and to see how we build every number, read our <a href="methodology.html"><strong>Methodology</strong></a>.</p>
             <div class="cta-row reveal reveal-delay-3">
               <a href="contact.html" class="btn btn--primary btn--lg" data-contact-modal-open><span>Diagnose Your Revenue Engine</span><span class="hx-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
