@@ -121,7 +121,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts load without blocking first paint (display=swap already shows fallback text first); the nav's inline script was also waiting on this third-party stylesheet, which held back parsing of the hero. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <style>
@@ -351,6 +354,53 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .hx-closing .hx-closing-layout { gap: 2rem; }
       .hx-closing .hx-check { padding: 1rem; border-radius: 18px; }
       .hx-closing .hx-check li { padding: 0.7rem 0.75rem; font-size: 0.84rem; }
+    }
+
+    /* ── "What You'll Actually Find Here" (home only) ──
+       Diagnostic as a full-width dark banner, the other four resources as one row of cards. */
+    .home section.hx-find { content-visibility: auto; contain-intrinsic-size: auto 1150px; padding-block: clamp(4.5rem, 9vw, 7rem); }
+    /* accent-hover keeps the small kicker text above 4.5:1 on its tinted pill */
+    .hx-find-kicker { color: var(--accent-hover); }
+    .hx-find .hx-find-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "diag diag diag diag" "bench calc frame research"; gap: 1rem; }
+    .hx-find .hx-feature-media { width: 100%; height: 150px; max-width: none; object-fit: cover; }
+
+    /* banner: copy left, photo fading in from the right */
+    .hx-find .hx-f-diag { min-height: 380px; justify-content: center; padding: clamp(1.75rem, 4vw, 3rem); padding-right: 45%; }
+    .hx-find .hx-f-diag .hx-feature-media { position: absolute; inset: 0 0 0 auto; width: 62%; height: 100%; z-index: -2; }
+    .hx-find .hx-f-diag::after { background: linear-gradient(90deg, #111 0%, #111 38%, rgba(17,17,17,0.82) 52%, rgba(17,17,17,0.25) 100%), radial-gradient(ellipse 40% 70% at 0% 100%, rgba(205,62,45,0.28), transparent 70%); }
+    .hx-find .hx-f-diag .hx-feature-icon { position: static; margin-bottom: 1.4rem; }
+    .hx-find .hx-diag-meter { top: clamp(1.75rem, 4vw, 3rem); right: clamp(1.75rem, 4vw, 3rem); }
+    .hx-find .hx-f-diag p strong { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+    .hx-find .hx-f-diag p { max-width: 54ch; }
+    .hx-find .hx-f-diag .hx-feature-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    /* resource cards */
+    .hx-find .hx-feature:not(.hx-f-diag) p { padding: 2.2rem 1.25rem 0; font-size: 0.92rem; line-height: 1.6; }
+    .hx-find .hx-feature-icon { left: 1.15rem; top: 126px; width: 44px; height: 44px; }
+    .hx-find .hx-feature-arrow { right: 1.15rem; bottom: 1.1rem; }
+    .hx-find .hx-feature:focus-within { outline: 3px solid var(--accent-hover); }
+
+    @media (max-width: 1100px) {
+      .home section.hx-find { contain-intrinsic-size: auto 1500px; }
+      .hx-find .hx-find-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "diag diag" "bench calc" "frame research"; }
+      .hx-find .hx-f-diag { min-height: 360px; padding-right: 38%; }
+    }
+    @media (max-width: 600px) {
+      .home section.hx-find { padding-block: 3.5rem 4rem; contain-intrinsic-size: auto 1700px; }
+      .hx-find .hx-find-grid { grid-template-columns: 1fr; grid-template-areas: "diag" "bench" "calc" "frame" "research"; gap: 0.75rem; }
+      /* banner: photo on top, copy below */
+      .hx-find .hx-f-diag { min-height: 0; padding: 150px 1.25rem 1.35rem; }
+      .hx-find .hx-f-diag .hx-feature-media { inset: 0 0 auto 0; width: 100%; height: 230px; }
+      .hx-find .hx-f-diag::after { background: linear-gradient(180deg, rgba(17,17,17,0.2) 0%, rgba(17,17,17,0.85) 150px, #111 230px); }
+      .hx-find .hx-f-diag .hx-feature-icon { position: absolute; top: 1.25rem; left: 1.25rem; margin: 0; }
+      .hx-find .hx-diag-meter { top: 1.8rem; right: 1.25rem; }
+      /* resource cards: compact rows, small thumbnail left */
+      .hx-find .hx-feature:not(.hx-f-diag) { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0.9rem; align-items: start; padding: 0.75rem 0.85rem 0.85rem 0.75rem; border-radius: 16px; }
+      .hx-find .hx-feature:not(.hx-f-diag) .hx-feature-media { width: 88px; height: 88px; border-radius: 12px; }
+      .hx-find .hx-feature:not(.hx-f-diag) .hx-feature-icon { left: calc(0.75rem + 52px); top: calc(0.75rem + 52px); width: 32px; height: 32px; border-radius: 9px; }
+      .hx-find .hx-feature:not(.hx-f-diag) .hx-feature-icon svg { width: 16px; height: 16px; }
+      .hx-find .hx-feature:not(.hx-f-diag) p { padding: 0.1rem 0 0; font-size: 0.9rem; line-height: 1.55; }
+      .hx-find .hx-feature-arrow { display: none; }
     }
 
     /* Section headings (everything below the hero): one smaller size. Kept last so it wins over the per-section sizes above and in home.css. */
@@ -695,33 +745,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
         <ul class="hx-find-grid">
-          <li class="hx-feature hx-f-bench hm-spot reveal">
-            <span class="hx-feature-media" style="background-image: url('assets/home/home-gtm-economics-dashboard.jpg');" aria-hidden="true"></span>
-            <span class="hx-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-            <p><a class="hx-feature-link" href="benchmarks.html"><strong>Benchmarks</strong></a> you can compare your numbers against, segmented by deal size, motion and industry where the data supports it — not one blended, misleading average.</p>
-            <span class="hx-feature-arrow" aria-hidden="true"></span>
-          </li>
-          <li class="hx-feature hx-f-calc hm-spot reveal reveal-delay-1">
-            <span class="hx-feature-media" style="background-image: url('assets/home/home-calculators-laptop.jpg');" aria-hidden="true"></span>
-            <span class="hx-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></span>
-            <p><a class="hx-feature-link" href="calculators.html"><strong>Calculators</strong></a> for revenue planning: the live Pipeline Coverage Calculator, with conversion, sales capacity and GTM economics calculators coming soon.</p>
-            <span class="hx-feature-arrow" aria-hidden="true"></span>
-          </li>
-          <li class="hx-feature hx-f-diag reveal reveal-delay-2">
-            <span class="hx-feature-media" style="background-image: url('assets/home/home-engineering-sparks.jpg');" aria-hidden="true"></span>
+          <li class="hx-feature hx-f-diag reveal">
+            <img class="hx-feature-media" src="assets/home/home-engineering-sparks-1200.webp" srcset="assets/home/home-engineering-sparks-640.webp 640w, assets/home/home-engineering-sparks-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 60vw" width="1200" height="800" alt="" loading="lazy" decoding="async">
             <span class="hx-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
             <div class="hx-diag-meter" aria-hidden="true"><i></i><i></i><i class="is-flag"></i><i></i></div>
             <p><a class="hx-feature-link" href="diagnostic.html"><strong>The Revenue Engine Diagnostic</strong></a> — a structured assessment that connects pipeline, conversion, capacity and economics so a symptom like “we need more leads” doesn’t get treated as a root cause by default.</p>
             <a href="contact.html" class="btn btn--primary btn--lg hx-feature-cta" data-contact-modal-open><span>Diagnose Your Revenue Engine</span><span class="hx-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </li>
+          <li class="hx-feature hx-f-bench hm-spot reveal reveal-delay-1">
+            <img class="hx-feature-media" src="assets/home/home-gtm-economics-dashboard-640.webp" srcset="assets/home/home-gtm-economics-dashboard-320.webp 320w, assets/home/home-gtm-economics-dashboard-640.webp 640w" sizes="(max-width: 600px) 88px, (max-width: 1100px) 50vw, 25vw" width="640" height="461" alt="" loading="lazy" decoding="async">
+            <span class="hx-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+            <p><a class="hx-feature-link" href="benchmarks.html"><strong>Benchmarks</strong></a> you can compare your numbers against, segmented by deal size, motion and industry where the data supports it — not one blended, misleading average.</p>
+            <span class="hx-feature-arrow" aria-hidden="true"></span>
+          </li>
+          <li class="hx-feature hx-f-calc hm-spot reveal reveal-delay-2">
+            <img class="hx-feature-media" src="assets/home/home-calculators-laptop-640.webp" srcset="assets/home/home-calculators-laptop-320.webp 320w, assets/home/home-calculators-laptop-640.webp 640w" sizes="(max-width: 600px) 88px, (max-width: 1100px) 50vw, 25vw" width="640" height="456" alt="" loading="lazy" decoding="async">
+            <span class="hx-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></span>
+            <p><a class="hx-feature-link" href="calculators.html"><strong>Calculators</strong></a> for revenue planning: the live Pipeline Coverage Calculator, with conversion, sales capacity and GTM economics calculators coming soon.</p>
+            <span class="hx-feature-arrow" aria-hidden="true"></span>
+          </li>
           <li class="hx-feature hx-f-frame hm-spot reveal reveal-delay-3">
-            <span class="hx-feature-media" style="background-image: url('assets/home/home-b2b-strategy-team.jpg');" aria-hidden="true"></span>
+            <img class="hx-feature-media" src="assets/home/home-b2b-strategy-team-640.webp" srcset="assets/home/home-b2b-strategy-team-320.webp 320w, assets/home/home-b2b-strategy-team-640.webp 640w" sizes="(max-width: 600px) 88px, (max-width: 1100px) 50vw, 25vw" width="640" height="427" alt="" loading="lazy" decoding="async">
             <span class="hx-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></span>
             <p><a class="hx-feature-link" href="frameworks.html"><strong>Frameworks and Playbooks</strong></a> that turn research into a repeatable process your team can run without hiring an outside firm every quarter.</p>
             <span class="hx-feature-arrow" aria-hidden="true"></span>
           </li>
           <li class="hx-feature hx-f-research hm-spot reveal reveal-delay-4">
-            <span class="hx-feature-media" style="background-image: url('assets/home/home-research-team.jpg');" aria-hidden="true"></span>
+            <img class="hx-feature-media" src="assets/home/home-research-team-640.webp" srcset="assets/home/home-research-team-320.webp 320w, assets/home/home-research-team-640.webp 640w" sizes="(max-width: 600px) 88px, (max-width: 1100px) 50vw, 25vw" width="640" height="427" alt="" loading="lazy" decoding="async">
             <span class="hx-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
             <p><a class="hx-feature-link" href="research.html"><strong>Original Research and Reports</strong></a> on how B2B pipelines actually move, sourced and dated, with reports published when the data supports them.</p>
             <span class="hx-feature-arrow" aria-hidden="true"></span>
