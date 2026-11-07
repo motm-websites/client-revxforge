@@ -136,12 +136,236 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <style>
-    /* Page-only: source-entry field list, source-types intro and CTA link. */
-    .src-field-list { display: grid; gap: 0.55rem; margin: 1rem 0 0; }
-    .src-field-list li { position: relative; padding-left: 1.4rem; line-height: 1.6; color: var(--text-primary); }
-    .src-field-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
-    .src-cat-section .section-header p { margin-top: 1rem; font-size: 1rem; line-height: 1.7; color: var(--text-secondary); }
-    .fw-cta-body a { text-decoration: underline; text-underline-offset: 3px; }
+    /* Page-only: "What Each Source Entry Tells You" — intro beside an anatomy-of-an-entry card (keeps the blueprint band). */
+    .sre-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem; max-width: 1080px; margin-inline: auto; align-items: stretch; }
+    .sre-label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); }
+    .sre-intro { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; color: #fff; background: radial-gradient(ellipse 60% 80% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .sre-intro .sre-lead { margin: 0 0 1rem; font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.35; color: #fff; }
+    .sre-intro p { margin: 0; font-size: 1rem; line-height: 1.7; color: rgba(255, 255, 255, 0.78); }
+    .sre-note { margin-top: auto; padding-top: 1.4rem; }
+    .sre-note > * { padding-left: 1rem; border-left: 3px solid var(--accent); }
+    .sre-note .sre-label { margin-bottom: 0.3rem; color: #ff8a72; }
+    .sre-entry { padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: #fff; border: 1px dashed var(--accent-border); box-shadow: 0 30px 60px -35px rgba(17, 17, 17, 0.3); }
+    .sre-entry-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
+    .sre-count { padding: 0.3rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-subtle); border: 1px solid var(--accent-border); }
+    .sre-fields li { display: grid; grid-template-columns: 2.2rem minmax(0, 1.1fr) minmax(0, 1fr); gap: 0.9rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid var(--panel-border); }
+    .sre-num { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+    .sre-fields strong { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
+    .sre-val { display: flex; align-items: center; gap: 0.4rem; }
+    .sre-val b { display: block; width: var(--w); height: 8px; border-radius: 99px; background: rgba(17, 17, 17, 0.1); }
+    .sre-val em { display: block; width: 44px; height: 18px; border-radius: 999px; background: var(--accent-subtle); border: 1px solid var(--accent-border); }
+    .sre-link { position: relative; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); }
+    .sre-link::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -3px 0 0 -3.5px; border: solid #fff; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+    @media (max-width: 900px) { .sre-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 520px) { .sre-fields li { grid-template-columns: 2rem minmax(0, 1fr); } .sre-val { display: none; } }
+    /* Page-only: "Types of Sources We May Use" — heading row, then the six types grouped by origin (own / partner / external). */
+    .srt-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 2.75rem); }
+    .srt-section .section-header { margin-bottom: 0; }
+    .srt-section .section-header h2 { max-width: 16ch; }
+    .srt-intro p { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 500; line-height: 1.45; color: var(--text-primary); }
+    .srt-intro .srt-flag { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 0.9rem; padding: 0.45rem 0.85rem; border-radius: 999px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--accent); background: var(--accent-subtle); border: 1px solid var(--accent-border); }
+    .srt-flag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .srt-groups { display: grid; grid-template-columns: 2fr 1fr 3fr; gap: 1rem; align-items: start; }
+    .srt-group-label { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.85rem; padding-bottom: 0.7rem; border-bottom: 2px solid var(--text-primary); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-primary); }
+    .srt-group--partner .srt-group-label { border-color: var(--accent); }
+    .srt-group--ext .srt-group-label { border-color: #9a958e; }
+    .srt-group-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 0.35rem; border-radius: 999px; font-size: 0.7rem; letter-spacing: 0; color: #fff; background: var(--text-primary); }
+    .srt-group--partner .srt-group-n { background: var(--accent); }
+    .srt-group--ext .srt-group-n { background: #9a958e; }
+    .srt-group ul { display: grid; gap: 0.75rem; }
+    .srt-group--own ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .srt-group--ext ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .srt-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 1.3rem 1.2rem; border-radius: 18px; background: #fff; border: 1px solid var(--panel-border); transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+    .srt-card:hover { transform: translateY(-2px); border-color: var(--accent-border); box-shadow: 0 22px 44px -28px rgba(17, 17, 17, 0.35); }
+    .srt-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; margin-bottom: 1rem; border-radius: 12px; color: var(--accent); background: var(--accent-subtle); border: 1px solid var(--accent-border); transition: background 0.2s ease, color 0.2s ease; }
+    .srt-icon svg { width: 22px; height: 22px; }
+    .srt-card:hover .srt-icon { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .srt-num { position: absolute; top: 1.2rem; right: 1.2rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-secondary); }
+    .srt-card h3 { margin: 0 0 0.45rem; font-size: 1.05rem; line-height: 1.3; color: var(--text-primary); }
+    .srt-card p { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--text-secondary); }
+    @media (max-width: 1100px) { .srt-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } .srt-group--ext { grid-column: 1 / -1; } }
+    @media (max-width: 760px) { .srt-head, .srt-groups, .srt-group--own ul, .srt-group--ext ul { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .srt-card, .srt-icon { transition: none; } .srt-card:hover { transform: none; } }
+    /* Page-only: "How Sources Are Vetted for Inclusion" — keeps the chapter layout; four checks as cards, then the fail outcome. */
+    .srv-body { display: grid; gap: 1rem; }
+    .srv-section .srv-lead { margin: 0 0 0.25rem; font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 500; line-height: 1.5; color: var(--text-primary); }
+    .srv-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .srv-checks li { position: relative; padding: 1.25rem 1.2rem 1.2rem; border-radius: 18px; background: #fff; border: 1px solid var(--panel-border); border-top: 3px solid var(--accent); }
+    .srv-num { position: absolute; top: 1.1rem; right: 1.2rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); }
+    .srv-q { display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 0.6rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .srv-q::before { content: '?'; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 0.8rem; letter-spacing: 0; color: #fff; background: var(--accent); }
+    .srv-section .srv-checks p { margin: 0; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: var(--text-primary); }
+    .srv-fail { padding: 1.3rem 1.4rem; border-radius: 20px; color: #fff; background: radial-gradient(ellipse 60% 100% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .srv-fail-label { display: block; margin-bottom: 0.9rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff8a72; }
+    .srv-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .srv-section .srv-outcomes p { display: flex; align-items: center; gap: 0.75rem; margin: 0; padding: 0.85rem 1rem; border-radius: 14px; font-size: 0.96rem; font-weight: 600; line-height: 1.4; color: #fff; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .srv-outcomes span { position: relative; flex: none; width: 24px; height: 24px; border-radius: 50%; }
+    .srv-ok span { border: 1.5px solid rgba(255, 255, 255, 0.5); }
+    .srv-ok span::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 2px; border-radius: 2px; background: #fff; transform: translate(-50%, -50%); }
+    .srv-section .srv-outcomes p.srv-no { border-color: rgba(205, 62, 45, 0.55); background: rgba(205, 62, 45, 0.14); }
+    .srv-no span { background: var(--accent); }
+    .srv-no span::before, .srv-no span::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; border-radius: 2px; background: #fff; transform: translate(-50%, -50%) rotate(45deg); }
+    .srv-no span::after { transform: translate(-50%, -50%) rotate(-45deg); }
+    @media (max-width: 640px) { .srv-checks, .srv-outcomes { grid-template-columns: minmax(0, 1fr); } }
+    /* Page-only: "Updates to This Index" — keeps the chapter layout; status mock-up, then three update rules. */
+    .sru-body { display: grid; gap: 1rem; }
+    .sru-index { display: grid; gap: 0.55rem; padding: 1.1rem 1.2rem; border-radius: 18px; background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 24px 50px -34px rgba(17, 17, 17, 0.3); }
+    .sru-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 9.5rem; gap: 0.9rem; align-items: center; padding: 0.65rem 0.8rem; border-radius: 10px; background: var(--canvas); }
+    .sru-row b { display: block; width: var(--w); height: 8px; border-radius: 99px; background: rgba(17, 17, 17, 0.55); }
+    .sru-date { height: 8px; border-radius: 99px; background: rgba(17, 17, 17, 0.14); }
+    .sru-chip { justify-self: end; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; color: #3f8f5a; background: rgba(63, 143, 90, 0.1); border: 1px solid rgba(63, 143, 90, 0.35); }
+    .sru-chip--new { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .sru-chip--off { color: var(--text-secondary); background: #fff; border: 1px dashed rgba(17, 17, 17, 0.3); }
+    .sru-row--retired b { background: rgba(17, 17, 17, 0.25); }
+    .sru-rules { display: grid; gap: 0.75rem; }
+    .sru-rules li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1.2rem 1.3rem; border-radius: 18px; background: #fff; border: 1px solid var(--panel-border); }
+    .sru-rules .sru-rules--key { color: #fff; border-color: transparent; background: radial-gradient(ellipse 60% 100% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .sru-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--accent); background: var(--accent-subtle); }
+    .sru-rules--key .sru-icon { color: #fff; background: var(--accent); }
+    .sru-icon svg { width: 20px; height: 20px; }
+    .sru-rules strong { display: block; margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--text-primary); }
+    .sru-rules--key strong { color: #fff; }
+    .sru-section .sru-rules p { margin: 0; font-size: 0.96rem; line-height: 1.65; color: var(--text-secondary); }
+    .sru-section .sru-rules--key p { color: rgba(255, 255, 255, 0.78); }
+    @media (max-width: 560px) { .sru-row { grid-template-columns: minmax(0, 1fr) auto; } .sru-date { display: none; } }
+    /* Page-only: "How to Use This Page Responsibly" — editorial style: big statement, journey line, is/isn't split, inline checklist. */
+    .srr2-section .container { display: block; max-width: 1000px; text-align: center; }
+    .srr2-section .section-header { margin-inline: auto; }
+    .srr2-section .section-header h2 { max-width: 18ch; margin-inline: auto; }
+    .srr2-section .kicker { margin-inline: auto; }
+    .srr2-statement { max-width: 24ch; margin: clamp(1.5rem, 3vw, 2.25rem) auto clamp(2.5rem, 5vw, 3.5rem); font-family: var(--font-display); font-size: clamp(1.6rem, 3.6vw, 2.6rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; color: var(--text-primary); }
+    .srr2-statement em { font-style: normal; color: var(--accent); }
+    .srr2-track { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+    .srr2-track::before { content: ''; position: absolute; left: 16.66%; right: 16.66%; top: 9px; height: 2px; background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 50%, rgba(17, 17, 17, 0.15) 50%); }
+    .srr2-track li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+    .srr2-dot { width: 20px; height: 20px; margin-bottom: 0.9rem; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+    .srr2-track .is-here .srr2-dot { background: var(--accent); box-shadow: 0 0 0 6px var(--accent-subtle); }
+    .srr2-here { position: absolute; top: -2.1rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: #fff; background: var(--text-primary); }
+    .srr2-track strong { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
+    .srr2-track li > span:last-child { max-width: 22ch; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+    .srr2-isnt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--panel-border); text-align: left; }
+    .srr2-isnt > div { padding: clamp(1.4rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem); }
+    .srr2-isnt .srr2-isnt-no { border-left: 1px solid var(--panel-border); }
+    .srr2-label { display: block; margin-bottom: 0.6rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #3f8f5a; }
+    .srr2-isnt-no .srr2-label { color: var(--accent); }
+    .srr2-section .srr2-isnt p { margin: 0; font-family: var(--font-display); font-size: clamp(1.05rem, 1.7vw, 1.25rem); font-weight: 500; line-height: 1.45; color: var(--text-primary); }
+    .srr2-check { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+    .srr2-section .srr2-check p { max-width: 56ch; margin: 0 auto 1rem; font-size: 1rem; line-height: 1.65; color: var(--text-secondary); }
+    .srr2-check ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0; }
+    .srr2-check li { display: inline-flex; align-items: center; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; color: var(--text-primary); }
+    .srr2-check li + li::before { content: ''; width: 6px; height: 6px; margin: 0 1.1rem; border-radius: 50%; background: var(--accent); }
+    @media (max-width: 760px) {
+      .srr2-track { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-top: 1.5rem; }
+      .srr2-track::before { display: none; }
+      .srr2-isnt { grid-template-columns: minmax(0, 1fr); }
+      .srr2-isnt .srr2-isnt-no { border-left: 0; border-top: 1px solid var(--panel-border); }
+      .srr2-check ul { flex-direction: column; align-items: center; gap: 0.45rem; }
+      .srr2-check li + li::before { display: none; }
+    }
+    /* Page-only: "A Note on Source Selection" — a three-row disclosure ledger (ownership, selection, relationships). */
+    .srn-ledger { counter-reset: srn; padding: 0.5rem clamp(1.3rem, 3vw, 2rem); border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); border-top: 3px solid var(--accent); box-shadow: 0 30px 60px -38px rgba(17, 17, 17, 0.3); }
+    .srn-ledger > li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.5rem; padding: 1.4rem 0; }
+    .srn-ledger > li + li { border-top: 1px solid var(--panel-border); }
+    .srn-key { counter-increment: srn; display: flex; flex-direction: column; gap: 0.35rem; padding-top: 0.15rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .srn-key::before { content: counter(srn, decimal-leading-zero); font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--accent); }
+    .srn-ledger p { margin: 0; font-size: 1.02rem; line-height: 1.65; color: var(--text-primary); }
+    .srn-ledger a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .srn-tree { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .srn-tree > span { padding: 0.35rem 0.75rem; border-radius: 10px; font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--text-primary); background: var(--canvas); border: 1px solid var(--panel-border); }
+    .srn-tree .srn-brand { color: #fff; background: var(--text-primary); border-color: var(--text-primary); }
+    .srn-brand b { color: #ff8a72; }
+    .srn-tree i { position: relative; width: 22px; height: 2px; background: var(--accent); }
+    .srn-tree i::after { content: ''; position: absolute; right: -1px; top: 50%; width: 7px; height: 7px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+    .srn-rule { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+    .srn-rule > span { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem 0.35rem 0.45rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+    .srn-rule > span::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background-position: center; background-repeat: no-repeat; background-size: 11px; }
+    .srn-yes { color: #2f6e45; background: rgba(63, 143, 90, 0.1); border: 1px solid rgba(63, 143, 90, 0.35); }
+    .srn-yes::before { background-color: #3f8f5a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.5 2.5L12 5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    .srn-no { color: rgba(17, 17, 17, 0.55); text-decoration: line-through; text-decoration-color: var(--accent); background: var(--canvas); border: 1px solid var(--panel-border); }
+    .srn-no::before { background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 5l6 6M11 5l-6 6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+    @media (max-width: 560px) { .srn-ledger > li { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } .srn-key { flex-direction: row; align-items: baseline; gap: 0.6rem; } }
+    /* Page-only: "Related Pages" — links grouped by purpose as light tiles (icon, title, line, arrow). */
+    .srl-section .container { align-items: center; }
+    .srl-section .section-header { position: static; }
+    .srl-groups { display: grid; gap: 1.5rem; }
+    .srl-label { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }
+    .srl-label::after { content: ''; flex: 1; height: 1px; background: var(--panel-border); }
+    .srl-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .srl-group:last-child ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .srl-group a { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0.9rem; height: 100%; padding: 1.15rem 1.2rem; border-radius: 16px; text-decoration: none; background: #fff; border: 1px solid var(--panel-border); transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+    .srl-group a:hover { transform: translateY(-2px); border-color: var(--accent-border); box-shadow: 0 20px 40px -26px rgba(17, 17, 17, 0.35); }
+    .srl-group a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .srl-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--accent); background: var(--accent-subtle); transition: background 0.2s ease, color 0.2s ease; }
+    .srl-icon svg { width: 21px; height: 21px; }
+    .srl-group a:hover .srl-icon { color: #fff; background: var(--accent); }
+    .srl-text { grid-column: 1 / -1; display: grid; gap: 0.3rem; }
+    .srl-text strong { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--text-primary); }
+    .srl-text span { font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
+    .srl-arrow { grid-row: 1; grid-column: 2; justify-self: end; align-self: center; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--panel-border); transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+    .srl-arrow::after { content: ''; width: 6px; height: 6px; margin-left: -2px; border: solid var(--text-primary); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+    .srl-group a:hover .srl-arrow { background: var(--accent); border-color: var(--accent); transform: rotate(-45deg); }
+    .srl-group a:hover .srl-arrow::after { border-color: #fff; }
+    @media (max-width: 640px) { .srl-group ul, .srl-group:last-child ul { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .srl-group a, .srl-icon, .srl-arrow { transition: none; } .srl-group a:hover { transform: none; } }
+    /* Page-only: "Suggesting a Source We're Missing" — inside the dark premium CTA: what to suggest, what happens next, no-guarantee note. */
+    .srs-body { width: 100%; max-width: 960px; }
+    .srs-lead { max-width: 34ch; margin: 0 auto 1.1rem; font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 500; line-height: 1.45; color: rgba(255, 255, 255, 0.88); }
+    .srs-types { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+    .srs-types li { padding: 0.45rem 1rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; color: #fff; background: rgba(205, 62, 45, 0.18); border: 1px solid rgba(205, 62, 45, 0.5); }
+    .srs-track { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; text-align: left; }
+    .srs-track li { position: relative; padding: 1.3rem 1.25rem; border-radius: 18px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .srs-track li:not(:last-child)::after { content: ''; position: absolute; right: -0.72rem; top: 50%; z-index: 1; width: 9px; height: 9px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+    .srs-step { display: inline-grid; place-items: center; width: 36px; height: 36px; margin-bottom: 0.85rem; border-radius: 10px; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--accent); }
+    .srs-track strong { display: block; margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: #fff; }
+    .srs-track p { margin: 0; font-size: 0.93rem; line-height: 1.6; color: rgba(255, 255, 255, 0.72); }
+    .srs-track a { color: #fff; text-decoration: underline; text-decoration-color: #ff8a72; text-underline-offset: 3px; }
+    .srs-note { display: inline-flex; align-items: center; gap: 0.6rem; margin: 1.4rem auto 0; font-size: 0.9rem; font-weight: 500; color: rgba(255, 255, 255, 0.6); }
+    .srs-note::before { content: 'i'; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 0.72rem; font-weight: 700; font-style: italic; color: #ff8a72; border: 1px solid rgba(255, 138, 114, 0.6); }
+    @media (max-width: 760px) {
+      .srs-track { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+      .srs-track li:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -0.8rem; transform: translateX(-50%) rotate(135deg); }
+    }
+    /* Page-only: light hero card — three indexed source types plus the inline-citation footnote (base card is shared .lh-card). */
+    .src-lh-rows { display: grid; gap: 0.6rem; }
+    .src-lh-rows li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.85rem; align-items: center; padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--canvas); border: 1px solid var(--panel-border); }
+    .src-lh-icon { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: #fff; background: var(--accent); }
+    .src-lh-icon svg { width: 19px; height: 19px; }
+    .src-lh-text { display: grid; gap: 0.4rem; }
+    .src-lh-text em { font-style: normal; font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
+    .src-lh-text b { display: block; width: var(--w); height: 6px; border-radius: 99px; background: rgba(17, 17, 17, 0.1); }
+    .src-lh-foot { display: flex; align-items: center; gap: 0.6rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px dashed var(--panel-border); font-size: 0.8rem; font-weight: 500; line-height: 1.4; color: var(--text-secondary); }
+    .src-lh-cite { flex: none; padding: 0.15rem 0.45rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-subtle); border: 1px solid var(--accent-border); }
+    /* Page-only: "Why a Standalone Sources Page" — heading row, inline-vs-index comparison, two "useful for" cards. */
+    .src-why--v2 .container { display: block; }
+    .srw-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 2.75rem); }
+    .src-why--v2 .section-header h2 { max-width: 20ch; }
+    .srw-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 500; line-height: 1.45; color: var(--text-primary); }
+    .srw-compare { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+    .srw-card { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 24px 50px -34px rgba(17, 17, 17, 0.3); }
+    .srw-card--key { border-color: var(--accent-border); box-shadow: 0 0 0 4px var(--accent-subtle), 0 24px 50px -34px rgba(17, 17, 17, 0.3); }
+    .srw-label { display: block; margin-bottom: 0.75rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); }
+    .src-why--v2 .srw-card p { margin: 0 0 0.75rem; font-size: 1rem; line-height: 1.7; color: var(--text-primary); }
+    .src-why--v2 .srw-card p:last-child { margin-bottom: 0; }
+    .src-why--v2 .srw-card a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .srw-viz { display: grid; gap: 0.55rem; margin-bottom: 1.3rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--panel-border); }
+    .srw-viz b { display: block; width: var(--w); height: 7px; border-radius: 99px; background: rgba(17, 17, 17, 0.1); }
+    .srw-fig { display: flex; align-items: center; gap: 0.5rem; }
+    .srw-fig b { height: 12px; background: rgba(17, 17, 17, 0.7); }
+    .srw-fig i { font-style: normal; padding: 0.1rem 0.4rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; color: var(--accent); background: var(--accent-subtle); border: 1px solid var(--accent-border); }
+    .srw-viz--index span { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 0.6rem; align-items: center; }
+    .srw-viz--index i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .srw-plus { align-self: center; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 1.35rem; font-weight: 700; color: #fff; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-subtle); }
+    .srw-uses { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.5rem; align-items: center; margin-top: 1rem; padding: 1.2rem 1.5rem; border-radius: 20px; color: #fff; background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .srw-uses .srw-label { margin: 0; color: #ff8a72; }
+    .srw-uses ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .srw-uses li { display: flex; align-items: center; gap: 0.8rem; }
+    .srw-icon { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 10px; color: #fff; background: var(--accent); }
+    .srw-icon svg { width: 19px; height: 19px; }
+    .src-why--v2 .srw-uses p { margin: 0; font-size: 0.96rem; line-height: 1.55; color: rgba(255, 255, 255, 0.85); }
+    @media (max-width: 900px) {
+      .srw-head, .srw-compare, .srw-uses, .srw-uses ul { grid-template-columns: minmax(0, 1fr); }
+      .srw-plus { justify-self: center; }
+    }
   </style>
 
 </head>
@@ -358,9 +582,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main id="main" tabindex="-1">
 
     <!-- ── HERO ─────────────────────────────────────────────────────── -->
-    <section class="rs-hero rs-hero--sources rs-hero--split" aria-label="Hero">
-      <div class="rs-hero-bg" style="background-image: url('assets/playbooks-philosophy.jpg');" aria-hidden="true"></div>
-      <div class="rs-hero-overlay" aria-hidden="true"></div>
+    <section class="rs-hero rs-hero--sources rs-hero--split rs-hero--light" aria-label="Hero">
       <div class="container rsr-hero-grid">
         <div class="rs-hero-content">
           <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>Sources</p>
@@ -373,39 +595,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="benchmarks.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 4.5C6.6 3.4 4.6 3 2.5 3v9.5c2.1 0 4.1.4 5.5 1.5 1.4-1.1 3.4-1.5 5.5-1.5V3c-2.1 0-4.1.4-5.5 1.5zM8 4.5V14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Explore Benchmarks</a>
           </div>
         </div>
-        <!-- Decorative: datasets, partners and studies indexed and linked back to one hub. -->
-        <div class="rsr-record-wrap reveal reveal-delay-2" aria-hidden="true">
-        <div class="rsr-record src-index"><ul class="src-rows"><li><span class="src-row-icon"><svg viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="4" rx="5" ry="1.75" stroke="currentColor" stroke-width="1.5"/><path d="M3 4v8c0 1 2.2 1.75 5 1.75S13 13 13 12V4M3 8c0 1 2.2 1.75 5 1.75S13 9 13 8" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="src-row-line" style="--w: 72%;"></span><span class="src-row-link"><svg viewBox="0 0 16 16" fill="none"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></li><li><span class="src-row-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="5.5" cy="5.5" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="10.5" cy="5.5" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 13c.4-2 1.9-3 4-3s3.6 1 4 3M8.5 10.3c.6-.2 1.3-.3 2-.3 2.1 0 3.6 1 4 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="src-row-line" style="--w: 58%;"></span><span class="src-row-link"><svg viewBox="0 0 16 16" fill="none"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></li><li><span class="src-row-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M4 2.5h5.5L12 5v8.5H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 8h4M6 10.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="src-row-line" style="--w: 80%;"></span><span class="src-row-link"><svg viewBox="0 0 16 16" fill="none"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></li><li><span class="src-row-icon"><svg viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="4" rx="5" ry="1.75" stroke="currentColor" stroke-width="1.5"/><path d="M3 4v8c0 1 2.2 1.75 5 1.75S13 13 13 12V4M3 8c0 1 2.2 1.75 5 1.75S13 9 13 8" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="src-row-line" style="--w: 50%;"></span><span class="src-row-link"><svg viewBox="0 0 16 16" fill="none"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></li></ul><div class="src-hub"><span><svg viewBox="0 0 16 16" fill="none"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></div>
+        <!-- Decorative: one index of datasets, partners and studies, each also cited inline where it's used. -->
+        <div class="lh-card-wrap reveal reveal-delay-2" aria-hidden="true">
+          <div class="lh-card src-lh-card">
+            <div class="lh-card-head"><span>Source index</span><span class="lh-stamp">Discovery layer</span></div>
+            <ul class="src-lh-rows">
+              <li><span class="src-lh-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span><span class="src-lh-text"><em>External dataset</em><b style="--w:78%"></b></span></li>
+              <li><span class="src-lh-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5M10.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/></svg></span><span class="src-lh-text"><em>Research partner</em><b style="--w:60%"></b></span></li>
+              <li><span class="src-lh-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg></span><span class="src-lh-text"><em>Third-party study</em><b style="--w:70%"></b></span></li>
+            </ul>
+            <div class="src-lh-foot"><span class="src-lh-cite">[1]</span>Plus an inline citation at the exact point each source is used</div>
+          </div>
         </div>
       </div>
     </section>
 
 
-    <section class="rs-rule-section src-why-section" aria-labelledby="why-a-standalone-sources-page-in-addition-to-inl-heading">
+    <section class="rs-rule-section src-why-section src-why--v2" aria-labelledby="why-a-standalone-sources-page-in-addition-to-inl-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker rs-kpill">Why It Exists</span>
-          <h2 id="why-a-standalone-sources-page-in-addition-to-inl-heading">Why a Standalone Sources Page, in Addition to <span class="rs-accent">Inline Citations</span></h2>
-          <!-- Text-free visual: citations scattered across pages converge into one index. -->
-          <svg class="src-why-map" viewBox="0 0 280 150" fill="none" aria-hidden="true">
-            <g class="src-why-pages">
-              <rect x="1" y="1" width="64" height="42" rx="6"/><rect x="1" y="54" width="64" height="42" rx="6"/><rect x="1" y="107" width="64" height="42" rx="6"/>
-            </g>
-            <g class="src-why-lines">
-              <path d="M11 14h36M11 22h26M11 67h40M11 75h22M11 120h32M11 128h28"/>
-            </g>
-            <g class="src-why-dots">
-              <circle cx="53" cy="31" r="4"/><circle cx="53" cy="84" r="4"/><circle cx="53" cy="137" r="4"/>
-            </g>
-            <path class="src-why-links" d="M66 22C120 22 130 75 178 75M66 75H178M66 128C120 128 130 75 178 75"/>
-            <rect class="src-why-index" x="179" y="15" width="100" height="120" rx="10"/>
-            <g class="src-why-dots"><circle cx="196" cy="38" r="3.5"/><circle cx="196" cy="60" r="3.5"/><circle cx="196" cy="82" r="3.5"/><circle cx="196" cy="104" r="3.5"/></g>
-            <g class="src-why-lines"><path d="M208 38h56M208 60h44M208 82h52M208 104h38"/></g>
-          </svg>
+        <div class="srw-head">
+          <div class="section-header reveal">
+            <span class="kicker rs-kpill">Why It Exists</span>
+            <h2 id="why-a-standalone-sources-page-in-addition-to-inl-heading">Why a Standalone Sources Page, in Addition to <span class="rs-accent">Inline Citations</span></h2>
+          </div>
+          <p class="srw-lead reveal reveal-delay-1">This page indexes the external benchmark sources used across RevXForge.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>This page indexes the external benchmark sources used across RevXForge. Each benchmark also links to its source where it appears, so you never have to come here to find where a number came from.</p>
-          <p>Every externally derived figure on RevXForge should cite its source at the point of use, as set out in <a href="editorial-standards.html"><strong>Editorial Standards</strong></a> and <a href="methodology.html"><strong>Methodology</strong></a>. This page exists for a different purpose: letting a reader see, in one place, the full range of external sources the site draws on, without having to visit every individual page. It’s useful for anyone evaluating RevXForge’s overall credibility before relying on it heavily, or for a researcher trying to identify whether a specific dataset is used anywhere on the site.</p>
+        <div class="srw-compare">
+          <div class="srw-card reveal reveal-delay-1">
+            <!-- Decorative: a figure on a page with its citation marker right beside it. -->
+            <div class="srw-viz srw-viz--inline" aria-hidden="true"><b style="--w:88%"></b><span class="srw-fig"><b style="--w:46%"></b><i>[1]</i></span><b style="--w:72%"></b></div>
+            <span class="srw-label">Inline citation · at the point of use</span>
+            <p>Every externally derived figure on RevXForge should cite its source at the point of use, as set out in <a href="editorial-standards.html"><strong>Editorial Standards</strong></a> and <a href="methodology.html"><strong>Methodology</strong></a>.</p>
+            <p>Each benchmark also links to its source where it appears, so you never have to come here to find where a number came from.</p>
+          </div>
+          <span class="srw-plus" aria-hidden="true">+</span>
+          <div class="srw-card srw-card--key reveal reveal-delay-2">
+            <!-- Decorative: many sources gathered into one list. -->
+            <div class="srw-viz srw-viz--index" aria-hidden="true"><span><i></i><b style="--w:80%"></b></span><span><i></i><b style="--w:62%"></b></span><span><i></i><b style="--w:72%"></b></span><span><i></i><b style="--w:54%"></b></span></div>
+            <span class="srw-label">This page · every source in one place</span>
+            <p>This page exists for a different purpose: letting a reader see, in one place, the full range of external sources the site draws on, without having to visit every individual page.</p>
+          </div>
+        </div>
+        <div class="srw-uses reveal reveal-delay-1">
+          <span class="srw-label">Useful for</span>
+          <ul>
+            <li><span class="srw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><p>Anyone evaluating RevXForge’s overall credibility before relying on it heavily.</p></li>
+            <li><span class="srw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></span><p>A researcher trying to identify whether a specific dataset is used anywhere on the site.</p></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -416,16 +652,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker rs-kpill">What’s Recorded</span>
           <h2 id="what-each-source-record-includes-heading">What Each <span class="rs-accent">Source Entry</span> Tells You</h2>
         </div>
-        <div class="copy-block fw-use-card reveal reveal-delay-1">
-          <p>This page helps you discover sources and see how we work. It doesn’t replace the attribution next to each number. Every entry shows enough to tell what was measured, when, and how we used it.</p>
-          <ul class="src-field-list">
-            <li>Source name and link</li>
-            <li>Publication or data date</li>
-            <li>Metrics used</li>
-            <li>Population or sample</li>
-            <li>Relevant segmentation</li>
-            <li>How we use it in RevXForge content</li>
-          </ul>
+        <div class="sre-grid">
+          <div class="sre-intro reveal reveal-delay-1">
+            <p class="sre-lead">Every entry shows enough to tell what was measured, when, and how we used it.</p>
+            <p>This page helps you discover sources and see how we work.</p>
+            <div class="sre-note">
+              <span class="sre-label">Doesn’t replace</span>
+              <p>It doesn’t replace the attribution next to each number.</p>
+            </div>
+          </div>
+          <div class="sre-entry reveal reveal-delay-2">
+            <div class="sre-entry-head"><span class="sre-label">Anatomy of a source entry</span><span class="sre-count" aria-hidden="true">6 fields</span></div>
+            <ol class="sre-fields">
+              <li><span class="sre-num" aria-hidden="true">01</span><strong>Source name and link</strong><span class="sre-val" aria-hidden="true"><b style="--w:70%"></b><i class="sre-link"></i></span></li>
+              <li><span class="sre-num" aria-hidden="true">02</span><strong>Publication or data date</strong><span class="sre-val" aria-hidden="true"><b style="--w:36%"></b></span></li>
+              <li><span class="sre-num" aria-hidden="true">03</span><strong>Metrics used</strong><span class="sre-val" aria-hidden="true"><em></em><em></em><em></em></span></li>
+              <li><span class="sre-num" aria-hidden="true">04</span><strong>Population or sample</strong><span class="sre-val" aria-hidden="true"><b style="--w:54%"></b></span></li>
+              <li><span class="sre-num" aria-hidden="true">05</span><strong>Relevant segmentation</strong><span class="sre-val" aria-hidden="true"><em></em><em></em></span></li>
+              <li><span class="sre-num" aria-hidden="true">06</span><strong>How we use it in RevXForge content</strong><span class="sre-val" aria-hidden="true"><b style="--w:82%"></b></span></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -442,80 +688,121 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <section class="src-cat-section" aria-labelledby="categories-of-sources-referenced-heading">
+    <section class="src-cat-section srt-section" aria-labelledby="categories-of-sources-referenced-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker rs-kpill">Source Types</span>
-          <h2 id="categories-of-sources-referenced-heading">Types of <span class="rs-accent">Sources</span> We May Use</h2>
-          <p>Each type is listed so you know how it would be treated. Not every type is in use today.</p>
+        <div class="srt-head">
+          <div class="section-header reveal">
+            <span class="kicker rs-kpill">Source Types</span>
+            <h2 id="categories-of-sources-referenced-heading">Types of <span class="rs-accent">Sources</span> We May Use</h2>
+          </div>
+          <div class="srt-intro reveal reveal-delay-1">
+            <p>Each type is listed so you know how it would be treated.</p>
+            <p class="srt-flag">Not every type is in use today.</p>
+          </div>
         </div>
-        <ol class="src-cat-list">
-          <li class="src-cat reveal">
-            <span class="src-cat-num">01</span>
-            <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span>
-            <div class="src-cat-text"><h3>Proprietary RevXForge datasets</h3><p>our own datasets, used only where the collection method is documented and the data can’t be tied back to an identifiable company.</p></div>
-          </li>
-          <li class="src-cat reveal reveal-delay-1">
-            <span class="src-cat-num">02</span>
-            <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10.5l1.75 1.75L14.5 8.5"/><path d="M9 16.5h6"/></svg></span>
-            <div class="src-cat-text"><h3>First-party surveys</h3><p>surveys we run ourselves, used only where a real survey with a disclosed sample and method sits behind a claim.</p></div>
-          </li>
-          <li class="src-cat reveal reveal-delay-2">
-            <span class="src-cat-num">03</span>
-            <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg></span>
-            <div class="src-cat-text"><h3>Research-partner datasets</h3><p>where we work with a research partner, the partner is named and the arrangement is disclosed wherever its data is used.</p></div>
-          </li>
-          <li class="src-cat reveal reveal-delay-3">
-            <span class="src-cat-num">04</span>
-            <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 010 18a14 14 0 010-18z"/></svg></span>
-            <div class="src-cat-text"><h3>Public datasets</h3><p>government data, published academic datasets and other publicly accessible sources with documented collection methodology.</p></div>
-          </li>
-          <li class="src-cat reveal reveal-delay-4">
-            <span class="src-cat-num">05</span>
-            <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span>
-            <div class="src-cat-text"><h3>Industry reports</h3><p>published reports from industry bodies and research firms, attributed directly with a link to the original.</p></div>
-          </li>
-          <li class="src-cat reveal reveal-delay-5">
-            <span class="src-cat-num">06</span>
-            <span class="src-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg></span>
-            <div class="src-cat-text"><h3>Published third-party analysis</h3><p>analysis by other organizations, always attributed and never restated as RevXForge’s own finding.</p></div>
-          </li>
-        </ol>
+        <div class="srt-groups">
+        <div class="srt-group srt-group--own reveal reveal-delay-1">
+          <span class="srt-group-label">Our own<span class="srt-group-n" aria-hidden="true">2</span></span>
+          <ul>
+            <li class="srt-card"><span class="srt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span><span class="srt-num" aria-hidden="true">01</span><h3>Proprietary RevXForge datasets</h3><p>Our own datasets, used only where the collection method is documented and the data can’t be tied back to an identifiable company.</p></li>
+            <li class="srt-card"><span class="srt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10.5l1.75 1.75L14.5 8.5"/><path d="M9 16.5h6"/></svg></span><span class="srt-num" aria-hidden="true">02</span><h3>First-party surveys</h3><p>Surveys we run ourselves, used only where a real survey with a disclosed sample and method sits behind a claim.</p></li>
+          </ul>
+        </div>
+        <div class="srt-group srt-group--partner reveal reveal-delay-2">
+          <span class="srt-group-label">With a partner<span class="srt-group-n" aria-hidden="true">1</span></span>
+          <ul>
+            <li class="srt-card"><span class="srt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg></span><span class="srt-num" aria-hidden="true">03</span><h3>Research-partner datasets</h3><p>Where we work with a research partner, the partner is named and the arrangement is disclosed wherever its data is used.</p></li>
+          </ul>
+        </div>
+        <div class="srt-group srt-group--ext reveal reveal-delay-3">
+          <span class="srt-group-label">External<span class="srt-group-n" aria-hidden="true">3</span></span>
+          <ul>
+            <li class="srt-card"><span class="srt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 010 18a14 14 0 010-18z"/></svg></span><span class="srt-num" aria-hidden="true">04</span><h3>Public datasets</h3><p>Government data, published academic datasets and other publicly accessible sources with documented collection methodology.</p></li>
+            <li class="srt-card"><span class="srt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span><span class="srt-num" aria-hidden="true">05</span><h3>Industry reports</h3><p>Published reports from industry bodies and research firms, attributed directly with a link to the original.</p></li>
+            <li class="srt-card"><span class="srt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg></span><span class="srt-num" aria-hidden="true">06</span><h3>Published third-party analysis</h3><p>Analysis by other organizations, always attributed and never restated as RevXForge’s own finding.</p></li>
+          </ul>
+        </div>
+        </div>
       </div>
     </section>
 
-    <section class="rp-chapter" aria-labelledby="how-sources-are-vetted-for-inclusion-heading">
+    <section class="rp-chapter srv-section" aria-labelledby="how-sources-are-vetted-for-inclusion-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker rs-kpill">Our Vetting</span>
           <h2 id="how-sources-are-vetted-for-inclusion-heading">How Sources Are <span class="rs-accent">Vetted</span> for Inclusion</h2>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Not every available dataset or report makes it into RevXForge’s sourcing. Before a source is used, it’s checked against a few baseline criteria: is the collection methodology documented and accessible, is the population and sample size disclosed by the source itself, is the source reasonably current for the claim it’s supporting, and is there a way to link directly to the original rather than to a secondary summary of it. A source that fails these checks may still be mentioned for context, but it won’t be used to support a specific published figure.</p>
+        <div class="srv-body reveal reveal-delay-1">
+          <p class="srv-lead">Not every available dataset or report makes it into RevXForge’s sourcing. Before a source is used, it’s checked against a few baseline criteria:</p>
+          <ol class="srv-checks">
+            <li><span class="srv-num" aria-hidden="true">01</span><span class="srv-q">Methodology</span><p>Is the collection methodology documented and accessible?</p></li>
+            <li><span class="srv-num" aria-hidden="true">02</span><span class="srv-q">Population &amp; sample</span><p>Is the population and sample size disclosed by the source itself?</p></li>
+            <li><span class="srv-num" aria-hidden="true">03</span><span class="srv-q">Currency</span><p>Is the source reasonably current for the claim it’s supporting?</p></li>
+            <li><span class="srv-num" aria-hidden="true">04</span><span class="srv-q">Direct link</span><p>Is there a way to link directly to the original rather than to a secondary summary of it?</p></li>
+          </ol>
+          <div class="srv-fail">
+            <span class="srv-fail-label">If a source fails these checks</span>
+            <div class="srv-outcomes">
+              <p class="srv-ok"><span aria-hidden="true"></span>It may still be mentioned for context</p>
+              <p class="srv-no"><span aria-hidden="true"></span>It won’t be used to support a specific published figure</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="rp-chapter" aria-labelledby="updates-to-this-index-heading">
+    <section class="rp-chapter sru-section" aria-labelledby="updates-to-this-index-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker rs-kpill">Kept Current</span>
           <h2 id="updates-to-this-index-heading">Updates to <span class="rs-accent">This Index</span></h2>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>As new research is published or new sources are incorporated, this index is updated to reflect them. Where a source is retired — for instance, a dataset that’s no longer maintained or a report series that’s been discontinued — it remains listed with a note indicating it’s no longer an active source, so historical citations referencing it remain traceable rather than becoming dead links. Each entry shows its publication or data date, so you can see how current it is.</p>
+        <div class="sru-body reveal reveal-delay-1">
+          <!-- Decorative: index entries with their status and date, including a retired one that stays listed. -->
+          <div class="sru-index" aria-hidden="true">
+            <div class="sru-row"><b style="--w:68%"></b><span class="sru-date"></span><span class="sru-chip sru-chip--new">New</span></div>
+            <div class="sru-row"><b style="--w:54%"></b><span class="sru-date"></span><span class="sru-chip">Active</span></div>
+            <div class="sru-row sru-row--retired"><b style="--w:60%"></b><span class="sru-date"></span><span class="sru-chip sru-chip--off">No longer active</span></div>
+          </div>
+          <ol class="sru-rules">
+            <li><span class="sru-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><div><strong>New sources are added</strong><p>As new research is published or new sources are incorporated, this index is updated to reflect them.</p></div></li>
+            <li class="sru-rules--key"><span class="sru-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span><div><strong>Retired sources stay listed</strong><p>Where a source is retired — for instance, a dataset that’s no longer maintained or a report series that’s been discontinued — it remains listed with a note indicating it’s no longer an active source, so historical citations referencing it remain traceable rather than becoming dead links.</p></div></li>
+            <li><span class="sru-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><strong>Every entry is dated</strong><p>Each entry shows its publication or data date, so you can see how current it is.</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="rs-rule-section" aria-labelledby="how-to-use-this-page-responsibly-heading">
+    <section class="rs-rule-section srr2-section" aria-labelledby="how-to-use-this-page-responsibly-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker rs-kpill">Using It Well</span>
           <h2 id="how-to-use-this-page-responsibly-heading">How to Use This Page <span class="rs-accent">Responsibly</span></h2>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>This index tells you what RevXForge draws on — it is not itself a substitute for reading the original source if you plan to cite a figure independently in your own work. Before citing any RevXForge figure externally, check the specific research or benchmark page where that figure is used for the full context: the exact metric definition, the segment it applies to, the time period and any stated limitations. This index is a starting point for that verification, not the end of it.</p>
+        <p class="srr2-statement reveal reveal-delay-1">This index is a starting point for verification, <em>not the end of it.</em></p>
+        <ol class="srr2-track reveal reveal-delay-1">
+          <li class="is-here"><span class="srr2-dot" aria-hidden="true"></span><span class="srr2-here">You are here</span><strong>This index</strong><span>What RevXForge draws on</span></li>
+          <li><span class="srr2-dot" aria-hidden="true"></span><strong>The research or benchmark page</strong><span>Where the figure is used, for full context</span></li>
+          <li><span class="srr2-dot" aria-hidden="true"></span><strong>The original source</strong><span>If you plan to cite a figure independently</span></li>
+        </ol>
+        <div class="srr2-isnt reveal reveal-delay-2">
+          <div>
+            <span class="srr2-label">This index is</span>
+            <p>A way to see what RevXForge draws on — and a starting point for verification.</p>
+          </div>
+          <div class="srr2-isnt-no">
+            <span class="srr2-label">It isn’t</span>
+            <p>A substitute for reading the original source if you plan to cite a figure independently in your own work.</p>
+          </div>
+        </div>
+        <div class="srr2-check reveal reveal-delay-2">
+          <p>Before citing any RevXForge figure externally, check the specific research or benchmark page where that figure is used for the full context:</p>
+          <ul>
+            <li>The exact metric definition</li>
+            <li>The segment it applies to</li>
+            <li>The time period</li>
+            <li>Any stated limitations</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -525,29 +812,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="section-header reveal">
           <span class="kicker rs-kpill">Disclosure</span>
           <h2 id="a-note-on-source-independence-heading">A Note on <span class="rs-accent">Source Selection</span></h2>
-          <div class="fw-evidence-stack" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
-        <div class="copy-block fw-evidence-card reveal reveal-delay-1">
-          <p>RevXForge is part of MOTM Technologies, as explained on <a href="about.html"><strong>About</strong></a>. Sources are chosen because they meet the vetting criteria above, not because of where they point a reader, and any relationship with a source is disclosed where it’s used.</p>
-        </div>
+        <ol class="srn-ledger reveal reveal-delay-1">
+          <li>
+            <span class="srn-key">Ownership</span>
+            <div>
+              <span class="srn-tree" aria-hidden="true"><span>MOTM Technologies</span><i></i><span class="srn-brand">RevX<b>Forge</b></span></span>
+              <p>RevXForge is part of MOTM Technologies, as explained on <a href="about.html"><strong>About</strong></a>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="srn-key">Selection</span>
+            <div>
+              <p>Sources are chosen because they meet the <a href="#how-sources-are-vetted-for-inclusion-heading">vetting criteria above</a>, not because of where they point a reader.</p>
+              <span class="srn-rule"><span class="srn-yes">Meets the vetting criteria</span><span class="srn-no">Where it points a reader</span></span>
+            </div>
+          </li>
+          <li>
+            <span class="srn-key">Relationships</span>
+            <div><p>Any relationship with a source is disclosed where it’s used.</p></div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="rp-chapter src-related-section" aria-labelledby="related-pages-heading">
+    <section class="rp-chapter src-related-section srl-section" aria-labelledby="related-pages-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker rs-kpill">Keep Exploring</span>
           <h2 id="related-pages-heading">Related <span class="rs-accent">Pages</span></h2>
-          <!-- Text-free tiles for the four linked pages: methodology, standards, benchmarks, research. -->
-          <div class="src-related-tiles" aria-hidden="true">
-            <span><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
-            <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
-            <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V12 M10 20V6 M15 20v-9 M20 20V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <span><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-          </div>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>For the process used to rank and apply these sources when building a benchmark, see <a href="methodology.html"><strong>Methodology</strong></a>. For the broader principles governing sourcing, corrections and disclosure, see <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>. To see these sources applied directly to a live figure, visit <a href="benchmarks.html"><strong>Benchmarks</strong></a> or the <a href="research.html"><strong>Research Hub</strong></a>, and for original studies, see <a href="reports.html"><strong>Reports</strong></a>.</p>
+        <div class="srl-groups reveal reveal-delay-1">
+          <div class="srl-group">
+            <span class="srl-label">How it works</span>
+            <ul>
+              <li><a href="methodology.html"><span class="srl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="srl-text"><strong>Methodology</strong><span>The process used to rank and apply these sources when building a benchmark.</span></span><i class="srl-arrow" aria-hidden="true"></i></a></li>
+              <li><a href="editorial-standards.html"><span class="srl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="srl-text"><strong>Editorial Standards</strong><span>The broader principles governing sourcing, corrections and disclosure.</span></span><i class="srl-arrow" aria-hidden="true"></i></a></li>
+            </ul>
+          </div>
+          <div class="srl-group">
+            <span class="srl-label">See it applied</span>
+            <ul>
+              <li><a href="benchmarks.html"><span class="srl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V12 M10 20V6 M15 20v-9 M20 20V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="srl-text"><strong>Benchmarks</strong><span>These sources applied directly to a live figure.</span></span><i class="srl-arrow" aria-hidden="true"></i></a></li>
+              <li><a href="research.html"><span class="srl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="srl-text"><strong>Research Hub</strong><span>The same sources, applied across RevXForge research.</span></span><i class="srl-arrow" aria-hidden="true"></i></a></li>
+              <li><a href="reports.html"><span class="srl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 17v-3M12 17v-5M15 17v-2"/></svg></span><span class="srl-text"><strong>Reports</strong><span>Original studies.</span></span><i class="srl-arrow" aria-hidden="true"></i></a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -592,8 +902,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker rs-kpill reveal">See It in Context</span>
           <h2 id="src-cta-heading" class="reveal reveal-delay-1">Suggesting a Source <span class="rs-accent">We’re Missing</span></h2>
         </div>
-        <div class="fw-cta-body reveal reveal-delay-2">
-          <p>If you know of a dataset, research partner or published study that would strengthen a specific benchmark or research area on RevXForge, the partnership and data-sharing channel on <a href="contact.html#form-heading"><strong>Contact</strong></a> is the right place to raise it. Every suggestion is evaluated against the same vetting criteria described above before it’s incorporated — being suggested doesn’t guarantee inclusion, but every genuine lead is reviewed.</p>
+        <div class="srs-body reveal reveal-delay-2">
+          <p class="srs-lead">Know of something that would strengthen a specific benchmark or research area on RevXForge?</p>
+          <ul class="srs-types" aria-label="What you can suggest">
+            <li>A dataset</li>
+            <li>A research partner</li>
+            <li>A published study</li>
+          </ul>
+          <ol class="srs-track">
+            <li><span class="srs-step" aria-hidden="true">01</span><strong>Raise it</strong><p>The partnership and data-sharing channel on <a href="contact.html#form-heading">Contact</a> is the right place.</p></li>
+            <li><span class="srs-step" aria-hidden="true">02</span><strong>It’s reviewed</strong><p>Every genuine lead is reviewed.</p></li>
+            <li><span class="srs-step" aria-hidden="true">03</span><strong>It’s vetted</strong><p>Evaluated against the same <a href="#how-sources-are-vetted-for-inclusion-heading">vetting criteria</a> before it’s incorporated.</p></li>
+          </ol>
+          <p class="srs-note">Being suggested doesn’t guarantee inclusion.</p>
         </div>
         <div class="fw-cta-actions reveal reveal-delay-2">
           <a href="contact.html#form-heading" class="btn btn--primary btn--lg"><span>Suggest a Source</span><span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>

@@ -139,10 +139,270 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* Page-only: the summary uses the rule layout but stays unnumbered, so the seven rules keep 01–07. */
     section.es-rule.es-rule--summary { counter-increment: none; }
     .es-rule--summary .section-header::before { content: none; }
-    .es-standards-list { display: grid; gap: 0.55rem; margin: 0.25rem 0 0; }
-    .es-standards-list li { position: relative; padding-left: 1.4rem; line-height: 1.6; color: var(--text-primary); }
-    .es-standards-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
-    .es-cta-section .fw-cta-body a { text-decoration: underline; text-underline-offset: 3px; }
+    /* Page-only: "Our Standards" — heading beside the lead, then the six standards as icon cards. */
+    .es-rule--summary .container { display: block; }
+    .ess-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; margin-bottom: clamp(2rem, 4vw, 2.75rem); }
+    .ess-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 500; line-height: 1.45; color: var(--text-primary); }
+    .ess-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .ess-grid li { display: flex; flex-direction: column; gap: 1rem; padding: 1.4rem 1.3rem; border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+    .ess-grid li:hover { transform: translateY(-2px); border-color: var(--accent-border); box-shadow: 0 20px 40px -28px rgba(17, 17, 17, 0.35); }
+    .ess-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--accent); background: var(--accent-subtle); transition: background 0.2s ease, color 0.2s ease; }
+    .ess-grid li:hover .ess-icon { color: #fff; background: var(--accent); }
+    .ess-icon svg { width: 22px; height: 22px; }
+    .es-rule--summary .ess-grid p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: var(--text-primary); }
+    @media (max-width: 900px) { .ess-head { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .ess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .ess-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .ess-grid li, .ess-icon { transition: none; } .ess-grid li:hover { transform: none; } }
+    /* Page-only: "Evidence Before Assertion" — not-enough card, dark sources panel, no-evidence note (reuses .ess-head). */
+    .es-rule--evidence .container { display: block; }
+    .esa-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem; align-items: stretch; }
+    .esa-label { display: block; margin-bottom: 0.85rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); }
+    .esa-not { padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); }
+    .es-rule--evidence .esa-intro { margin: 0 0 1rem; font-size: 1rem; line-height: 1.6; color: var(--text-secondary); }
+    .esa-not ul { display: grid; gap: 0.7rem; }
+    .esa-not li { position: relative; padding-left: 2.1rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; line-height: 1.4; color: rgba(17, 17, 17, 0.55); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+    .esa-not li::before, .esa-not li::after { content: ''; position: absolute; left: 0.45rem; top: 0.68em; width: 12px; height: 2px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+    .esa-not li::after { transform: rotate(-45deg); }
+    .esa-src { padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; color: #fff; background: radial-gradient(ellipse 60% 80% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .esa-src .esa-label { color: #ff8a72; }
+    .esa-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .esa-sources li { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1rem; border-radius: 14px; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.35; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .esa-icon { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 10px; color: #fff; background: var(--accent); }
+    .esa-icon svg { width: 20px; height: 20px; }
+    .esa-note { display: flex; align-items: flex-start; gap: 1rem; margin-top: 1rem; padding: 1.15rem 1.4rem; border-radius: 18px; background: #fff; border: 1px solid var(--panel-border); border-left: 4px solid var(--accent); }
+    .esa-note .esa-label { margin-bottom: 0.2rem; }
+    .esa-note-icon { flex-shrink: 0; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--accent); background: var(--accent-subtle); }
+    .esa-note-icon svg { width: 20px; height: 20px; }
+    .es-rule--evidence .esa-note p { margin: 0; font-size: 1rem; line-height: 1.65; color: var(--text-primary); }
+    @media (max-width: 900px) { .esa-body { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) { .esa-sources { grid-template-columns: minmax(0, 1fr); } }
+    /* Page-only: "Primary Sources Before Secondary Summaries" — direct vs via-summary routes + dark why panel (reuses .ess-head/.esa-body/.esa-src). */
+    .es-rule--primary .container { display: block; }
+    .esp-visual { display: grid; gap: 1rem; align-content: center; padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); }
+    .esp-route { padding: 1rem 1.1rem 1.1rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--panel-border); }
+    .esp-route--yes { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-subtle); }
+    .esp-cap { display: block; margin-bottom: 0.75rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+    .esp-route--yes .esp-cap { color: var(--accent); }
+    .esp-path { display: flex; align-items: center; gap: 0.5rem; }
+    .esp-node { flex: 1 1 0; min-width: 0; padding: 0.6rem 0.7rem; border-radius: 10px; text-align: center; font-size: 0.78rem; font-weight: 600; line-height: 1.3; color: var(--text-primary); background: #fff; border: 1px solid var(--panel-border); }
+    .esp-node--key { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .esp-node--warn { color: rgba(17, 17, 17, 0.5); border-style: dashed; text-decoration: line-through; text-decoration-color: var(--accent); }
+    .esp-link { position: relative; flex: 0 0 22px; height: 2px; background: var(--accent); }
+    .esp-link::after { content: ''; position: absolute; right: -1px; top: 50%; width: 7px; height: 7px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+    .esp-route--no .esp-link { background: #b5b0a9; }
+    .esp-route--no .esp-link::after { border-color: #b5b0a9; }
+    .esp-route--no .esp-node:not(.esp-node--warn) { color: var(--text-secondary); }
+    .esp-why ul { display: grid; gap: 1.1rem; }
+    .esp-why li { position: relative; padding: 0 0 1.1rem 1.6rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .esp-why li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .esp-why li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(205, 62, 45, 0.25); }
+    .esp-why strong { display: block; margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; color: #fff; }
+    .es-rule--primary .esp-why p { margin: 0; font-size: 0.96rem; line-height: 1.65; color: rgba(255, 255, 255, 0.74); }
+    /* Page-only: "Every Metric Gets Defined" — same-name funnel comparison + three definition parts (reuses .esa-*, .esp-why). */
+    .es-rule--metric .container { display: block; }
+    .esm-visual { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); }
+    .es-rule--metric .esm-intro { margin: 0 0 1.3rem; font-size: 1rem; line-height: 1.65; color: var(--text-primary); }
+    .esm-funnel { margin-top: auto; padding: 1rem 1.1rem 1.1rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--panel-border); }
+    .esm-stages, .esm-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .esm-stages { margin: 0 0 0.6rem 7.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; color: var(--text-secondary); }
+    .esm-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; }
+    .esm-name { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); }
+    .esm-track { height: 12px; border-radius: 99px; background: rgba(17, 17, 17, 0.06); }
+    .esm-track i { margin-inline: 12.5%; border-radius: 99px; background: linear-gradient(90deg, #ff8a72, var(--accent)); }
+    .esm-track .esm-alt { background: linear-gradient(90deg, #c9c4bd, #8f8a83); }
+    .esm-ne { margin: 0.35rem 0 0.35rem 7.5rem; text-align: center; font-size: 1.1rem; font-weight: 700; line-height: 1; color: var(--accent); }
+    .esm-parts li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding-left: 0; }
+    .esm-parts li::before { content: none; }
+    .esm-key { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: #fff; background: var(--accent); }
+    .es-rule--metric .esp-why p { margin: 0; font-size: 0.96rem; line-height: 1.65; color: rgba(255, 255, 255, 0.74); }
+    .es-rule--metric .esp-why .esm-close { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.14); font-style: italic; }
+    @media (max-width: 480px) { .esm-stages, .esm-ne { margin-left: 0; } .esm-row { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; } }
+    /* Page-only: "Visible Dates and Update History" — page-header mock with date stamps + dark change-record panel (reuses .esa-*). */
+    .es-rule--dates .container { display: block; }
+    .esd-page { overflow: hidden; border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 30px 60px -40px rgba(17, 17, 17, 0.35); }
+    .esd-chrome { display: flex; gap: 6px; padding: 0.8rem 1rem; background: var(--canvas); border-bottom: 1px solid var(--panel-border); }
+    .esd-chrome i { width: 10px; height: 10px; border-radius: 50%; background: #d9d5cf; }
+    .esd-doc { display: grid; gap: 0.6rem; padding: clamp(1.3rem, 2.4vw, 1.7rem); }
+    .esd-kind { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .esd-doc b { display: block; border-radius: 99px; }
+    .esd-title { height: 14px; width: 86%; background: rgba(17, 17, 17, 0.75); }
+    .esd-title--short { width: 52%; }
+    .esd-stamps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.6rem; }
+    .esd-stamp { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.42rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--text-primary); background: var(--canvas); border: 1px solid var(--panel-border); }
+    .esd-stamp svg { width: 15px; height: 15px; color: var(--text-secondary); }
+    .esd-stamp--key { color: var(--accent); background: var(--accent-subtle); border-color: var(--accent-border); }
+    .esd-stamp--key svg { color: var(--accent); }
+    .esd-line { height: 7px; width: 100%; background: rgba(17, 17, 17, 0.08); }
+    .esd-line--short { width: 64%; }
+    .es-rule--dates .esd-copy { margin: 0 0 1.4rem; font-size: 1rem; line-height: 1.7; color: rgba(255, 255, 255, 0.82); }
+    .esd-log { display: grid; gap: 0.7rem; margin-top: auto; }
+    .esd-log li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding: 0.8rem 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .esd-log .esd-log--now { border-color: rgba(205, 62, 45, 0.6); background: rgba(205, 62, 45, 0.14); }
+    .esd-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+    .esd-log--now .esd-tag { color: #ff8a72; }
+    .esd-bar { display: block; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); }
+    .esd-bar b { display: block; width: var(--w); height: 100%; border-radius: 99px; background: rgba(255, 255, 255, 0.35); }
+    .esd-log--now .esd-bar b { background: linear-gradient(90deg, #ff8a72, var(--accent)); }
+    .esd-kept { font-size: 0.7rem; font-weight: 600; white-space: nowrap; color: rgba(255, 255, 255, 0.7); }
+    .es-rule--dates .esa-src { display: flex; flex-direction: column; }
+    @media (max-width: 480px) { .esd-log li { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; } }
+    /* Page-only: "Corrections Policy" — dark material-error panel beside a minor-correction card, then a report strip (reuses .esa-*). */
+    .es-rule--corrections .container { display: block; }
+    .esc-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem; align-items: stretch; }
+    .esc-major { display: flex; flex-direction: column; }
+    .es-rule--corrections .esc-intro { margin: 0 0 1.4rem; font-family: var(--font-display); font-size: 1.12rem; font-weight: 500; line-height: 1.5; color: #fff; }
+    .esc-notice { display: grid; gap: 0.75rem; margin-top: auto; padding: 1rem 1.1rem; border-radius: 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(205, 62, 45, 0.55); border-left: 4px solid var(--accent); }
+    .esc-notice-head { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8a72; }
+    .esc-notice-head svg { width: 16px; height: 16px; }
+    .esc-notice-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+    .esc-notice-row em { font-style: normal; font-size: 0.8rem; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
+    .esc-notice-row b { display: block; width: var(--w); height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.28); }
+    .esc-minor { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); }
+    .esc-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+    .esc-chips li { padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--text-primary); background: var(--canvas); border: 1px solid var(--panel-border); }
+    .es-rule--corrections .esc-minor p { margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.65; color: var(--text-primary); }
+    .es-rule--corrections .esc-minor .esc-why { margin: auto 0 0; padding-top: 0.9rem; border-top: 1px solid var(--panel-border); font-size: 0.94rem; color: var(--text-secondary); }
+    .esc-why strong { color: var(--text-primary); }
+    .es-rule--corrections .esa-note p { margin: 0; font-size: 1rem; line-height: 1.65; color: var(--text-primary); }
+    .es-rule--corrections .esa-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 900px) { .esc-body { grid-template-columns: minmax(0, 1fr); } }
+    /* Page-only: "Authorship and Review" — byline card beside a dark scope panel (reuses .esa-*). */
+    .es-rule--author .container { display: block; }
+    .esw-card { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); }
+    .esw-byline { display: grid; gap: 0.7rem; margin-bottom: 1.3rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--panel-border); }
+    .esw-person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: center; }
+    .esw-person + .esw-person { padding-top: 0.7rem; border-top: 1px solid var(--panel-border); }
+    .esw-avatar { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-subtle); }
+    .esw-avatar--rev { color: var(--accent); background: #fff; border: 1.5px solid var(--accent); }
+    .esw-avatar svg { width: 22px; height: 22px; }
+    .esw-person em { display: block; margin-bottom: 0.4rem; font-style: normal; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+    .esw-person b { display: block; width: var(--w); height: 9px; border-radius: 99px; background: rgba(17, 17, 17, 0.7); }
+    .es-rule--author .esw-card p { margin: auto 0 0; font-size: 1rem; line-height: 1.65; color: var(--text-primary); }
+    .esw-scope { display: flex; flex-direction: column; }
+    .esw-yes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .esw-yes li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem 0.45rem 0.55rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; color: #fff; background: rgba(205, 62, 45, 0.18); border: 1px solid rgba(205, 62, 45, 0.5); }
+    .esw-yes li::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: #3f8f5a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+    .es-rule--author .esw-scope p { margin: 0; font-size: 1rem; line-height: 1.7; color: rgba(255, 255, 255, 0.82); }
+    .es-rule--author .esw-scope .esw-maybe { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.94rem; color: rgba(255, 255, 255, 0.65); }
+    .esw-maybe span { display: block; margin-bottom: 0.2rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+    .es-rule--author .esw-scope > p:not(.esw-maybe) { margin-bottom: 1.2rem; }
+    /* Page-only: "Disclosure of Commercial Relationships" — ownership card, dark other-relationships panel, why-note (reuses .esa-*). */
+    .es-rule--disclose .container { display: block; }
+    .esx-own { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); }
+    .esx-tree { display: flex; flex-direction: column; align-items: center; margin-bottom: 1.2rem; padding: 1.3rem 1rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--panel-border); }
+    .esx-node { padding: 0.65rem 1.2rem; border-radius: 12px; font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
+    .esx-node--parent { color: var(--text-primary); background: #fff; border: 1px solid var(--panel-border); }
+    .esx-node--brand { color: #fff; background: var(--text-primary); box-shadow: 0 0 0 4px var(--accent-subtle); }
+    .esx-node--brand span { color: #ff8a72; }
+    .esx-stem { width: 2px; height: 28px; background: var(--accent); }
+    .es-rule--disclose .esx-own p { margin: auto 0 0; font-size: 1rem; line-height: 1.65; color: var(--text-primary); }
+    .esx-other { display: flex; flex-direction: column; }
+    .esx-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .esx-chips li { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; color: #fff; background: rgba(205, 62, 45, 0.18); border: 1px solid rgba(205, 62, 45, 0.5); }
+    .es-rule--disclose .esx-other p { margin: auto 0 0; font-size: 1rem; line-height: 1.7; color: rgba(255, 255, 255, 0.82); }
+    .es-rule--disclose .esa-note p { margin: 0; font-size: 1rem; line-height: 1.65; color: var(--text-primary); }
+    /* Page-only: "Our AI Use Policy" — keeps the dark band; labelled draft → check → publish flow beside a never-replaces card. */
+    .es-ai--v2 .container { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+    .es-ai--v2 .section-header h2 { max-width: 12ch; }
+    .esi-lead { margin: 1.5rem 0 0; max-width: 34ch; font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 500; line-height: 1.5; color: rgba(255, 255, 255, 0.85); }
+    .esi-body { display: grid; gap: 1rem; }
+    .esi-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+    .esi-step { position: relative; display: flex; flex-direction: column; gap: 0.9rem; padding: 1.2rem; border-radius: 18px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .esi-step:not(:last-child)::after { content: ''; position: absolute; right: -1.6rem; top: 50%; width: 1.2rem; border-top: 1.5px dashed rgba(255, 255, 255, 0.35); }
+    .esi-step--human:not(:last-child)::after { border-top-style: solid; border-color: var(--accent); }
+    .esi-step--human { background: rgba(205, 62, 45, 0.14); border-color: rgba(205, 62, 45, 0.55); box-shadow: 0 20px 40px -24px rgba(205, 62, 45, 0.7); }
+    .esi-node { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+    .esi-node svg { width: 20px; height: 20px; }
+    .esi-step--ai .esi-node { color: rgba(255, 255, 255, 0.75); border: 1.5px dashed rgba(255, 255, 255, 0.4); }
+    .esi-step--human .esi-node { color: #fff; background: var(--accent); }
+    .esi-step--pub .esi-node { color: #fff; background: #3f8f5a; }
+    .esi-tag { display: block; margin-bottom: 0.3rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+    .esi-step--human .esi-tag { color: #ff8a72; }
+    .esi-step strong { display: block; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.35; color: #fff; }
+    .esi-card { display: grid; gap: 1.2rem; padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-left: 4px solid var(--accent); }
+    .esi-label { display: block; margin-bottom: 0.7rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff8a72; }
+    .esi-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .esi-chips li { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; color: #fff; background: rgba(205, 62, 45, 0.18); border: 1px solid rgba(205, 62, 45, 0.5); }
+    .esi-rule { padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+    .es-ai--v2 .esi-rule p { margin: 0; font-size: 1rem; line-height: 1.7; color: rgba(255, 255, 255, 0.78); }
+    .es-ai--v2 .esi-rule a { color: #fff; text-decoration: underline; text-decoration-color: #ff8a72; text-underline-offset: 3px; }
+    @media (max-width: 900px) { .es-ai--v2 .container { grid-template-columns: minmax(0, 1fr); } .es-ai--v2 .section-header h2 { max-width: 20ch; } }
+    @media (max-width: 640px) {
+      .esi-flow { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+      .esi-step { flex-direction: row; align-items: center; }
+      .esi-step .esi-node { flex: none; }
+      .esi-step:not(:last-child)::after { right: auto; left: calc(1.2rem + 21px); top: 100%; width: 0; height: 1.4rem; border-top: 0; border-left: 1.5px dashed rgba(255, 255, 255, 0.35); }
+      .esi-step--human:not(:last-child)::after { border-left: 1.5px solid var(--accent); }
+    }
+    /* Page-only: "What Happens When Standards Aren't Met" — keeps the chapter layout; shortfall examples → two numbered responses. */
+    .esn-body { display: grid; gap: 1rem; }
+    .esn-label { display: block; margin-bottom: 0.9rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-secondary); }
+    .esn-gaps { padding: clamp(1.3rem, 2.4vw, 1.7rem); border-radius: 20px; background: #fff; border: 1px dashed var(--accent-border); }
+    .esn-gaps ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .esn-gaps li { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.9rem 1rem; border-radius: 14px; font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; line-height: 1.35; color: var(--text-primary); background: var(--canvas); border: 1px solid var(--panel-border); }
+    .esn-x { position: relative; flex: none; width: 22px; height: 22px; margin-top: 0.05rem; border-radius: 50%; background: var(--accent-subtle); border: 1.5px solid var(--accent); }
+    .esn-x::before, .esn-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; border-radius: 2px; background: var(--accent); transform: translate(-50%, -50%) rotate(45deg); }
+    .esn-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+    .esn-arrow { justify-self: center; position: relative; width: 2px; height: 28px; background: var(--accent); }
+    .esn-arrow::after { content: ''; position: absolute; left: 50%; bottom: -1px; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: translateX(-50%) rotate(45deg); }
+    .esn-fix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: clamp(1.3rem, 2.4vw, 1.7rem); border-radius: 20px; color: #fff; background: radial-gradient(ellipse 60% 80% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .esn-fix li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .esn-fix li + li { padding-left: 1rem; border-left: 1px solid rgba(255, 255, 255, 0.12); }
+    .esn-step { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: #fff; background: var(--accent); }
+    .esn-fix strong { display: block; margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; color: #fff; }
+    .es-miss .esn-fix p { margin: 0; font-size: 0.96rem; line-height: 1.65; color: rgba(255, 255, 255, 0.74); }
+    .es-miss .esn-fix a { color: #fff; text-decoration: underline; text-decoration-color: #ff8a72; text-underline-offset: 3px; }
+    @media (max-width: 760px) { .esn-gaps ul, .esn-fix { grid-template-columns: minmax(0, 1fr); } .esn-fix li + li { padding: 1rem 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.12); } }
+    /* Page-only: "Why These Standards Exist at All" — keeps the blueprint band; act-on-it card, not-enough vs must-do, closing line. */
+    .esy-wrap { display: grid; gap: 1rem; max-width: 1000px; margin-inline: auto; }
+    .esy-act { padding: clamp(1.5rem, 3vw, 2.2rem); border-radius: 20px; text-align: center; background: #fff; border: 1px dashed var(--accent-border); box-shadow: 0 30px 60px -35px rgba(17, 17, 17, 0.3); }
+    .esy-lead { max-width: 40ch; margin: 0 auto 1.4rem; font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 600; line-height: 1.35; color: var(--text-primary); }
+    .esy-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .esy-acts li { display: flex; align-items: center; justify-content: center; gap: 0.7rem; padding: 0.9rem 1rem; border-radius: 14px; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--text-primary); background: var(--canvas); border: 1px solid var(--panel-border); }
+    .esy-icon { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; color: #fff; background: var(--accent); }
+    .esy-icon svg { width: 19px; height: 19px; }
+    .esy-compare { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem; }
+    .esy-label { display: block; margin-bottom: 0.7rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .esy-no { padding: clamp(1.3rem, 2.4vw, 1.7rem); border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); }
+    .esy-no .esy-label { color: var(--text-secondary); }
+    .esy-no p { margin: 0; font-size: 1rem; line-height: 1.65; color: rgba(17, 17, 17, 0.55); }
+    .esy-yes { padding: clamp(1.3rem, 2.4vw, 1.7rem); border-radius: 20px; color: #fff; background: radial-gradient(ellipse 60% 80% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .esy-yes .esy-label { color: #ff8a72; }
+    .esy-yes p { margin: 0; font-size: 1.02rem; line-height: 1.7; color: rgba(255, 255, 255, 0.85); }
+    .esy-close { margin: 0.75rem auto 0; max-width: 36ch; text-align: center; font-family: var(--font-display); font-size: clamp(1.1rem, 1.9vw, 1.35rem); font-weight: 600; line-height: 1.4; color: var(--text-primary); }
+    .esy-close::before { content: ''; display: block; width: 56px; height: 3px; margin: 0 auto 1rem; border-radius: 2px; background: var(--accent); }
+    @media (max-width: 760px) { .esy-acts, .esy-compare { grid-template-columns: minmax(0, 1fr); } .esy-acts li { justify-content: flex-start; } }
+    @media (max-width: 480px) { .esp-node { font-size: 0.7rem; padding: 0.5rem 0.4rem; } .esp-link { flex-basis: 14px; } }
+    /* Page-only: "Related Pages" as a numbered editorial index — heading and buttons on one row, full-width link rows below. */
+    .es-cta--index .fw-cta { display: block; }
+    .es-cta--index .fw-cta-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem; padding-bottom: clamp(1.75rem, 3vw, 2.5rem); border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .es-cta--index .fw-cta-head .kicker { flex-basis: 100%; margin-bottom: -0.5rem; }
+    /* "Related" label: editorial rule + spaced caps + page count, instead of the shared pill. */
+    .es-cta--index .esr-kicker { display: inline-flex; align-items: center; gap: 0.85rem; padding: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; background: none; border: 0; border-radius: 0; }
+    .es-cta--index .esr-kicker::before { width: 40px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), #ff8a72); box-shadow: none; }
+    .esr-count { padding-left: 0.85rem; border-left: 1px solid rgba(255, 255, 255, 0.25); font-weight: 600; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.5); }
+    .es-cta--index h2 { margin-bottom: 0; }
+    .es-cta--index .fw-cta-actions { flex-direction: row; flex-wrap: wrap; }
+    .esr-index { counter-reset: none; }
+    .esr-index a { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 14rem) minmax(0, 1fr) 44px; gap: 1.5rem; align-items: center; padding: 1.35rem 0.5rem; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); transition: padding 0.3s var(--ease-out), background 0.3s ease; }
+    .esr-index a::before { content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease-out); }
+    .esr-index a:hover, .esr-index a:focus-visible { padding-inline: 1.25rem; background: linear-gradient(90deg, rgba(205, 62, 45, 0.12), transparent 80%); }
+    .esr-index a:hover::before, .esr-index a:focus-visible::before { transform: scaleX(1); }
+    .esr-index a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .esr-num { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.4); transition: color 0.3s ease; }
+    .esr-index a:hover .esr-num { color: #ff8a72; }
+    .esr-index strong { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; color: #fff; }
+    .esr-desc { font-size: 0.98rem; line-height: 1.6; color: rgba(255, 255, 255, 0.65); }
+    .esr-arrow { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-out); }
+    .esr-arrow::after { content: ''; width: 8px; height: 8px; margin-left: -3px; border: solid #fff; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+    .esr-index a:hover .esr-arrow { background: var(--accent); border-color: var(--accent); transform: rotate(-45deg); }
+    @media (max-width: 760px) {
+      .esr-index a { grid-template-columns: 2.5rem minmax(0, 1fr) 40px; gap: 0.35rem 1rem; }
+      .esr-num { grid-row: 1 / 3; align-self: start; padding-top: 0.35rem; }
+      .esr-desc { grid-column: 2; grid-row: 2; }
+      .esr-arrow { grid-column: 3; grid-row: 1 / 3; width: 40px; height: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .esr-index a, .esr-index a::before, .esr-num, .esr-arrow { transition: none; } .esr-index a:hover .esr-arrow { transform: none; } }
   </style>
 
 </head>
@@ -359,9 +619,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main id="main" class="es-page" tabindex="-1">
 
     <!-- ── HERO ─────────────────────────────────────────────────────── -->
-    <section class="rs-hero rs-hero--editorial rs-hero--split" aria-label="Hero">
-      <div class="rs-hero-bg" style="background-image: url('assets/frameworks-philosophy.jpg');" aria-hidden="true"></div>
-      <div class="rs-hero-overlay" aria-hidden="true"></div>
+    <section class="rs-hero rs-hero--editorial rs-hero--split rs-hero--light" aria-label="Hero">
       <div class="container rsr-hero-grid">
         <div class="rs-hero-content">
           <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>Editorial Standards</p>
@@ -374,9 +632,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="contact.html#form-heading" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M10.5 2.5l3 3L6 13H3v-3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 4l3 3" stroke="currentColor" stroke-width="1.5"/></svg></span>Report an Error</a>
           </div>
         </div>
-        <!-- Decorative: the standards as a checklist, every rule ticked. -->
-        <div class="rsr-record-wrap reveal reveal-delay-2" aria-hidden="true">
-        <div class="rsr-record fe-track"><div class="fe-track-steps"><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span></div><ul class="fe-tiles"><li class="fe-tile is-done"><span class="fe-tile-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M4 2.5h5.5L12 5v8.5H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 8h4M6 10.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="fe-tile-badge"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 8.3l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b></b><b></b></li><li class="fe-tile is-done"><span class="fe-tile-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="5" width="13" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 5v2.5M7.5 5v3M10.5 5v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="fe-tile-badge"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 8.3l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b></b><b></b></li><li class="fe-tile is-done"><span class="fe-tile-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="fe-tile-badge"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 8.3l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b></b><b></b></li><li class="fe-tile is-done"><span class="fe-tile-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5.5" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M2 13c.5-2.2 2.1-3.4 4-3.4s3.5 1.2 4 3.4M10 7.5l1.5 1.5 3-3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fe-tile-badge"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 8.3l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b></b><b></b></li></ul></div>
+        <!-- Decorative: the standards as a checked record; the same list is in "Our Standards" below. -->
+        <div class="lh-card-wrap reveal reveal-delay-2" aria-hidden="true">
+          <div class="lh-card">
+            <div class="lh-card-head"><span>Our editorial standards</span><span class="lh-stamp">7 / 7</span></div>
+            <ul class="lh-checks">
+              <li><i></i>Evidence before assertion</li>
+              <li><i></i>Primary sources first</li>
+              <li><i></i>Explicit metric definitions</li>
+              <li><i></i>Visible dates</li>
+              <li><i></i>Transparent corrections</li>
+              <li><i></i>Identified authorship</li>
+              <li><i></i>Disclosed relationships</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -384,128 +653,309 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <section class="es-rule es-rule--summary" aria-labelledby="our-standards-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="our-standards-heading">Our Standards</h2>
+        <div class="ess-head">
+          <div class="section-header reveal">
+            <h2 id="our-standards-heading">Our Standards</h2>
+          </div>
+          <p class="ess-lead reveal reveal-delay-1">RevXForge puts evidence before assertion. We define every important metric, name our sources and dates, disclose relevant relationships and correct material errors openly.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>RevXForge puts evidence before assertion. We define every important metric, name our sources and dates, disclose relevant relationships and correct material errors openly.</p>
-          <ul class="es-standards-list">
-            <li>Evidence before assertion.</li>
-            <li>Primary sources before secondary summaries, whenever practical.</li>
-            <li>A clear definition for every metric.</li>
-            <li>Visible dates and update history.</li>
-            <li>Corrections for material errors.</li>
-            <li>Disclosure of authors, reviewers and relevant commercial relationships.</li>
-          </ul>
-        </div>
+        <ul class="ess-grid">
+          <li class="reveal reveal-delay-1"><span class="ess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><p>Evidence before assertion.</p></li>
+          <li class="reveal reveal-delay-1"><span class="ess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><p>Primary sources before secondary summaries, whenever practical.</p></li>
+          <li class="reveal reveal-delay-1"><span class="ess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3.5-4 3 2.5L19 8"/></svg></span><p>A clear definition for every metric.</p></li>
+          <li class="reveal reveal-delay-2"><span class="ess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><p>Visible dates and update history.</p></li>
+          <li class="reveal reveal-delay-2"><span class="ess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5l4.5 4.5L9 19.5H4.5V15z"/><path d="M12.5 7l4.5 4.5"/></svg></span><p>Corrections for material errors.</p></li>
+          <li class="reveal reveal-delay-2"><span class="ess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M15.5 11l2 2 3.5-4"/></svg></span><p>Disclosure of authors, reviewers and relevant commercial relationships.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="evidence-before-assertion-heading">
+    <section class="es-rule es-rule--evidence" aria-labelledby="evidence-before-assertion-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="evidence-before-assertion-heading">Evidence Before Assertion</h2>
+        <div class="ess-head">
+          <div class="section-header reveal">
+            <h2 id="evidence-before-assertion-heading">Evidence Before Assertion</h2>
+          </div>
+          <p class="ess-lead reveal reveal-delay-1">Every factual claim traces back to a defined source.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>No claim gets published on RevXForge because it sounds right or matches conventional wisdom. Every factual claim traces back to a defined source — a dataset, a survey, a research partner or a properly attributed third-party study. Where evidence doesn’t exist to support a claim we’d otherwise want to make, the claim doesn’t get made; a gap in a page is preferable to a confident-sounding statement with nothing behind it.</p>
+        <div class="esa-body">
+          <div class="esa-not reveal reveal-delay-1">
+            <span class="esa-label">Not a reason to publish</span>
+            <p class="esa-intro">No claim gets published on RevXForge because it:</p>
+            <ul>
+              <li>Sounds right</li>
+              <li>Matches conventional wisdom</li>
+            </ul>
+          </div>
+          <div class="esa-src reveal reveal-delay-2">
+            <span class="esa-label">Every claim traces back to</span>
+            <ul class="esa-sources">
+              <li><span class="esa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span>A dataset</li>
+              <li><span class="esa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10.5l1.5 1.5 2.5-2.5M8.5 16l1.5 1.5 2.5-2.5M14.5 11h1.5M14.5 16.5h1.5"/></svg></span>A survey</li>
+              <li><span class="esa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5M10.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/></svg></span>A research partner</li>
+              <li><span class="esa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg></span>A properly attributed third-party study</li>
+            </ul>
+          </div>
+        </div>
+        <div class="esa-note reveal reveal-delay-1">
+          <span class="esa-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg></span>
+          <div><span class="esa-label">No evidence, no claim</span><p>Where evidence doesn’t exist to support a claim we’d otherwise want to make, the claim doesn’t get made; a gap in a page is preferable to a confident-sounding statement with nothing behind it.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="primary-sources-before-secondary-summaries-heading">
+    <section class="es-rule es-rule--primary" aria-labelledby="primary-sources-before-secondary-summaries-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="primary-sources-before-secondary-summaries-heading">Primary Sources Before Secondary Summaries</h2>
+        <div class="ess-head">
+          <div class="section-header reveal">
+            <h2 id="primary-sources-before-secondary-summaries-heading">Primary Sources Before Secondary Summaries</h2>
+          </div>
+          <p class="ess-lead reveal reveal-delay-1">Where practical, RevXForge cites and links the original source of a finding rather than a summary of that source written by a third party.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Where practical, RevXForge cites and links the original source of a finding rather than a summary of that source written by a third party. A secondary summary can introduce its own errors or misrepresent a nuance in the original data, so going to the primary source directly — and linking to it — reduces that risk and lets a reader verify the claim themselves.</p>
+        <div class="esa-body">
+          <!-- Decorative: citing the original directly versus citing it through a third-party summary. -->
+          <div class="esp-visual reveal reveal-delay-1" aria-hidden="true">
+            <div class="esp-route esp-route--yes">
+              <span class="esp-cap">What we cite</span>
+              <div class="esp-path"><span class="esp-node esp-node--key">Original source</span><span class="esp-link"></span><span class="esp-node">RevXForge page</span></div>
+            </div>
+            <div class="esp-route esp-route--no">
+              <span class="esp-cap">What we avoid</span>
+              <div class="esp-path"><span class="esp-node">Original source</span><span class="esp-link"></span><span class="esp-node esp-node--warn">Third-party summary</span><span class="esp-link"></span><span class="esp-node">RevXForge page</span></div>
+            </div>
+          </div>
+          <div class="esa-src esp-why reveal reveal-delay-2">
+            <span class="esa-label">Why it matters</span>
+            <ul>
+              <li><strong>Summaries add risk</strong><p>A secondary summary can introduce its own errors or misrepresent a nuance in the original data.</p></li>
+              <li><strong>You can check it yourself</strong><p>Going to the primary source directly — and linking to it — reduces that risk and lets a reader verify the claim themselves.</p></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="every-metric-gets-defined-heading">
+    <section class="es-rule es-rule--metric" aria-labelledby="every-metric-gets-defined-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="every-metric-gets-defined-heading">Every Metric Gets Defined</h2>
+        <div class="ess-head">
+          <div class="section-header reveal">
+            <h2 id="every-metric-gets-defined-heading">Every Metric Gets Defined</h2>
+          </div>
+          <p class="ess-lead reveal reveal-delay-1">Every page that uses a specific metric defines exactly what it means by that metric.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>“Conversion rate” measured from MQL to close and “conversion rate” measured from SQL to close are different statistics that happen to share a name. Every page that uses a specific metric defines exactly what it means by that metric — the numerator, the denominator and the stage boundaries — rather than assuming a shared understanding that often doesn’t actually exist across readers or even across other publications.</p>
+        <div class="esa-body">
+          <div class="esm-visual reveal reveal-delay-1">
+            <span class="esa-label">Same name, different statistics</span>
+            <p class="esm-intro">“Conversion rate” measured from MQL to close and “conversion rate” measured from SQL to close are different statistics that happen to share a name.</p>
+            <!-- Decorative: the same funnel, with each "conversion rate" spanning a different range of stages. -->
+            <div class="esm-funnel" aria-hidden="true">
+              <div class="esm-stages"><span>Lead</span><span>MQL</span><span>SQL</span><span>Close</span></div>
+              <div class="esm-row"><span class="esm-name">Conversion rate</span><span class="esm-track"><i style="grid-column:2 / 5"></i></span></div>
+              <div class="esm-ne">≠</div>
+              <div class="esm-row"><span class="esm-name">Conversion rate</span><span class="esm-track"><i class="esm-alt" style="grid-column:3 / 5"></i></span></div>
+            </div>
+          </div>
+          <div class="esa-src esp-why reveal reveal-delay-2">
+            <span class="esa-label">Every definition states</span>
+            <ul class="esm-parts">
+              <li><span class="esm-key" aria-hidden="true">01</span><div><strong>The numerator</strong><p>What’s being counted.</p></div></li>
+              <li><span class="esm-key" aria-hidden="true">02</span><div><strong>The denominator</strong><p>What it’s counted against.</p></div></li>
+              <li><span class="esm-key" aria-hidden="true">03</span><div><strong>The stage boundaries</strong><p>Where the measurement starts and stops.</p></div></li>
+            </ul>
+            <p class="esm-close">We don’t assume a shared understanding — one that often doesn’t actually exist across readers or even across other publications.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="visible-dates-and-update-history-heading">
+    <section class="es-rule es-rule--dates" aria-labelledby="visible-dates-and-update-history-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="visible-dates-and-update-history-heading">Visible Dates and Update History</h2>
+        <div class="ess-head">
+          <div class="section-header reveal">
+            <h2 id="visible-dates-and-update-history-heading">Visible Dates and Update History</h2>
+          </div>
+          <p class="ess-lead reveal reveal-delay-1">Every research page, benchmark and report should show when it was published and when it was last reviewed.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Every research page, benchmark and report should show when it was published and when it was last reviewed. Where a figure changes meaningfully between updates, we keep a record of the change rather than silently overwriting it, so a reader who cited an earlier version can understand what changed.</p>
+        <div class="esa-body">
+          <!-- Decorative: the top of a research page, with both dates on show. -->
+          <div class="esd-page reveal reveal-delay-1" aria-hidden="true">
+            <div class="esd-chrome"><i></i><i></i><i></i></div>
+            <div class="esd-doc">
+              <span class="esd-kind">Research · Benchmark · Report</span>
+              <b class="esd-title"></b><b class="esd-title esd-title--short"></b>
+              <div class="esd-stamps">
+                <span class="esd-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Published</span>
+                <span class="esd-stamp esd-stamp--key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg>Last reviewed</span>
+              </div>
+              <b class="esd-line"></b><b class="esd-line"></b><b class="esd-line esd-line--short"></b>
+            </div>
+          </div>
+          <div class="esa-src reveal reveal-delay-2">
+            <span class="esa-label">When a figure changes</span>
+            <p class="esd-copy">Where a figure changes meaningfully between updates, we keep a record of the change rather than silently overwriting it, so a reader who cited an earlier version can understand what changed.</p>
+            <!-- Decorative: a change record, newest first, with the earlier version kept. -->
+            <ol class="esd-log" aria-hidden="true">
+              <li class="esd-log--now"><span class="esd-tag">Current</span><span class="esd-bar"><b style="--w:74%"></b></span></li>
+              <li><span class="esd-tag">Earlier version</span><span class="esd-bar"><b style="--w:58%"></b></span><span class="esd-kept">Kept on record</span></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="corrections-policy-heading">
+    <section class="es-rule es-rule--corrections" aria-labelledby="corrections-policy-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="corrections-policy-heading">Corrections Policy</h2>
+        <div class="ess-head">
+          <div class="section-header reveal">
+            <h2 id="corrections-policy-heading">Corrections Policy</h2>
+          </div>
+          <p class="ess-lead reveal reveal-delay-1">Material errors are corrected as soon as they’re identified.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Material errors are corrected as soon as they’re identified, whether flagged internally or reported through the <a href="contact.html"><strong>Contact</strong></a> page. A correction is noted on the page itself — what changed, and when — rather than quietly edited away as though the error never existed. Minor corrections, such as a typo or a broken link with no effect on the substance of a finding, are fixed without a formal correction note, since flagging every typo would make substantive corrections harder to notice among the noise.</p>
+        <div class="esc-body">
+          <div class="esa-src esc-major reveal reveal-delay-1">
+            <span class="esa-label">Material error</span>
+            <p class="esc-intro">A correction is noted on the page itself, rather than quietly edited away as though the error never existed.</p>
+            <!-- Decorative: a correction note as it appears on a page. -->
+            <div class="esc-notice" aria-hidden="true">
+              <span class="esc-notice-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5l4.5 4.5L9 19.5H4.5V15z"/><path d="M12.5 7l4.5 4.5"/></svg>Correction</span>
+              <span class="esc-notice-row"><em>What changed</em><b style="--w:82%"></b></span>
+              <span class="esc-notice-row"><em>When</em><b style="--w:40%"></b></span>
+            </div>
+          </div>
+          <div class="esc-minor reveal reveal-delay-2">
+            <span class="esa-label">Minor correction</span>
+            <ul class="esc-chips" aria-label="Examples of minor corrections">
+              <li>Typo</li>
+              <li>Broken link</li>
+            </ul>
+            <p>Minor corrections with no effect on the substance of a finding are fixed without a formal correction note.</p>
+            <p class="esc-why"><strong>Why:</strong> flagging every typo would make substantive corrections harder to notice among the noise.</p>
+          </div>
+        </div>
+        <div class="esa-note esc-report reveal reveal-delay-1">
+          <span class="esa-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg></span>
+          <div><span class="esa-label">Spotted an error?</span><p>Errors are corrected whether flagged internally or reported through the <a href="contact.html"><strong>Contact</strong></a> page.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="authorship-and-review-heading">
+    <section class="es-rule es-rule--author" aria-labelledby="authorship-and-review-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="authorship-and-review-heading">Authorship and Review</h2>
+        <div class="ess-head">
+          <div class="section-header reveal">
+            <h2 id="authorship-and-review-heading">Authorship and Review</h2>
+          </div>
+          <p class="ess-lead reveal reveal-delay-1">We commit to naming the author or reviewer on research, benchmark and report pages.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>We commit to naming the author or reviewer on research, benchmark and report pages, consistent with a normal editorial standard for content making factual, sourced claims. This may not apply to every short educational page, but it applies wherever a claim carries enough weight that a reader would reasonably want to know who stands behind it.</p>
+        <div class="esa-body">
+          <div class="esw-card reveal reveal-delay-1">
+            <span class="esa-label">Who stands behind it</span>
+            <!-- Decorative: a page byline naming the author and the reviewer. -->
+            <div class="esw-byline" aria-hidden="true">
+              <div class="esw-person"><span class="esw-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.7-3.6 3.4-5.8 7-5.8s6.3 2.2 7 5.8"/></svg></span><div><em>Author</em><b style="--w:62%"></b></div></div>
+              <div class="esw-person"><span class="esw-avatar esw-avatar--rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8.5" r="3.5"/><path d="M3 20c.7-3.6 3.4-5.8 7-5.8 1.6 0 3 .4 4.1 1.2"/><path d="M15 18l2 2 4-4.5"/></svg></span><div><em>Reviewed by</em><b style="--w:48%"></b></div></div>
+            </div>
+            <p>Consistent with a normal editorial standard for content making factual, sourced claims.</p>
+          </div>
+          <div class="esa-src esw-scope reveal reveal-delay-2">
+            <span class="esa-label">Where it applies</span>
+            <ul class="esw-yes">
+              <li>Research</li>
+              <li>Benchmarks</li>
+              <li>Reports</li>
+            </ul>
+            <p>It applies wherever a claim carries enough weight that a reader would reasonably want to know who stands behind it.</p>
+            <p class="esw-maybe"><span>Exception</span>This may not apply to every short educational page.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="disclosure-of-commercial-relationships-heading">
+    <section class="es-rule es-rule--disclose" aria-labelledby="disclosure-of-commercial-relationships-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="disclosure-of-commercial-relationships-heading">Disclosure of Commercial Relationships</h2>
+        <div class="ess-head">
+          <div class="section-header reveal">
+            <h2 id="disclosure-of-commercial-relationships-heading">Disclosure of Commercial Relationships</h2>
+          </div>
+          <p class="ess-lead reveal reveal-delay-1">RevXForge is part of MOTM Technologies, and we say so wherever it’s relevant.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>RevXForge is part of MOTM Technologies, and we say so wherever it’s relevant. Where any other commercial relationship — a data-sharing partnership, a research-partner arrangement, or another connection — could plausibly affect how you read a piece of content, we commit to disclosing it on the relevant page. This applies even where the relationship wouldn’t obviously bias the finding, because you should be able to make that judgment for yourself with the full information.</p>
+        <div class="esa-body">
+          <div class="esx-own reveal reveal-delay-1">
+            <span class="esa-label">Who owns RevXForge</span>
+            <!-- Decorative: the ownership relationship as a simple parent/brand diagram. -->
+            <div class="esx-tree" aria-hidden="true">
+              <span class="esx-node esx-node--parent">MOTM Technologies</span>
+              <span class="esx-stem"></span>
+              <span class="esx-node esx-node--brand">RevX<span>Forge</span></span>
+            </div>
+            <p>Stated wherever it’s relevant.</p>
+          </div>
+          <div class="esa-src esx-other reveal reveal-delay-2">
+            <span class="esa-label">Any other commercial relationship</span>
+            <ul class="esx-chips">
+              <li>Data-sharing partnership</li>
+              <li>Research-partner arrangement</li>
+              <li>Another connection</li>
+            </ul>
+            <p>Where any of these could plausibly affect how you read a piece of content, we commit to disclosing it on the relevant page.</p>
+          </div>
+        </div>
+        <div class="esa-note reveal reveal-delay-1">
+          <span class="esa-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
+          <div><span class="esa-label">Even when it wouldn’t obviously bias the finding</span><p>This applies even where the relationship wouldn’t obviously bias the finding, because you should be able to make that judgment for yourself with the full information.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="rs-rule-section es-ai-section" aria-labelledby="our-ai-use-policy-heading">
+    <section class="rs-rule-section es-ai-section es-ai--v2" aria-labelledby="our-ai-use-policy-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker rs-kpill">Responsible AI</span>
           <h2 id="our-ai-use-policy-heading">Our <span class="rs-accent">AI Use Policy</span></h2>
-          <!-- Text-free flow: AI draft → page → human check. -->
-          <div class="es-ai-flow" aria-hidden="true">
-            <span class="es-ai-node is-ai"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></svg></span>
-            <span class="es-ai-link"></span>
-            <span class="es-ai-doc"><i></i><i></i><i></i><i></i></span>
-            <span class="es-ai-link is-solid"></span>
-            <span class="es-ai-node is-human"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
+          <p class="esi-lead">We may use AI to help draft content. It never replaces human fact-checking, source verification or editorial review.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>We may use AI to help draft content. It never replaces human fact-checking, source verification or editorial review. A person checks every important claim against its source before we publish it. Where AI-generated illustrative or derived figures appear (as opposed to sourced data), they’re labeled as such consistent with the evidence hierarchy described on <a href="methodology.html"><strong>Methodology</strong></a>.</p>
+        <div class="esi-body reveal reveal-delay-1">
+          <ol class="esi-flow">
+            <li class="esi-step esi-step--ai"><span class="esi-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></svg></span><div><span class="esi-tag">Optional</span><strong>AI may help draft</strong></div></li>
+            <li class="esi-step esi-step--human"><span class="esi-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8.5" r="3.5"/><path d="M3 20c.7-3.6 3.4-5.8 7-5.8 1.6 0 3 .4 4.1 1.2"/><path d="M15 18l2 2 4-4.5"/></svg></span><div><span class="esi-tag">Always</span><strong>A person checks every important claim against its source</strong></div></li>
+            <li class="esi-step esi-step--pub"><span class="esi-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><span class="esi-tag">Then</span><strong>We publish it</strong></div></li>
+          </ol>
+          <div class="esi-card">
+            <span class="esi-label">AI never replaces</span>
+            <ul class="esi-chips">
+              <li>Human fact-checking</li>
+              <li>Source verification</li>
+              <li>Editorial review</li>
+            </ul>
+            <div class="esi-rule">
+              <span class="esi-label">Labeled, not hidden</span>
+              <p>Where AI-generated illustrative or derived figures appear (as opposed to sourced data), they’re labeled as such consistent with the evidence hierarchy described on <a href="methodology.html"><strong>Methodology</strong></a>.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="rp-chapter" aria-labelledby="what-happens-when-standards-aren-t-met-heading">
+    <section class="rp-chapter es-miss" aria-labelledby="what-happens-when-standards-aren-t-met-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker rs-kpill">Corrections</span>
           <h2 id="what-happens-when-standards-aren-t-met-heading">What Happens When Standards <span class="rs-accent">Aren’t Met</span></h2>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>If a page is found to fall short of these standards — an unsourced claim slipped through, a metric definition was missing, a commercial relationship wasn’t disclosed — it’s corrected under the same corrections policy described above, and the underlying process is reviewed to understand how the gap occurred, not just to patch the individual page.</p>
+        <div class="esn-body reveal reveal-delay-1">
+          <div class="esn-gaps">
+            <span class="esn-label">If a page is found to fall short — for example</span>
+            <ul>
+              <li><span class="esn-x" aria-hidden="true"></span>An unsourced claim slipped through</li>
+              <li><span class="esn-x" aria-hidden="true"></span>A metric definition was missing</li>
+              <li><span class="esn-x" aria-hidden="true"></span>A commercial relationship wasn’t disclosed</li>
+            </ul>
+          </div>
+          <span class="esn-arrow" aria-hidden="true"></span>
+          <ol class="esn-fix">
+            <li><span class="esn-step" aria-hidden="true">01</span><div><strong>The page is corrected</strong><p>Under the same <a href="#corrections-policy-heading">corrections policy</a> described above.</p></div></li>
+            <li><span class="esn-step" aria-hidden="true">02</span><div><strong>The process is reviewed</strong><p>To understand how the gap occurred, not just to patch the individual page.</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -516,8 +966,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker rs-kpill">Why It Matters</span>
           <h2 id="why-these-standards-exist-at-all-heading">Why These Standards <span class="rs-accent">Exist at All</span></h2>
         </div>
-        <div class="copy-block fw-use-card reveal reveal-delay-1">
-          <p>RevXForge’s usefulness depends entirely on whether a reader can trust a figure enough to act on it — hire against it, price against it, plan against it. Standards that exist only as a page nobody reads don’t accomplish that; they have to actually shape what gets published, every time, including on pages that will never get much traffic and where cutting a corner would go mostly unnoticed. That consistency is the actual point of publishing this page at all.</p>
+        <div class="esy-wrap">
+          <div class="esy-act reveal reveal-delay-1">
+            <p class="esy-lead">RevXForge’s usefulness depends entirely on whether a reader can trust a figure enough to act on it.</p>
+            <ul class="esy-acts">
+              <li><span class="esy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M19 8v6M16 11h6"/></svg></span>Hire against it</li>
+              <li><span class="esy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5l8-8H20v8.5l-8 8z"/><circle cx="15.5" cy="8.5" r="1.4"/></svg></span>Price against it</li>
+              <li><span class="esy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14.5l2 2 4-4"/></svg></span>Plan against it</li>
+            </ul>
+          </div>
+          <div class="esy-compare reveal reveal-delay-2">
+            <div class="esy-no">
+              <span class="esy-label">Not enough</span>
+              <p>Standards that exist only as a page nobody reads don’t accomplish that.</p>
+            </div>
+            <div class="esy-yes">
+              <span class="esy-label">What they have to do</span>
+              <p>Actually shape what gets published, every time — including on pages that will never get much traffic and where cutting a corner would go mostly unnoticed.</p>
+            </div>
+          </div>
+          <p class="esy-close reveal reveal-delay-2">That consistency is the actual point of publishing this page at all.</p>
         </div>
       </div>
     </section>
@@ -556,27 +1024,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
-    <section class="closing-cta-section fw-cta-section es-cta-section" aria-labelledby="es-cta-heading">
+    <section class="closing-cta-section fw-cta-section es-cta-section es-cta--index" aria-labelledby="es-cta-heading">
       <div class="container fw-cta">
         <div class="fw-cta-head">
-          <span class="kicker rs-kpill reveal">Related</span>
+          <span class="kicker rs-kpill esr-kicker reveal">Related<span class="esr-count">5 pages</span></span>
           <h2 id="es-cta-heading" class="reveal reveal-delay-1">Related <span class="rs-accent">Pages</span></h2>
           <div class="fw-cta-actions reveal reveal-delay-2">
             <a href="methodology.html" class="btn btn--primary btn--lg">Read Our Methodology<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             <a href="contact.html#form-heading" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 14V2.5M3.5 3h8l-1.75 3 1.75 3h-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Report an Error</a>
           </div>
         </div>
-        <div class="fw-cta-body reveal reveal-delay-2">
-          <!-- Text-free map of the three related pages: methodology, sources, contact. -->
-          <div class="es-cta-map" aria-hidden="true">
-            <span class="es-cta-node"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
-            <i></i>
-            <span class="es-cta-node is-hub"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-            <i></i>
-            <span class="es-cta-node"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5L12 13l8.5-6.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-          </div>
-          <p>For the specific process behind how a figure is sourced, segmented and verified before publication, see <a href="methodology.html"><strong>Methodology</strong></a>. For the external sources referenced across the site, see <a href="sources.html"><strong>Sources</strong></a>. For how reports are built and when they’re published, see <a href="reports.html"><strong>Reports</strong></a>, and for who we are, see <a href="about.html"><strong>About</strong></a>. To flag an error directly, use the form on <a href="contact.html#form-heading"><strong>Contact</strong></a>.</p>
-        </div>
+        <ol class="esr-index reveal reveal-delay-2">
+          <li><a href="methodology.html"><span class="esr-num" aria-hidden="true">01</span><strong>Methodology</strong><span class="esr-desc">The specific process behind how a figure is sourced, segmented and verified before publication.</span><i class="esr-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="sources.html"><span class="esr-num" aria-hidden="true">02</span><strong>Sources</strong><span class="esr-desc">The external sources referenced across the site.</span><i class="esr-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="reports.html"><span class="esr-num" aria-hidden="true">03</span><strong>Reports</strong><span class="esr-desc">How reports are built and when they’re published.</span><i class="esr-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="about.html"><span class="esr-num" aria-hidden="true">04</span><strong>About</strong><span class="esr-desc">Who we are.</span><i class="esr-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="contact.html#form-heading"><span class="esr-num" aria-hidden="true">05</span><strong>Contact</strong><span class="esr-desc">To flag an error directly, use the form on our Contact page.</span><i class="esr-arrow" aria-hidden="true"></i></a></li>
+        </ol>
       </div>
     </section>
 

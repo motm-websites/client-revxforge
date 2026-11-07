@@ -300,6 +300,87 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .mts-blend-bar, .mts-seg-bar { height: 90px; }
       .mts-blend-bar { padding: 0 38%; }
     }
+    /* Page-only: "The Verification Process Before Publishing" (four-check grid + human/AI note; reuses .mts-head/.mts-lead). */
+    .es-rule--verify .container { display: block; }
+    .mtv-checks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: none; }
+    .mtv-checks li { position: relative; display: flex; flex-direction: column; padding: 1.4rem 1.3rem 1.3rem; border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); border-top: 4px solid var(--accent); }
+    .mtv-tick { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 1.1rem; border-radius: 12px; color: #fff; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-subtle); }
+    .mtv-tick svg { width: 20px; height: 20px; }
+    .mtv-num { position: absolute; top: 1.25rem; right: 1.3rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text-secondary); }
+    .mtv-checks strong { display: block; margin-bottom: 0.4rem; font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
+    .es-rule--verify .mtv-checks p { margin: 0; font-size: 0.96rem; line-height: 1.6; color: var(--text-secondary); }
+    .mtv-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem 1.5rem; align-items: baseline; margin-top: 1rem; padding: 1.3rem 1.6rem; border-radius: 20px; color: #fff; background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .mtv-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff8a72; white-space: nowrap; }
+    .es-rule--verify .mtv-note p, .es-rule--privacy .mtv-note p { margin: 0; font-size: 1rem; line-height: 1.65; color: rgba(255, 255, 255, 0.82); }
+    .es-rule--verify .mtv-note a { color: #fff; text-decoration: underline; text-decoration-color: #ff8a72; text-underline-offset: 3px; }
+    @media (max-width: 1000px) { .mtv-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .mtv-checks, .mtv-note { grid-template-columns: minmax(0, 1fr); } }
+    /* Page-only: "How Figures Are Updated Over Time" (version-history visual + dark steps panel; reuses .mts-head/.mts-body/.mtc-step). */
+    .es-rule--update .container { display: block; }
+    .mtu-visual { padding: 1.4rem 1.5rem; border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); }
+    .mtu-history { position: relative; display: grid; gap: 1.1rem; }
+    .mtu-history::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--panel-border); }
+    .mtu-history li { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .mtu-history li > div { display: grid; gap: 0.45rem; padding: 0.9rem 1rem; border-radius: 12px; background: var(--canvas); border: 1px solid var(--panel-border); }
+    .mtu-current > div { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-subtle); background: #fff; }
+    .mtu-dot { position: relative; z-index: 1; width: 16px; height: 16px; margin-top: 0.95rem; border-radius: 50%; background: #fff; border: 2px solid #b5b0a9; }
+    .mtu-current .mtu-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px var(--accent-subtle); }
+    .mtu-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+    .mtu-current .mtu-tag { color: var(--accent); }
+    .mtu-bar { display: block; height: 10px; border-radius: 99px; background: rgba(17, 17, 17, 0.06); }
+    .mtu-bar b { display: block; width: var(--w); height: 100%; border-radius: 99px; background: linear-gradient(90deg, #c9c4bd, #9a958e); }
+    .mtu-current .mtu-bar b { background: linear-gradient(90deg, #ff8a72, var(--accent)); }
+    .mtu-meta { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); }
+    .mtu-copy { padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; color: #fff; background: radial-gradient(ellipse 60% 80% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .mtu-copy ol { display: grid; gap: 1.1rem; }
+    .mtu-copy li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; padding-bottom: 1.1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .mtu-copy li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .mtu-copy strong { display: block; margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; color: #fff; }
+    .es-rule--update .mtu-copy p { margin: 0; font-size: 0.96rem; line-height: 1.65; color: rgba(255, 255, 255, 0.74); }
+    .es-rule--update .mtu-copy a, .es-rule--update .mtu-copy a strong { display: inline; margin: 0; font-size: inherit; color: #fff; text-decoration: underline; text-decoration-color: #ff8a72; text-underline-offset: 3px; }
+    /* Page-only: "Data Handling and Privacy" (three-step flow; reuses .mts-head and the .mtv-note strip). */
+    .es-rule--privacy .container { display: block; }
+    .mtp-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+    .mtp-flow li { position: relative; display: flex; flex-direction: column; padding: 1.4rem 1.3rem 1.3rem; border-radius: 20px; background: #fff; border: 1px solid var(--panel-border); }
+    .mtp-flow li:nth-child(2) { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-subtle); }
+    .mtp-flow li:not(:last-child)::after { content: ''; position: absolute; right: -1.75rem; top: 50%; width: 10px; height: 10px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+    .mtp-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 1.1rem; border-radius: 12px; color: var(--accent); background: var(--accent-subtle); }
+    .mtp-flow li:nth-child(2) .mtp-icon { color: #fff; background: var(--accent); }
+    .mtp-icon svg { width: 20px; height: 20px; }
+    .mtp-step { margin-bottom: 0.35rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+    .mtp-flow strong { display: block; margin-bottom: 0.35rem; font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
+    .es-rule--privacy .mtp-flow p { margin: 0; font-size: 0.96rem; line-height: 1.6; color: var(--text-secondary); }
+    @media (max-width: 760px) {
+      .mtp-flow { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .mtp-flow li:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -1.3rem; transform: translateX(-50%) rotate(135deg); }
+    }
+    /* Page-only: "When the Evidence Is Thin" (keeps the blueprint band; do/don't card + dark limits panel). */
+    .mtt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; max-width: 1080px; margin-inline: auto; align-items: stretch; }
+    .mtt-label { display: block; margin-bottom: 1rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); }
+    .mtt-do { position: relative; display: flex; flex-direction: column; padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; background: #fff; border: 1px dashed var(--accent-border); box-shadow: 0 30px 60px -35px rgba(17, 17, 17, 0.3); }
+    .mtt-do > p { margin: 0 0 0.9rem; font-size: 1.02rem; line-height: 1.7; color: var(--text-primary); }
+    .mtt-scale { display: grid; gap: 0.7rem; margin-bottom: 1.3rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--panel-border); }
+    .mtt-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.9rem; align-items: center; }
+    .mtt-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-primary); }
+    .mtt-row--no .mtt-name { color: rgba(17, 17, 17, 0.45); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+    .mtt-track { position: relative; display: block; height: 10px; border-radius: 99px; background: rgba(17, 17, 17, 0.07); }
+    .mtt-point { position: absolute; left: 58%; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: #b5b0a9; transform: translate(-50%, -50%); }
+    .mtt-band { position: absolute; left: 38%; width: 36%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ff8a72, var(--accent)); }
+    .mtt-dir { position: absolute; left: 20%; width: 55%; top: 50%; height: 2px; background: var(--accent); transform: translateY(-50%); }
+    .mtt-dir::after { content: ''; position: absolute; right: -1px; top: 50%; width: 8px; height: 8px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+    .mtt-do .mtt-dont { position: relative; margin: auto 0 0; padding: 0.9rem 1rem 0.9rem 2.6rem; border-radius: 12px; font-size: 0.96rem; font-weight: 600; line-height: 1.5; background: var(--accent-subtle); }
+    .mtt-dont::before, .mtt-dont::after { content: ''; position: absolute; left: 1.05rem; top: 50%; width: 12px; height: 2px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+    .mtt-dont::after { transform: rotate(-45deg); }
+    .mtt-limits { padding: clamp(1.4rem, 2.6vw, 1.9rem); border-radius: 20px; color: #fff; background: radial-gradient(ellipse 60% 80% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
+    .mtt-limits .mtt-label { color: #ff8a72; }
+    .mtt-limits .mtt-intro { margin: 0 0 1.1rem; font-family: var(--font-display); font-size: 1.08rem; font-weight: 500; line-height: 1.5; color: #fff; }
+    .mtt-limits ul { display: grid; gap: 1rem; }
+    .mtt-limits li { position: relative; padding: 0 0 1rem 1.6rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .mtt-limits li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .mtt-limits li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(205, 62, 45, 0.25); }
+    .mtt-limits strong { display: block; margin-bottom: 0.2rem; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; color: #fff; }
+    .mtt-limits li p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: rgba(255, 255, 255, 0.74); }
+    @media (max-width: 900px) { .mtt-grid { grid-template-columns: minmax(0, 1fr); } }
     /* Page-only: six evidence tiers (shared styles stop at five), the recorded-fields list and CTA links. */
     .mt-tier:nth-child(6) { --step: 5; }
     .mt-tier:nth-child(5)::after { --strength-n: 32; opacity: 0.35; }
@@ -746,35 +827,73 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="the-verification-process-before-publishing-heading">
+    <section class="es-rule es-rule--verify" aria-labelledby="the-verification-process-before-publishing-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="the-verification-process-before-publishing-heading">The Verification Process Before Publishing</h2>
+        <div class="mts-head">
+          <div class="section-header reveal">
+            <h2 id="the-verification-process-before-publishing-heading">The Verification Process Before Publishing</h2>
+          </div>
+          <p class="mts-lead reveal reveal-delay-1">Before a benchmark, research finding or report goes live, it’s checked against four things.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Before a benchmark, research finding or report goes live, it’s checked against four things: the underlying source or dataset matches what the page claims to cite; the metric definition on the page matches how the figure was actually calculated in the source; the stated population and time period are accurate; and any limitation material enough to affect how a reader should interpret the finding is disclosed. This process applies whether the initial draft was produced by a human researcher or with AI assistance — see <a href="editorial-standards.html"><strong>Editorial Standards</strong></a> for how that distinction is handled specifically.</p>
+        <ol class="mtv-checks">
+          <li class="reveal reveal-delay-1"><span class="mtv-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mtv-num" aria-hidden="true">01</span><strong>Source</strong><p>The underlying source or dataset matches what the page claims to cite.</p></li>
+          <li class="reveal reveal-delay-1"><span class="mtv-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mtv-num" aria-hidden="true">02</span><strong>Metric definition</strong><p>The definition on the page matches how the figure was actually calculated in the source.</p></li>
+          <li class="reveal reveal-delay-2"><span class="mtv-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mtv-num" aria-hidden="true">03</span><strong>Population &amp; time period</strong><p>The stated population and time period are accurate.</p></li>
+          <li class="reveal reveal-delay-2"><span class="mtv-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mtv-num" aria-hidden="true">04</span><strong>Material limitations</strong><p>Any limitation material enough to affect how a reader should interpret the finding is disclosed.</p></li>
+        </ol>
+        <div class="mtv-note reveal reveal-delay-1">
+          <span class="mtv-label">Human or AI-assisted</span>
+          <p>This process applies whether the initial draft was produced by a human researcher or with AI assistance — see <a href="editorial-standards.html"><strong>Editorial Standards</strong></a> for how that distinction is handled specifically.</p>
         </div>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="how-figures-are-updated-over-time-heading">
+    <section class="es-rule es-rule--update" aria-labelledby="how-figures-are-updated-over-time-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="how-figures-are-updated-over-time-heading">How Figures Are Updated Over Time</h2>
+        <div class="mts-head">
+          <div class="section-header reveal">
+            <h2 id="how-figures-are-updated-over-time-heading">How Figures Are Updated Over Time</h2>
+          </div>
+          <p class="mts-lead reveal reveal-delay-1">Revenue data ages, so every benchmark shows a last-reviewed date.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>Revenue data ages, so every benchmark shows a last-reviewed date, and figures are refreshed as often as the underlying data allows rather than on a schedule we can’t keep. Where a figure changes meaningfully between updates, the previous figure and update date remain referenceable rather than silently overwritten, so a reader citing an older figure externally can understand what changed and why. Reports are published when the data supports them, as explained on the <a href="reports.html"><strong>Reports</strong></a> page.</p>
+        <div class="mts-body">
+          <!-- Decorative: a figure's version history, newest first, with the older entry kept rather than overwritten. -->
+          <div class="mtu-visual reveal reveal-delay-1" aria-hidden="true">
+            <span class="mts-cap">Figure history</span>
+            <ol class="mtu-history">
+              <li class="mtu-current"><span class="mtu-dot"></span><div><span class="mtu-tag">Current</span><span class="mtu-bar"><b style="--w:72%"></b></span><span class="mtu-meta">Last reviewed · latest update</span></div></li>
+              <li><span class="mtu-dot"></span><div><span class="mtu-tag">Previous</span><span class="mtu-bar"><b style="--w:58%"></b></span><span class="mtu-meta">Kept referenceable · earlier update</span></div></li>
+              <li><span class="mtu-dot"></span><div><span class="mtu-tag">Earlier</span><span class="mtu-bar"><b style="--w:50%"></b></span><span class="mtu-meta">Kept referenceable · first published</span></div></li>
+            </ol>
+          </div>
+          <div class="mtu-copy reveal reveal-delay-2">
+            <span class="mts-label">How we keep figures current</span>
+            <ol>
+              <li><span class="mtc-step" aria-hidden="true">01</span><div><strong>Refreshed as data allows</strong><p>Figures are refreshed as often as the underlying data allows rather than on a schedule we can’t keep.</p></div></li>
+              <li><span class="mtc-step" aria-hidden="true">02</span><div><strong>Never silently overwritten</strong><p>Where a figure changes meaningfully between updates, the previous figure and update date remain referenceable, so a reader citing an older figure externally can understand what changed and why.</p></div></li>
+              <li><span class="mtc-step" aria-hidden="true">03</span><div><strong>Reports follow the data</strong><p>Reports are published when the data supports them, as explained on the <a href="reports.html"><strong>Reports</strong></a> page.</p></div></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="es-rule" aria-labelledby="data-handling-and-privacy-heading">
+    <section class="es-rule es-rule--privacy" aria-labelledby="data-handling-and-privacy-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 id="data-handling-and-privacy-heading">Data Handling and Privacy</h2>
+        <div class="mts-head">
+          <div class="section-header reveal">
+            <h2 id="data-handling-and-privacy-heading">Data Handling and Privacy</h2>
+          </div>
+          <p class="mts-lead reveal reveal-delay-1">If RevXForge research uses company or survey data, it is aggregated and anonymized before it’s used in any published finding.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>If RevXForge research uses company or survey data, it is aggregated and anonymized before it’s used in any published finding, and never tied to an identifiable company or respondent without explicit consent.</p>
+        <ol class="mtp-flow">
+          <li class="reveal reveal-delay-1"><span class="mtp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span><span class="mtp-step">Step 01</span><strong>Company or survey data</strong><p>Used in RevXForge research.</p></li>
+          <li class="reveal reveal-delay-1"><span class="mtp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg></span><span class="mtp-step">Step 02</span><strong>Aggregated &amp; anonymized</strong><p>Before it’s used in any published finding.</p></li>
+          <li class="reveal reveal-delay-2"><span class="mtp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11"/><path d="M10 19V6"/><path d="M15 19v-5"/><path d="M20 19V9"/></svg></span><span class="mtp-step">Step 03</span><strong>Published finding</strong><p>Built from the aggregated, anonymized data.</p></li>
+        </ol>
+        <div class="mtv-note reveal reveal-delay-1">
+          <span class="mtv-label">Explicit consent</span>
+          <p>Data is never tied to an identifiable company or respondent without explicit consent.</p>
         </div>
       </div>
     </section>
@@ -785,9 +904,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker rs-kpill">Its Limits</span>
           <h2 id="when-the-evidence-is-thin-heading">When the Evidence <span class="rs-accent">Is Thin</span></h2>
         </div>
-        <div class="copy-block fw-use-card reveal reveal-delay-1">
-          <p>If the evidence can’t support an exact benchmark, we give a range or a directional reading and explain why. We don’t invent segments to make a page look more authoritative.</p>
-          <p>A rigorous method reduces the risk of a misleading figure, but it doesn’t remove the uncertainty in research based on a sample, and it doesn’t make a benchmark automatically apply to your situation. It isn’t a claim that every figure is precise to the decimal point.</p>
+        <div class="mtt-grid">
+          <div class="mtt-do reveal reveal-delay-1">
+            <span class="mtt-label">When an exact figure isn’t supported</span>
+            <!-- Decorative: a false-precision point versus an honest range and a directional reading. -->
+            <div class="mtt-scale" aria-hidden="true">
+              <div class="mtt-row mtt-row--no"><span class="mtt-name">Exact figure</span><span class="mtt-track"><i class="mtt-point"></i></span></div>
+              <div class="mtt-row"><span class="mtt-name">Range</span><span class="mtt-track"><i class="mtt-band"></i></span></div>
+              <div class="mtt-row"><span class="mtt-name">Directional</span><span class="mtt-track"><i class="mtt-dir"></i></span></div>
+            </div>
+            <p>If the evidence can’t support an exact benchmark, we give a range or a directional reading and explain why.</p>
+            <p class="mtt-dont">We don’t invent segments to make a page look more authoritative.</p>
+          </div>
+          <div class="mtt-limits reveal reveal-delay-2">
+            <span class="mtt-label">What a rigorous method can’t do</span>
+            <p class="mtt-intro">A rigorous method reduces the risk of a misleading figure, but:</p>
+            <ul>
+              <li><strong>It doesn’t remove uncertainty</strong><p>Research based on a sample still carries uncertainty.</p></li>
+              <li><strong>It doesn’t make a benchmark yours</strong><p>A benchmark doesn’t automatically apply to your situation.</p></li>
+              <li><strong>It isn’t decimal-point precision</strong><p>It isn’t a claim that every figure is precise to the decimal point.</p></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -832,9 +969,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker rs-kpill reveal">See It Applied</span>
           <h2 id="mt-cta-heading" class="reveal reveal-delay-1">Where to Go for <span class="rs-accent">More Detail</span></h2>
         </div>
-        <div class="fw-cta-body reveal reveal-delay-2">
-          <p>For the broader editorial principles governing tone, corrections and disclosure across the site, see <a href="editorial-standards.html"><strong>Editorial Standards</strong></a>. For the index of external sources referenced throughout RevXForge, see <a href="sources.html"><strong>Sources</strong></a>. To see the evidence hierarchy and segmentation applied to a live set of figures, visit <a href="benchmarks.html"><strong>Benchmarks</strong></a>. For how reports are built and when they’re published, see <a href="reports.html"><strong>Reports</strong></a>, and for who we are, see <a href="about.html"><strong>About</strong></a>.</p>
-        </div>
+        <ul class="mtl-links reveal reveal-delay-2">
+          <li><a href="editorial-standards.html"><strong>Editorial Standards</strong><span>The broader editorial principles governing tone, corrections and disclosure across the site.</span><i class="mtl-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="sources.html"><strong>Sources</strong><span>The index of external sources referenced throughout RevXForge.</span><i class="mtl-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="benchmarks.html"><strong>Benchmarks</strong><span>The evidence hierarchy and segmentation applied to a live set of figures.</span><i class="mtl-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="reports.html"><strong>Reports</strong><span>How reports are built and when they’re published.</span><i class="mtl-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="about.html"><strong>About</strong><span>Who we are.</span><i class="mtl-arrow" aria-hidden="true"></i></a></li>
+        </ul>
         <div class="fw-cta-actions reveal reveal-delay-2">
           <a href="benchmarks.html" class="btn btn--primary btn--lg"><span>See Benchmarks</span><span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           <a href="editorial-standards.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Read Editorial Standards</a>
