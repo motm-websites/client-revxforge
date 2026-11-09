@@ -157,23 +157,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <style>
-    /* Page-only: light background for "Our B2B Revenue Calculators" (overrides the shared dark .rp-series-section). */
-    section#tool-library {
-      color: var(--text-primary);
-      background:
-        radial-gradient(ellipse 50% 60% at 100% 0%, rgba(205, 62, 45, 0.08), transparent 65%),
-        radial-gradient(ellipse 40% 50% at 0% 100%, rgba(205, 62, 45, 0.05), transparent 70%),
-        var(--canvas);
-    }
-    #tool-library .section-header h2 { color: var(--text-primary); }
-    #tool-library .pillar-card { background: #fff; border-color: var(--panel-border); }
-    #tool-library .pillar-card:hover { background: #fff; border-color: var(--accent-border); box-shadow: 0 24px 50px -30px rgba(205, 62, 45, 0.35); }
-    #tool-library .pillar-number { -webkit-text-stroke-color: rgba(17, 17, 17, 0.28); }
-    #tool-library .pillar-card h3 { color: var(--text-primary); }
-    #tool-library .pillar-card p { color: var(--text-secondary); }
-    #tool-library .pillar-card p strong { color: var(--text-primary); }
-  </style>
 
 </head>
 <body class="page-std">
@@ -426,18 +409,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
 
-    <section id="tool-library" class="rp-series-section" aria-labelledby="the-tool-library-heading">
+    <section id="tool-library" class="ca-lib" aria-labelledby="the-tool-library-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker rs-kpill">Free Tools</span>
-          <h2 id="the-tool-library-heading">Our B2B Revenue <span class="rs-accent">Calculators</span></h2>
+        <div class="ca-lib-head">
+          <div class="reveal">
+            <span class="kicker rs-kpill">Free Tools</span>
+            <h2 id="the-tool-library-heading">Our B2B Revenue <span class="rs-accent">Calculators</span></h2>
+          </div>
+          <p class="ca-lib-count reveal reveal-delay-1"><b>1</b> live now · <b>4</b> coming soon</p>
         </div>
-        <div class="pillars-grid cols-2">
-          <div class="pillar-card reveal"><span class="pillar-number">01</span><div><span class="kicker">Coming soon</span><h3>Revenue Pipeline Calculator</h3><p>Enter your revenue target, historical win rate, average deal size and timing assumptions. You get the pipeline you need and the estimated gap.</p><p><strong>Formula:</strong> required pipeline = revenue target ÷ historical win rate</p></div></div>
-          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><div><span class="kicker">Live</span><h3>Pipeline Coverage Calculator</h3><p>Enter your target, current pipeline and historical win rate. You get your implied coverage and the gap.</p><p><strong>Formula:</strong> coverage = qualified pipeline ÷ revenue target</p><a href="#tool-library" class="btn btn--primary" data-pcc-open style="margin-top:1rem;">Open the calculator</a></div></div>
-          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><div><span class="kicker">Coming soon</span><h3>Conversion Calculator</h3><p>Enter stage volumes and conversion rates. You see stage-by-stage leakage and what it does to downstream results.</p></div></div>
-          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><div><span class="kicker">Coming soon</span><h3>Sales Capacity Calculator</h3><p>Enter rep count, ramp status, target, deal size, cycle length and output assumptions. You get the capacity you need compared with the capacity you have.</p></div></div>
-          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><div><span class="kicker">Coming soon</span><h3>GTM Economics Calculator</h3><p>Enter fully loaded acquisition spend, customer volume, deal value and payback assumptions. You get an estimate of CAC and payback.</p><p><strong>Formula:</strong> CAC = fully loaded acquisition spend ÷ new customers acquired in the same period</p></div></div>
+
+        <article class="ca-lib-live reveal">
+          <div class="ca-lib-live-copy">
+            <span class="ca-lib-status is-live"><span aria-hidden="true"></span>Live</span>
+            <span class="ca-lib-num">02</span>
+            <h3>Pipeline Coverage Calculator</h3>
+            <p>Enter your target, current pipeline and historical win rate. You get your implied coverage and the gap.</p>
+            <a href="#tool-library" class="btn ca-lib-cta" data-pcc-open>
+              <span class="ca-lib-cta-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="1.75" width="10" height="12.5" rx="1.75" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 4.75h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.75 8h.01M8 8h.01M10.25 8h.01M5.75 10.75h.01M8 10.75h.01M10.25 10.75h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+              <span class="ca-lib-cta-text">Open the calculator<small>See your coverage and gap</small></span>
+              <span class="ca-lib-cta-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </div>
+          <div class="ca-lib-formula">
+            <span class="ca-lib-formula-label">Formula</span>
+            <div class="ca-lib-eq"><i class="is-out">Coverage</i><em>=</em><span class="ca-lib-frac"><i>Qualified pipeline</i><i>Revenue target</i></span></div>
+          </div>
+        </article>
+
+        <p class="ca-lib-soon-label reveal">Coming soon</p>
+        <div class="ca-lib-soon">
+          <article class="ca-lib-card reveal">
+            <span class="ca-lib-num">01</span>
+            <h3>Revenue Pipeline Calculator</h3>
+            <p>Enter your revenue target, historical win rate, average deal size and timing assumptions. You get the pipeline you need and the estimated gap.</p>
+            <p class="ca-lib-f"><strong>Formula:</strong> required pipeline = revenue target ÷ historical win rate</p>
+          </article>
+          <article class="ca-lib-card reveal reveal-delay-1">
+            <span class="ca-lib-num">03</span>
+            <h3>Conversion Calculator</h3>
+            <p>Enter stage volumes and conversion rates. You see stage-by-stage leakage and what it does to downstream results.</p>
+          </article>
+          <article class="ca-lib-card reveal reveal-delay-2">
+            <span class="ca-lib-num">04</span>
+            <h3>Sales Capacity Calculator</h3>
+            <p>Enter rep count, ramp status, target, deal size, cycle length and output assumptions. You get the capacity you need compared with the capacity you have.</p>
+          </article>
+          <article class="ca-lib-card reveal reveal-delay-3">
+            <span class="ca-lib-num">05</span>
+            <h3>GTM Economics Calculator</h3>
+            <p>Enter fully loaded acquisition spend, customer volume, deal value and payback assumptions. You get an estimate of CAC and payback.</p>
+            <p class="ca-lib-f"><strong>Formula:</strong> CAC = fully loaded acquisition spend ÷ new customers acquired in the same period</p>
+          </article>
         </div>
       </div>
     </section>
@@ -448,64 +471,103 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker rs-kpill">In Practice</span>
           <h2 id="a-worked-example-required-pipeline-heading">A Worked Example: <span class="rs-accent">Required Pipeline</span></h2>
         </div>
-        <div class="copy-block fw-use-card reveal reveal-delay-1">
-          <p><strong>Basic formula:</strong> required pipeline = revenue target ÷ historical win rate.</p>
-          <p>As an illustration, a $2 million target with a 25% win rate needs about $8 million of qualified pipeline. A 25% win rate implies you’d need about 4x coverage, so a generic “3x” rule would leave you roughly $2 million short. The right ratio depends on your own win rate.</p>
-          <p><em>This example is for explanation only, not a benchmark.</em></p>
-        </div>
-      </div>
-    </section>
+        <div class="ca-ex reveal reveal-delay-1">
+          <p class="ca-ex-formula"><span>Basic formula</span>required pipeline = revenue target ÷ historical win rate</p>
 
-    <section class="rs-why-section rs-why-section--flip" aria-labelledby="how-our-calculators-work-heading">
-      <div class="container">
-        <div class="split-band">
-          <div class="split-image-col reveal">
-            <img src="assets/tools-philosophy.jpg" alt="Transparent formula and assumptions displayed alongside a calculator output" loading="lazy">
+          <div class="ca-ex-eq">
+            <div class="ca-ex-term"><small>Revenue target</small><b>$2M</b></div>
+            <em aria-hidden="true">÷</em>
+            <div class="ca-ex-term"><small>Win rate</small><b>25%</b></div>
+            <em aria-hidden="true">=</em>
+            <div class="ca-ex-term is-out"><small>Required pipeline</small><b>≈ $8M</b></div>
           </div>
-          <div class="split-content-col">
-            <span class="kicker rs-kpill reveal">Our Approach</span>
-            <h2 id="how-our-calculators-work-heading" class="reveal reveal-delay-1">How Our Calculators <span class="rs-accent">Work</span></h2>
-            <div class="copy-block reveal reveal-delay-2">
-              <p><strong>We show the formula</strong> and the assumptions, so you can check the math or rebuild it in a spreadsheet. <strong>We explain what the result means</strong> and what it doesn’t. <strong>We link to the benchmark source</strong> wherever a calculator uses one. <strong>We don’t fake precision.</strong> Rough inputs produce directional answers, and we label them that way. <strong>We don’t gate basic results</strong> behind a form without a clear reason.</p>
-              <p>Your inputs stay in your browser. The calculator doesn’t store them or send them anywhere.</p>
+
+          <div class="ca-ex-bars">
+            <p class="ca-ex-bars-title">A 25% win rate implies about <strong>4x coverage</strong></p>
+            <div class="ca-ex-row">
+              <span class="ca-ex-row-name">Generic “3x” rule</span>
+              <div class="ca-ex-track" aria-hidden="true"><i></i><i></i><i></i><i class="is-gap">−$2M</i></div>
+              <span class="ca-ex-row-val is-short">$6M · roughly $2M short</span>
+            </div>
+            <div class="ca-ex-row">
+              <span class="ca-ex-row-name">Your win rate (4x)</span>
+              <div class="ca-ex-track is-full" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span class="ca-ex-row-val">$8M · covers the target</span>
             </div>
           </div>
+
+          <div class="ca-ex-foot">
+            <p>The right ratio depends on your own win rate.</p>
+            <span class="ca-ex-note">Illustration only · not a benchmark</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="tp-why-section ca-why-section" aria-labelledby="why-a-calculator-beats-a-benchmark-for-some-ques-heading">
+    <section class="rs-why-section rs-why-section--flip ca-how" aria-labelledby="how-our-calculators-work-heading">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="ca-how-head">
+          <div>
+            <span class="kicker rs-kpill reveal">Our Approach</span>
+            <h2 id="how-our-calculators-work-heading" class="reveal reveal-delay-1">How Our Calculators <span class="rs-accent">Work</span></h2>
+          </div>
+          <p class="ca-how-lead reveal reveal-delay-2">Five rules every RevXForge calculator follows, so you can trust the number or check it yourself.</p>
+        </div>
+
+        <ul class="ca-how-grid">
+          <li class="reveal"><span class="ca-how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15 15l2 2 4-4"/></svg></span><span class="ca-how-tag">We do</span><h3>Show the formula</h3><p>And the assumptions, so you can check the math or rebuild it in a spreadsheet.</p></li>
+          <li class="reveal reveal-delay-1"><span class="ca-how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="ca-how-tag">We do</span><h3>Explain the result</h3><p>What the result means, and what it doesn’t.</p></li>
+          <li class="reveal reveal-delay-2"><span class="ca-how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="ca-how-tag">We do</span><h3>Link the benchmark source</h3><p>Wherever a calculator uses one.</p></li>
+          <li class="is-dont reveal reveal-delay-3"><span class="ca-how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 3 10 2-5h8"/></svg></span><span class="ca-how-tag">We don’t</span><h3>Fake precision</h3><p>Rough inputs produce directional answers, and we label them that way.</p></li>
+          <li class="is-dont reveal reveal-delay-4"><span class="ca-how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><path d="M3 3l18 18"/></svg></span><span class="ca-how-tag">We don’t</span><h3>Gate basic results</h3><p>Behind a form without a clear reason.</p></li>
+        </ul>
+
+        <div class="ca-how-privacy reveal reveal-delay-1">
+          <span class="ca-how-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <p><strong>Your inputs stay in your browser.</strong> The calculator doesn’t store them or send them anywhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ca-vs" aria-labelledby="why-a-calculator-beats-a-benchmark-for-some-ques-heading">
+      <div class="container">
+        <div class="ca-vs-head reveal">
           <span class="kicker rs-kpill">Two Different Jobs</span>
           <h2 id="why-a-calculator-beats-a-benchmark-for-some-ques-heading">Why a <span class="rs-accent">Calculator</span> Beats a Benchmark for Some Questions</h2>
           <p>RevXForge treats the two as genuinely different jobs rather than blending them into one generic “revenue tool.”</p>
         </div>
-        <div class="tp-why-grid reveal reveal-delay-1">
-          <article class="tp-why-card">
-            <p class="tp-why-label">Benchmark</p>
-            <h3>A benchmark tells you what’s typical for a comparable company.</h3>
-            <ul class="tp-why-flow" aria-label="What a benchmark draws on">
-              <li class="is-key">Compares against</li>
-              <li>Peers</li>
-              <li>Segment</li>
-              <li>Stage</li>
-            </ul>
-          </article>
-          <article class="tp-why-card tp-why-card--hub">
-            <p class="tp-why-label">Calculator <span>Your numbers</span></p>
-            <h3>A calculator tells you what’s true for your own numbers, right now.</h3>
-            <ul class="tp-why-flow" aria-label="What a calculator draws on">
-              <li class="is-key">Built from</li>
-              <li>Your win rate</li>
-              <li>Your deal size</li>
-              <li>Your target</li>
-            </ul>
-          </article>
+
+        <div class="ca-vs-table reveal reveal-delay-1" role="table" aria-label="Benchmark compared with calculator">
+          <div class="ca-vs-row is-head" role="row">
+            <span role="columnheader" class="ca-vs-rowname"></span>
+            <span role="columnheader" class="ca-vs-col">Benchmark</span>
+            <span class="ca-vs-badge" aria-hidden="true">VS</span>
+            <span role="columnheader" class="ca-vs-col is-calc">Calculator</span>
+          </div>
+          <div class="ca-vs-row" role="row">
+            <span role="rowheader" class="ca-vs-rowname">Answers</span>
+            <span role="cell">What’s typical for a comparable company.</span>
+            <span class="ca-vs-gap" aria-hidden="true"></span>
+            <span role="cell" class="is-calc">What’s true for your own numbers, right now.</span>
+          </div>
+          <div class="ca-vs-row" role="row">
+            <span role="rowheader" class="ca-vs-rowname">Draws on</span>
+            <span role="cell"><span class="ca-vs-chips"><i>Peers</i><i>Segment</i><i>Stage</i></span></span>
+            <span class="ca-vs-gap" aria-hidden="true"></span>
+            <span role="cell" class="is-calc"><span class="ca-vs-chips"><i>Your win rate</i><i>Your deal size</i><i>Your target</i></span></span>
+          </div>
         </div>
-        <div class="ca-why-case reveal reveal-delay-2">
-          <p class="ca-why-q"><span class="tp-why-label">Example question</span>If you want to know whether your pipeline coverage ratio is enough to hit next quarter’s target, you don’t need an external comparison — you need your own required pipeline, calculated from your own target and win rate.</p>
-          <a href="#tool-library" class="ca-why-verdict"><span>Verdict</span>That’s a calculator problem, not a benchmark problem&nbsp;&rarr;</a>
+
+        <div class="ca-vs-case reveal reveal-delay-2">
+          <div class="ca-vs-q">
+            <span class="ca-vs-label">Example question</span>
+            <p>Is your pipeline coverage ratio enough to hit next quarter’s target?</p>
+            <small>You don’t need an external comparison. You need your own required pipeline, calculated from your own target and win rate.</small>
+          </div>
+          <div class="ca-vs-pick">
+            <span class="ca-vs-opt is-no"><b aria-hidden="true">✕</b>Benchmark problem</span>
+            <a href="#tool-library" class="ca-vs-opt is-yes"><b aria-hidden="true">✓</b>Calculator problem <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -541,27 +603,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <section class="ca-mobile-section" aria-labelledby="mobile-friendly-deliberately-simple-heading">
       <div class="container">
-        <div class="ca-mobile-copy">
+        <div class="ca-mob-head">
           <span class="kicker rs-kpill reveal">Built for the Hallway</span>
           <h2 id="mobile-friendly-deliberately-simple-heading" class="reveal reveal-delay-1"><span class="rs-accent">Mobile-Friendly</span>, Deliberately Simple</h2>
-          <p class="reveal reveal-delay-2">Our calculators are built to work on a phone as reliably as on a desktop, because the questions they answer often come up in the middle of a pipeline review, not at a desk with time to spare.</p>
-          <ul class="ca-mobile-points reveal reveal-delay-3">
-            <li><strong>No multi-step wizard</strong>One screen, one answer.</li>
-            <li><strong>No required field beyond what the formula actually needs</strong>If a number changes the output, it’s asked for; if it doesn’t, it isn’t.</li>
-            <li><strong>Usable between meetings</strong>Each tool works in the time it takes to walk between meetings.</li>
-          </ul>
+          <p class="reveal reveal-delay-2">Our calculators are built to work on a phone as reliably as on a desktop.</p>
         </div>
-        <!-- Decorative: the worked-example numbers on a phone-sized calculator. -->
-        <div class="ca-phone reveal reveal-delay-2" aria-hidden="true">
-          <div class="ca-phone-screen">
-            <span class="ca-phone-notch"></span>
-            <p class="ca-phone-title">Pipeline coverage</p>
-            <div class="ca-phone-field"><span>Revenue target</span><b>$2,000,000</b></div>
-            <div class="ca-phone-field"><span>Win rate</span><b>25%</b></div>
-            <div class="ca-phone-field"><span>Current pipeline</span><b>$6,000,000</b></div>
-            <div class="ca-phone-result"><span>Required pipeline</span><b>$8.0M</b><small>4&times; coverage needed, not the generic 3&times;</small></div>
-            <p class="ca-phone-foot">3 inputs &middot; 1 answer &middot; no sign-up</p>
+
+        <div class="ca-mob-stage">
+          <ul class="ca-mob-side is-left">
+            <li class="reveal"><span>01</span><strong>No multi-step wizard</strong>One screen, one answer.</li>
+            <li class="reveal reveal-delay-1"><span>02</span><strong>No required field beyond what the formula actually needs</strong>If a number changes the output, it’s asked for; if it doesn’t, it isn’t.</li>
+          </ul>
+
+          <!-- Decorative: the worked-example numbers on a phone-sized calculator. -->
+          <div class="ca-phone reveal reveal-delay-1" aria-hidden="true">
+            <div class="ca-phone-screen">
+              <span class="ca-phone-notch"></span>
+              <p class="ca-phone-title">Pipeline coverage</p>
+              <div class="ca-phone-field"><span>Revenue target</span><b>$2,000,000</b></div>
+              <div class="ca-phone-field"><span>Win rate</span><b>25%</b></div>
+              <div class="ca-phone-field"><span>Current pipeline</span><b>$6,000,000</b></div>
+              <div class="ca-phone-result"><span>Required pipeline</span><b>$8.0M</b><small>4&times; coverage needed, not the generic 3&times;</small></div>
+              <p class="ca-phone-foot">3 inputs &middot; 1 answer &middot; no sign-up</p>
+            </div>
           </div>
+
+          <ul class="ca-mob-side is-right">
+            <li class="reveal reveal-delay-2"><span>03</span><strong>Usable between meetings</strong>Each tool works in the time it takes to walk between meetings.</li>
+            <li class="ca-mob-quote reveal reveal-delay-3">Because the questions they answer often come up <strong>in the middle of a pipeline review</strong>, not at a desk with time to spare.</li>
+          </ul>
         </div>
       </div>
     </section>

@@ -136,12 +136,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <style>
-    /* Page-only: five "What We Cover" cards as 3 + 2 on desktop (the shared rule would stretch the odd last card). */
-    @media (min-width: 1025px) {
-      #learning-tracks .pillars-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-      #learning-tracks .pillar-card { grid-column: span 2; }
-      #learning-tracks .pillar-card:nth-child(n + 4) { grid-column: span 3; }
-    }
     .fw-cta-related a { text-decoration: underline; text-underline-offset: 3px; }
   </style>
 
@@ -389,36 +383,83 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
 
-    <section class="rs-why-section" aria-labelledby="who-this-track-is-actually-for-heading">
+    <section class="rs-why-section fe-for" aria-labelledby="who-this-track-is-actually-for-heading">
       <div class="container">
-        <div class="split-band">
-          <div class="split-content-col">
+        <div class="fe-for-head">
+          <div>
             <span class="kicker rs-kpill reveal">Who It’s For</span>
             <h2 id="who-this-track-is-actually-for-heading" class="reveal reveal-delay-1">Who This Track Is <span class="rs-accent">Actually For</span></h2>
-            <div class="copy-block reveal reveal-delay-2">
-              <p>Founders should start with the numbers that show whether the revenue engine can hit the target: qualified pipeline, stage conversion, win rate, sales-cycle length, capacity and acquisition economics.</p>
-              <p>A lot of revenue content assumes the reader already has a RevOps title. This track is written for a different reader: a founder who’s still personally closing deals, hasn’t hired a dedicated sales leader yet, and needs to understand terms like “pipeline coverage” or “CAC payback” well enough to make a hire or a pricing decision — not well enough to pass a certification exam. It doesn’t assume any prior sales-operations vocabulary.</p>
-            </div>
           </div>
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/founders-building.jpg" alt="Founders collaborating on revenue engine architecture" loading="lazy">
+          <p class="fe-for-lead reveal reveal-delay-2">A lot of revenue content assumes the reader already has a RevOps title. This track is written for a different reader.</p>
+        </div>
+
+        <div class="fe-for-compare">
+          <div class="fe-for-card is-not reveal">
+            <span class="fe-for-label">Most revenue content assumes</span>
+            <ul>
+              <li>You already have a RevOps title</li>
+              <li>You know the sales-operations vocabulary</li>
+              <li>You want enough depth to pass a certification exam</li>
+            </ul>
           </div>
+          <div class="fe-for-card is-you reveal reveal-delay-1">
+            <span class="fe-for-label">This track is written for a founder who</span>
+            <ul>
+              <li>Is still personally closing deals</li>
+              <li>Hasn’t hired a dedicated sales leader yet</li>
+              <li>Needs to understand terms like “pipeline coverage” or “CAC payback” well enough to make a hire or a pricing decision</li>
+            </ul>
+            <p class="fe-for-note">It doesn’t assume any prior sales-operations vocabulary.</p>
+          </div>
+        </div>
+
+        <div class="fe-for-numbers reveal reveal-delay-1">
+          <p><strong>Start with the numbers</strong> that show whether the revenue engine can hit the target:</p>
+          <ul>
+            <li>Qualified pipeline</li>
+            <li>Stage conversion</li>
+            <li>Win rate</li>
+            <li>Sales-cycle length</li>
+            <li>Capacity</li>
+            <li>Acquisition economics</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="learning-tracks" class="rp-series-section fw-library-section" aria-labelledby="learning-tracks-heading">
+    <section id="learning-tracks" class="rp-series-section fe-cover-section" aria-labelledby="learning-tracks-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="kicker rs-kpill">Core Content Areas</span>
           <h2 id="learning-tracks-heading">What We <span class="rs-accent">Cover</span></h2>
         </div>
-        <div class="pillars-grid">
-          <div class="pillar-card reveal"><span class="pillar-number">01</span><h3>Revenue fundamentals:</h3><p>pipeline, conversion, win rate, CAC and payback. It covers what pipeline actually is and why a “healthy-looking” number can still mislead, why a single blended conversion rate hides more than it reveals, and why a company can grow revenue quickly while becoming less financially sustainable with every new customer.</p></div>
-          <div class="pillar-card reveal reveal-delay-1"><span class="pillar-number">02</span><h3>Sales leadership:</h3><p>hiring, coaching, forecasting and operating cadence. It walks through the capacity math behind a first sales hire, such as how many reps a given pipeline can actually support, and how to build basic forecast confidence into a still-informal sales process.</p></div>
-          <div class="pillar-card reveal reveal-delay-2"><span class="pillar-number">03</span><h3>GTM decisions:</h3><p>choosing a motion based on your buyer and your economics. It explains the practical tradeoffs between inbound, outbound, channel and hybrid approaches for a company that hasn’t committed to one yet, based on deal size and sales cycle rather than what’s trending.</p></div>
-          <div class="pillar-card reveal reveal-delay-3"><span class="pillar-number">04</span><h3>Scaling lessons:</h3><p>how volume, team size and deal complexity change the way you need to operate.</p></div>
-          <div class="pillar-card reveal reveal-delay-4"><span class="pillar-number">05</span><h3>Common revenue mistakes:</h3><p>how to spot recurring problems using evidence.</p></div>
+        <div class="fe-cover">
+          <article class="fe-cover-card is-a reveal">
+            <span class="fe-cover-num">01</span>
+            <h3>Revenue fundamentals</h3>
+            <ul class="fe-cover-tags"><li>Pipeline</li><li>Conversion</li><li>Win rate</li><li>CAC</li><li>Payback</li></ul>
+            <p>It covers what pipeline actually is and why a “healthy-looking” number can still mislead, why a single blended conversion rate hides more than it reveals, and why a company can grow revenue quickly while becoming less financially sustainable with every new customer.</p>
+          </article>
+          <article class="fe-cover-card is-b reveal reveal-delay-1">
+            <span class="fe-cover-num">02</span>
+            <h3>Sales leadership</h3>
+            <ul class="fe-cover-tags"><li>Hiring</li><li>Coaching</li><li>Forecasting</li><li>Operating cadence</li></ul>
+            <p>It walks through the capacity math behind a first sales hire, such as how many reps a given pipeline can actually support, and how to build basic forecast confidence into a still-informal sales process.</p>
+          </article>
+          <article class="fe-cover-card is-c reveal reveal-delay-2">
+            <span class="fe-cover-num">03</span>
+            <h3>GTM decisions</h3>
+            <ul class="fe-cover-tags"><li>Inbound</li><li>Outbound</li><li>Channel</li><li>Hybrid</li></ul>
+            <p>Choosing a motion based on your buyer and your economics. It explains the practical tradeoffs for a company that hasn’t committed to one yet, based on deal size and sales cycle rather than what’s trending.</p>
+          </article>
+          <article class="fe-cover-card is-d is-mini reveal reveal-delay-3">
+            <span class="fe-cover-num">04</span>
+            <div><h3>Scaling lessons</h3><p>How volume, team size and deal complexity change the way you need to operate.</p></div>
+          </article>
+          <article class="fe-cover-card is-e is-mini reveal reveal-delay-4">
+            <span class="fe-cover-num">05</span>
+            <div><h3>Common revenue mistakes</h3><p>How to spot recurring problems using evidence.</p></div>
+          </article>
         </div>
       </div>
     </section>
@@ -429,53 +470,119 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker rs-kpill">How It’s Written</span>
           <h2 id="built-around-real-founder-decisions-heading">Built Around Real <span class="rs-accent">Founder Decisions</span></h2>
         </div>
-        <div class="copy-block fw-use-card reveal reveal-delay-1">
-          <p>Every article here answers an actual decision a founder faces. It explains the mechanism, shows evidence where we have it, and points to a benchmark or tool you can use right away. You won’t find motivational filler.</p>
-        </div>
+        <p class="fe-dec-intro reveal reveal-delay-1">Every article here answers an actual decision a founder faces, and follows the same path from question to action.</p>
+        <ol class="fe-dec-flow">
+          <li class="fe-dec-step is-q reveal">
+            <span class="fe-dec-n">?</span>
+            <span class="fe-dec-tag">Starts with</span>
+            <h3>The decision</h3>
+            <p>An actual decision a founder faces.</p>
+          </li>
+          <li class="fe-dec-step reveal reveal-delay-1">
+            <span class="fe-dec-n">1</span>
+            <span class="fe-dec-tag">Explains</span>
+            <h3>The mechanism</h3>
+            <p>How it works, not just what to do.</p>
+          </li>
+          <li class="fe-dec-step reveal reveal-delay-2">
+            <span class="fe-dec-n">2</span>
+            <span class="fe-dec-tag">Shows</span>
+            <h3>The evidence</h3>
+            <p>Wherever we have it.</p>
+          </li>
+          <li class="fe-dec-step is-go reveal reveal-delay-3">
+            <span class="fe-dec-n">3</span>
+            <span class="fe-dec-tag">Points to</span>
+            <h3>A benchmark or tool</h3>
+            <p>One you can use right away: <a href="benchmarks.html">Benchmarks</a> or <a href="calculators.html">Calculators</a>.</p>
+          </li>
+        </ol>
+        <p class="fe-dec-no reveal reveal-delay-2"><s>Motivational filler</s> You won’t find it here.</p>
       </div>
     </section>
 
-    <section class="rs-rule-section" aria-labelledby="why-plain-language-isn-t-a-compromise-heading">
+    <section class="fe-plain" aria-labelledby="why-plain-language-isn-t-a-compromise-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker rs-kpill">Our Writing Style</span>
-          <h2 id="why-plain-language-isn-t-a-compromise-heading">Why <span class="rs-accent">Plain Language</span> Isn’t a Compromise</h2>
+        <div class="fe-plain-head">
+          <div class="reveal">
+            <span class="kicker rs-kpill">Our Writing Style</span>
+            <h2 id="why-plain-language-isn-t-a-compromise-heading">Why <span class="rs-accent">Plain Language</span> Isn’t a Compromise</h2>
+          </div>
+          <p class="fe-plain-lead reveal reveal-delay-1">There’s a temptation in B2B content to signal expertise through vocabulary. Founder Education deliberately avoids that.</p>
         </div>
-        <div class="copy-block reveal reveal-delay-1">
-          <p>There’s a temptation in B2B content to signal expertise through vocabulary — using “ICP qualification velocity” where “how fast good-fit leads move through your funnel” would do. Founder Education deliberately avoids that. The aim is to define every term that has to be used the first time it appears on a page, in one sentence, in context — not in a separate glossary the reader has to go find. The goal isn’t to simplify the underlying ideas; only the vocabulary is adjusted for an audience that’s living the problem, not studying it academically.</p>
-        </div>
+
+        <figure class="fe-plain-swap reveal reveal-delay-1" aria-label="Jargon replaced with a plain-language equivalent">
+          <div class="fe-plain-side is-jargon">
+            <span class="fe-plain-label">Signalling expertise</span>
+            <p>“ICP qualification velocity”</p>
+          </div>
+          <span class="fe-plain-arrow" aria-hidden="true">→</span>
+          <div class="fe-plain-side is-plain">
+            <span class="fe-plain-label">What we write</span>
+            <p>“How fast good-fit leads move through your funnel”</p>
+          </div>
+        </figure>
+
+        <ul class="fe-plain-rules">
+          <li class="reveal"><span>01</span><h3>Defined on first use</h3><p>Every term that has to be used is defined the first time it appears on a page.</p></li>
+          <li class="reveal reveal-delay-1"><span>02</span><h3>In one sentence, in context</h3><p>The definition sits right where you need it, in a single sentence.</p></li>
+          <li class="reveal reveal-delay-2"><span>03</span><h3>No glossary hunt</h3><p>Not in a separate glossary the reader has to go find.</p></li>
+        </ul>
+
+        <p class="fe-plain-close reveal reveal-delay-1">The goal isn’t to simplify the underlying ideas; only the vocabulary is adjusted for an audience that’s <strong>living the problem, not studying it</strong> academically.</p>
       </div>
     </section>
 
 
-    <section class="rs-why-section rs-why-section--flip" aria-labelledby="from-fundamentals-to-application-heading">
+    <section class="rs-why-section rs-why-section--flip fe-ramp" aria-labelledby="from-fundamentals-to-application-heading">
       <div class="container">
-        <div class="split-band reverse">
-          <div class="split-content-col">
+        <div class="fe-ramp-head">
+          <div>
             <span class="kicker rs-kpill reveal">What Comes Next</span>
             <h2 id="from-fundamentals-to-application-heading" class="reveal reveal-delay-1">From Fundamentals to <span class="rs-accent">Application</span></h2>
-            <div class="copy-block reveal reveal-delay-2">
-              <p>Founder Education is intentionally the on-ramp to the rest of RevXForge, not a separate silo. Once a concept from this track makes sense, the natural next step is applying it to your own numbers. On <a href="calculators.html"><strong>Calculators &amp; Tools</strong></a>, the live Pipeline Coverage calculator sizes the pipeline your target needs, with more calculators coming soon. The <a href="diagnostic.html"><strong>Revenue Engine Diagnostic</strong></a> helps you see which area to look at first. To compare your figures, use <a href="benchmarks.html"><strong>Benchmarks</strong></a>; to structure the decision, use <a href="frameworks.html"><strong>Frameworks</strong></a>; and to act on it, use <a href="playbooks.html"><strong>Playbooks</strong></a>.</p>
-            </div>
           </div>
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/founders-platform-tools.jpg" alt="Founder using benchmark and calculator tools alongside educational content" loading="lazy">
-          </div>
+          <p class="fe-ramp-lead reveal reveal-delay-2">Founder Education is intentionally the on-ramp to the rest of RevXForge, not a separate silo. Once a concept from this track makes sense, the natural next step is applying it to your own numbers.</p>
         </div>
+
+        <div class="fe-ramp-start reveal"><span class="fe-ramp-dot" aria-hidden="true"></span><b>You are here</b> Founder Education</div>
+        <ol class="fe-ramp-stops">
+          <li class="reveal"><a href="calculators.html"><span class="fe-ramp-verb">Apply</span><h3>Calculators &amp; Tools</h3><p>The live Pipeline Coverage calculator sizes the pipeline your target needs, with more calculators coming soon.</p><span class="fe-ramp-go" aria-hidden="true">→</span></a></li>
+          <li class="reveal reveal-delay-1"><a href="diagnostic.html"><span class="fe-ramp-verb">Prioritise</span><h3>Revenue Engine Diagnostic</h3><p>See which area to look at first.</p><span class="fe-ramp-go" aria-hidden="true">→</span></a></li>
+          <li class="reveal reveal-delay-2"><a href="benchmarks.html"><span class="fe-ramp-verb">Compare</span><h3>Benchmarks</h3><p>Compare your figures.</p><span class="fe-ramp-go" aria-hidden="true">→</span></a></li>
+          <li class="reveal reveal-delay-3"><a href="frameworks.html"><span class="fe-ramp-verb">Structure</span><h3>Frameworks</h3><p>Structure the decision.</p><span class="fe-ramp-go" aria-hidden="true">→</span></a></li>
+          <li class="reveal reveal-delay-4"><a href="playbooks.html"><span class="fe-ramp-verb">Act</span><h3>Playbooks</h3><p>Act on it.</p><span class="fe-ramp-go" aria-hidden="true">→</span></a></li>
+        </ol>
       </div>
     </section>
 
-    <section class="fe-scope-section" aria-labelledby="what-this-track-deliberately-doesn-t-cover-heading">
+    <section class="fe-out" aria-labelledby="what-this-track-deliberately-doesn-t-cover-heading">
       <div class="container">
-        <div class="fe-scope-card reveal">
-          <div class="fe-scope-side">
+        <div class="fe-out-head">
+          <div class="reveal">
             <span class="kicker rs-kpill">Out of Scope</span>
             <h2 id="what-this-track-deliberately-doesn-t-cover-heading">What This Track Deliberately <span class="rs-accent">Doesn’t Cover</span></h2>
-            <!-- Decorative: what the track covers sits inside a dashed boundary; advanced topics sit outside it, crossed out. -->
-            <div class="fe-scope" aria-hidden="true"><svg viewBox="0 0 320 210" fill="none"><circle class="fe-scope-ring" cx="152" cy="105" r="78"/><circle class="fe-scope-core" cx="152" cy="105" r="58"/><circle class="fe-scope-dot" cx="132" cy="92" r="9"/><circle class="fe-scope-dot" cx="170" cy="78" r="9"/><circle class="fe-scope-dot" cx="188" cy="116" r="9"/><circle class="fe-scope-dot" cx="150" cy="128" r="9"/><circle class="fe-scope-dot" cx="112" cy="122" r="9"/><g class="fe-scope-out" transform="translate(272 40) rotate(8)"><rect x="-26" y="-14" width="52" height="28" rx="7"/><path d="M-6 -6l12 12M6 -6l-12 12"/></g><g class="fe-scope-out" transform="translate(286 150) rotate(-6)"><rect x="-26" y="-14" width="52" height="28" rx="7"/><path d="M-6 -6l12 12M6 -6l-12 12"/></g><g class="fe-scope-out" transform="translate(36 176) rotate(-10)"><rect x="-26" y="-14" width="52" height="28" rx="7"/><path d="M-6 -6l12 12M6 -6l-12 12"/></g></svg></div>
           </div>
-          <div class="fe-scope-body">
-            <p>Founder Education doesn’t cover advanced RevOps topics like multi-touch attribution modeling, enterprise territory design or complex comp-plan architecture — those belong to a later stage than the one this track is built for. It also doesn’t function as a substitute for hiring an experienced sales leader once your company reaches the size where that hire makes sense; it’s built to help you make good decisions until that point, not to replace the expertise a dedicated leader eventually brings.</p>
+          <p class="fe-out-lead reveal reveal-delay-1">Founder Education is built for one stage of a company. Two things sit outside it on purpose.</p>
+        </div>
+
+        <div class="fe-out-grid">
+          <div class="fe-out-card reveal">
+            <span class="fe-out-label">Advanced RevOps topics</span>
+            <ul class="fe-out-topics">
+              <li>Multi-touch attribution modeling</li>
+              <li>Enterprise territory design</li>
+              <li>Complex comp-plan architecture</li>
+            </ul>
+            <p>Those belong to a later stage than the one this track is built for.</p>
+          </div>
+
+          <div class="fe-out-card is-dark reveal reveal-delay-1">
+            <span class="fe-out-label">A substitute for a sales leader</span>
+            <ol class="fe-out-line">
+              <li class="is-now"><b>Until then</b><span>This track helps you make good decisions.</span></li>
+              <li><b>At the right size</b><span>Your company reaches the size where hiring an experienced sales leader makes sense.</span></li>
+              <li><b>After the hire</b><span>The expertise a dedicated leader brings, which this track doesn’t replace.</span></li>
+            </ol>
           </div>
         </div>
       </div>
@@ -515,16 +622,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
-    <section class="closing-cta-section fw-cta-section fw-cta--premium" aria-labelledby="fe-cta-heading">
+    <section class="closing-cta-section fw-cta-section fw-cta--premium fe-start" aria-labelledby="fe-cta-heading">
       <div class="container fw-cta">
         <div class="fw-cta-head">
           <span class="kicker rs-kpill reveal">Get Started</span>
           <h2 id="fe-cta-heading" class="reveal reveal-delay-1">Where to <span class="rs-accent">Start</span></h2>
         </div>
-        <div class="fw-cta-body reveal reveal-delay-2">
-          <p>If you’re not sure where you stand, start with the Revenue Engine Diagnostic. If you want to know how much pipeline your target needs, divide the target by your historical win rate, or use the Pipeline Coverage calculator. If you’re choosing a GTM motion, start with the Frameworks.</p>
-          <p class="fw-cta-related">Keep exploring: <a href="calculators.html"><strong>Calculators</strong></a>, <a href="benchmarks.html"><strong>Benchmarks</strong></a> and <a href="playbooks.html"><strong>Playbooks</strong></a>.</p>
-        </div>
+        <ul class="fe-start-doors reveal reveal-delay-2">
+          <li>
+            <a href="diagnostic.html">
+              <span class="fe-start-q">Not sure where you stand?</span>
+              <span class="fe-start-a">Start with the <b>Revenue Engine Diagnostic</b>.</span>
+              <span class="fe-start-go">Open Diagnostic <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li class="is-feature">
+            <a href="calculators.html">
+              <span class="fe-start-q">How much pipeline does your target need?</span>
+              <span class="fe-start-eq"><i>Target</i><em>÷</em><i>Historical win rate</i><em>=</em><i class="is-out">Pipeline needed</i></span>
+              <span class="fe-start-a">Do the division yourself, or use the <b>Pipeline Coverage calculator</b>.</span>
+              <span class="fe-start-go">Open Calculator <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="frameworks.html">
+              <span class="fe-start-q">Choosing a GTM motion?</span>
+              <span class="fe-start-a">Start with the <b>Frameworks</b>.</span>
+              <span class="fe-start-go">Open Frameworks <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+        <p class="fw-cta-related fe-start-related reveal reveal-delay-2">Keep exploring: <a href="calculators.html"><strong>Calculators</strong></a>, <a href="benchmarks.html"><strong>Benchmarks</strong></a> and <a href="playbooks.html"><strong>Playbooks</strong></a>.</p>
         <div class="fw-cta-actions reveal reveal-delay-2">
           <a href="diagnostic.html" class="btn btn--primary btn--lg">Start With the Diagnostic<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           <a href="frameworks.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 5h5M5.5 8.5h.01M8 8.5h.01M10.5 8.5h.01M5.5 11h.01M8 11h.01M10.5 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Browse Frameworks</a>

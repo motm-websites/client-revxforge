@@ -429,38 +429,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
 
-    <section class="tp-why-section" aria-labelledby="why-this-hub-exists-separately-from-the-homepage-heading">
+    <section class="tp-hub-section" aria-labelledby="why-this-hub-exists-separately-from-the-homepage-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker rs-kpill">Why a Separate Hub</span>
-          <h2 id="why-this-hub-exists-separately-from-the-homepage-heading">Why This Hub Exists <span class="rs-accent">Separately</span> From the Homepage</h2>
-          <p>Each topic hub brings research, benchmarks, calculators, frameworks and playbooks together around one business problem, so you don’t have to hunt across the site.</p>
-          <p>The homepage introduces what RevXForge does. This page is built for a different kind of visitor: someone who already knows the specific topic they care about — sales capacity, predictability, GTM-motion selection — and wants every relevant resource on that topic surfaced together, regardless of whether it’s a research page, a calculator or a playbook.</p>
+        <div class="tp-hub-head">
+          <div class="reveal">
+            <span class="kicker rs-kpill">Why a Separate Hub</span>
+            <h2 id="why-this-hub-exists-separately-from-the-homepage-heading">Why This Hub Exists <span class="rs-accent">Separately</span> From the Homepage</h2>
+          </div>
+          <p class="tp-hub-lead reveal reveal-delay-1">Each topic hub brings research, benchmarks, calculators, frameworks and playbooks together around one business problem, so you don’t have to hunt across the site.</p>
         </div>
-        <div class="tp-why-grid reveal reveal-delay-1">
-          <article class="tp-why-card">
-            <p class="tp-why-label">Content-type navigation</p>
-            <h3>You know the format you need</h3>
-            <p>Browsing “all frameworks” or “all reports” is useful once you know what you’re looking for.</p>
-            <ul class="tp-why-flow" aria-label="Example: one format, many topics">
-              <li class="is-key">Frameworks</li>
-              <li>Pipeline</li>
-              <li>Capacity</li>
-              <li>Predictability</li>
+
+        <div class="tp-hub-body">
+          <div class="tp-hub-copy">
+            <div class="tp-hub-vs reveal">
+              <div><span class="tp-hub-label">The homepage</span><p>Introduces what RevXForge does.</p></div>
+              <div class="is-hub"><span class="tp-hub-label">This page</span><p>Built for someone who already knows the specific topic they care about — sales capacity, predictability, GTM-motion selection — and wants every relevant resource on it surfaced together.</p></div>
+            </div>
+            <ul class="tp-hub-modes">
+              <li class="is-format reveal reveal-delay-1"><span class="tp-hub-swatch" aria-hidden="true"></span><div><h3>You know the format you need</h3><p>Browsing “all frameworks” or “all reports” is useful once you know what you’re looking for.</p></div></li>
+              <li class="is-topic reveal reveal-delay-2"><span class="tp-hub-swatch" aria-hidden="true"></span><div><h3>You know the problem, not the format</h3><p>Topic navigation is built for when you know the problem but not yet which content type will solve it.</p></div></li>
             </ul>
-          </article>
-          <article class="tp-why-card tp-why-card--hub">
-            <p class="tp-why-label">Topic navigation <span>This hub</span></p>
-            <h3>You know the problem, not the format</h3>
-            <p>Topic navigation is built for when you know the problem but not yet which content type will solve it.</p>
-            <ul class="tp-why-flow" aria-label="Example: one topic, every format">
-              <li class="is-key">Pipeline</li>
-              <li>Research</li>
-              <li>Calculator</li>
-              <li>Playbook</li>
-              <li>Benchmarks</li>
-            </ul>
-          </article>
+          </div>
+
+          <figure class="tp-hub-grid reveal reveal-delay-1">
+            <div class="tp-hub-matrix" aria-hidden="true">
+              <span></span><b>Research</b><b>Benchmarks</b><b>Calculators</b><b class="is-col">Frameworks</b><b>Playbooks</b>
+              <b class="is-row">Pipeline</b><i class="is-row"></i><i class="is-row"></i><i class="is-row"></i><i class="is-row is-col"></i><i class="is-row"></i>
+              <b>Capacity</b><i></i><i></i><i></i><i class="is-col"></i><i></i>
+              <b>Predictability</b><i></i><i></i><i></i><i class="is-col"></i><i></i>
+              <b>GTM motion</b><i></i><i></i><i></i><i class="is-col"></i><i></i>
+            </div>
+            <span class="tp-hub-tag is-row-tag" aria-hidden="true">This hub: one topic, every format</span>
+            <span class="tp-hub-tag is-col-tag" aria-hidden="true">One format, many topics</span>
+            <figcaption>Content-type navigation reads down one column; this hub reads across one row, regardless of whether it’s a research page, a calculator or a playbook.</figcaption>
+          </figure>
         </div>
       </div>
     </section>

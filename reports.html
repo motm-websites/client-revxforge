@@ -139,7 +139,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* Page-only: intro line on the dark report list, "Not yet published" label, contents list, closing related links. */
     #report-series .section-header p { color: rgba(255, 255, 255, 0.68); font-size: 1.05rem; line-height: 1.75; max-width: 62ch; margin-top: 1rem; }
     #report-series .pillar-card .kicker { display: inline-block; margin-bottom: 0.6rem; }
-    .rp-cta-section .rp-cta-card p.rp-cta-related { margin-top: 1.25rem; }
     .rp-cta-related a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   </style>
 
@@ -557,30 +556,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
     <section class="rp-cite-section" aria-labelledby="how-to-use-a-report-in-your-own-work-heading">
-      <div class="container rp-cite-grid">
-        <div class="rp-cite-visual reveal reveal-delay-1" aria-hidden="true">
-          <div class="rp-cite-slide">
-            <div class="rp-cite-slide-top"><span class="rp-cite-kpi"></span><span class="rp-cite-sub"></span></div>
-            <svg class="rp-cite-chart" viewBox="0 0 300 100" fill="none" preserveAspectRatio="none">
-              <path d="M0 80 L50 70 L100 74 L150 52 L200 46 L250 30 L300 20 L300 100 L0 100Z" fill="rgba(205,62,45,0.12)"/>
-              <path d="M0 80 L50 70 L100 74 L150 52 L200 46 L250 30 L300 20" stroke="#cd3e2d" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-            </svg>
-            <div class="rp-cite-foot">
-              <span class="rp-cite-sup">1</span>
-              <span class="rp-cite-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/></svg></span><span class="rp-cite-bar rp-cite-bar--title"></span>
-              <span class="rp-cite-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="rp-cite-bar rp-cite-bar--date"></span>
-            </div>
-          </div>
-        </div>
-        <div class="rp-cite-copy">
-          <div class="section-header reveal">
+      <div class="container">
+        <div class="rp-use-head">
+          <div class="reveal">
             <span class="kicker rs-kpill">Citing Our Work</span>
             <h2 id="how-to-use-a-report-in-your-own-work-heading">How to Use a Report in <span class="rs-accent">Your Own Work</span></h2>
           </div>
-          <div class="copy-block reveal reveal-delay-1">
-            <p>If you’re citing a RevXForge report externally — in a board deck, an investor update or your own published content — cite the specific report title and publication date, not just “RevXForge,” since figures update between editions. Each report includes a suggested citation for exactly this purpose. If you want the same finding presented as a segmented comparison rather than a full report narrative, check whether the relevant figure is also indexed on the <a href="benchmarks.html"><strong>Benchmarks</strong></a> page, which is built for quick lookup rather than full-report reading.</p>
+          <div class="rp-use-where reveal reveal-delay-1">
+            <p>If you’re citing a RevXForge report externally, in:</p>
+            <ul><li>A board deck</li><li>An investor update</li><li>Your own published content</li></ul>
           </div>
         </div>
+
+        <div class="rp-use-cite reveal reveal-delay-1">
+          <div class="rp-use-side is-no">
+            <span class="rp-use-label"><b aria-hidden="true">✕</b>Don’t cite</span>
+            <p class="rp-use-sample"><s>“RevXForge”</s></p>
+            <small>Figures update between editions, so the name alone doesn’t pin down which number you mean.</small>
+          </div>
+          <div class="rp-use-side is-yes">
+            <span class="rp-use-label"><b aria-hidden="true">✓</b>Do cite</span>
+            <p class="rp-use-sample"><span class="rp-use-slot">Report title</span><span class="rp-use-sep">·</span>RevXForge<span class="rp-use-sep">·</span><span class="rp-use-slot is-date">Publication date</span></p>
+            <small>Each report includes a suggested citation for exactly this purpose.</small>
+          </div>
+        </div>
+
+        <a class="rp-use-alt reveal reveal-delay-2" href="benchmarks.html">
+          <span class="rp-use-alt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h4V9H4zM10 18h4V5h-4zM16 18h4v-6h-4z"/></svg></span>
+          <span class="rp-use-alt-copy"><b>Want the finding as a segmented comparison instead?</b>Check whether the figure is also indexed on the Benchmarks page, built for quick lookup rather than full-report reading.</span>
+          <span class="rp-use-alt-go">Benchmarks <span aria-hidden="true">→</span></span>
+        </a>
       </div>
     </section>
 
@@ -637,23 +642,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- ── CLOSING CTA ─────────────────────────────────────────────────── -->
     <section class="closing-cta-section rp-cta-section" aria-label="Next step">
-      <div class="container rp-cta-grid">
-        <div class="rp-cta-main">
+      <div class="container rp-flat">
+        <div class="rp-flat-head">
           <span class="kicker rs-kpill reveal">Next Step</span>
           <h2 class="reveal reveal-delay-1">Why We Publish Even Findings That <span class="rs-accent">Don’t Flatter a Trend</span></h2>
-          <div class="cta-row reveal reveal-delay-3">
-            <a href="benchmarks.html" class="btn btn--primary btn--lg">Explore Benchmarks<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a href="methodology.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Read Our Methodology</a>
-          </div>
+          <blockquote class="rp-flat-quote reveal reveal-delay-2">“A research library that only publishes flattering trends isn’t a research library — it’s marketing with footnotes.”</blockquote>
         </div>
-        <div class="rp-cta-card reveal reveal-delay-2">
-          <svg class="rp-cta-chart" viewBox="0 0 320 90" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 22 L50 18 L100 30 L150 26 L200 46 L250 52 L320 74 L320 90 L0 90Z" fill="rgba(205,62,45,0.16)"/>
-            <path d="M0 22 L50 18 L100 30 L150 26 L200 46 L250 52 L320 74" stroke="#cd3e2d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-          </svg>
-          <p>When we publish a report, its findings appear exactly as measured, including figures that move in a direction that doesn’t fit a tidy growth narrative, such as a rising CAC payback period or a shrinking pipeline coverage ratio. We won’t soften or reframe them to sound more optimistic, because a report’s usefulness depends on whether the reader can trust it even when the news isn’t good. We’d rather publish late than publish thin. <span class="rp-cta-quote">A research library that only publishes flattering trends isn’t a research library — it’s marketing with footnotes.</span></p>
-          <p class="rp-cta-related">Keep exploring: <a href="research.html"><strong>Research Hub</strong></a>, <a href="sources.html"><strong>Sources</strong></a> and <a href="topics.html"><strong>Topics</strong></a>.</p>
+
+        <div class="rp-flat-findings reveal reveal-delay-2">
+          <article class="rp-flat-card">
+            <span class="rp-flat-stamp">Published as measured</span>
+            <svg class="rp-flat-spark" viewBox="0 0 200 60" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L40 46 L80 40 L120 30 L160 22 L200 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+            <p class="rp-flat-metric">CAC payback period <b class="is-up">↑ Rising</b></p>
+          </article>
+          <article class="rp-flat-card">
+            <span class="rp-flat-stamp">Published as measured</span>
+            <svg class="rp-flat-spark" viewBox="0 0 200 60" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 L40 14 L80 22 L120 26 L160 38 L200 50" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+            <p class="rp-flat-metric">Pipeline coverage ratio <b class="is-down">↓ Shrinking</b></p>
+          </article>
+          <p class="rp-flat-cap">Figures that move in a direction that doesn’t fit a tidy growth narrative still appear exactly as measured.</p>
         </div>
+
+        <ul class="rp-flat-rules reveal reveal-delay-2">
+          <li><span>01</span><b>Exactly as measured</b>When we publish a report, its findings appear as measured.</li>
+          <li><span>02</span><b>Never softened</b>We won’t soften or reframe them to sound more optimistic.</li>
+          <li><span>03</span><b>Late, not thin</b>We’d rather publish late than publish thin.</li>
+        </ul>
+        <p class="rp-flat-why reveal reveal-delay-3">A report’s usefulness depends on whether the reader can trust it even when the news isn’t good.</p>
+
+        <div class="cta-row rp-flat-actions reveal reveal-delay-3">
+          <a href="benchmarks.html" class="btn btn--primary btn--lg">Explore Benchmarks<span class="rsr-btn-icon" aria-hidden="true"><svg class="rs-hero-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="methodology.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Read Our Methodology</a>
+        </div>
+        <p class="rp-cta-related rp-flat-related reveal reveal-delay-3">Keep exploring: <a href="research.html"><strong>Research Hub</strong></a>, <a href="sources.html"><strong>Sources</strong></a> and <a href="topics.html"><strong>Topics</strong></a>.</p>
       </div>
     </section>
 

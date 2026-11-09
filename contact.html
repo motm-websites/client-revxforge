@@ -138,7 +138,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <style>
     /* Page-only: keep the form heading clear of the fixed nav when jumped to, and style the new copy. */
     #form-heading { scroll-margin-top: 110px; }
-    .ct-next-heading { margin: 0.5rem 0 0.6rem; font-size: 1.1rem; }
+    .ct-next-heading { margin: 0 0 0.85rem; font-size: 1.1rem; }
     .contact-info .copy-block { margin-bottom: 1.25rem; }
     .ct-related a { text-decoration: underline; text-underline-offset: 3px; }
   </style>
@@ -400,16 +400,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="contact-info">
             <span class="kicker reveal">Contact Reasons</span>
             <h2 id="form-heading" class="reveal reveal-delay-1">What Can We Help With?</h2>
-            <ul class="simple-list contact-reason-list reveal reveal-delay-2">
-              <li><strong>Research suggestion</strong>: tell us what we should study next.</li>
-              <li><strong>Data collaboration</strong>: propose sharing or analysing revenue data together.</li>
-              <li><strong>Benchmark question</strong>: ask about a source, definition or method.</li>
-              <li><strong>Tool feedback</strong>: report a problem with a calculator or the diagnostic.</li>
-              <li><strong>General question</strong></li>
+            <p class="ct-help-hint reveal reveal-delay-2">Pick a reason and we’ll pre-fill the form.</p>
+            <ul class="ct-help-reasons reveal reveal-delay-2">
+              <li><button type="button" data-reason="Research suggestion" aria-pressed="false"><span class="ct-help-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><b>Research suggestion</b><small>Tell us what we should study next.</small></button></li>
+              <li><button type="button" data-reason="Data collaboration" aria-pressed="false"><span class="ct-help-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span><b>Data collaboration</b><small>Propose sharing or analysing revenue data together.</small></button></li>
+              <li><button type="button" data-reason="Benchmark question" aria-pressed="false"><span class="ct-help-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h4V9H4zM10 18h4V5h-4zM16 18h4v-6h-4z"/></svg></span><b>Benchmark question</b><small>Ask about a source, definition or method.</small></button></li>
+              <li><button type="button" data-reason="Tool feedback" aria-pressed="false"><span class="ct-help-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01"/></svg></span><b>Tool feedback</b><small>Report a problem with a calculator or the diagnostic.</small></button></li>
+              <li class="is-wide"><button type="button" data-reason="General question" aria-pressed="false"><span class="ct-help-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><b>General question</b><small>Anything else.</small></button></li>
             </ul>
-            <div class="copy-block reveal reveal-delay-3">
+            <div class="ct-help-next reveal reveal-delay-3">
               <h3 class="ct-next-heading">What happens next</h3>
-              <p>Your message goes to the person best placed to answer it. If an existing resource already covers your question, we’ll point you to it. If you need hands-on execution, we’ll direct you to the right MOTM specialist.</p>
+              <ol>
+                <li><span>1</span>Your message goes to the person best placed to answer it.</li>
+                <li><span>2</span>If an existing resource already covers your question, we’ll point you to it.</li>
+                <li><span>3</span>If you need hands-on execution, we’ll direct you to the right MOTM specialist.</li>
+              </ol>
             </div>
             <div class="contact-detail reveal reveal-delay-4">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -699,6 +704,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           btn.textContent = 'Send Message';
         }
       });
+    })();
+
+    // Reason tiles: pick one → set the form's reason select and jump to the message.
+    (function initReasonTiles() {
+      const select = document.getElementById('cf-reason');
+      const tiles = document.querySelectorAll('.ct-help-reasons [data-reason]');
+      if (!select || !tiles.length) return;
+      const mark = (value) => tiles.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.reason === value)));
+      tiles.forEach((t) => t.addEventListener('click', () => {
+        select.value = t.dataset.reason;
+        mark(select.value);
+        document.getElementById('cf-message')?.focus({ preventScroll: false });
+      }));
+      select.addEventListener('change', () => mark(select.value));
     })();
 
     (function initContactForm() {
