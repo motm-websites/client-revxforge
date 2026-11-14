@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="https://revxforge.com/" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How Do You Calculate the Cost of an Underutilised Sales Team?</title>
+<meta name="description" content="Learn how to calculate the cost of an underutilised sales team using capacity, productive selling time, loaded costs and missed-output estimates." />
+<link rel="canonical" href="https://revxforge.com/pseo-pages/how-to-calculate-the-cost-of-an-underutilised-sales-team.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Do You Calculate the Cost of an Underutilised Sales Team?","description":"Learn how to calculate the cost of an underutilised sales team using capacity, productive selling time, loaded costs and missed-output estimates.","datePublished":"2026-11-14T07:07:41.712Z","author":{"@type":"Organization","name":"B2B Revenue Benchmarks, Diagnostics & Research | RevXForge"},"publisher":{"@type":"Organization","name":"B2B Revenue Benchmarks, Diagnostics & Research | RevXForge"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is sales capacity utilisation?","acceptedAnswer":{"@type":"Answer","text":"Sales capacity utilisation is the share of available seller capacity used for productive, revenue-generating activity. Calculate it as: productive selling capacity used ÷ total available selling capacity × 100. Define “productive” consistently for the sales motion, such as qualified meetings, opportunities progressed or customer-facing selling time, then assess the result alongside pipeline and conversion in a Revenue Engine Diagnostic ."}},{"@type":"Question","name":"Should non-selling time always be treated as underutilisation?","acceptedAnswer":{"@type":"Answer","text":"No. Before classifying non-selling time as avoidable underutilisation, exclude or segment planned leave, onboarding, required internal work, strategic account activity and role-specific obligations. Then assess the remaining capacity alongside pipeline, conversion and sales capacity through a Revenue Engine Diagnostic before assuming additional selling time would create additional revenue."}},{"@type":"Question","name":"Is missed revenue the same as the cost of unused sales capacity?","acceptedAnswer":{"@type":"Answer","text":"No. The cost of unused sales capacity is the fully loaded spend attached to capacity that is not being used, while missed revenue is an assumption-based estimate of potential output. Missed revenue depends on pipeline coverage, conversion, win rate and deal value, so assess those inputs alongside capacity with the Revenue Engine Diagnostic ."}},{"@type":"Question","name":"How often should a sales team measure capacity utilisation?","acceptedAnswer":{"@type":"Answer","text":"Measure sales capacity utilisation monthly or quarterly, using a rolling view to reduce noise and spot sustained underuse rather than one-off fluctuations. The right cadence depends on sales-cycle length and data quality: longer, less predictable cycles may need quarterly interpretation, while shorter cycles can support monthly reviews. Review utilisation alongside pipeline and conversion through a Revenue Engine Diagnostic before treating spare capacity as a hiring, performance or cost problem."}}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" />
+<style>
+  /* Only the generated-content region is styled here — the site's own
+     linked stylesheet(s) above already style the captured header/footer,
+     and this must never override that (no :root/body-level rules here,
+     unlike the fallback template below). */
+  /* FIX (H1 hidden behind the destination site's own header): the captured
+     headerHtml/navHtml above is rendered as a real sibling element directly
+     before this <main>, and on a real site that header is very often
+     position:fixed/sticky in the SITE'S OWN linked stylesheet — confirmed
+     the exact same failure mode renderPage.js already had to fix for
+     internally-hosted pages (see that file's buildContainerStyle(), which
+     uses this same 7rem value for this same reason). The previous 3rem here
+     was never enough clearance for a real fixed header, so the H1 rendered
+     partly or fully underneath it. readSite/websiteSnapshot don't measure a
+     captured header's actual rendered height (no reliable way to do that
+     from markup alone), so — matching renderPage.js's own already-proven
+     fix — this uses a fixed, generous value in the same 7rem range rather
+     than a detected one; on a site whose header is normal-flow (not fixed),
+     this just reads as extra breathing room, not a bug. */
+  .pseo-generated-content { max-width: 760px; margin: 0 auto; padding: 7rem 1.5rem 4rem; font-size: 1.125rem; line-height: 1.75; font-family: 'Inter', system-ui, sans-serif; background-color: #fafaf9; color: #111111; }
+  .pseo-generated-content .pseo-hero { border-left: 3px solid #cd3e2d; padding-left: 1rem; margin-bottom: 2.5rem; }
+  /* font-weight is explicit on every heading rule below, not left to the
+     browser default — confirmed on a real live page that the destination
+     site's OWN linked stylesheet (Tailwind's Preflight base layer) sets
+     h1-h6 { font-weight: inherit }, which silently strips the default bold
+     weight from every heading in this content region. A class-qualified
+     selector here already wins on specificity over that bare-tag Preflight
+     rule, so declaring the weight explicitly is enough — no !important
+     needed. */
+  .pseo-generated-content .pseo-hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; margin: 0 0 1rem; font-family: 'Space Grotesk', system-ui, sans-serif; }
+  /* Paragraph spacing — confirmed missing on a real live page (quickicp.com):
+     the destination site's own stylesheet zeroes paragraph margin entirely
+     (p{margin:0;padding:0}, part of the same Tailwind reset that strips
+     heading bold-weight), so generated paragraphs ran together with no
+     visible gap between them at all. This is the one rule that was missing
+     from this fix the first time — headings/tables were covered, plain <p>
+     spacing wasn't. */
+  .pseo-generated-content p { margin: 0 0 0.85rem; }
+  /* List spacing — confirmed missing entirely (no rule at all previously):
+     the same destination-site reset that zeroes paragraph margin typically
+     also strips list margin/padding, so a generated <ul>/<ol> ran together
+     with no indent and no gap from surrounding paragraphs. */
+  .pseo-generated-content ul,
+  .pseo-generated-content ol { margin: 0 0 0.85rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; }
+  .pseo-generated-content .pseo-section { margin: 2.5rem 0; }
+  .pseo-generated-content .pseo-section h2 { font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
+  .pseo-generated-content .pseo-section h3 { font-size: 1.2rem; font-weight: 700; }
+  .pseo-generated-content .pseo-faq { margin-top: 3rem; }
+  .pseo-generated-content .pseo-references { margin-top: 3rem; }
+  /* FAQ + CTA heading font-weight — confirmed missing on a real live page:
+     the earlier heading fix only covered .pseo-section h2/h3, not these two
+     other headings (same "Frequently Asked Questions"/CTA headline text,
+     just living under a different class), so both were still silently
+     stripped of bold weight by the same Preflight h1-h6{font-weight:inherit}
+     reset described above. */
+  .pseo-generated-content .pseo-faq h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .faq-item { border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
+  .pseo-generated-content .faq-item summary { cursor: pointer; font-weight: 600; }
+  .pseo-generated-content .faq-answer { margin-top: 0.6rem; }
+  .pseo-generated-content .pseo-cta { margin-top: 3rem; padding: 2rem; border-radius: 1rem; background: rgba(205, 62, 45, 0.08); text-align: center; }
+  .pseo-generated-content .pseo-cta h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .pseo-cta-button { display: inline-block; margin-top: 1rem; padding: 0.7rem 1.6rem; border-radius: 999px; background: #cd3e2d; color: #fff; text-decoration: none; font-weight: 600; cursor: pointer; transition: opacity 0.2s ease; }
+  .pseo-generated-content .pseo-cta-button:hover { opacity: 0.9; }
+  .pseo-generated-content .pseo-resource-cta { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; }
+  .pseo-generated-content .pseo-resource-cta p { margin: 0; }
+  .pseo-generated-content .pseo-resource-cta-button { display: inline-block; padding: 0.3rem 0.85rem; margin: 0 0.15rem; border-radius: 999px; border: 1.5px solid #cd3e2d; color: #cd3e2d; font-weight: 600; font-size: 0.9em; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .pseo-generated-content .pseo-resource-cta-button:hover { background-color: #cd3e2d; color: #fff; }
+  /* Table CSS — confirmed missing entirely before this change. The
+     destination site's own stylesheet (Tailwind Preflight) sets a bare
+     table { border-collapse: collapse } with no visible border/padding of
+     its own, so an AI-written <table> (already correct, semantic
+     <thead>/<tbody>/<th>/<td> markup — contentWriter.js needs no change)
+     rendered completely bare without these rules. */
+  .pseo-generated-content table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+  .pseo-generated-content th,
+  .pseo-generated-content td { border: 1px solid #e2e8f0; padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content thead th { background: #f8fafc; font-weight: 700; }
+  /* Form-control reset — confirmed via real computed styles on a live page
+     (a contentWriter.js-generated illustrative calculator uses plain
+     semantic <form>/<fieldset>/<legend>/<input> markup, with no class of its
+     own for either this stylesheet or the destination site's own CSS to
+     target). Neither layer styles these tags at all, so they were rendering
+     with the raw browser default — confirmed on a real page: <fieldset>
+     computed to 'border: 2px groove rgb(240, 240, 240)' (no background —
+     the "light-gray panel" is this default groove border's own two-tone
+     bevel, not a fill color), reading as an unintended boxed panel with no
+     visual relationship to the destination site's own design. 'min-width: 0'
+     isn't decorative — it neutralizes <fieldset>'s own default
+     'min-width: min-content', a well-known browser layout quirk (can cause
+     overflow in a constrained container) unrelated to appearance.
+     'font: inherit' on the form-control tags is the same minimal,
+     non-opinionated normalize every common CSS reset (including the
+     destination site's own Tailwind Preflight) already applies elsewhere —
+     it only stops a control from rendering in the OS-default UI font
+     instead of matching the surrounding generated prose; no new visual
+     language is added anywhere in this block. */
+  .pseo-generated-content fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .pseo-generated-content legend { padding: 0; }
+  .pseo-generated-content input,
+  .pseo-generated-content select,
+  .pseo-generated-content textarea,
+  .pseo-generated-content button { font: inherit; }
+
+  .pseo-generated-content section:not(.pseo-cta) { padding: 0; background: transparent; }
+  .pseo-generated-content .pseo-section { margin: 0; }
+  .pseo-generated-content p { margin: 0 0 1.25rem; max-width: none; color: #111111; }
+  .pseo-generated-content ul, .pseo-generated-content ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; color: #111111; }
+  .pseo-generated-content li::marker { color: #cd3e2d; }
+  .pseo-generated-content h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 700; line-height: 1.25; margin: 3rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e2e8f0; font-family: 'Space Grotesk', system-ui, sans-serif; color: #111111; }
+  .pseo-generated-content h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 600; line-height: 1.35; margin: 2.25rem 0 0.75rem; font-family: 'Space Grotesk', system-ui, sans-serif; color: #111111; }
+  .pseo-generated-content h4 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; margin: 1.75rem 0 0.5rem; color: #111111; }
+  .pseo-generated-content .pseo-faq h2, .pseo-generated-content .pseo-references h2 { margin-top: 3rem; }
+  .pseo-generated-content .pseo-cta h2 { margin-top: 0; padding-bottom: 0; border-bottom: none; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button) { color: #cd3e2d; text-decoration: underline; text-underline-offset: 2px; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button):hover { opacity: 0.85; }
+  .pseo-generated-content th, .pseo-generated-content td { border: 1px solid #e2e8f0; padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content table p { margin: 0; }
+  @media (max-width: 640px) { .pseo-generated-content table { display: block; overflow-x: auto; } }
+  .pseo-generated-content .pseo-references ul { list-style: none; padding-left: 0; margin: 0; }
+  .pseo-generated-content .pseo-references a { font-weight: 500; }
+
+  .pseo-generated-content:has(.pseo-layout) { max-width: 1200px; }
+.pseo-generated-content .pseo-layout-shell{container-type:inline-size;width:100%}
+.pseo-generated-content .pseo-layout{display:grid;gap:2.5rem;align-items:start;max-width:1180px;margin:0 auto}
+.pseo-generated-content .pseo-layout--left{grid-template-columns:240px minmax(0,1fr)}
+.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr) 240px}
+.pseo-generated-content .pseo-layout--right > .pseo-aside{order:2}
+.pseo-generated-content .pseo-main{min-width:0}
+.pseo-generated-content .pseo-aside{position:sticky;top:6rem;display:flex;flex-direction:column;gap:1rem;max-height:calc(100vh - 7.5rem);overflow:auto}
+.pseo-generated-content .pseo-toc-nav{flex:0 1 auto;min-height:0;overflow:auto;border:1px solid #e5e7eb;border-radius:10px;padding:1rem 1.1rem;background:#fff}
+.pseo-generated-content .pseo-toc-title{margin:0 0 .6rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
+.pseo-generated-content .pseo-toc-nav ol{margin:0;padding-left:1.1rem;list-style:decimal}
+.pseo-generated-content .pseo-toc-nav li{margin:.35rem 0;font-size:.9rem;line-height:1.4}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a{color:inherit;text-decoration:none}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a:hover{color:#cd3e2d;text-decoration:underline}
+.pseo-generated-content .pseo-aside-cta{flex:none}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button{display:block;padding:.85rem 1rem;border-radius:10px;background:#cd3e2d;color:#fff;font-weight:700;font-size:.95rem;line-height:1.35;text-align:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button:hover{filter:brightness(1.08);text-decoration:none}
+.pseo-generated-content .pseo-cta-card,.pseo-generated-content .pseo-cta-interactive{border:1px solid #e5e7eb;border-radius:10px;padding:1.1rem 1.2rem;background:#f9fafb}
+.pseo-generated-content .pseo-cta-interactive{margin-top:3rem;padding:2rem}
+.pseo-generated-content .pseo-cta-card-title{margin:0 0 .5rem;font-weight:700;font-size:1.05rem;line-height:1.35}
+.pseo-generated-content .pseo-cta-card-body p{margin:0 0 .6rem;font-size:.92rem;line-height:1.55}
+.pseo-generated-content a.pseo-cta-card-button.pseo-cta-card-button{display:inline-block;margin-top:.75rem;padding:.65rem 1.25rem;border-radius:9999px;background:#cd3e2d;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.pseo-generated-content .pseo-cta-question{margin:.9rem 0}
+.pseo-generated-content .pseo-cta-q{margin:0 0 .45rem;font-weight:600;font-size:.95rem}
+.pseo-generated-content .pseo-cta-choices{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.pseo-generated-content .pseo-cta-choices.pseo-cta-choices a{display:inline-block;padding:.35rem .8rem;border:1.5px solid #cd3e2d;border-radius:9999px;color:#cd3e2d;font-size:.85rem;font-weight:600;text-decoration:none}
+.pseo-generated-content h2[id],.pseo-generated-content h3[id],.pseo-generated-content h4[id]{scroll-margin-top:6rem}
+@container (max-width: 860px){.pseo-generated-content .pseo-layout,.pseo-generated-content .pseo-layout--left,.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr)}.pseo-generated-content .pseo-layout--right > .pseo-aside{order:0}.pseo-generated-content .pseo-aside{position:static;max-height:none}.pseo-generated-content .pseo-aside-cta{display:none}.pseo-generated-content .pseo-toc-nav{overflow:visible}}
+a.pseo-floating-cta.pseo-floating-cta{position:fixed !important;left:1.25rem !important;right:auto !important;bottom:1.25rem !important;top:auto !important;z-index:2147483000 !important;display:inline-block !important;max-width:calc(100vw - 2.5rem);padding:.85rem 1.4rem;border-radius:9999px;background:#cd3e2d;color:#fff;font-weight:700;font-size:.95rem;line-height:1.3;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem !important}
+@media (max-width: 640px){a.pseo-floating-cta.pseo-floating-cta,a.pseo-floating-cta.pseo-floating-cta--right{left:1rem !important;right:1rem !important;text-align:center}}
+
+</style>
+</head>
+<body>
+<header class="hd-head">
+            <div class="section-header hd-heading reveal">
+              <span class="kicker hd-kicker"><span class="hm-live" aria-hidden="true"></span>How We Publish</span>
+              <h2 id="decide-heading">Built for the Way Revenue Leaders <span class="hd-accent">Actually Decide</span></h2>
+            </div>
+            <p class="hd-lead reveal reveal-delay-1">No one reads a 40-page report before a Monday pipeline review. So every page leads with the answer in two sentences, then backs it up with the method, sources and limitations. Skim the top for a usable answer. Read on for the reasoning.</p>
+          </header>
+<main class="pseo-generated-content prose">
+  <div class="pseo-hero">
+    <h1>How to Calculate the Cost of an Underutilised Sales Team</h1>
+  </div>
+  <div class="pseo-layout-shell"><div class="pseo-layout pseo-layout--left"><aside class="pseo-aside"><nav class="pseo-toc-nav" aria-label="On this page"><p class="pseo-toc-title">On this page</p><ol><li><a href="/pseo-pages/how-to-calculate-the-cost-of-an-underutilised-sales-team.html#start-with-the-direct-cost-of-unused-sales-capacity">Start with the direct cost of unused sales capacity</a></li><li><a href="/pseo-pages/how-to-calculate-the-cost-of-an-underutilised-sales-team.html#calculate-sales-capacity-utilisation-before-assigning-a-cost">Calculate sales capacity utilisation before assigning a cost</a></li><li><a href="/pseo-pages/how-to-calculate-the-cost-of-an-underutilised-sales-team.html#build-the-inputs-using-fully-loaded-costs-and-comparable-time-periods">Build the inputs using fully loaded costs and comparable time periods</a></li><li><a href="/pseo-pages/how-to-calculate-the-cost-of-an-underutilised-sales-team.html#keep-direct-cost-separate-from-missed-revenue-opportunity">Keep direct cost separate from missed revenue opportunity</a></li><li><a href="/pseo-pages/how-to-calculate-the-cost-of-an-underutilised-sales-team.html#worked-example-calculate-direct-exposure-and-an-opportunity-range">Worked example: Calculate direct exposure and an opportunity range</a></li><li><a href="/pseo-pages/how-to-calculate-the-cost-of-an-underutilised-sales-team.html#diagnose-why-capacity-is-underutilised-before-changing-headcount">Diagnose why capacity is underutilised before changing headcount</a></li></ol></nav><div class="pseo-aside-cta"><a class="pseo-aside-cta-button" href="/contact.html">Need to find what is limiting sales capacity?</a></div></aside><div class="pseo-main"><section class="pseo-section">
+<h2 id="start-with-the-direct-cost-of-unused-sales-capacity">Start with the direct cost of unused sales capacity</h2>
+<p>To calculate the cost of an underutilised sales team, start with paid capacity that is not being used for productive selling. This sales rep underutilisation cost is a cost exposure measure, not a forecast of revenue that was guaranteed to close.</p>
+
+<p>Sales capacity utilisation is the proportion of available seller capacity used for productive, revenue-generating activity. The core calculation is:</p>
+
+<p><strong>Underutilisation Cost = Fully Loaded Sales-Team Cost × Unutilised Capacity Percentage</strong></p>
+
+<ul>
+ <li><strong>Fully loaded sales-team cost:</strong> salary, variable compensation, benefits, payroll taxes, management allocation, sales tools and relevant enablement costs.</li>
+ <li><strong>Available seller capacity:</strong> the working capacity of sellers during the period assessed.</li>
+ <li><strong>Productive selling capacity:</strong> capacity applied to qualified prospecting, discovery, progressing opportunities and other revenue-generating work.</li>
+ <li><strong>Unutilised capacity percentage:</strong> 1 minus the sales capacity utilisation rate.</li>
+</ul>
+
+<p>This is deliberately conservative: it estimates the cost of idle sales reps and unused sales capacity, without assuming every unused hour would become revenue. Review the assumptions using the <a href="/methodology.html">RevXForge methodology</a> before making staffing decisions.</p>
+</section>
+<section class="pseo-section">
+<h2 id="calculate-sales-capacity-utilisation-before-assigning-a-cost">Calculate sales capacity utilisation before assigning a cost</h2>
+<p>Calculate utilisation before estimating the cost of idle sales reps. Use:</p>
+<p><strong>Sales Capacity Utilisation Rate = Productive Selling Capacity Used ÷ Available Productive Selling Capacity × 100</strong></p>
+<p>Available productive capacity is not calendar time. Start with seller capacity after planned leave, onboarding, mandatory internal activity and other baseline operating constraints. Define productive work consistently for the sales motion, such as qualified discovery, opportunity progression, proposals, negotiation and account-growth activity.</p>
+<table>
+ <caption>Illustrative annual capacity calculation for a 10-rep team</caption>
+ <thead>
+ <tr><th>Rep group</th><th>Available productive hours</th><th>Productive hours used</th><th>Utilisation</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Reps 1-2</td><td>2,800</td><td>2,240</td><td>80%</td></tr>
+ <tr><td>Reps 3-4</td><td>2,800</td><td>1,960</td><td>70%</td></tr>
+ <tr><td>Reps 5-6</td><td>2,800</td><td>2,100</td><td>75%</td></tr>
+ <tr><td>Reps 7-8</td><td>2,800</td><td>1,820</td><td>65%</td></tr>
+ <tr><td>Reps 9-10</td><td>2,800</td><td>2,380</td><td>85%</td></tr>
+ <tr><td><strong>Total</strong></td><td><strong>14,000</strong></td><td><strong>10,500</strong></td><td><strong>75%</strong></td></tr>
+ </tbody>
+</table>
+<p>Do not treat every logged CRM task as productive selling. Activity volume is not proof of revenue contribution. A defensible sales productivity calculation applies the same criteria across the team. Explore <a href="/calculators.html">sales capacity planning tools</a> before converting unused capacity into cost.</p>
+</section>
+<section class="pseo-section">
+<h2 id="build-the-inputs-using-fully-loaded-costs-and-comparable-time-periods">Build the inputs using fully loaded costs and comparable time periods</h2>
+<p>A credible estimate of the cost of idle sales reps starts with the fully loaded sales team cost, not salary alone. Build each input on the same annual or quarterly basis used for capacity and output.</p>
+<ul>
+ <li>Include fixed compensation, expected variable compensation, benefits, employer taxes, and material recruiting and onboarding amortisation.</li>
+ <li>Add sales technology, enablement, and an appropriate management-cost allocation.</li>
+ <li>Segment sellers who are ramping, on extended leave, or carrying strategic non-selling work, rather than automatically treating their capacity as idle.</li>
+ <li>Calculate separately by role where enterprise AEs, SDRs, channel sellers, and account managers have different costs or work patterns.</li>
+</ul>
+<p>For example, an annual input checklist might include $1,200,000 in base and variable compensation, $300,000 in employment costs, and $200,000 in tools, enablement, and management allocation. That produces a $1,700,000 fully loaded cost base before applying the utilisation rate.</p>
+<p>Document assumptions and exclusions using the <a href="/methodology.html">RevXForge methodology</a>, particularly where allocation choices affect the sales rep underutilisation cost.</p>
+</section>
+<section class="pseo-section">
+<h2 id="keep-direct-cost-separate-from-missed-revenue-opportunity">Keep direct cost separate from missed revenue opportunity</h2>
+<p>The unused sales capacity cost is a measurable expense exposure: compensation and related costs paid for productive capacity not used. Missed revenue is different. It is an <strong>estimated, directional, assumption-dependent</strong> opportunity, not a booked loss or a cost that can be added automatically to the direct figure.</p>
+
+<p>Use either of these optional models:</p>
+<ul>
+ <li><strong>Estimated Missed Revenue</strong> = Unused Productive Capacity × Expected Revenue per Productive Capacity Unit</li>
+ <li><strong>Funnel estimate</strong> = Unused Selling Time × Qualified Opportunities per Selling Hour × Win Rate × Average Deal Value</li>
+</ul>
+
+<p>To express the commercial value more conservatively: <strong>Estimated Missed Gross Profit</strong> = Estimated Missed Revenue × Gross Margin.</p>
+
+<p>For the same scenario, report adjacent outputs: <strong>Direct underutilisation cost: £X</strong>; <strong>Estimated missed gross-profit opportunity: £Y to £Z, assumption-based range, not a booked loss.</strong> This keeps sales team efficiency analysis honest.</p>
+
+<p>Quota attainment, historical conversion, win rate, deal value, sales-cycle timing, pipeline availability and gross margin can materially alter the estimate. Review <a href="/calculators.html">pipeline coverage analysis</a> first: unused sales capacity cannot create near-term output without qualified pipeline.</p>
+</section>
+<section class="pseo-section">
+<h2 id="worked-example-calculate-direct-exposure-and-an-opportunity-range">Worked example: Calculate direct exposure and an opportunity range</h2>
+<p>This fictional annual example shows how to calculate the cost of an underutilised sales team without treating an opportunity estimate as a realised loss.</p>
+
+<table>
+ <caption>Worked example, illustrative annual values</caption>
+ <thead>
+ <tr>
+ <th scope="col">Input</th>
+ <th scope="col">Calculation</th>
+ <th scope="col">Direct-cost output</th>
+ <th scope="col">Opportunity output</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Fully loaded sales team cost</td>
+ <td>$1,700,000</td>
+ <td>Base cost</td>
+ <td>Not applicable</td>
+ </tr>
+ <tr>
+ <td>Measured unutilised capacity</td>
+ <td>20%</td>
+ <td>Input</td>
+ <td>Available capacity</td>
+ </tr>
+ <tr>
+ <td>Sales rep underutilisation cost</td>
+ <td>$1,700,000 × 20%</td>
+ <td>$340,000</td>
+ <td>Not applicable</td>
+ </tr>
+ <tr>
+ <td>Potential incremental revenue</td>
+ <td>Historical productivity assumption</td>
+ <td>Not applicable</td>
+ <td>$900,000</td>
+ </tr>
+ <tr>
+ <td>Illustrative gross margin</td>
+ <td>70%</td>
+ <td>Not applicable</td>
+ <td>Input</td>
+ </tr>
+ <tr>
+ <td>Estimated gross-profit opportunity</td>
+ <td>$900,000 × 70%</td>
+ <td>Not applicable</td>
+ <td>$630,000</td>
+ </tr>
+ </tbody>
+</table>
+
+<p>The $340,000 is conservative paid-capacity exposure. The revenue and gross-profit figures depend on pipeline, conversion and execution. Do not add $340,000 and $630,000: they answer different management questions. Check productivity assumptions against relevant <a href="/benchmarks.html">B2B revenue benchmarks</a> for the sales motion and deal size.</p>
+</section>
+<section class="pseo-section">
+<h2 id="diagnose-why-capacity-is-underutilised-before-changing-headcount">Diagnose why capacity is underutilised before changing headcount</h2>
+<p>Low sales capacity utilisation is a signal, not a verdict on headcount. The cost of idle sales reps may arise from insufficient pipeline, poor lead quality, long approval cycles, weak conversion, territory design, excessive administration, inadequate enablement or hiring ahead of demand.</p>
+
+<p>Test the constraint before cutting or adding people. A sales rep underutilisation cost calculation shows paid capacity that is not producing, but it does not explain whether the remedy is demand generation, process redesign, coaching, coverage changes or a slower hiring plan.</p>
+
+<ul>
+ <li><strong>Pipeline coverage:</strong> Is there enough qualified opportunity to support available selling capacity?</li>
+ <li><strong>Stage conversion:</strong> Are opportunities advancing at a rate that keeps reps productively engaged?</li>
+ <li><strong>Quota attainment and ramp status:</strong> Are established and new reps being assessed on comparable expectations?</li>
+ <li><strong>Unit economics:</strong> Would additional output create profitable revenue after acquisition and delivery costs?</li>
+</ul>
+
+<p>For example, low utilisation alongside low pipeline coverage points first to demand or pipeline generation. Low utilisation with healthy coverage may instead indicate process delays, conversion weaknesses, poor account deployment or administrative load. Use the <a href="/diagnostic.html">Revenue Engine Diagnostic</a> to assess pipeline, conversion, capacity and economics together, rather than treating sales team efficiency as a standalone metric.</p>
+
+<p>When assumptions or comparisons need validation, the <a href="/">revenue research library</a> provides evidence and benchmark context. Report direct cost, report opportunity estimates separately, then identify the constraint that must change before unused sales capacity can become productive.</p>
+</section>
+
+    <section class="pseo-faq">
+      <h2>Frequently Asked Questions</h2>
+      
+      <details class="faq-item">
+        <summary><strong>What is sales capacity utilisation?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Sales capacity utilisation is the share of available seller capacity used for productive, revenue-generating activity. Calculate it as: productive selling capacity used ÷ total available selling capacity × 100. Define “productive” consistently for the sales motion, such as qualified meetings, opportunities progressed or customer-facing selling time, then assess the result alongside pipeline and conversion in a <a href="/diagnostic.html">Revenue Engine Diagnostic</a>.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>Should non-selling time always be treated as underutilisation?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">No. Before classifying non-selling time as avoidable underutilisation, exclude or segment planned leave, onboarding, required internal work, strategic account activity and role-specific obligations. Then assess the remaining capacity alongside pipeline, conversion and sales capacity through a <a href="/diagnostic.html">Revenue Engine Diagnostic</a> before assuming additional selling time would create additional revenue.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>Is missed revenue the same as the cost of unused sales capacity?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">No. The cost of unused sales capacity is the fully loaded spend attached to capacity that is not being used, while missed revenue is an assumption-based estimate of potential output. Missed revenue depends on pipeline coverage, conversion, win rate and deal value, so assess those inputs alongside capacity with the <a href="/diagnostic.html">Revenue Engine Diagnostic</a>.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>How often should a sales team measure capacity utilisation?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Measure sales capacity utilisation monthly or quarterly, using a rolling view to reduce noise and spot sustained underuse rather than one-off fluctuations. The right cadence depends on sales-cycle length and data quality: longer, less predictable cycles may need quarterly interpretation, while shorter cycles can support monthly reviews. Review utilisation alongside pipeline and conversion through a <a href="/diagnostic.html">Revenue Engine Diagnostic</a> before treating spare capacity as a hiring, performance or cost problem.</p></div>
+      </details>
+    </section>
+
+    <section class="pseo-section">
+      <h2>Conclusion</h2>
+      <p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">The cost of an underutilised sales team is more than unused salary: it includes the fully loaded cost of capacity that is not converting into pipeline, opportunities or revenue. Calculate it by comparing available selling capacity with productive capacity, then trace the shortfall through conversion, pipeline coverage and the revenue plan.</p><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">RevXForge’s Revenue Engine Diagnostic connects those inputs with sales capacity and go-to-market economics to help B2B teams identify whether underutilisation is the real constraint, or a symptom of another issue.</p>
+    </section>
+
+    <section class="pseo-cta">
+      <h2>Find the constraint behind unused sales capacity</h2>
+      <p>RevXForge's Revenue Engine Diagnostic connects pipeline, conversion, capacity and economics to help B2B teams identify the actual revenue constraint before investing in a fix.</p>
+      <a class="pseo-cta-button" href="/contact.html">Learn more</a>
+    </section></div></div></div>
+  
+  
+  
+  
+  
+</main>
+<script>document.querySelectorAll('.pseo-toc-nav a[href*="#"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',location.pathname+location.search+h.slice(h.indexOf('#')));});</script>
+<footer id="footer">
+
+  <div id="footer-inner">
+    <div id="footer-top">
+      <div id="footer-brand">
+        <a id="footer-wordmark" href="index.html">RevX<span>Forge</span></a>
+        <p id="footer-tagline">Evidence-led B2B revenue research — benchmarks, calculators and a practical revenue diagnostic. A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">MOTM Technologies</a>.</p>
+        <div id="footer-contact">
+          <a class="footer-contact-item" href="mailto:hello@motm.tech">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            hello@motm.tech
+          </a>
+          <a class="footer-contact-item" href="tel:+918885831688">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 1.5h2l1 3-1.5 1a8 8 0 004 4l1-1.5 3 1v2c0 .55-.45 1-1 1C5.5 12 2 8.5 1.5 2.5c0-.55.45-1 1-1z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            +91 8885831688
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="research.html">Research Hub</a></li>
+          <li><a href="benchmarks.html">Benchmarks</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="topics.html">Topics / Resource Hub</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="calculators.html">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="frameworks.html">Frameworks</a></li>
+          <li><a href="playbooks.html">Playbooks</a></li>
+          <li><a href="founder-education.html">Founder Education</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">© <span id="footer-year"></span> RevXForge. All rights reserved.</p>
+      <span id="footer-legal">
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </span>
+    </div>
+  </div>
+
+  
+</footer>
+</body>
+</html>
