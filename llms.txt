@@ -1,0 +1,144 @@
+# RevXForge
+
+> RevXForge is a free, evidence-based B2B revenue research, benchmarking and diagnostics platform, part of MOTM Technologies. It helps founders and revenue leaders understand their revenue performance, compare it with sourced, segmented benchmarks and identify the constraint holding growth back (pipeline, conversion, capacity, economics, market or predictability) before spending on a fix.
+
+RevXForge publishes research, benchmarks, calculators, a Revenue Engine Diagnostic, frameworks and playbooks. External benchmarks are attributed to their original source, with the date, method and limits shown; derived analysis is labelled; directional figures are stated as directional. Some drafting is AI-assisted, and every page goes through human fact-checking, source verification and editorial review before publication.
+
+What RevXForge is not: it is not a lead-generation agency, a sales-outsourcing provider, a marketing consultancy, or a certification or training program. Hands-on execution and specialist commercial services sit with MOTM Technologies (https://www.motm.tech/); RevXForge points visitors to the right MOTM specialist when they need hands-on help.
+
+Who it is for: B2B founders (including founders still closing deals themselves) and revenue leaders who want to check their pipeline, conversion, sales capacity and go-to-market economics against comparable evidence.
+
+The site organises its content around six dimensions of the revenue engine: Pipeline, Conversion, Capacity, Economics, Market and Predictability.
+
+## Core pages
+
+- [Home](https://revxforge.com/): What RevXForge is, the six revenue-engine dimensions and where to start
+- [About RevXForge](https://revxforge.com/about.html): Positioning, relationship to MOTM Technologies, what RevXForge is and is not, sources and AI policy
+- [Topics](https://revxforge.com/topics.html): Every resource organised by revenue problem (pipeline, conversion, capacity, economics, market and GTM, predictability)
+- [Founder Education](https://revxforge.com/founder-education.html): Plain-language track on revenue fundamentals, sales leadership, GTM decisions and scaling for B2B founders
+- [Contact](https://revxforge.com/contact.html): Research suggestions, benchmark questions, tool feedback, data collaboration and general questions
+
+## Tools
+
+- [Revenue Engine Diagnostic](https://revxforge.com/diagnostic.html): Free, roughly ten-minute assessment of pipeline, conversion, capacity, economics and predictability; returns a revenue health score with a prioritised list of what to investigate first. No CRM connection needed. It is a diagnostic, not a financial audit or certified assessment
+- [B2B Revenue Calculators](https://revxforge.com/calculators.html): Free browser calculators with formulas and assumptions shown and no sign-up. The Pipeline Coverage Calculator is live on this page; the Revenue Pipeline, Conversion, Sales Capacity and GTM Economics calculators are marked as coming soon
+
+## Benchmarks and research
+
+- [B2B Revenue Benchmarks](https://revxforge.com/benchmarks.html): Segmented benchmarks for pipeline coverage, lead-to-opportunity conversion, sales cycle, win rate, GTM economics and sales productivity, each with definition, source, sample, segment, period and limitations
+- [Research Hub](https://revxforge.com/research.html): B2B revenue research on pipeline, conversion, sales productivity, GTM performance and revenue economics, with named sources, disclosed methods and stated limitations
+- [Reports](https://revxforge.com/reports.html): Planned dated research reports (Annual B2B Revenue Benchmark Report, Pipeline & Conversion, Sales Capacity, GTM Economics, industry-specific). All are currently marked "not yet published"; reports are published only when the data supports them
+- [Sources](https://revxforge.com/sources.html): Index of the external datasets, research partners and third-party studies referenced across the site
+
+## Frameworks and playbooks
+
+- [Frameworks](https://revxforge.com/frameworks.html): The RevXForge Revenue Engine Model and structured frameworks for ICP, GTM motion, pipeline, sales process and revenue operations decisions
+- [Playbooks](https://revxforge.com/playbooks.html): Ordered execution sequences: B2B GTM, Pipeline Generation, Account Strategy, Revenue Engine Improvement and New-Market GTM playbooks
+
+## Methodology and standards
+
+- [Methodology](https://revxforge.com/methodology.html): How RevXForge defines metrics, ranks evidence, segments benchmarks and states limitations
+- [Editorial Standards](https://revxforge.com/editorial-standards.html): Sourcing, fact-checking, corrections, authorship, disclosure of commercial relationships and AI-assisted drafting
+
+## Benchmark guides
+
+- [B2B Revenue Benchmarks for Pipeline, Conversion and Growth](https://revxforge.com/pseo-pages/b2b-revenue-benchmarks.html)
+- [What Is a Healthy B2B Pipeline Coverage Ratio Benchmark?](https://revxforge.com/pseo-pages/b2b-pipeline-coverage-ratio-benchmark.html)
+- [What Is a Good Pipeline Coverage Ratio for Your Revenue Target?](https://revxforge.com/pseo-pages/what-is-a-good-pipeline-coverage-ratio.html)
+- [What Is the Right Pipeline Coverage vs. Win Rate Benchmark for B2B SaaS?](https://revxforge.com/pseo-pages/pipeline-coverage-vs-win-rate-benchmark-for-b2b-saas.html)
+- [How Should B2B Teams Benchmark Win Rates by Deal Size?](https://revxforge.com/pseo-pages/b2b-win-rate-benchmark-by-deal-size.html)
+- [What Are the B2B Lead to Customer Conversion Rate Benchmarks for 2026?](https://revxforge.com/pseo-pages/b2b-lead-to-customer-conversion-rate-benchmarks-2026.html)
+- [What Is a Good B2B Sales Conversion Rate?](https://revxforge.com/pseo-pages/what-is-a-good-b2b-sales-conversion-rate.html)
+- [What Are the B2B SaaS Sales Benchmarks for 2026?](https://revxforge.com/pseo-pages/b2b-saas-sales-benchmarks-2026.html)
+- [What Do B2B SaaS CAC Payback Period Benchmarks 2026 Reveal?](https://revxforge.com/pseo-pages/b2b-saas-cac-payback-period-benchmarks-2026.html)
+- [How Should B2B Companies Set Their 2026 Marketing Budgets?](https://revxforge.com/pseo-pages/b2b-marketing-budget-benchmarks-2026.html)
+- [What Are the Most Useful B2B Manufacturing Marketing Benchmarks?](https://revxforge.com/pseo-pages/b2b-manufacturing-marketing-benchmarks.html)
+- [How Long Is the Manufacturing B2B Sales Cycle?](https://revxforge.com/pseo-pages/manufacturing-b2b-sales-cycle-length-benchmark.html)
+- [What Is a Good Lead-to-Opportunity Conversion Rate in Manufacturing?](https://revxforge.com/pseo-pages/lead-to-opportunity-conversion-rate-in-manufacturing.html)
+- [What Is a Good B2B Customer Acquisition Cost Benchmark in India?](https://revxforge.com/pseo-pages/b2b-customer-acquisition-cost-benchmark-india.html)
+- [What Is a Healthy LTV to CAC Ratio Benchmark for Indian SaaS Companies?](https://revxforge.com/pseo-pages/ltv-to-cac-ratio-benchmark-for-indian-saas-companies.html)
+- [How Do B2B SaaS Companies in India Calculate and Benchmark CAC Payback?](https://revxforge.com/pseo-pages/b2b-saas-cac-payback-period-in-india.html)
+- [What Is the B2B Sales Cycle Length in India by Industry?](https://revxforge.com/pseo-pages/b2b-sales-cycle-length-in-india-by-industry.html)
+- [How Can B2B Leaders Benchmark Quota Attainment in India?](https://revxforge.com/pseo-pages/quota-attainment-benchmark-india.html)
+- [How Should B2B Leaders Assess Sales Rep Ramp Time in India?](https://revxforge.com/pseo-pages/sales-rep-ramp-time-benchmark-india.html)
+- [What Is a Good Sales Conversion Rate Benchmark for Industrial Products in India?](https://revxforge.com/pseo-pages/sales-conversion-rate-benchmark-for-industrial-products-in-india.html)
+- [B2B Website Conversion Rate Benchmark Tool](https://revxforge.com/pseo-pages/b2b-website-conversion-rate-benchmark-tool.html)
+
+## Revenue calculators and templates
+
+- [Free Revenue Diagnostic for B2B Startups](https://revxforge.com/pseo-pages/free-revenue-diagnostic-for-b2b-startups.html)
+- [Pipeline Coverage Calculator for B2B Companies](https://revxforge.com/pseo-pages/pipeline-coverage-calculator-for-b2b-companies.html)
+- [How Much Sales Pipeline Coverage Do You Need?](https://revxforge.com/pseo-pages/sales-pipeline-coverage-calculator.html)
+- [B2B Sales Pipeline Value Calculator](https://revxforge.com/pseo-pages/b2b-sales-pipeline-value-calculator.html)
+- [B2B Marketing Revenue Pipeline Calculator](https://revxforge.com/pseo-pages/b2b-marketing-revenue-pipeline-calculator.html)
+- [SaaS Marketing Pipeline Calculator for ARR Planning](https://revxforge.com/pseo-pages/saas-marketing-pipeline-calculator.html)
+- [B2B SaaS Customer Acquisition Cost Calculator](https://revxforge.com/pseo-pages/b2b-saas-customer-acquisition-cost-calculator.html)
+- [SaaS Customer Lifetime Value Calculator](https://revxforge.com/pseo-pages/saas-customer-lifetime-value-calculator.html)
+- [What Is Your SaaS Sales Efficiency Magic Number?](https://revxforge.com/pseo-pages/sales-efficiency-magic-number-calculator.html)
+- [B2B Lead Generation ROI Calculator](https://revxforge.com/pseo-pages/b2b-lead-generation-roi-calculator.html)
+- [Forecast Accuracy Calculator for B2B Sales](https://revxforge.com/pseo-pages/forecast-accuracy-calculator-for-b2b-sales.html)
+- [How Do You Calculate B2B Sales Forecast Accuracy?](https://revxforge.com/pseo-pages/b2b-sales-forecast-accuracy-calculator.html)
+- [B2B Sales Forecast Accuracy Excel Template](https://revxforge.com/pseo-pages/b2b-sales-forecast-accuracy-excel-template.html)
+- [Free Sales Pipeline Excel Template](https://revxforge.com/pseo-pages/free-sales-pipeline-excel-template.html)
+- [How Do You Build a Pipeline Coverage Template in Excel?](https://revxforge.com/pseo-pages/pipeline-coverage-template-excel.html)
+- [How Do You Build a Sales Capacity Planning Model in Excel?](https://revxforge.com/pseo-pages/sales-capacity-planning-model-excel-template.html)
+- [How Do You Build a Funnel Conversion Tracker Spreadsheet?](https://revxforge.com/pseo-pages/funnel-conversion-tracker-spreadsheet.html)
+- [B2B Ecommerce Marketing Budget Calculator](https://revxforge.com/pseo-pages/b2b-ecommerce-marketing-budget-calculator.html)
+- [How Should You Build a B2B Marketing Budget Planner?](https://revxforge.com/pseo-pages/b2b-marketing-budget-planner.html)
+
+## Revenue diagnosis and how-to guides
+
+- [What Is a Revenue Engine Diagnostic and How Does It Find B2B Pipeline Constraints?](https://revxforge.com/pseo-pages/revenue-engine-diagnostic.html)
+- [How Can You Diagnose B2B Revenue Growth Problems Before Spending More?](https://revxforge.com/pseo-pages/how-to-diagnose-b2b-revenue-growth-problems.html)
+- [Which B2B Sales Metric Should I Fix First?](https://revxforge.com/pseo-pages/which-b2b-sales-metric-should-i-fix-first.html)
+- [Is Your Missed Sales Target a Capacity Problem or a Pipeline Problem?](https://revxforge.com/pseo-pages/capacity-problem-vs-pipeline-problem.html)
+- [Why Does Revenue Growth Stall Despite a Healthy Sales Pipeline?](https://revxforge.com/pseo-pages/why-revenue-growth-stalls-despite-a-healthy-sales-pipeline.html)
+- [How Do You Identify Revenue Bottlenecks in B2B Sales?](https://revxforge.com/pseo-pages/how-to-identify-revenue-bottlenecks-in-b2b-sales.html)
+- [How Do You Identify Revenue Leakage in a B2B Sales Funnel?](https://revxforge.com/pseo-pages/how-to-identify-revenue-leakage-in-a-b2b-sales-funnel.html)
+- [How Can You Analyze B2B Pipeline Leakage and Recover Lost Revenue?](https://revxforge.com/pseo-pages/b2b-pipeline-leakage-analysis.html)
+- [Why Do B2B Sales Deals Get Stuck in the Sales Cycle?](https://revxforge.com/pseo-pages/why-b2b-sales-deals-get-stuck.html)
+- [How Does Win Rate Affect Required Pipeline?](https://revxforge.com/pseo-pages/how-does-win-rate-affect-required-pipeline.html)
+- [What Does Pipeline Coverage Mean for B2B Founders?](https://revxforge.com/pseo-pages/pipeline-coverage-explained-for-founders.html)
+- [How Do You Calculate B2B Conversion Rates at Every Sales Funnel Stage?](https://revxforge.com/pseo-pages/how-to-calculate-b2b-conversion-rates-at-every-sales-funnel-stage.html)
+- [What Is the MQL vs SQL Conversion Rate Difference?](https://revxforge.com/pseo-pages/mql-vs-sql-conversion-rate-difference.html)
+- [Win Rate vs Close Rate in B2B Sales: What Is the Difference?](https://revxforge.com/pseo-pages/win-rate-vs-close-rate-in-b2b-sales.html)
+- [How Do You Calculate B2B Sales Team Capacity?](https://revxforge.com/pseo-pages/how-to-calculate-b2b-sales-team-capacity.html)
+- [How Do You Calculate the Cost of an Underutilised Sales Team?](https://revxforge.com/pseo-pages/how-to-calculate-the-cost-of-an-underutilised-sales-team.html)
+- [How Do You Calculate Fully Loaded Customer Acquisition Cost?](https://revxforge.com/pseo-pages/how-to-calculate-fully-loaded-customer-acquisition-cost.html)
+- [How Do You Calculate the Maximum CAC Your Business Can Afford?](https://revxforge.com/pseo-pages/how-to-calculate-maximum-cac-your-business-can-afford.html)
+- [How Do You Calculate and Improve the LTV to CAC Ratio for B2B SaaS?](https://revxforge.com/pseo-pages/ltv-vs-cac-ratio-for-b2b-saas.html)
+- [How Should B2B Startups in India Calculate CAC in INR?](https://revxforge.com/pseo-pages/cac-in-inr-for-b2b-startups-in-india.html)
+- [How Do B2B Marketing Revenue Economics Drive Efficient Growth?](https://revxforge.com/pseo-pages/b2b-marketing-revenue-economics.html)
+- [What Is Revenue Forecast Variance, and How Do You Calculate It?](https://revxforge.com/pseo-pages/revenue-forecast-variance-definition-and-calculation.html)
+- [How Can You Forecast Sales for a Startup With Little Data?](https://revxforge.com/pseo-pages/how-to-forecast-sales-for-a-startup-with-little-data.html)
+- [How Do You Set Realistic Sales Quotas for a B2B Team?](https://revxforge.com/pseo-pages/sales-quota-planning-how-to-set-realistic-quotas.html)
+- [How Do You Set Quota for Your First Sales Rep?](https://revxforge.com/pseo-pages/how-to-set-quota-for-first-sales-rep.html)
+- [How Should You Set Quota for a New Sales Rep in India?](https://revxforge.com/pseo-pages/how-to-set-quota-for-a-new-sales-rep-in-india.html)
+- [What Are the Essential B2B Sales KPIs and How Do You Calculate Them?](https://revxforge.com/pseo-pages/b2b-sales-kpis.html)
+- [Which B2B Sales Metrics Should MSMEs in India Track?](https://revxforge.com/pseo-pages/b2b-sales-metrics-for-msmes-in-india.html)
+- [Which Sales KPIs Should Manufacturing Companies in India Track?](https://revxforge.com/pseo-pages/sales-kpis-for-manufacturing-companies-in-india.html)
+- [B2B Revenue Health Scorecard Framework for Revenue Leaders](https://revxforge.com/pseo-pages/b2b-revenue-health-scorecard.html)
+- [How Do You Choose a Go-to-Market Motion?](https://revxforge.com/pseo-pages/how-to-choose-a-go-to-market-motion.html)
+- [How Do You Identify Profitable B2B Customer Segments?](https://revxforge.com/pseo-pages/b2b-market-segmentation-for-profitable-customers.html)
+- [Territory Planning vs. Account Planning: What Is the Difference?](https://revxforge.com/pseo-pages/territory-planning-vs-account-planning.html)
+- [How Can B2B Teams Build a Repeatable Pipeline Generation Playbook?](https://revxforge.com/pseo-pages/b2b-pipeline-generation-playbook.html)
+
+## Contact
+
+- Email: hello@motm.tech
+- Phone: +91 8885831688
+- [Contact form](https://revxforge.com/contact.html): Research suggestion, data collaboration, benchmark question, tool feedback or general question
+- Parent company: [MOTM Technologies](https://www.motm.tech/)
+
+## Optional
+
+- [PSEO sitemap](https://revxforge.com/pseo-sitemap.xml): Full list of RevXForge resource pages, including industry- and city-specific GTM frameworks, playbooks and calculators not listed above
+- [What Are the Most Important B2B Revenue Trends for Manufacturing Companies?](https://revxforge.com/pseo-pages/b2b-revenue-trends-for-manufacturing-companies.html)
+- [How Can Manufacturing Companies Build a B2B GTM Playbook?](https://revxforge.com/pseo-pages/b2b-gtm-playbook-for-manufacturing-companies.html)
+- [What Should a B2B GTM Playbook for Industrial Companies Include?](https://revxforge.com/pseo-pages/b2b-gtm-playbook-for-industrial-companies.html)
+- [Sales Capacity Calculator for Manufacturing Companies](https://revxforge.com/pseo-pages/sales-capacity-calculator-for-manufacturing-companies.html)
+- [Sales Cycle Velocity Calculator for Manufacturing Companies in India](https://revxforge.com/pseo-pages/sales-cycle-velocity-calculator-for-manufacturing-companies-in-india.html)
+- [Manufacturing Cost Per Lead Calculator](https://revxforge.com/pseo-pages/manufacturing-cost-per-lead-calculator.html)
+- [Online Cost Estimator for Manufacturing](https://revxforge.com/pseo-pages/online-cost-estimator-for-manufacturing.html)
+- [Wholesale Pricing Calculator for Small Manufacturers](https://revxforge.com/pseo-pages/wholesale-pricing-calculator-for-small-manufacturers.html)
+- [IT Services Cost Calculator: Estimate Delivery Cost, Margin, and Client Price](https://revxforge.com/pseo-pages/it-services-cost-calculator.html)
