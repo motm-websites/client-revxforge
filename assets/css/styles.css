@@ -6652,70 +6652,76 @@ a.footer-contact-item:hover { color: var(--brand-accent, #cd3e2d); }
 #footer-legal a { color: rgba(255,255,255,0.3); text-decoration: none; }
 #footer-legal a:hover { color: rgba(255,255,255,0.6); }
 
-/* ── 18b. Floating Book-a-Call CTA (site-wide, fixed to viewport) ────── */
-/* Lives as a direct child of <body>, not inside the footer, so it stays
-   pinned to the viewport at all scroll positions instead of scrolling away
-   with page content. z-index sits above the header (1000) but below the
-   contact modal (2000) so an open modal still takes visual precedence. */
-#floating-book-call {
+/* ── 18b. Floating actions: WhatsApp + Book-a-Call (site-wide, fixed) ── */
+/* Direct child of <body> so it stays pinned at every scroll position.
+   z-index sits above the header (1000) but below the contact modal (2000). */
+#floating-actions {
   position: fixed;
   right: 1.5rem;
   bottom: 1.5rem;
   z-index: 1500;
-  max-width: calc(100vw - 2rem);
-  gap: 0.7rem;
-  min-height: 52px;
-  padding: 0.375rem 1.35rem 0.375rem 0.375rem;
-  border-radius: 999px;
-  font-size: 0.92rem;
-  letter-spacing: 0.01em;
-  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-  box-shadow: 0 14px 34px -10px rgba(205,62,45,0.75), 0 4px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
-/* white icon chip, matching the pill CTAs used across the site */
-#floating-book-call svg {
-  box-sizing: content-box;
-  flex: none;
-  padding: 10px;
+#floating-whatsapp,
+#floating-book-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: #fff;
-  color: var(--accent);
-  transition: transform 0.3s var(--ease-out);
+  color: #fff;
+  text-decoration: none;
 }
-/* soft pulse ring so the button reads as live without moving the label */
-#floating-book-call::before {
-  content: '';
+#floating-whatsapp {
+  background: #25D366;
+  box-shadow: 0 8px 20px -8px rgba(37,211,102,0.7), 0 3px 10px rgba(0,0,0,0.16);
+}
+#floating-book-call {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  box-shadow: 0 8px 20px -8px rgba(205,62,45,0.7), 0 3px 10px rgba(0,0,0,0.16);
+}
+/* Hover labels: CSS-only so the markup on every page stays untouched. */
+#floating-whatsapp, #floating-book-call { position: relative; }
+#floating-whatsapp::after,
+#floating-book-call::after {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  right: calc(100% + 0.75rem);
+  top: 50%;
+  transform: translate(6px, -50%);
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  animation: fbcPulse 2.8s var(--ease-out) infinite;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
 }
-@keyframes fbcPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(205,62,45,0.45); }
-  70%  { box-shadow: 0 0 0 14px rgba(205,62,45,0); }
-  100% { box-shadow: 0 0 0 0 rgba(205,62,45,0); }
+#floating-whatsapp::after { content: "Chat with Us"; }
+#floating-book-call::after { content: "Book a Meeting"; }
+/* hover: hover keeps labels from sticking after a tap on touch screens */
+@media (hover: hover) {
+  #floating-whatsapp:hover::after,
+  #floating-book-call:hover::after { opacity: 1; visibility: visible; transform: translate(0, -50%); }
 }
-#floating-book-call:hover {
-  background: linear-gradient(135deg, var(--accent-hover), var(--accent));
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px -10px rgba(205,62,45,0.85), 0 6px 18px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.25);
-}
-#floating-book-call:hover svg { transform: rotate(-10deg) scale(1.05); }
-#floating-book-call:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-@media (max-width: 480px) {
-  #floating-book-call {
-    right: 1rem;
-    bottom: 1rem;
-    min-height: 46px;
-    padding: 0.3rem 1.05rem 0.3rem 0.3rem;
-    font-size: 0.85rem;
-  }
-  #floating-book-call svg { padding: 8px; }
-}
+#floating-whatsapp:focus-visible::after,
+#floating-book-call:focus-visible::after { opacity: 1; visibility: visible; transform: translate(0, -50%); }
 @media (prefers-reduced-motion: reduce) {
-  #floating-book-call::before { animation: none; }
-  #floating-book-call:hover, #floating-book-call:hover svg { transform: none; }
+  #floating-whatsapp::after, #floating-book-call::after { transition: none; }
+}
+#floating-whatsapp:focus-visible { outline: 2px solid #25D366; outline-offset: 3px; }
+#floating-book-call:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 480px) {
+  #floating-actions { right: 1rem; bottom: 1rem; gap: 0.625rem; }
+  #floating-whatsapp, #floating-book-call { width: 54px; height: 54px; }
 }
 
 /* ── 19. Background / Image Utilities ─────────────────────────────────── */
