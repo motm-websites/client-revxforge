@@ -136,6 +136,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    /* Page-only: hero visual — the revenue engine as meshed gears, the weakest part red with a broken tooth. */
+    .dge { width: 100%; max-width: 500px; margin-inline: auto; }
+    .dge-engine { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 22px 22px rgba(17, 17, 17, 0.14)); }
+    .dge-gear { fill: #fff; stroke: #cfcac3; stroke-width: 1.5; stroke-linejoin: round; }
+    .dge-hub { fill: var(--canvas); stroke: #e5e3df; stroke-width: 7; }
+    .dge-ring { fill: none; stroke: #6b6661; stroke-width: 7; }
+    .dge-engine text { fill: var(--text-primary); font-family: var(--font-display); font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .dge-bad .dge-gear, .dge-chip { fill: var(--accent); stroke: var(--accent-hover); }
+    .dge-bad .dge-hub { fill: var(--accent-hover); stroke: rgba(255, 255, 255, 0.28); }
+    .dge-bad .dge-ring { stroke: #fff; }
+    .dge-engine .dge-bad text { fill: #fff; font-size: 20px; font-weight: 700; }
+    .dge-engine .dge-bad .dge-sub { font-family: var(--font-body); font-size: 14px; font-weight: 600; }
+    .dge-score { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.1rem; align-items: center; margin-top: 1.4rem; padding: 0.95rem 1.2rem; border-radius: 18px; background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 26px 46px -32px rgba(17, 17, 17, 0.45); }
+    .dge-score b { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--text-primary); }
+    .dge-score small { margin-left: 0.2rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0; color: var(--text-secondary); }
+    .dge-score span { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
+    .dge-score i { display: block; height: 7px; margin-top: 0.45rem; border-radius: 99px; background: linear-gradient(90deg, var(--accent) 62%, var(--panel-border) 62%); }
+    .dge-score em { padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; font-style: normal; white-space: nowrap; color: var(--accent); background: var(--accent-subtle); border: 1px solid var(--accent-border); }
+    @media (min-width: 961px) and (max-width: 1200px) { .rs-hero--diagnostic .rs-hero-actions { flex-wrap: wrap; } }
+  </style>
 
 </head>
 <body class="page-std">
@@ -365,25 +386,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="contact.html" class="btn btn--ghost btn--lg" data-contact-modal-open><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Talk to a Revenue Expert</a>
           </div>
         </div>
-        <!-- Decorative: a sample result, a health score with the four areas checked together. -->
-        <div class="rsr-record-wrap reveal reveal-delay-2" aria-hidden="true">
-        <div class="rsr-record">
-          <div class="rsr-record-head">
-            <span>Revenue health score</span>
-            <span class="rsr-record-stamp">10 min</span>
+        <!-- Decorative: a sample result. Rings show each area's sample score; the weakest area is flagged. -->
+        <div class="lh-card-wrap reveal reveal-delay-2" aria-hidden="true">
+          <div class="dge">
+            <svg class="dge-engine" viewBox="0 0 500 396">
+              <g class="dge-ok"><path class="dge-gear" d="M170.3 122.5L178.5 127.9L185.6 135.4L180.6 144.4L170.5 142.3L161.6 138.2L154.4 146.6L159.7 154.8L163.2 164.5L154.9 170.8L146.5 164.7L140.0 157.4L130.0 162.0L131.5 171.7L130.8 182.0L120.7 184.3L115.4 175.4L112.5 166.1L101.5 166.3L98.9 175.7L94.1 184.8L83.9 182.8L82.8 172.5L83.9 162.8L73.8 158.5L67.6 166.1L59.4 172.4L50.9 166.5L54.0 156.6L59.0 148.2L51.5 140.2L42.8 144.6L32.7 147.0L27.4 138.1L34.3 130.4L42.3 124.8L38.7 114.3L28.9 114.8L18.7 113.0L17.5 102.7L26.9 98.4L36.5 96.5L37.5 85.5L28.3 82.0L19.8 76.2L22.8 66.2L33.2 66.2L42.7 68.4L48.1 58.7L41.2 51.8L35.7 43.0L42.5 35.2L52.0 39.3L59.8 45.2L68.6 38.5L65.2 29.4L63.8 19.1L73.2 14.8L80.1 22.4L84.9 30.9L95.7 28.5L96.2 18.7L99.1 8.8L109.5 8.6L112.7 18.4L113.6 28.2L124.4 30.3L128.9 21.6L135.6 13.7L145.1 17.7L144.1 28.0L141.0 37.3L150.0 43.6L157.6 37.5L166.9 33.0L174.0 40.6L168.9 49.5L162.2 56.7L167.9 66.2L177.4 63.7L187.7 63.4L191.1 73.2L182.7 79.3L173.8 83.2L175.1 94.1L184.8 95.7L194.3 99.6L193.4 109.9L183.3 112.1L173.5 112.0Z"/><circle class="dge-hub" cx="105.8" cy="97.1" r="58"/><circle class="dge-ring" cx="105.8" cy="97.1" r="58" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 105.8 97.1)"/><text x="105.8" y="102.1">Pipeline</text></g>
+              <g class="dge-ok"><path class="dge-gear" d="M386.4 28.2L387.3 18.4L390.5 8.6L400.9 8.8L403.8 18.7L404.3 28.5L415.1 30.9L419.9 22.4L426.8 14.8L436.2 19.1L434.8 29.4L431.4 38.5L440.2 45.2L448.0 39.3L457.5 35.2L464.3 43.0L458.8 51.8L451.9 58.7L457.3 68.4L466.8 66.2L477.2 66.2L480.2 76.2L471.7 82.0L462.5 85.5L463.5 96.5L473.1 98.4L482.5 102.7L481.3 113.0L471.1 114.8L461.3 114.3L457.7 124.8L465.7 130.4L472.6 138.1L467.3 147.0L457.2 144.6L448.5 140.2L441.0 148.2L446.0 156.6L449.1 166.5L440.6 172.4L432.4 166.1L426.2 158.5L416.1 162.8L417.2 172.5L416.1 182.8L405.9 184.8L401.1 175.7L398.5 166.3L387.5 166.1L384.6 175.4L379.3 184.3L369.2 182.0L368.5 171.7L370.0 162.0L360.0 157.4L353.5 164.7L345.1 170.8L336.8 164.5L340.3 154.8L345.6 146.6L338.4 138.2L329.5 142.3L319.4 144.4L314.4 135.4L321.5 127.9L329.7 122.5L326.5 112.0L316.7 112.1L306.6 109.9L305.7 99.6L315.2 95.7L324.9 94.1L326.2 83.2L317.3 79.3L308.9 73.2L312.3 63.4L322.6 63.7L332.1 66.2L337.8 56.7L331.1 49.5L326.0 40.6L333.1 33.0L342.4 37.5L350.0 43.6L359.0 37.3L355.9 28.0L354.9 17.7L364.4 13.7L371.1 21.6L375.6 30.3Z"/><circle class="dge-hub" cx="394.2" cy="97.1" r="58"/><circle class="dge-ring" cx="394.2" cy="97.1" r="58" pathLength="100" stroke-dasharray="66 100" transform="rotate(-90 394.2 97.1)"/><text x="394.2" y="102.1">Capacity</text></g>
+              <g class="dge-ok"><path class="dge-gear" d="M59.0 247.8L54.0 239.4L50.9 229.5L59.4 223.6L67.6 229.9L73.8 237.5L83.9 233.2L82.8 223.5L83.9 213.2L94.1 211.2L98.9 220.3L101.5 229.7L112.5 229.9L115.4 220.6L120.7 211.7L130.8 214.0L131.5 224.3L130.0 234.0L140.0 238.6L146.5 231.3L154.9 225.2L163.2 231.5L159.7 241.2L154.4 249.4L161.6 257.8L170.5 253.7L180.6 251.6L185.6 260.6L178.5 268.1L170.3 273.5L173.5 284.0L183.3 283.9L193.4 286.1L194.3 296.4L184.8 300.3L175.1 301.9L173.8 312.8L182.7 316.7L191.1 322.8L187.7 332.6L177.4 332.3L167.9 329.8L162.2 339.3L168.9 346.5L174.0 355.4L166.9 363.0L157.6 358.5L150.0 352.4L141.0 358.7L144.1 368.0L145.1 378.3L135.6 382.3L128.9 374.4L124.4 365.7L113.6 367.8L112.7 377.6L109.5 387.4L99.1 387.2L96.2 377.3L95.7 367.5L84.9 365.1L80.1 373.6L73.2 381.2L63.8 376.9L65.2 366.6L68.6 357.5L59.8 350.8L52.0 356.7L42.5 360.8L35.7 353.0L41.2 344.2L48.1 337.3L42.7 327.6L33.2 329.8L22.8 329.8L19.8 319.8L28.3 314.0L37.5 310.5L36.5 299.5L26.9 297.6L17.5 293.3L18.7 283.0L28.9 281.2L38.7 281.7L42.3 271.2L34.3 265.6L27.4 257.9L32.7 249.0L42.8 251.4L51.5 255.8Z"/><circle class="dge-hub" cx="105.8" cy="298.9" r="58"/><circle class="dge-ring" cx="105.8" cy="298.9" r="58" pathLength="100" stroke-dasharray="70 100" transform="rotate(-90 105.8 298.9)"/><text x="105.8" y="303.9">Economics</text></g>
+              <g class="dge-ok"><path class="dge-gear" d="M461.3 281.7L471.1 281.2L481.3 283.0L482.5 293.3L473.1 297.6L463.5 299.5L462.5 310.5L471.7 314.0L480.2 319.8L477.2 329.8L466.8 329.8L457.3 327.6L451.9 337.3L458.8 344.2L464.3 353.0L457.5 360.8L448.0 356.7L440.2 350.8L431.4 357.5L434.8 366.6L436.2 376.9L426.8 381.2L419.9 373.6L415.1 365.1L404.3 367.5L403.8 377.3L400.9 387.2L390.5 387.4L387.3 377.6L386.4 367.8L375.6 365.7L371.1 374.4L364.4 382.3L354.9 378.3L355.9 368.0L359.0 358.7L350.0 352.4L342.4 358.5L333.1 363.0L326.0 355.4L331.1 346.5L337.8 339.3L332.1 329.8L322.6 332.3L312.3 332.6L308.9 322.8L317.3 316.7L326.2 312.8L324.9 301.9L315.2 300.3L305.7 296.4L306.6 286.1L316.7 283.9L326.5 284.0L329.7 273.5L321.5 268.1L314.4 260.6L319.4 251.6L329.5 253.7L338.4 257.8L345.6 249.4L340.3 241.2L336.8 231.5L345.1 225.2L353.5 231.3L360.0 238.6L370.0 234.0L368.5 224.3L369.2 214.0L379.3 211.7L384.6 220.6L387.5 229.9L398.5 229.7L401.1 220.3L405.9 211.2L416.1 213.2L417.2 223.5L416.1 233.2L426.2 237.5L432.4 229.9L440.6 223.6L449.1 229.5L446.0 239.4L441.0 247.8L448.5 255.8L457.2 251.4L467.3 249.0L472.6 257.9L465.7 265.6L457.7 271.2Z"/><circle class="dge-hub" cx="394.2" cy="298.9" r="58"/><circle class="dge-ring" cx="394.2" cy="298.9" r="58" pathLength="100" stroke-dasharray="55 100" transform="rotate(-90 394.2 298.9)"/><text x="394.2" y="303.9">Predictability</text></g>
+              <g class="dge-bad"><path class="dge-gear" d="M240.8 113.2L243.7 108.1L248.2 110.6L252.6 106.3L256.1 110.2L259.2 113.2L270.4 115.1L274.6 106.3L280.9 98.1L290.5 101.6L290.1 112.0L287.7 121.4L297.5 127.1L304.5 120.2L313.2 114.7L321.0 121.3L317.1 130.9L311.6 138.9L318.9 147.6L327.8 143.5L337.9 141.4L343.0 150.2L336.0 157.9L328.1 163.6L331.9 174.2L341.7 173.4L351.9 174.8L353.7 184.9L344.6 189.7L335.1 192.3L335.1 203.7L344.6 206.3L353.7 211.1L351.9 221.2L341.7 222.6L331.9 221.8L328.1 232.4L336.0 238.1L343.0 245.8L337.9 254.6L327.8 252.5L318.9 248.4L311.6 257.1L317.1 265.1L321.0 274.7L313.2 281.3L304.5 275.8L297.5 268.9L287.7 274.6L290.1 284.0L290.5 294.4L280.9 297.9L274.6 289.7L270.4 280.9L259.2 282.8L258.3 292.6L255.1 302.4L244.9 302.4L241.7 292.6L240.8 282.8L229.6 280.9L225.4 289.7L219.1 297.9L209.5 294.4L209.9 284.0L212.3 274.6L202.5 268.9L195.5 275.8L186.8 281.3L179.0 274.7L182.9 265.1L188.4 257.1L181.1 248.4L172.2 252.5L162.1 254.6L157.0 245.8L164.0 238.1L171.9 232.4L168.1 221.8L158.3 222.6L148.1 221.2L146.3 211.1L155.4 206.3L164.9 203.7L164.9 192.3L155.4 189.7L146.3 184.9L148.1 174.8L158.3 173.4L168.1 174.2L171.9 163.6L164.0 157.9L157.0 150.2L162.1 141.4L172.2 143.5L181.1 147.6L188.4 138.9L182.9 130.9L179.0 121.3L186.8 114.7L195.5 120.2L202.5 127.1L212.3 121.4L209.9 112.0L209.5 101.6L219.1 98.1L225.4 106.3L229.6 115.1Z"/><circle class="dge-hub" cx="250.0" cy="198.0" r="72"/><circle class="dge-ring" cx="250.0" cy="198.0" r="72" pathLength="100" stroke-dasharray="38 100" transform="rotate(-90 250.0 198.0)"/><text x="250.0" y="196.0">Conversion</text><text class="dge-sub" x="250" y="218">Investigate first</text></g>
+              <path class="dge-chip" d="M-9 5L-5 -7L5 -8L8 4L2 1L-3 6Z" transform="translate(262 76) rotate(24)"/>
+            </svg>
+            <div class="dge-score"><b>62<small>/ 100</small></b><span>Revenue health score<i></i></span><em>10 min</em></div>
           </div>
-          <div class="dg-hero-score">
-            <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" pathLength="100" class="dg-hero-ring-bg"/><circle cx="40" cy="40" r="34" pathLength="100" class="dg-hero-ring" style="--score: 62;"/></svg>
-            <p><b>62</b><span>/ 100</span></p>
-          </div>
-          <ul class="dg-hero-areas">
-            <li><span>Pipeline</span><i style="--w: 78%;"></i></li>
-            <li class="is-flag"><span>Conversion</span><i style="--w: 38%;"></i><em>Investigate first</em></li>
-            <li><span>Capacity</span><i style="--w: 66%;"></i></li>
-            <li><span>Economics</span><i style="--w: 70%;"></i></li>
-            <li><span>Predictability</span><i style="--w: 55%;"></i></li>
-          </ul>
-        </div>
         </div>
       </div>
     </section>

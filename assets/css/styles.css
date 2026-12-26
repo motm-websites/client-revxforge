@@ -2106,7 +2106,7 @@ section.bm-kit-section {
 }
 
 /* Benchmarks hero, light theme (matches the homepage and research hub): copy on a
-   warm light canvas beside the dark comparison card. */
+   warm light canvas beside the peer map. */
 .bm-hero {
   position: relative;
   isolation: isolate;
@@ -2136,14 +2136,6 @@ section.bm-kit-section {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
-}
-.bm-hero .rsr-record-wrap { padding-inline: clamp(0rem, 3vw, 2.5rem); }
-.bm-hero .rsr-record {
-  background:
-    radial-gradient(ellipse 70% 60% at 100% 0%, rgba(205, 62, 45, 0.3), transparent 70%),
-    var(--text-primary);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 50px 90px -30px rgba(17, 17, 17, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 .bm-hero-kicker {
   display: inline-flex; align-items: center; gap: 0.55rem;
@@ -2197,44 +2189,33 @@ section.bm-kit-section {
   section.bm-hero .bm-hero-actions { flex-wrap: wrap; }
 }
 
-/* Comparison card (desktop only): reuses the research hero's .rsr-record
-   shell; each track shows a segment band and a "you" marker. */
+/* Peer map (desktop only): "you" at the centre, the like-for-like segment as the
+   inner ring, dissimilar companies fading outward, metric tags floating around it. */
 .bm-hero-content { max-width: 720px; }
-.bm-compare-seg { margin: 1rem 0 1.4rem; font-size: 0.85rem; line-height: 1.5; color: rgba(255, 255, 255, 0.7); }
-.bm-compare-rows { display: grid; gap: 1.15rem; margin: 0; padding: 0; list-style: none; }
-.bm-compare-rows li { display: grid; gap: 0.55rem; }
-.bm-compare-label { font-size: 0.85rem; font-weight: 600; color: #fff; }
-.bm-compare-track {
-  position: relative;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-}
-.bm-compare-track::before {
-  content: '';
-  position: absolute; top: 0; bottom: 0;
-  left: var(--lo); right: calc(100% - var(--hi));
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.32);
-}
-.bm-compare-track::after {
-  content: '';
-  position: absolute; top: 50%; left: var(--you);
-  width: 14px; height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 4px rgba(205, 62, 45, 0.3), 0 0 14px rgba(205, 62, 45, 0.8);
-  transform: translate(-50%, -50%);
-}
-.bm-compare-legend {
-  display: flex; align-items: center; gap: 0.45rem;
-  margin-top: 1.5rem; padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.75rem; color: rgba(255, 255, 255, 0.6);
-}
-.bm-compare-key { width: 18px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.32); }
-.bm-compare-key--you { width: 10px; height: 10px; margin-left: 0.9rem; background: var(--accent); border: 2px solid #fff; }
+.bm-map { position: relative; width: 100%; max-width: 500px; aspect-ratio: 1; margin-inline: auto; }
+.bm-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; }
+.bm-map-ring { stroke: rgba(17, 17, 17, 0.13); stroke-dasharray: 2 7; }
+.bm-map-seg { fill: #fff; stroke: var(--accent); stroke-width: 2; }
+.bm-map-glow { fill: rgba(205, 62, 45, 0.07); }
+.bm-map-far { stroke: #d3cfc9; stroke-width: 10; }
+.bm-map-near { stroke: #55514d; stroke-width: 11; }
+.bm-map-move { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1 5; }
+.bm-map-was { fill: #fff; stroke: var(--accent); stroke-width: 2.5; }
+.bm-map > * { position: absolute; }
+.bm-map-you { left: 50%; top: 50%; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; transform: translate(-50%, -50%); font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #e2553f, var(--accent-hover)); box-shadow: 0 0 0 7px rgba(205, 62, 45, 0.14), 0 16px 30px -12px rgba(205, 62, 45, 0.8); }
+.bm-map-same { left: var(--x); top: var(--y); padding: 0.4rem 0.75rem; border-radius: 999px; transform: translate(-50%, -50%); font-size: 0.76rem; font-weight: 600; line-height: 1.3; white-space: nowrap; color: #fff; background: var(--accent); box-shadow: 0 0 0 4px var(--canvas); }
+.bm-map-tag { width: 166px; padding: 0.7rem 0.85rem 0.8rem; border-radius: 14px; font-size: 0.75rem; font-weight: 500; line-height: 1.4; color: var(--text-secondary); background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 22px 40px -24px rgba(17, 17, 17, 0.45); }
+.bm-map-tag b { display: block; font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.bm-map-tag i { position: relative; display: block; height: 6px; margin-top: 0.55rem; border-radius: 99px; background: linear-gradient(90deg, transparent 28%, #b5b0a9 28% 74%, transparent 74%), var(--panel-border); }
+.bm-map-tag i::after { content: ''; position: absolute; left: var(--you); top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--accent); }
+.bm-map-tag--1 { left: 0; top: 0; }
+.bm-map-tag--2 { right: 0; top: 0; }
+.bm-map-tag--3 { left: 50%; bottom: 0; transform: translateX(-50%); }
+.bm-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.1rem; margin-top: 1.25rem; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+.bm-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.bm-legend span::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #c4bfb8; }
+.bm-legend .is-seg::before { background: #55514d; }
+.bm-legend .is-was::before { background: #fff; border: 2px solid var(--accent); }
 
 @media (max-width: 960px) {
   .bm-hero { min-height: 0; padding-top: calc(68px + 3rem); }
@@ -2386,11 +2367,9 @@ section.bm-kit-section {
   .rs-hero-bg { animation: none; }
 }
 
-/* Research hub hero: copy beside a glass "research record" card that shows
-   the disclosures every finding on the hub carries. The heading and pill CTA
+/* Split heroes: copy beside a visual. The heading and pill CTA
    rules are shared via .rs-hero--split (research, reports) and .bm-hero. */
-/* Research hero, light theme (matches the homepage): copy on a warm light canvas,
-   the photo as a rounded panel on the right, the dark record card floating over its edge. */
+/* Light theme (matches the homepage): copy on a warm light canvas. */
 .rs-hero--research,
 .rs-hero--contact,
 .rs-hero--founders,
@@ -2399,21 +2378,6 @@ section.bm-kit-section {
 .rs-hero--calculators,
 .rs-hero--topics,
 .rs-hero--reports { background: linear-gradient(180deg, #ffffff 0%, var(--canvas) 70%, #f4f1ee 100%); }
-.rs-hero--research .rs-hero-bg {
-  inset: calc(68px + 1.5rem) 1.5rem 1.5rem 57%;
-  border-radius: 28px;
-  filter: saturate(0.85);
-  box-shadow: 0 40px 80px -40px rgba(17, 17, 17, 0.45);
-  animation: none;
-  transform: none;
-}
-.rs-hero--research .rs-hero-overlay {
-  background:
-    radial-gradient(ellipse 45% 60% at 0% 0%, rgba(205, 62, 45, 0.1), transparent 70%),
-    radial-gradient(circle at 1px 1px, rgba(17, 17, 17, 0.07) 1px, transparent 0) 0 0 / 22px 22px;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 60%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 60%);
-}
 .rs-hero--research .rs-hero-kicker,
 .rs-hero--contact .rs-hero-kicker,
 .rs-hero--founders .rs-hero-kicker,
@@ -2515,7 +2479,8 @@ section.bm-kit-section {
 .rs-hero--calculators .rs-hero-trust svg,
 .rs-hero--topics .rs-hero-trust svg,
 .rs-hero--reports .rs-hero-trust svg { background: var(--accent); }
-/* Reports, topics, calculators, diagnostic, playbooks and founder-education heroes: same light theme, no photo. */
+/* Shared light-theme backdrop: warm corner glow over a dot grid. */
+.rs-hero--research .rs-hero-overlay,
 .rs-hero--contact .rs-hero-overlay,
 .rs-hero--founders .rs-hero-overlay,
 .rs-hero--playbooks .rs-hero-overlay,
@@ -2527,27 +2492,10 @@ section.bm-kit-section {
     radial-gradient(ellipse 45% 60% at 0% 0%, rgba(205, 62, 45, 0.1), transparent 70%),
     radial-gradient(circle at 1px 1px, rgba(17, 17, 17, 0.07) 1px, transparent 0) 0 0 / 22px 22px;
 }
-.rs-hero--contact .rsr-record,
-.rs-hero--founders .rsr-record,
-.rs-hero--playbooks .rsr-record,
-.rs-hero--diagnostic .rsr-record,
-.rs-hero--calculators .rsr-record,
-.rs-hero--topics .rsr-record,
-.rs-hero--reports .rsr-record {
+.rs-hero--contact .rsr-record {
   background:
     radial-gradient(ellipse 70% 60% at 100% 0%, rgba(205, 62, 45, 0.3), transparent 70%),
     var(--text-primary);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 50px 90px -30px rgba(17, 17, 17, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-.rs-hero--reports .rp-cover-wrap::before {
-  inset: 0 clamp(0rem, 3vw, 2.5rem);
-  background: #fff;
-  border-color: var(--panel-border);
-  box-shadow: 0 30px 60px -36px rgba(17, 17, 17, 0.35);
-}
-.rs-hero--research .rsr-record {
-  background: linear-gradient(160deg, rgba(28, 30, 35, 0.92), rgba(15, 17, 21, 0.88));
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow: 0 50px 90px -30px rgba(17, 17, 17, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
@@ -2560,18 +2508,7 @@ section.bm-kit-section {
 .rs-hero--calculators .rsr-hero-grid,
 .rs-hero--topics .rsr-hero-grid,
 .rs-hero--reports .rsr-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
-  .rs-hero--research .rsr-record-wrap,
-.rs-hero--contact .rsr-record-wrap,
-.rs-hero--founders .rsr-record-wrap,
-.rs-hero--playbooks .rsr-record-wrap,
-.rs-hero--diagnostic .rsr-record-wrap,
-.rs-hero--calculators .rsr-record-wrap,
-.rs-hero--topics .rsr-record-wrap,
-.rs-hero--reports .rsr-record-wrap { padding-inline: clamp(0rem, 3vw, 2.5rem); }
-}
-@media (max-width: 960px) {
-  /* the record card is hidden at this width, so the photo goes too and the hero is plain light */
-  .rs-hero--research .rs-hero-bg { display: none; }
+  .rs-hero--contact .rsr-record-wrap { padding-inline: clamp(0rem, 3vw, 2.5rem); }
 }
 .rsr-hero-grid {
   display: grid;
@@ -2724,99 +2661,12 @@ section.bm-kit-section {
   background: var(--accent);
   box-shadow: 0 0 8px rgba(205, 62, 45, 0.8);
 }
-.rsr-record-bars {
-  display: flex; align-items: flex-end; gap: 0.5rem;
-  height: 64px; margin-top: 1.4rem;
-}
-.rsr-record-bars span {
-  flex: 1;
-  height: var(--h);
-  border-radius: 4px 4px 0 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.08));
-}
-.rsr-record-bars span:last-child { background: linear-gradient(180deg, var(--accent), rgba(205, 62, 45, 0.35)); }
 @media (max-width: 960px) {
   .rsr-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .rsr-record-wrap { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rsr-record { animation: none; }
-}
-/* Playbooks hero card: a text-free run sheet — progress bar over ordered steps (done, active, queued). */
-.pb-run-progress { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-bottom: 1.4rem; }
-.pb-run-progress span { display: block; height: 100%; width: var(--p); border-radius: inherit; background: linear-gradient(90deg, var(--accent), #ff7a5c); box-shadow: 0 0 12px rgba(205, 62, 45, 0.7); }
-.pb-run-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
-.pb-run-steps::before { content: ''; position: absolute; left: 17px; top: 18px; bottom: 18px; border-left: 2px dashed rgba(255, 255, 255, 0.16); }
-.pb-run-steps li {
-  position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 0.9rem;
-  padding: 0.75rem 0.9rem 0.75rem 0; border-radius: 12px;
-}
-.pb-run-dot {
-  position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
-  background: #1c1b1a; border: 1.5px solid rgba(255, 255, 255, 0.22);
-}
-.pb-run-dot svg { width: 16px; height: 16px; }
-.pb-run-lines { display: grid; gap: 0.45rem; }
-.pb-run-lines b { display: block; height: 7px; width: var(--w); border-radius: 99px; background: rgba(255, 255, 255, 0.28); }
-.pb-run-lines b + b { height: 5px; background: rgba(255, 255, 255, 0.12); }
-.pb-run-steps .is-done .pb-run-dot { color: #fff; background: rgba(63, 143, 90, 0.9); border-color: rgba(63, 143, 90, 1); }
-.pb-run-steps .is-done .pb-run-lines b:first-child { background: rgba(255, 255, 255, 0.4); }
-.pb-run-steps .is-active { background: rgba(205, 62, 45, 0.12); box-shadow: inset 0 0 0 1px rgba(205, 62, 45, 0.45); padding-left: 0; }
-.pb-run-steps .is-active .pb-run-dot { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(205, 62, 45, 0.22); animation: pbPulse 2.4s ease-in-out infinite; }
-.pb-run-steps .is-active .pb-run-lines b:first-child { background: rgba(255, 255, 255, 0.75); }
-.pb-run-steps .is-active .pb-run-lines b + b { background: rgba(255, 255, 255, 0.3); }
-.pb-run-steps li:not(.is-done):not(.is-active) { opacity: 0.55; }
-@keyframes pbPulse { 50% { box-shadow: 0 0 0 9px rgba(205, 62, 45, 0.08); } }
-@media (prefers-reduced-motion: reduce) { .pb-run-steps .is-active .pb-run-dot { animation: none; } }
-/* Founder Education hero card: a text-free learning track, segmented progress over four topic tiles. */
-.fe-track-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-bottom: 1.25rem; }
-.fe-track-steps span { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); }
-.fe-track-steps .is-done { background: #3f8f5a; }
-.fe-track-steps .is-active { background: linear-gradient(90deg, var(--accent) 55%, rgba(255, 255, 255, 0.12) 55%); box-shadow: 0 0 10px rgba(205, 62, 45, 0.5); }
-.fe-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-.fe-tile {
-  position: relative; display: grid; gap: 0.5rem; padding: 1rem;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px;
-}
-.fe-tile-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 0.35rem; border-radius: 12px; color: rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.08); }
-.fe-tile-icon svg { width: 20px; height: 20px; }
-.fe-tile b { display: block; height: 6px; width: 70%; border-radius: 99px; background: rgba(255, 255, 255, 0.3); }
-.fe-tile b + b { width: 90%; height: 4px; background: rgba(255, 255, 255, 0.12); }
-.fe-tile-badge { position: absolute; top: 0.85rem; right: 0.85rem; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
-.fe-tile-badge svg { width: 14px; height: 14px; }
-.fe-tile.is-done .fe-tile-badge { color: #fff; background: #3f8f5a; }
-.fe-tile.is-done .fe-tile-icon { color: #fff; }
-.fe-tile.is-active { background: rgba(205, 62, 45, 0.12); border-color: rgba(205, 62, 45, 0.5); box-shadow: 0 16px 34px -18px rgba(205, 62, 45, 0.7); }
-.fe-tile.is-active .fe-tile-icon { color: #fff; background: var(--accent); }
-.fe-tile.is-active .fe-tile-badge svg { width: 24px; height: 24px; transform: rotate(-90deg); }
-.fe-ring-bg, .fe-ring { fill: none; stroke-width: 3; }
-.fe-ring-bg { stroke: rgba(255, 255, 255, 0.15); }
-.fe-ring { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 55 100; }
-.fe-tile.is-active b:first-of-type { background: rgba(255, 255, 255, 0.7); }
-.fe-tile:not(.is-done):not(.is-active) { opacity: 0.55; }
-/* Methodology hero reuses the playbooks run sheet with stage icons; tighter rows fit five stages. */
-.pb-run-steps--tight { gap: 0.35rem; }
-.pb-run-steps--tight li { padding-block: 0.55rem; }
-.pb-run-steps .is-done .pb-run-dot svg { width: 15px; height: 15px; }
-/* Diagnostic hero card: a health-score ring over the four areas, the weakest flagged. */
-.dg-hero-score { position: relative; width: 132px; margin: 1.25rem auto 1.1rem; }
-.dg-hero-score svg { display: block; width: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 6px rgba(205, 62, 45, 0.45)); }
-.dg-hero-score circle { fill: none; stroke-width: 7; }
-.dg-hero-ring-bg { stroke: rgba(255, 255, 255, 0.1); }
-.dg-hero-ring { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: var(--score) 100; }
-.dg-hero-score p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; max-width: none; }
-.dg-hero-score b { font-family: var(--font-display); font-size: 2.3rem; line-height: 1; letter-spacing: -0.03em; color: #fff; }
-.dg-hero-score span { font-size: 0.75rem; color: rgba(255, 255, 255, 0.55); }
-.dg-hero-areas { display: grid; gap: 0.7rem; margin: 0; padding: 1rem 0 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.dg-hero-areas li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; column-gap: 0.75rem; row-gap: 0.3rem; font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); }
-.dg-hero-areas i { height: 6px; border-radius: 99px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.45) var(--w), rgba(255, 255, 255, 0.1) var(--w)); }
-.dg-hero-areas .is-flag { color: #fff; font-weight: 600; }
-.dg-hero-areas .is-flag i { background: linear-gradient(90deg, var(--accent) var(--w), rgba(255, 255, 255, 0.1) var(--w)); box-shadow: 0 0 10px rgba(205, 62, 45, 0.5); }
-.dg-hero-areas em {
-  grid-column: 2; justify-self: start;
-  padding: 0.15rem 0.5rem; border-radius: 99px;
-  font-style: normal; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
-  color: #fff; background: rgba(205, 62, 45, 0.25); border: 1px solid rgba(205, 62, 45, 0.6);
 }
 
 /* Diagnostic "What You Get at the End": copy + flag legend beside a sample report with
@@ -3070,34 +2920,6 @@ section.dg-who-section { background: var(--panel); }
   .dg-route li + li::before { content: '\2193'; left: 50%; top: -1.3rem; transform: translateX(-50%); }
 }
 
-/* Calculators hero card: a sample readout (inputs, result, meter) with the formula shown. */
-.ca-hero-inputs { margin: 1.1rem 0 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.ca-hero-inputs div {
-  display: flex; justify-content: space-between; gap: 1rem;
-  padding: 0.7rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.875rem;
-}
-.ca-hero-inputs dt { color: rgba(255, 255, 255, 0.55); }
-.ca-hero-inputs dd { margin: 0; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
-.ca-hero-result { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 1.25rem; }
-.ca-hero-value {
-  font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 3rem); font-weight: 700; line-height: 1;
-  letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums;
-}
-.ca-hero-verdict { font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
-.ca-hero-meter { height: 6px; margin-top: 0.9rem; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
-.ca-hero-meter span {
-  display: block; width: var(--w); height: 100%; border-radius: inherit;
-  background: linear-gradient(90deg, rgba(205, 62, 45, 0.5), var(--accent));
-}
-.ca-hero-formula {
-  display: flex; flex-direction: column; gap: 0.3rem;
-  margin-top: 1.25rem; padding: 0.75rem 0.9rem;
-  border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; color: rgba(255, 255, 255, 0.85);
-}
-.ca-hero-formula span {
-  font-family: inherit; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
-}
 
 
 /* Calculators "What These Tools Are Not": reuses the tp-assign sticky layout; a dark
@@ -3269,55 +3091,6 @@ section.ca-mobile-section {
 .ca-cta-link span { transition: transform 0.2s var(--ease-out); }
 .ca-cta-link:hover span { transform: translateX(4px); }
 .ca-cta-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-
-/* Topics hero card: one topic with its six content types as linked chips. */
-.tp-hero-map {
-  position: relative;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem;
-  margin: 0; padding: 0 0 0 1.1rem; list-style: none;
-  border-left: 1px dashed rgba(205, 62, 45, 0.55);
-}
-.tp-hero-map li {
-  position: relative;
-  display: flex; align-items: center; gap: 0.5rem;
-  padding: 0.65rem 0.8rem;
-  font-size: 0.85rem; font-weight: 600; color: #fff;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 10px;
-}
-.tp-hero-map li::before {
-  content: ''; flex: none;
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px rgba(205, 62, 45, 0.8);
-}
-.tp-hero-map-note {
-  margin-top: 1.25rem; padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.78rem; color: rgba(255, 255, 255, 0.6);
-}
-/* Reports hero card: a report "cover" with two sheets fanned behind it. */
-.rp-cover-wrap { position: relative; }
-.rp-cover-wrap::before {
-  content: '';
-  position: absolute; inset: 0;
-  z-index: -1;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transform: rotate(4deg) translate(14px, 10px);
-}
-.rp-cover-title {
-  margin: 1.1rem 0 1rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-.rp-cover-chart { display: block; width: 100%; height: 70px; margin-bottom: 1.25rem; }
 
 section.rs-note-section {
   position: relative;

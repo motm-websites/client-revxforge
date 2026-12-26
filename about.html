@@ -153,7 +153,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ab-commit-list li { position: relative; padding-left: 1.4rem; line-height: 1.6; }
     .ab-commit-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
     .ab-closing .closing-cta-inner p a { text-decoration: underline; text-underline-offset: 3px; }
-    /* Page-only hero (light theme): commitments strip and the RevXForge / MOTM Technologies relationship card. */
+    /* Page-only hero (light theme): commitments strip and the performance-against-evidence illustration. */
     .about-page main > section.ab-hero { color: var(--text-primary); background:
       radial-gradient(ellipse 45% 60% at 100% 0%, rgba(205, 62, 45, 0.1), transparent 70%),
       radial-gradient(ellipse 40% 55% at 0% 100%, rgba(205, 62, 45, 0.06), transparent 70%), var(--canvas);
@@ -172,29 +172,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .abx-facts { display: flex; flex-wrap: wrap; gap: 0.65rem 1.6rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--panel-border); }
     .abx-facts li { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); }
     .abx-facts li::before { content: ''; flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-subtle) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4' fill='none' stroke='%23cd3e2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; border: 1px solid var(--accent-border); }
-    .abx-map { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: stretch; padding: clamp(1.4rem, 2.5vw, 2rem); border-radius: 26px; color: var(--text-primary);
-      background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 40px 80px -45px rgba(17, 17, 17, 0.35), 0 2px 6px rgba(17, 17, 17, 0.04); }
-    .abx-map::before { content: ''; position: absolute; inset: 18% -6% -8% 18%; z-index: -1; border-radius: 40px; background: radial-gradient(ellipse at center, rgba(205, 62, 45, 0.22), transparent 70%); filter: blur(30px); }
-    .abx-eyebrow, .abx-focus { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
-    .abx-parent { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.1rem; border: 1px dashed rgba(17, 17, 17, 0.22); border-radius: 14px; background: var(--canvas); }
-    .abx-parent strong { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
-    .abx-stem { position: relative; align-self: center; width: 2px; height: 34px; background: linear-gradient(rgba(17, 17, 17, 0.18), var(--accent)); }
-    .abx-stem i { position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(205, 62, 45, 0.15); animation: abxDrop 2.4s ease-in-out infinite; }
-    @keyframes abxDrop { 0% { top: -4px; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { top: calc(100% - 4px); opacity: 0; } }
-    .abx-brand { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.15rem 1.25rem; border-radius: 16px; color: #fff; background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(205, 62, 45, 0.35), transparent 70%), var(--text-primary); }
-    .abx-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-    .abx-logo span { color: var(--accent); }
-    .abx-brand .abx-focus { color: rgba(255, 255, 255, 0.65); letter-spacing: 0.08em; }
-    .abx-nodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
-    .abx-nodes li { display: flex; align-items: center; gap: 0.55rem; padding: 0.7rem 0.85rem; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--canvas); border: 1px solid var(--panel-border); transition: border-color 0.25s ease, background 0.25s ease; }
-    .abx-nodes li:hover { border-color: var(--accent-border); background: var(--accent-subtle); }
-    .abx-nodes li.is-accent { color: #fff; background: var(--accent); border-color: var(--accent); }
-    .abx-nodes li.is-accent .ab-live { background: #fff; }
-    .abx-foot { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--panel-border); font-size: 0.85rem; color: var(--text-secondary); }
-    .abx-foot-arrow { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-subtle); color: var(--accent); font-weight: 700; }
-    @media (max-width: 1024px) { .ab-hero-layout { grid-template-columns: minmax(0, 1fr); } .abx-map { max-width: 520px; } }
-    @media (max-width: 600px) { .abx-facts { gap: 0.6rem 1.1rem; } .abx-logo { font-size: 1.35rem; } }
-    @media (prefers-reduced-motion: reduce) { .abx-stem i { animation: none; top: 50%; } }
+    .abx-read { position: relative; isolation: isolate; padding: clamp(1.25rem, 2.4vw, 1.9rem); border-radius: 26px; background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 40px 80px -45px rgba(17, 17, 17, 0.35), 0 2px 6px rgba(17, 17, 17, 0.04); }
+    .abx-read-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    .abx-read-head strong { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
+    .abx-read-head span { font-size: 0.8rem; color: var(--text-secondary); }
+    .abx-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0.7rem 0 1.1rem; font-size: 0.82rem; color: var(--text-secondary); }
+    .abx-key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .abx-key i { width: 10px; height: 10px; border-radius: 50%; background: var(--text-primary); }
+    .abx-key .abx-key-band { width: 24px; border-radius: 4px; background: #d6d2cc; }
+    .abx-row { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); align-items: center; gap: 0.75rem; min-height: 46px; font-size: 0.9rem; font-weight: 500; }
+    .abx-track { position: relative; height: 14px; }
+    .abx-track::before { content: ''; position: absolute; inset: 6px 0 auto; height: 1px; background: var(--panel-border); }
+    .abx-band { position: absolute; inset-block: 0; left: var(--from); right: calc(100% - var(--to)); border-radius: 4px; background: #d6d2cc; }
+    .abx-dot { position: absolute; left: var(--at); top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--text-primary); box-shadow: 0 0 0 2px #fff; }
+    .abx-row.is-constraint { min-height: 74px; margin: 0.25rem -0.75rem; padding: 0 0.75rem; border-radius: 14px; font-weight: 700; background: var(--accent-subtle); }
+    .is-constraint .abx-dot { background: var(--accent); }
+    .is-constraint .abx-gap { position: absolute; left: var(--at); right: calc(100% - var(--from)); top: 6px; border-top: 2px dashed var(--accent); }
+    .is-constraint .abx-track b { position: absolute; left: calc(var(--at) - 7px); top: 20px; font-size: 0.78rem; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--accent-hover); }
+    .abx-steps { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--panel-border); font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; }
+    .abx-steps li { display: flex; align-items: center; gap: 0.5rem; }
+    .abx-steps li + li::before { content: ''; width: 7px; height: 7px; margin-right: 0.3rem; border: solid var(--text-muted); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+    .abx-steps li:last-child { color: var(--accent); }
+    @media (max-width: 1024px) { .ab-hero-layout { grid-template-columns: minmax(0, 1fr); } .abx-read { max-width: 560px; } }
+    @media (max-width: 600px) { .abx-facts { gap: 0.6rem 1.1rem; } .abx-row { grid-template-columns: 4.9rem minmax(0, 1fr); font-size: 0.84rem; } .abx-steps { justify-content: flex-start; gap: 0.4rem; font-size: 0.82rem; } }
     /* Page-only: "Where the Research Comes From" as a source flow, three rules and a Sources link. */
     .abs-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; margin-bottom: clamp(2.25rem, 4vw, 3rem); }
     .abs-head .section-header { margin-bottom: 0; }
@@ -755,21 +755,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </ul>
           </div>
 
-          <!-- Decorative: how RevXForge sits within MOTM Technologies (stated in the paragraph and "Where We Fit"). -->
-          <div class="abx-map reveal reveal-delay-2" aria-hidden="true">
-            <div class="abx-parent"><span class="abx-eyebrow">Parent company</span><strong>MOTM Technologies</strong></div>
-            <span class="abx-stem"><i></i></span>
-            <div class="abx-brand">
-              <span class="abx-logo">RevX<span>Forge</span></span>
-              <span class="abx-focus">Evidence · Explanation · Benchmarking · Diagnosis</span>
-            </div>
-            <ul class="abx-nodes">
-              <li><span class="ab-live"></span>Research</li>
-              <li><span class="ab-live"></span>Benchmarks</li>
-              <li><span class="ab-live"></span>Calculators</li>
-              <li class="is-accent"><span class="ab-live"></span>Diagnostic</li>
-            </ul>
-            <div class="abx-foot"><span class="abx-foot-arrow">→</span>Hands-on help: an MOTM specialist</div>
+          <!-- Decorative: the understand / compare / find-the-constraint idea from the paragraph. Positions are illustrative, not data. -->
+          <div class="abx-read reveal reveal-delay-2" aria-hidden="true">
+            <div class="abx-read-head"><strong>Where is growth held back?</strong><span>Illustrative</span></div>
+            <div class="abx-key"><span><i></i>Your performance</span><span><i class="abx-key-band"></i>Relevant evidence</span></div>
+            <div class="abx-row"><span>Leads</span><div class="abx-track" style="--from: 42%; --to: 74%; --at: 62%"><span class="abx-band"></span><span class="abx-dot"></span></div></div>
+            <div class="abx-row"><span>Qualified</span><div class="abx-track" style="--from: 50%; --to: 82%; --at: 70%"><span class="abx-band"></span><span class="abx-dot"></span></div></div>
+            <div class="abx-row is-constraint"><span>Proposals</span><div class="abx-track" style="--from: 54%; --to: 84%; --at: 16%"><span class="abx-band"></span><span class="abx-gap"></span><span class="abx-dot"></span><b>Fix this first</b></div></div>
+            <div class="abx-row"><span>Closed won</span><div class="abx-track" style="--from: 38%; --to: 70%; --at: 48%"><span class="abx-band"></span><span class="abx-dot"></span></div></div>
+            <div class="abx-row"><span>Retained</span><div class="abx-track" style="--from: 56%; --to: 90%; --at: 80%"><span class="abx-band"></span><span class="abx-dot"></span></div></div>
+            <ol class="abx-steps"><li>Understand</li><li>Compare</li><li>Find the constraint</li></ol>
           </div>
         </div>
       </div>

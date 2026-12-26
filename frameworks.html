@@ -138,15 +138,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <style>
     /* Page-only: intro line on the dark model section. */
     .fw-library-section .section-header p { color: rgba(255, 255, 255, 0.68); font-size: 1.05rem; line-height: 1.75; max-width: 60ch; margin-top: 1rem; }
-    /* Page-only: light hero card — the six Revenue Engine dimensions as a 2×3 grid (base card is shared .lh-card). */
-    .fwh-q { margin: 0 0 1rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
-    .fwh-dims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
-    .fwh-dims li { position: relative; display: grid; gap: 0.15rem; padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--canvas); border: 1px solid var(--panel-border); }
-    .fwh-dims span { position: absolute; top: 0.7rem; right: 0.8rem; font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; color: var(--text-secondary); }
-    .fwh-dims strong { font-family: var(--font-display); font-size: 0.92rem; font-weight: 600; color: var(--text-primary); }
-    .fwh-dims em { font-style: normal; font-size: 0.76rem; line-height: 1.35; color: var(--text-secondary); }
-    .fwh-dims .is-focus { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-subtle); }
-    .fwh-dims .is-focus strong, .fwh-dims .is-focus span { color: var(--accent); }
+    /* Page-only: hero visual — the six Revenue Engine dimensions as layers held in one frame, one in focus. */
+    @media (min-width: 961px) { .rs-hero--frameworks .rsr-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); } }
+    .fwh { width: 100%; max-width: 500px; margin-inline: auto; }
+    .fwh-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); }
+    .fwh-q { margin: 0.35rem 0 1.1rem; font-family: var(--font-display); font-size: clamp(1.1rem, 1.6vw, 1.3rem); font-weight: 600; line-height: 1.3; color: var(--text-primary); }
+    .fwh-stack { position: relative; aspect-ratio: 500 / 430; }
+    .fwh-stack svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; stroke-linejoin: round; }
+    .fwh-post { stroke: #b5b0a9; stroke-width: 1.5; stroke-dasharray: 3 4; }
+    .fwh-top { fill: #fff; stroke: #d3cfc9; }
+    .fwh-left { fill: #e9e5e0; stroke: #d3cfc9; }
+    .fwh-right { fill: #d9d4cd; stroke: #cbc6bf; }
+    .fwh-lead { stroke: #b5b0a9; stroke-width: 1.5; }
+    .fwh-num { fill: var(--text-secondary); font-family: var(--font-display); font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .is-focus .fwh-top { fill: var(--accent); stroke: #e2553f; }
+    .is-focus .fwh-left { fill: var(--accent-hover); stroke: var(--accent-hover); }
+    .is-focus .fwh-right { fill: #74221a; stroke: #74221a; }
+    .is-focus .fwh-num { fill: #fff; }
+    .is-focus .fwh-lead { stroke: var(--accent); stroke-width: 2; }
+    .is-focus { filter: drop-shadow(0 12px 14px rgba(205, 62, 45, 0.35)); }
+    .fwh-names li { position: absolute; left: 65%; right: 0; top: var(--y); transform: translateY(-50%); }
+    .fwh-names strong { display: block; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.25; color: var(--text-primary); }
+    .fwh-names em { display: block; font-size: 0.82rem; font-style: normal; line-height: 1.35; color: var(--text-secondary); }
+    .fwh-names .is-on strong { color: var(--accent); }
+    @media (max-width: 1200px) { .fwh-names em { font-size: 0.76rem; white-space: nowrap; } }
     /* Page-only: "Why a Framework and a Playbook Are Not the Same Thing" — framework vs playbook comparison, warning, two kinds of framework. */
     .fwd-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 2.75rem); }
     .fwd-head .kicker { margin-bottom: 1.1rem; }
@@ -219,26 +234,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width: 960px) { .fre-layout { grid-template-columns: minmax(0, 1fr); } .fre-diagram { position: static; } .fre-ring { max-width: 340px; } }
     @media (max-width: 560px) { .fre-list li { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; } .fre-key { flex-direction: row; align-items: baseline; gap: 0.75rem; } .fre-num { font-size: 1.5rem; } .fre-diagram { display: none; } }
     @media (prefers-reduced-motion: reduce) { .fre-num { transition: none; } }
-    /* Page-only: "Supporting Frameworks" — keeps the chapter layout; the five frameworks as a connected chain, operating model last. */
-    .fws-body { display: grid; gap: 1.25rem; }
+    /* Page-only: "Supporting Frameworks" — one joined sheet: four illustrated frameworks (2x2) resting on the operating-model base. */
+    .fws-section .container { display: block; }
+    .fws-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.25rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 2.75rem); }
+    .fws-section .section-header { position: static; }
+    .fws-section .section-header h2 { max-width: none; }
     .fws-section .fws-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 500; line-height: 1.5; color: var(--text-primary); }
-    .fws-chain { position: relative; display: grid; gap: 0.75rem; }
-    .fws-chain::before { content: ''; position: absolute; left: calc(1.25rem + 21px); top: 2rem; bottom: 2rem; border-left: 2px dashed var(--accent-border); }
-    .fws-chain li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 1.1rem; align-items: start; padding: 1.2rem 1.25rem; border-radius: 18px; background: #fff; border: 1px solid var(--panel-border); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-    .fws-chain li:hover { border-color: var(--accent-border); box-shadow: 0 18px 36px -26px rgba(17, 17, 17, 0.35); }
-    .fws-icon { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--accent); background: #fff; border: 1.5px solid var(--accent-border); transition: background 0.2s ease, color 0.2s ease; }
-    .fws-icon svg { width: 22px; height: 22px; }
-    .fws-chain li:hover .fws-icon { color: #fff; background: var(--accent); border-color: var(--accent); }
-    .fws-chain li > div { position: relative; }
-    .fws-num { position: absolute; top: 0; right: 0; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
-    .fws-chain h3 { margin: 0.15rem 2.5rem 0.3rem 0; font-size: 1.08rem; line-height: 1.3; color: var(--text-primary); }
-    .fws-section .fws-chain p { margin: 0; font-size: 0.96rem; line-height: 1.65; color: var(--text-secondary); }
-    .fws-chain .fws-system { margin-top: 0.5rem; color: #fff; border-color: transparent; background: radial-gradient(ellipse 60% 100% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); }
-    .fws-system .fws-icon { color: #fff; background: var(--accent); border-color: var(--accent); }
-    .fws-system h3 { color: #fff; }
-    .fws-system .fws-num { color: #ff8a72; }
-    .fws-section .fws-chain .fws-system p { color: rgba(255, 255, 255, 0.75); }
-    @media (prefers-reduced-motion: reduce) { .fws-chain li, .fws-icon { transition: none; } }
+    .fws-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; border-radius: 22px; background: var(--panel-border); border: 1px solid var(--panel-border); box-shadow: 0 34px 70px -46px rgba(17, 17, 17, 0.35); }
+    .fws-sheet li { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 1.5rem; align-items: center; padding: clamp(1.4rem, 2.8vw, 2.1rem); background: #fff; }
+    .fws-num { display: block; margin-bottom: 0.6rem; font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); }
+    .fws-sheet h3 { margin: 0 0 0.45rem; font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.25; color: var(--text-primary); }
+    .fws-section .fws-sheet p { margin: 0; font-size: 0.97rem; line-height: 1.65; color: var(--text-secondary); }
+    .fws-viz { display: block; width: 100%; height: auto; fill: none; stroke: #c9c5bf; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .fws-viz text { fill: var(--text-secondary); stroke: none; font-family: var(--font-body); font-size: 11px; font-weight: 600; }
+    .fws-viz .is-fill { fill: #dedbd6; stroke: none; }
+    .fws-viz .is-tint { fill: var(--accent-subtle); stroke: var(--accent); }
+    .fws-viz .is-line { stroke: var(--accent); stroke-width: 2; }
+    .fws-viz .is-key { fill: var(--accent); stroke: none; }
+    .fws-sheet .fws-base { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; background: linear-gradient(100deg, var(--accent), var(--accent-hover)); }
+    .fws-base .fws-num, .fws-base h3, .fws-section .fws-sheet .fws-base p { color: #fff; }
+    .fws-section .fws-base p { max-width: 58ch; }
+    .fws-parts { display: flex; align-items: center; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: #fff; }
+    .fws-parts span { padding: 0.6rem 1rem; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.6); }
+    .fws-parts i { width: 22px; height: 1.5px; background: rgba(255, 255, 255, 0.6); }
+    @media (max-width: 1000px) { .fws-sheet li { grid-template-columns: minmax(0, 1fr); align-content: start; } .fws-viz { order: -1; width: 160px; } .fws-parts { justify-self: start; } }
+    @media (max-width: 760px) { .fws-head, .fws-sheet { grid-template-columns: minmax(0, 1fr); } .fws-sheet .fws-base { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 420px) { .fws-parts { font-size: 0.85rem; } .fws-parts span { padding: 0.5rem 0.65rem; } .fws-parts i { width: 12px; } }
     /* Page-only: "How to Use a Revenue Framework" — four-step strip (last step emphasised), then the assumptions check (keeps the blueprint band). */
     .fwu-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; max-width: 1100px; margin: 0 auto; }
     .fwu-steps::before { content: ''; position: absolute; left: 12%; right: 12%; top: calc(1.4rem + 22px); border-top: 2px dashed var(--accent-border); }
@@ -584,19 +605,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Paired with a playbook</li>
           </ul>
         </div>
-        <!-- Decorative: the six dimensions of the Revenue Engine Model described below. -->
+        <!-- Decorative: the six dimensions of the Revenue Engine Model described below, as layers of one frame. -->
         <div class="lh-card-wrap reveal reveal-delay-2" aria-hidden="true">
-          <div class="lh-card fwh-card">
-            <div class="lh-card-head"><span>Revenue Engine Model</span><span class="lh-stamp">6 dimensions</span></div>
+          <div class="fwh">
+            <span class="fwh-label">Revenue Engine Model</span>
             <p class="fwh-q">Which part of the engine needs attention?</p>
-            <ol class="fwh-dims">
-              <li><span>01</span><strong>Market</strong><em>Who to win</em></li>
-              <li class="is-focus"><span>02</span><strong>Pipeline</strong><em>Enough opportunity</em></li>
-              <li><span>03</span><strong>Conversion</strong><em>Opportunity to revenue</em></li>
-              <li><span>04</span><strong>Capacity</strong><em>Team workload</em></li>
-              <li><span>05</span><strong>Economics</strong><em>Growth economics</em></li>
-              <li><span>06</span><strong>Predictability</strong><em>Forward visibility</em></li>
-            </ol>
+            <div class="fwh-stack">
+              <svg viewBox="0 0 500 430" fill="none">
+                <g><path class="fwh-left" d="M4 356L142 418L142 430L4 368Z"/><path class="fwh-right" d="M142 418L280 356L280 368L142 430Z"/><path class="fwh-top" d="M142 294L280 356L142 418L4 356Z"/><text class="fwh-num" x="142" y="401">06</text><path class="fwh-lead" d="M280 356H314"/></g>
+                <path class="fwh-post" d="M5 356V310M279 356V310"/>
+                <g><path class="fwh-left" d="M4 298L142 360L142 372L4 310Z"/><path class="fwh-right" d="M142 360L280 298L280 310L142 372Z"/><path class="fwh-top" d="M142 236L280 298L142 360L4 298Z"/><text class="fwh-num" x="142" y="343">05</text><path class="fwh-lead" d="M280 298H314"/></g>
+                <path class="fwh-post" d="M5 298V252M279 298V252"/>
+                <g><path class="fwh-left" d="M4 240L142 302L142 314L4 252Z"/><path class="fwh-right" d="M142 302L280 240L280 252L142 314Z"/><path class="fwh-top" d="M142 178L280 240L142 302L4 240Z"/><text class="fwh-num" x="142" y="285">04</text><path class="fwh-lead" d="M280 240H314"/></g>
+                <path class="fwh-post" d="M5 240V194M279 240V194"/>
+                <g><path class="fwh-left" d="M4 182L142 244L142 256L4 194Z"/><path class="fwh-right" d="M142 244L280 182L280 194L142 256Z"/><path class="fwh-top" d="M142 120L280 182L142 244L4 182Z"/><text class="fwh-num" x="142" y="227">03</text><path class="fwh-lead" d="M280 182H314"/></g>
+                <path class="fwh-post" d="M5 182V136M279 182V136"/>
+                <g class="is-focus"><path class="fwh-left" d="M4 124L142 186L142 198L4 136Z"/><path class="fwh-right" d="M142 186L280 124L280 136L142 198Z"/><path class="fwh-top" d="M142 62L280 124L142 186L4 124Z"/><text class="fwh-num" x="142" y="169">02</text><path class="fwh-lead" d="M280 124H314"/></g>
+                <path class="fwh-post" d="M5 124V78M279 124V78"/>
+                <g><path class="fwh-left" d="M4 66L142 128L142 140L4 78Z"/><path class="fwh-right" d="M142 128L280 66L280 78L142 140Z"/><path class="fwh-top" d="M142 4L280 66L142 128L4 66Z"/><text class="fwh-num" x="142" y="111">01</text><path class="fwh-lead" d="M280 66H314"/></g>
+              </svg>
+              <ol class="fwh-names"><li style="--y:15.3%"><strong>Market</strong><em>Who to win</em></li><li class="is-on" style="--y:28.8%"><strong>Pipeline</strong><em>Enough opportunity</em></li><li style="--y:42.3%"><strong>Conversion</strong><em>Opportunity to revenue</em></li><li style="--y:55.8%"><strong>Capacity</strong><em>Team workload</em></li><li style="--y:69.3%"><strong>Economics</strong><em>Growth economics</em></li><li style="--y:82.8%"><strong>Predictability</strong><em>Forward visibility</em></li></ol>
+            </div>
           </div>
         </div>
       </div>
@@ -675,20 +704,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <section class="rp-chapter fws-section" aria-labelledby="supporting-frameworks-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker rs-kpill">Supporting Frameworks</span>
-          <h2 id="supporting-frameworks-heading">Supporting <span class="rs-accent">Frameworks</span></h2>
+        <div class="fws-head">
+          <div class="section-header reveal">
+            <span class="kicker rs-kpill">Supporting Frameworks</span>
+            <h2 id="supporting-frameworks-heading">Supporting <span class="rs-accent">Frameworks</span></h2>
+          </div>
+          <p class="fws-lead reveal reveal-delay-1">Alongside the Revenue Engine Model, five supporting frameworks each structure one recurring revenue decision.</p>
         </div>
-        <div class="fws-body reveal reveal-delay-1">
-          <p class="fws-lead">Alongside the Revenue Engine Model, five supporting frameworks each structure one recurring revenue decision.</p>
-          <ol class="fws-chain">
-            <li><span class="fws-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span><div><span class="fws-num" aria-hidden="true">01</span><h3>ICP Framework</h3><p>Defines who the company is built to win: the customer profile and segments you focus on.</p></div></li>
-            <li><span class="fws-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><path d="M4 6v12"/></svg></span><div><span class="fws-num" aria-hidden="true">02</span><h3>GTM Motion Framework</h3><p>Helps you decide how to reach that market, whether through inbound, outbound, channel or a hybrid motion.</p></div></li>
-            <li><span class="fws-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></span><div><span class="fws-num" aria-hidden="true">03</span><h3>Pipeline Framework</h3><p>Covers how opportunities are created, qualified, progressed and managed inside the motion you’ve chosen.</p></div></li>
-            <li><span class="fws-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/><path d="M7 12h3M14 12h3"/></svg></span><div><span class="fws-num" aria-hidden="true">04</span><h3>Sales Process Framework</h3><p>Structures the stages a deal moves through, so you can see where opportunity converts and where it stalls.</p></div></li>
-            <li class="fws-system"><span class="fws-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.6 7.4l3.2 2.8M17.4 7.4l-3.2 2.8M12 15v3"/></svg></span><div><span class="fws-num" aria-hidden="true">05</span><h3>Revenue Operating Model</h3><p>Connects the team, process and data behind revenue operations into one view of how the revenue system runs.</p></div></li>
-          </ol>
-        </div>
+        <ol class="fws-sheet reveal reveal-delay-1">
+          <li><div><span class="fws-num" aria-hidden="true">01</span><h3>ICP Framework</h3><p>Defines who the company is built to win: the customer profile and segments you focus on.</p></div><svg class="fws-viz" viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="52"/><circle cx="80" cy="60" r="34"/><circle class="is-tint" cx="80" cy="60" r="17"/><g class="is-fill"><circle cx="42" cy="34" r="4"/><circle cx="121" cy="40" r="4"/><circle cx="53" cy="80" r="4"/><circle cx="104" cy="97" r="4"/><circle cx="96" cy="33" r="4"/></g><g class="is-key"><circle cx="75" cy="55" r="4"/><circle cx="87" cy="59" r="4"/><circle cx="77" cy="67" r="4"/></g></svg></li>
+          <li><div><span class="fws-num" aria-hidden="true">02</span><h3>GTM Motion Framework</h3><p>Helps you decide how to reach that market, whether through inbound, outbound, channel or a hybrid motion.</p></div><svg class="fws-viz" viewBox="0 0 160 120" aria-hidden="true"><text x="0" y="16">Inbound</text><text x="0" y="46">Outbound</text><text x="0" y="76">Channel</text><text x="0" y="106">Hybrid</text><path d="M60 12h14c28 0 24 48 50 48M60 72h14c24 0 26-12 50-12M60 102h14c28 0 24-42 50-42"/><path class="is-line" d="M60 42h14c24 0 26 18 50 18"/><circle class="is-tint" cx="141" cy="60" r="16"/><circle class="is-key" cx="141" cy="60" r="6"/></svg></li>
+          <li><div><span class="fws-num" aria-hidden="true">03</span><h3>Pipeline Framework</h3><p>Covers how opportunities are created, qualified, progressed and managed inside the motion you’ve chosen.</p></div><svg class="fws-viz" viewBox="0 0 160 120" aria-hidden="true"><g class="is-fill"><rect x="4" y="8" width="152" height="20" rx="6"/><rect x="22" y="36" width="116" height="20" rx="6"/><rect x="40" y="64" width="80" height="20" rx="6"/></g><rect class="is-key" x="58" y="92" width="44" height="20" rx="6"/></svg></li>
+          <li><div><span class="fws-num" aria-hidden="true">04</span><h3>Sales Process Framework</h3><p>Structures the stages a deal moves through, so you can see where opportunity converts and where it stalls.</p></div><svg class="fws-viz" viewBox="0 0 160 120" aria-hidden="true"><path d="M14 84h132"/><path class="is-line" d="M14 84h88"/><g class="is-key"><circle cx="14" cy="84" r="6"/><circle cx="58" cy="84" r="6"/></g><circle class="is-tint" cx="102" cy="84" r="10"/><circle cx="146" cy="84" r="6" fill="#fff"/><g class="is-fill"><rect x="5" y="58" width="18" height="10" rx="3"/><rect x="49" y="58" width="18" height="10" rx="3"/><rect x="137" y="58" width="18" height="10" rx="3"/></g><g class="is-key"><rect x="93" y="54" width="18" height="10" rx="3"/><rect x="93" y="40" width="18" height="10" rx="3"/><rect x="93" y="26" width="18" height="10" rx="3"/></g></svg></li>
+          <li class="fws-base"><div><span class="fws-num" aria-hidden="true">05</span><h3>Revenue Operating Model</h3><p>Connects the team, process and data behind revenue operations into one view of how the revenue system runs.</p></div><div class="fws-parts" aria-hidden="true"><span>Team</span><i></i><span>Process</span><i></i><span>Data</span></div></li>
+        </ol>
       </div>
     </section>
 

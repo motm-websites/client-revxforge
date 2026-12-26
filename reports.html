@@ -136,6 +136,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <style>
+    /* Page-only: hero visual — a bound report whose index tabs are the four disclosures. */
+    .rpb { position: relative; width: 100%; max-width: 480px; height: 452px; margin-inline: auto; }
+    .rpb-pages { position: absolute; left: 8px; top: 10px; width: calc(63% + 6px); height: calc(100% - 14px); border-radius: 6px 14px 14px 6px; background: repeating-linear-gradient(90deg, #fff 0 3px, #dcd8d2 3px 4px); border: 1px solid #d3cfc9; box-shadow: 0 50px 80px -40px rgba(17, 17, 17, 0.55); }
+    .rpb-cover { position: absolute; left: 0; top: 0; z-index: 2; display: flex; flex-direction: column; width: 63%; height: 100%; overflow: hidden; padding: 1.6rem 1.4rem 0 2.3rem; border-radius: 6px 14px 14px 6px; color: #fff; background: linear-gradient(90deg, rgba(17, 17, 17, 0.28) 0 12px, rgba(255, 255, 255, 0.16) 12px 13px, transparent 13px), linear-gradient(155deg, #d9492f, var(--accent) 40%, var(--accent-hover)); }
+    .rpb-brand { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .rpb-title { margin: 1.1rem 0 1rem; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 1.95rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
+    .rpb-stamp { align-self: flex-start; padding: 0.3rem 0.65rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.6); }
+    .rpb-chart { display: block; flex: none; max-width: none; width: calc(100% + 3.7rem); height: 190px; margin: auto -1.4rem 0 -2.3rem; padding-left: 13px; }
+    .rpb-tabs li { position: absolute; left: calc(63% + 12px); right: 0; top: calc(34px + var(--i) * 98px); z-index: 1; display: flex; flex-direction: column; justify-content: center; min-height: 80px; padding: 0.6rem 0.85rem 0.6rem 1rem; border-radius: 0 14px 14px 0; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; line-height: 1.3; color: var(--text-primary); background: #fff; border: 1px solid var(--panel-border); border-left: 4px solid var(--accent); box-shadow: 0 18px 32px -22px rgba(17, 17, 17, 0.45); }
+    .rpb-tabs span { margin-bottom: 0.1rem; font-family: var(--font-body); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
     /* Page-only: intro line on the dark report list, "Not yet published" label, contents list, closing related links. */
     #report-series .section-header p { color: rgba(255, 255, 255, 0.68); font-size: 1.05rem; line-height: 1.75; max-width: 62ch; margin-top: 1rem; }
     #report-series .pillar-card .kicker { display: inline-block; margin-bottom: 0.6rem; }
@@ -370,26 +380,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="methodology.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>Read Our Methodology</a>
           </div>
         </div>
-        <!-- Decorative: a sample report cover showing what every edition discloses. -->
-        <div class="rsr-record-wrap rp-cover-wrap reveal reveal-delay-2" aria-hidden="true">
-        <div class="rsr-record">
-          <div class="rsr-record-head">
-            <span>RevXForge Report</span>
-            <span class="rsr-record-stamp">Dated edition</span>
+        <!-- Decorative: a sample report whose index tabs are what every edition discloses. -->
+        <div class="lh-card-wrap reveal reveal-delay-2" aria-hidden="true">
+          <div class="rpb">
+            <span class="rpb-pages"></span>
+            <div class="rpb-cover">
+              <span class="rpb-brand">RevXForge Report</span>
+              <p class="rpb-title">What every report discloses</p>
+              <span class="rpb-stamp">Dated edition</span>
+              <svg class="rpb-chart" viewBox="0 0 240 150" fill="none" preserveAspectRatio="none">
+                <path d="M0 30H240M0 70H240M0 110H240" stroke="#fff" stroke-opacity=".16"/>
+                <path d="M0 112L40 98L80 104L120 72L160 80L200 44L240 26V150H0Z" fill="#fff" fill-opacity=".16"/>
+                <path d="M0 126L40 121L80 116L120 106L160 102L200 90L240 82" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+                <path d="M0 112L40 98L80 104L120 72L160 80L200 44L240 26" stroke="#fff" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+            <ul class="rpb-tabs">
+              <li style="--i:0"><span>Dataset</span>Named &amp; documented</li>
+              <li style="--i:1"><span>Sample</span>Stated upfront</li>
+              <li style="--i:2"><span>Method</span>Disclosed in full</li>
+              <li style="--i:3"><span>Limits</span>Listed, not buried</li>
+            </ul>
           </div>
-          <p class="rp-cover-title">What every report discloses</p>
-          <svg class="rp-cover-chart" viewBox="0 0 240 70" fill="none" preserveAspectRatio="none">
-            <path d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14 L240 70 L0 70Z" fill="rgba(205,62,45,0.18)"/>
-            <path d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14" stroke="#cd3e2d" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M0 62 L40 60 L80 57 L120 52 L160 50 L200 44 L240 40" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
-          </svg>
-          <dl class="rsr-record-rows">
-            <div><dt>Dataset</dt><dd>Named &amp; documented</dd></div>
-            <div><dt>Sample</dt><dd>Stated upfront</dd></div>
-            <div><dt>Method</dt><dd>Disclosed in full</dd></div>
-            <div><dt>Limits</dt><dd>Listed, not buried</dd></div>
-          </dl>
-        </div>
         </div>
       </div>
     </section>

@@ -156,6 +156,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    /* Page-only: hero visual — a calculator with a paper tape that prints the formula line by line. */
+    .cah { position: relative; width: 100%; max-width: 490px; height: 470px; margin-inline: auto; }
+    .cah-body { position: absolute; left: 0; top: 0; z-index: 1; display: flex; flex-direction: column; gap: 1rem; width: 57%; height: 100%; padding: 1.1rem; border-radius: 28px; background: linear-gradient(160deg, #fff, #f1eeea); border: 1px solid var(--panel-border); box-shadow: inset 0 -6px 0 #dfdbd5, 0 50px 80px -40px rgba(17, 17, 17, 0.55); }
+    .cah-screen { padding: 0.9rem 1rem 1rem; border-radius: 16px; text-align: right; color: #fff; background: radial-gradient(ellipse 80% 90% at 100% 0%, rgba(205, 62, 45, 0.4), transparent 70%), var(--text-primary); }
+    .cah-screen span { display: block; font-size: 0.76rem; font-weight: 600; text-align: left; color: rgba(255, 255, 255, 0.75); }
+    .cah-screen b { display: block; margin-top: 0.35rem; font-family: var(--font-display); font-size: clamp(2.6rem, 4.4vw, 3.4rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+    .cah-keys { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; padding-bottom: 6px; }
+    .cah-keys i { display: grid; place-items: center; border-radius: 13px; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; font-style: normal; color: var(--text-primary); background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 3px 0 #dcd8d2; }
+    .cah-keys .is-op { color: var(--accent); background: var(--accent-subtle); border-color: var(--accent-border); box-shadow: 0 3px 0 rgba(205, 62, 45, 0.2); }
+    .cah-keys .is-hit { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 3px 0 var(--accent-hover); }
+    .cah-tape { position: absolute; left: calc(57% - 14px); right: 0; top: 42px; padding: 1.4rem 1.1rem 2.1rem calc(14px + 1.2rem); font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); filter: drop-shadow(0 22px 22px rgba(17, 17, 17, 0.16)); }
+    .cah-tape::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 95% 100%, 90% calc(100% - 9px), 85% 100%, 80% calc(100% - 9px), 75% 100%, 70% calc(100% - 9px), 65% 100%, 60% calc(100% - 9px), 55% 100%, 50% calc(100% - 9px), 45% 100%, 40% calc(100% - 9px), 35% 100%, 30% calc(100% - 9px), 25% 100%, 20% calc(100% - 9px), 15% 100%, 10% calc(100% - 9px), 5% 100%, 0 calc(100% - 9px)); }
+    .cah-tape-head { display: block; margin-bottom: 1rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .cah-line { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); align-items: baseline; padding: 0.7rem 0; border-top: 1px dashed #cfcac3; }
+    .cah-line em { grid-row: 1; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; font-style: normal; color: var(--accent); }
+    .cah-line b { grid-column: 2; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+    .cah-line span { grid-column: 2; }
+    .cah-line--total { border-top: 2px solid var(--text-primary); }
+    .cah-line--total b { color: var(--accent); }
+    .cah-tag { position: absolute; right: 0; bottom: 22px; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: var(--text-primary); background: #fff; border: 1px solid var(--accent-border); box-shadow: 0 16px 30px -18px rgba(17, 17, 17, 0.45); }
+    .cah-tag::before { content: ''; width: 6px; height: 11px; margin: -3px 2px 0; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    @media (min-width: 961px) and (max-width: 1200px) { .rs-hero--calculators .rs-hero-actions { flex-wrap: wrap; } }
+  </style>
 
 </head>
 <body class="page-std">
@@ -385,24 +409,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="diagnostic.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h2.5l1.5-4 2.5 8 1.5-4H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Run the Diagnostic</a>
           </div>
         </div>
-        <!-- Decorative: a sample calculator readout with its formula shown, as every tool does. -->
-        <div class="rsr-record-wrap reveal reveal-delay-2" aria-hidden="true">
-        <div class="rsr-record">
-          <div class="rsr-record-head">
-            <span>Pipeline coverage</span>
-            <span class="rsr-record-stamp">No sign-up</span>
+        <!-- Decorative: example figures only; the tape shows the formula, as every tool does. -->
+        <div class="lh-card-wrap reveal reveal-delay-2" aria-hidden="true">
+          <div class="cah">
+            <div class="cah-body">
+              <div class="cah-screen"><span>Pipeline coverage</span><b>3.0&times;</b></div>
+              <div class="cah-keys"><i>7</i><i>8</i><i>9</i><i class="is-hit">÷</i><i>4</i><i>5</i><i>6</i><i class="is-op">×</i><i>1</i><i>2</i><i>3</i><i class="is-op">−</i><i>0</i><i>.</i><i class="is-op">%</i><i class="is-hit">=</i></div>
+            </div>
+            <div class="cah-tape">
+              <span class="cah-tape-head">Formula shown</span>
+              <div class="cah-line"><b>$3.6M</b><span>Qualified pipeline</span></div>
+              <div class="cah-line"><em>&divide;</em><b>$1.2M</b><span>Revenue target</span></div>
+              <div class="cah-line cah-line--total"><em>=</em><b>3.0&times;</b><span>Coverage</span></div>
+            </div>
+            <span class="cah-tag">No sign-up</span>
           </div>
-          <dl class="ca-hero-inputs">
-            <div><dt>Qualified pipeline</dt><dd>$3.6M</dd></div>
-            <div><dt>Revenue target</dt><dd>$1.2M</dd></div>
-          </dl>
-          <div class="ca-hero-result">
-            <span class="ca-hero-value">3.0&times;</span>
-            <span class="ca-hero-verdict">coverage</span>
-          </div>
-          <div class="ca-hero-meter"><span style="--w: 75%;"></span></div>
-          <p class="ca-hero-formula"><span>Formula</span>Coverage = Qualified pipeline &divide; Revenue target</p>
-        </div>
         </div>
       </div>
     </section>
