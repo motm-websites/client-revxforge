@@ -136,6 +136,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <style>
+    /* Page-only hero: copy beside a draft claim marked up by an editor. */
+    .rs-hero--editorial .rsr-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(2.5rem, 5vw, 4.5rem); }
+    .esh-draft { border-radius: 6px; color: var(--text-primary); background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 40px 80px -45px rgba(17, 17, 17, 0.4), 0 2px 6px rgba(17, 17, 17, 0.04); }
+    .esh-head, .esh-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.15rem, 2.4vw, 1.75rem); font-size: 0.85rem; color: var(--text-secondary); }
+    .esh-head { border-bottom: 1px solid var(--panel-border); }
+    .esh-head strong { font-weight: 600; color: var(--text-primary); }
+    .esh-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr); }
+    .esh-text { display: flex; align-items: center; padding: 0.9rem 0 0.9rem clamp(1.15rem, 2.4vw, 1.75rem); font-family: var(--font-display); font-size: clamp(1.4rem, 2.1vw, 1.75rem); font-weight: 500; line-height: 1.2; }
+    .esh-text::after { content: ''; flex: 1; min-width: 0.75rem; margin-left: 0.75rem; border-top: 1.5px solid var(--accent-border); }
+    .esh-text del { color: var(--text-secondary); text-decoration: line-through 2.5px var(--accent); }
+    .esh-text u { text-decoration: underline wavy 2px var(--accent); text-underline-offset: 7px; }
+    .esh-note { padding: 0.9rem 1.1rem; background: var(--accent-subtle); font-size: 0.86rem; line-height: 1.45; color: var(--text-secondary); }
+    .esh-note b { display: block; font-size: 0.98rem; font-weight: 600; color: var(--accent-hover); }
+    .esh-head + .esh-line .esh-text, .esh-head + .esh-line .esh-note { padding-top: 1.5rem; }
+    .esh-line--by .esh-text { font-family: var(--font-body); font-size: 0.9rem; color: var(--text-secondary); }
+    .esh-line--by .esh-note { padding-bottom: 1.5rem; }
+    .esh-foot { justify-content: flex-start; font-size: 0.95rem; font-weight: 600; color: #fff; background: var(--text-primary); border-radius: 0 0 5px 5px; }
+    .esh-foot i { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    @media (max-width: 1024px) { .rs-hero--editorial .rsr-hero-grid { grid-template-columns: minmax(0, 1fr); } .esh-draft { max-width: 620px; } }
+    @media (max-width: 560px) {
+      .esh-line { grid-template-columns: minmax(0, 1fr); }
+      .esh-text, .esh-head + .esh-line .esh-text { padding: 1.1rem 1.15rem 0.7rem; }
+      .esh-text::after { display: none; }
+      .esh-note, .esh-head + .esh-line .esh-note, .esh-line--by .esh-note { padding: 0.7rem 1.15rem; }
+    }
     /* Page-only: the summary uses the rule layout but stays unnumbered, so the seven rules keep 01–07. */
     section.es-rule.es-rule--summary { counter-increment: none; }
     .es-rule--summary .section-header::before { content: none; }
@@ -622,7 +647,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="rs-hero rs-hero--editorial rs-hero--split rs-hero--light" aria-label="Hero">
       <div class="container rsr-hero-grid">
         <div class="rs-hero-content">
-          <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>Editorial Standards</p>
           <h1 class="reveal reveal-delay-1">Editorial <span class="rsr-h1-accent">Standards</span></h1>
           <div class="rs-hero-body reveal reveal-delay-2">
             <p>RevXForge’s editorial standards require evidence before assertion, primary sources over secondary summaries where practical, explicit metric definitions, visible dates, transparent corrections, identified authorship and disclosed commercial relationships — applied consistently across research, benchmarks, reports and educational content alike.</p>
@@ -632,20 +656,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="contact.html#form-heading" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M10.5 2.5l3 3L6 13H3v-3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 4l3 3" stroke="currentColor" stroke-width="1.5"/></svg></span>Report an Error</a>
           </div>
         </div>
-        <!-- Decorative: the standards as a checked record; the same list is in "Our Standards" below. -->
-        <div class="lh-card-wrap reveal reveal-delay-2" aria-hidden="true">
-          <div class="lh-card">
-            <div class="lh-card-head"><span>Our editorial standards</span><span class="lh-stamp">7 / 7</span></div>
-            <ul class="lh-checks">
-              <li><i></i>Evidence before assertion</li>
-              <li><i></i>Primary sources first</li>
-              <li><i></i>Explicit metric definitions</li>
-              <li><i></i>Visible dates</li>
-              <li><i></i>Transparent corrections</li>
-              <li><i></i>Identified authorship</li>
-              <li><i></i>Disclosed relationships</li>
-            </ul>
-          </div>
+        <!-- Decorative: an example draft marked up against the standards listed in the paragraph and below. -->
+        <div class="esh-draft reveal reveal-delay-2" aria-hidden="true">
+          <div class="esh-head"><strong>Draft with editor’s notes</strong><span>Example</span></div>
+          <div class="esh-line"><div class="esh-text"><span><del>Everyone knows</del></span></div><div class="esh-note"><b>Says who?</b>Link the original source.</div></div>
+          <div class="esh-line"><div class="esh-text"><span><u>conversion rates</u></span></div><div class="esh-note"><b>Which one?</b>MQL to close, or SQL to close?</div></div>
+          <div class="esh-line"><div class="esh-text"><span>are falling <del>fast</del></span></div><div class="esh-note"><b>Since when?</b>State the period and the date.</div></div>
+          <div class="esh-line esh-line--by"><div class="esh-text"><span>No byline</span></div><div class="esh-note"><b>Who stands behind it?</b>Name the author and reviewer.</div></div>
+          <div class="esh-foot"><i></i>On hold: no evidence, no claim</div>
         </div>
       </div>
     </section>

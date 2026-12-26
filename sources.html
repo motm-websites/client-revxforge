@@ -339,16 +339,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .srs-track { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
       .srs-track li:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -0.8rem; transform: translateX(-50%) rotate(135deg); }
     }
-    /* Page-only: light hero card — three indexed source types plus the inline-citation footnote (base card is shared .lh-card). */
-    .src-lh-rows { display: grid; gap: 0.6rem; }
-    .src-lh-rows li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.85rem; align-items: center; padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--canvas); border: 1px solid var(--panel-border); }
-    .src-lh-icon { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: #fff; background: var(--accent); }
-    .src-lh-icon svg { width: 19px; height: 19px; }
-    .src-lh-text { display: grid; gap: 0.4rem; }
-    .src-lh-text em { font-style: normal; font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
-    .src-lh-text b { display: block; width: var(--w); height: 6px; border-radius: 99px; background: rgba(17, 17, 17, 0.1); }
-    .src-lh-foot { display: flex; align-items: center; gap: 0.6rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px dashed var(--panel-border); font-size: 0.8rem; font-weight: 500; line-height: 1.4; color: var(--text-secondary); }
-    .src-lh-cite { flex: none; padding: 0.15rem 0.45rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-subtle); border: 1px solid var(--accent-border); }
+    /* Page-only hero: map from source types, through this index, to the pages that cite them. */
+    .rs-hero--sources .rsr-hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); }
+    .srm-map { color: var(--text-primary); }
+    .srm-label { display: block; margin-bottom: 0.7rem; font-size: 0.9rem; font-weight: 500; text-align: center; color: var(--text-secondary); }
+    .srm-label--out { margin: 0.7rem 0 0; }
+    .srm-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .srm-row li { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1.1rem 0.5rem; border-radius: 14px; text-align: center; font-size: 0.92rem; font-weight: 600; line-height: 1.3; background: #fff; border: 1px solid var(--panel-border); }
+    .srm-row svg { width: 26px; height: 26px; color: var(--accent); }
+    .srm-row sup { margin-left: 0.15rem; font-size: 0.72rem; line-height: 0; color: var(--accent); }
+    .srm-lines { display: block; width: 100%; height: 56px; }
+    .srm-lines path { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .srm-lines--out path { stroke-dasharray: 5 5; }
+    .srm-index { padding: 1.35rem 1rem; border-radius: 14px; text-align: center; color: #fff; background: var(--text-primary); }
+    .srm-index strong { display: block; font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+    .srm-index span { font-size: 0.9rem; color: rgba(255, 255, 255, 0.75); }
+    @media (max-width: 1024px) { .rs-hero--sources .rsr-hero-grid { grid-template-columns: minmax(0, 1fr); } .srm-map { max-width: 560px; } }
+    @media (max-width: 560px) { .srm-row { gap: 0.5rem; } .srm-row li { padding-inline: 0.25rem; font-size: 0.8rem; } .srm-row sup { display: block; margin: 0.2rem 0 0; line-height: 1.2; } .srm-lines { height: 40px; } }
     /* Page-only: "Why a Standalone Sources Page" — heading row, inline-vs-index comparison, two "useful for" cards. */
     .src-why--v2 .container { display: block; }
     .srw-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 2.75rem); }
@@ -599,7 +606,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="rs-hero rs-hero--sources rs-hero--split rs-hero--light" aria-label="Hero">
       <div class="container rsr-hero-grid">
         <div class="rs-hero-content">
-          <p class="rs-hero-kicker reveal"><span class="rs-hero-kicker-dot" aria-hidden="true"></span>Sources</p>
           <h1 class="reveal reveal-delay-1">RevXForge Sources and <span class="rsr-h1-accent">Benchmark References</span></h1>
           <div class="rs-hero-body reveal reveal-delay-2">
             <p>The Sources page is a transparent index of every external dataset, research partner and third-party study referenced across RevXForge’s benchmarks, research and reports — a discovery layer that complements, but doesn’t replace, the inline citation given at the exact point each source is used.</p>
@@ -609,17 +615,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="benchmarks.html" class="btn btn--ghost btn--lg"><span class="rsr-btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 4.5C6.6 3.4 4.6 3 2.5 3v9.5c2.1 0 4.1.4 5.5 1.5 1.4-1.1 3.4-1.5 5.5-1.5V3c-2.1 0-4.1.4-5.5 1.5zM8 4.5V14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Explore Benchmarks</a>
           </div>
         </div>
-        <!-- Decorative: one index of datasets, partners and studies, each also cited inline where it's used. -->
-        <div class="lh-card-wrap reveal reveal-delay-2" aria-hidden="true">
-          <div class="lh-card src-lh-card">
-            <div class="lh-card-head"><span>Source index</span><span class="lh-stamp">Discovery layer</span></div>
-            <ul class="src-lh-rows">
-              <li><span class="src-lh-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span><span class="src-lh-text"><em>External dataset</em><b style="--w:78%"></b></span></li>
-              <li><span class="src-lh-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5M10.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/></svg></span><span class="src-lh-text"><em>Research partner</em><b style="--w:60%"></b></span></li>
-              <li><span class="src-lh-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg></span><span class="src-lh-text"><em>Third-party study</em><b style="--w:70%"></b></span></li>
-            </ul>
-            <div class="src-lh-foot"><span class="src-lh-cite">[1]</span>Plus an inline citation at the exact point each source is used</div>
-          </div>
+        <!-- Decorative: the relationship described in the paragraph; "[1]" stands for the inline citation on each page. -->
+        <div class="srm-map reveal reveal-delay-2" aria-hidden="true">
+          <span class="srm-label">Where evidence comes from</span>
+          <ul class="srm-row">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg>External datasets</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5M10.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/></svg>Research partners</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg>Third-party studies</li>
+          </ul>
+          <svg class="srm-lines" viewBox="0 0 600 56" preserveAspectRatio="none"><path d="M100 0C100 40 300 16 300 56M300 0V56M500 0C500 40 300 16 300 56"/></svg>
+          <div class="srm-index"><strong>This index</strong><span>Every external source in one place</span></div>
+          <svg class="srm-lines srm-lines--out" viewBox="0 0 600 56" preserveAspectRatio="none"><path d="M300 0C300 40 100 16 100 56M300 0V56M300 0C300 40 500 16 500 56"/></svg>
+          <ul class="srm-row">
+            <li><span>Benchmarks<sup>[1]</sup></span></li>
+            <li><span>Research<sup>[1]</sup></span></li>
+            <li><span>Reports<sup>[1]</sup></span></li>
+          </ul>
+          <span class="srm-label srm-label--out">Where each source is cited inline</span>
         </div>
       </div>
     </section>
