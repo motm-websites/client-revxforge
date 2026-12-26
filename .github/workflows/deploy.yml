@@ -1,6 +1,12 @@
 name: Deploy RevXForge
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - pseo-pages/*.html
+      - .github/workflows/deploy.yml
   workflow_dispatch: {}
 
 concurrency:
@@ -24,10 +30,26 @@ jobs:
           port: ${{ secrets.VPS_SSH_PORT }}
           key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
           protocol: tcp4
-          envs: GH_FETCH_TOKEN
+          envs: GH_FETCH_TOKEN,GITHUB_SHA,GITHUB_EVENT_NAME
           script: |
             set -e
             REPO_DIR=/var/www/sites/revxforge
+
+            # Pushes are deployed by vps-deploy-service: wait (up to 5 minutes) for it, then only
+            # rebuild the sitemap. Must exit before the reset below, which would wipe that service's output.
+            if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+              tries=0
+              until sudo -u deploy-svc git -C "$REPO_DIR" merge-base --is-ancestor "$GITHUB_SHA" HEAD 2>/dev/null; do
+                tries=$((tries + 1))
+                if [ "$tries" -ge 60 ]; then
+                  echo "Commit $GITHUB_SHA has not reached the server; sitemap not updated."
+                  exit 1
+                fi
+                sleep 5
+              done
+              sudo -u deploy-svc sh "$REPO_DIR/scripts/generate-pseo-sitemap.sh"
+              exit 0
+            fi
 
             EXPECTED_REMOTE="client-revxforge.git"
             CURRENT_REMOTE=$(sudo -u deploy-svc git -C "$REPO_DIR" remote get-url origin)
