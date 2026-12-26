@@ -6619,15 +6619,41 @@ body.contact-modal-open { overflow: hidden; }
 .pcc-verdict { font-size: 0.9rem; margin-bottom: 1rem; }
 .pcc-reset { width: 100%; justify-content: center; }
 @media (max-width: 600px) { .pcc-result dl { grid-template-columns: 1fr; } }
-/* Revenue diagnostic popup (diagnostic.html) — reuses .as-* steps and the .dg-out-* sample-result card */
-.dgx-area { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
-.dgx-result .is-ok { --dot: #3f8f5a; }
-.dgx-result .is-watch { --dot: #d08a1f; }
-.dgx-result .is-risk { --dot: var(--accent); }
-.dgx-result .dg-out-report { box-shadow: none; }
-.dgx-result .dg-out-head:focus { outline: none; }
-.dgx-note { font-size: 0.8rem; color: var(--text-secondary); margin: 0.75rem 0 0; }
-@media (max-width: 600px) { .dgx-result .dg-out-rows > li { padding: 0.75rem 1rem; } .dgx-result .as-nav { flex-direction: column-reverse; } .dgx-result .as-nav .btn { justify-content: center; } }
+/* Revenue diagnostic popup (diagnostic.html) — reuses the contact-modal shell, .as-* steps and .pcc-error */
+.dgx-modal:not(.open) { visibility: hidden; }
+.dgx-modal .contact-modal-panel { max-width: 680px; border-top: 4px solid var(--accent); }
+/* Sticky, so long results can always be closed */
+.dgx-modal .contact-modal-close { position: sticky; float: right; top: -1rem; right: auto; margin: -1rem -1rem -20px 0; z-index: 1; }
+#dgx-results { padding-top: 1rem; }
+.dgx-modal h3:focus { outline: none; }
+.dgx-brand { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+.dgx-modal .dgx-brand { margin-bottom: 0.25rem; }
+.dgx-brand span { color: var(--accent); }
+.dgx-modal .as-progress { height: 6px; background: var(--panel-border); }
+.dgx-intro { margin: 0.25rem 0 1.25rem; }
+.dgx-modal .as-step { min-width: 0; margin-bottom: 1.5rem; }
+.dgx-modal .as-step legend { margin-bottom: 0.75rem; }
+.dgx-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.dgx-options .as-option { margin: 0; background: #fff; font-size: 0.9375rem; }
+.dgx-options .as-option:has(input:checked) { background: var(--accent-subtle); }
+.dgx-options .as-option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dgx-options .as-option input { flex-shrink: 0; }
+.dgx-note { font-size: 0.8rem; margin-top: 0.75rem; }
+.dgx-cards { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+.dgx-card { padding: 1.25rem; background: #fff; border: 1px solid var(--panel-border); border-radius: var(--radius-md); }
+.dgx-card dt { margin-top: 0.9rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.dgx-card dd { font-size: 0.9375rem; color: var(--text-secondary); }
+.dgx-card dt + dd { font-weight: 600; color: var(--text-primary); }
+.dgx-card.is-locked { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.9rem; background: var(--panel); color: var(--text-secondary); }
+.dgx-card.is-locked svg { flex-shrink: 0; }
+.dgx-card.is-locked span { margin-left: auto; font-size: 0.8rem; font-weight: 600; }
+.dgx-unlock { margin-top: 1.5rem; padding: 1.5rem; background: var(--panel); border: 1px solid var(--accent-border); border-radius: var(--radius-lg); }
+.dgx-unlock h3 { margin-bottom: 0.5rem; }
+.dgx-unlock .btn { width: 100%; }
+.dgx-unlock input[aria-invalid="true"] { border-color: var(--accent); }
+.dgx-status { margin-top: 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--text-primary); }
+.dgx-status a { color: var(--accent); text-decoration: underline; }
+@media (max-width: 600px) { .dgx-options { grid-template-columns: 1fr; } .dgx-unlock { padding: 1.25rem 1rem; } }
 
 /* ── 18. Footer ───────────────────────────────────────────────────────── */
 #footer { background: var(--brand-fg, #111111); color: var(--brand-bg, #ffffff); font-family: var(--font-body, 'Inter', system-ui, sans-serif); padding: 4rem 2rem 2rem; position: relative; overflow: hidden; }
