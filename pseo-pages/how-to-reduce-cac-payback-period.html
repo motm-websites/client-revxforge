@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="https://revxforge.com/" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>how to reduce CAC payback period: B2B Guide</title>
+<meta name="description" content="Learn how to reduce CAC payback period with a worked calculation, bottleneck checks, and a prioritized plan for B2B revenue teams." />
+<link rel="canonical" href="https://revxforge.com/pseo-pages/how-to-reduce-cac-payback-period.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"how to reduce CAC payback period: B2B Guide","description":"Learn how to reduce CAC payback period with a worked calculation, bottleneck checks, and a prioritized plan for B2B revenue teams.","datePublished":"2027-01-02T06:08:59.281Z","author":{"@type":"Organization","name":"B2B Revenue Benchmarks, Diagnostics & Research | RevXForge"},"publisher":{"@type":"Organization","name":"B2B Revenue Benchmarks, Diagnostics & Research | RevXForge"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does annual prepayment shorten CAC payback?","acceptedAnswer":{"@type":"Answer","text":"Annual prepayment can shorten cash recovery, but it does not necessarily shorten gross-profit CAC payback. Cash arrives upfront, while revenue and the associated gross profit are generally recognized as the service is delivered, so the stated gross-profit payback formula may not change."}},{"@type":"Question","name":"What if a customer cohort has not recovered its acquisition cost?","acceptedAnswer":{"@type":"Answer","text":"The cohort has not yet achieved observed cumulative payback if its cumulative gross profit has not recovered its acquisition cost. Report the observation window and any forecast separately, and do not present forecast payback as realized payback."}},{"@type":"Question","name":"Should expansion revenue be included in CAC payback?","acceptedAnswer":{"@type":"Answer","text":"Yes, expansion revenue can be included in CAC payback when you use a clearly defined cumulative cohort view. Account consistently for the direct costs of that revenue and any incremental acquisition or expansion spending, and disclose your approach when comparing periods."}}]}</script>
+<link rel="icon" href="https://revxforge.com/assets/favicon-motm.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" />
+<link rel="stylesheet" href="/pseo-pages/_shell/e9fd8bc47d91b290.css" />
+<link rel="stylesheet" href="/pseo-pages/_shell/dd504eb77e23611d.css" />
+<style>
+    /* Page-only: "We focus on" panel shows ticks instead of the strike-through it used for "doesn't sell". */
+    .ab-strike--focus li span::after { display: none; }
+    .ab-strike--focus li i::after { display: none; }
+    .ab-strike--focus li i::before { width: 10px; height: 5px; background: none; border: solid var(--accent); border-width: 0 0 2px 2px; border-radius: 0; transform: translate(-50%, -65%) rotate(-45deg); }
+    .ab-rules-list li:nth-child(6) { transition-delay: 0.5s; }
+    .ab-commit-list { display: grid; gap: 0.55rem; margin: 0.25rem 0 1.1rem; }
+    .ab-commit-list li { position: relative; padding-left: 1.4rem; line-height: 1.6; }
+    .ab-commit-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
+    .ab-closing .closing-cta-inner p a { text-decoration: underline; text-underline-offset: 3px; }
+    /* Page-only hero (light theme): commitments strip and the RevXForge / MOTM Technologies relationship card. */
+    .about-page main > section.ab-hero { color: var(--text-primary); background:
+      radial-gradient(ellipse 45% 60% at 100% 0%, rgba(205, 62, 45, 0.1), transparent 70%),
+      radial-gradient(ellipse 40% 55% at 0% 100%, rgba(205, 62, 45, 0.06), transparent 70%), var(--canvas);
+      border-bottom: 1px solid var(--panel-border); }
+    .ab-hero .page-hero-bg { opacity: 0.07; filter: grayscale(1); }
+    .ab-hero .page-hero-scrim { background: linear-gradient(90deg, var(--canvas) 0%, rgba(250, 250, 249, 0.85) 55%, rgba(250, 250, 249, 0.6) 100%); }
+    .ab-hero-grid { background-image: linear-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, 0.05) 1px, transparent 1px); }
+    .ab-hero .page-hero-kicker { color: var(--accent); background: var(--accent-subtle); border-color: var(--accent-border); }
+    .ab-hero h1 { color: var(--text-primary); }
+    .ab-hero .hero-body p { color: var(--text-secondary); }
+    .ab-hero .page-hero-actions .btn--ghost { background: #fff; color: var(--text-primary); border: 1.5px solid var(--panel-border); box-shadow: 0 8px 22px -14px rgba(17, 17, 17, 0.3); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .ab-hero .page-hero-actions .btn--ghost:hover { background: #fff; color: var(--text-primary); border-color: var(--accent-border); }
+    .ab-hero .btn--ghost .ab-cta-icon { background: var(--accent-subtle); color: var(--accent); }
+    .ab-hero .btn--ghost:hover .ab-cta-icon { background: var(--accent); color: #fff; }
+    .ab-hero-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+    .abx-facts { display: flex; flex-wrap: wrap; gap: 0.65rem 1.6rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--panel-border); }
+    .abx-facts li { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); }
+    .abx-facts li::before { content: ''; flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-subtle) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4' fill='none' stroke='%23cd3e2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; border: 1px solid var(--accent-border); }
+    .abx-map { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: stretch; padding: clamp(1.4rem, 2.5vw, 2rem); border-radius: 26px; color: var(--text-primary);
+      background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 40px 80px -45px rgba(17, 17, 17, 0.35), 0 2px 6px rgba(17, 17, 17, 0.04); }
+    .abx-map::before { content: ''; position: absolute; inset: 18% -6% -8% 18%; z-index: -1; border-radius: 40px; background: radial-gradient(ellipse at center, rgba(205, 62, 45, 0.22), transparent 70%); filter: blur(30px); }
+    .abx-eyebrow, .abx-focus { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+    .abx-parent { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.1rem; border: 1px dashed rgba(17, 17, 17, 0.22); border-radius: 14px; background: var(--canvas); }
+    .abx-parent strong { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+    .abx-stem { position: relative; align-self: center; width: 2px; height: 34px; background: linear-gradient(rgba(17, 17, 17, 0.18), var(--accent)); }
+    .abx-stem i { position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(205, 62, 45, 0.15); animation: abxDrop 2.4s ease-in-out infinite; }
+    @keyframes abxDrop { 0% { top: -4px; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { top: calc(100% - 4px); opacity: 0; } }
+    .abx-brand { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.15rem 1.25rem; border-radius: 16px; color: #fff; background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(205, 62, 45, 0.35), transparent 70%), var(--text-primary); }
+    .abx-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+    .abx-logo span { color: var(--accent); }
+    .abx-brand .abx-focus { color: rgba(255, 255, 255, 0.65); letter-spacing: 0.08em; }
+    .abx-nodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
+    .abx-nodes li { display: flex; align-items: center; gap: 0.55rem; padding: 0.7rem 0.85rem; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--canvas); border: 1px solid var(--panel-border); transition: border-color 0.25s ease, background 0.25s ease; }
+    .abx-nodes li:hover { border-color: var(--accent-border); background: var(--accent-subtle); }
+    .abx-nodes li.is-accent { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .abx-nodes li.is-accent .ab-live { background: #fff; }
+    .abx-foot { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--panel-border); font-size: 0.85rem; color: var(--text-secondary); }
+    .abx-foot-arrow { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-subtle); color: var(--accent); font-weight: 700; }
+    @media (max-width: 1024px) { .ab-hero-layout { grid-template-columns: minmax(0, 1fr); } .abx-map { max-width: 520px; } }
+    @media (max-width: 600px) { .abx-facts { gap: 0.6rem 1.1rem; } .abx-logo { font-size: 1.35rem; } }
+    @media (prefers-reduced-motion: reduce) { .abx-stem i { animation: none; top: 50%; } }
+    /* Page-only: "Where the Research Comes From" as a source flow, three rules and a Sources link. */
+    .abs-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; margin-bottom: clamp(2.25rem, 4vw, 3rem); }
+    .abs-head .section-header { margin-bottom: 0; }
+    .abs-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 1.9vw, 1.4rem); font-weight: 500; line-height: 1.45; color: var(--text-primary); }
+    .abs-flow { display: grid; grid-template-columns: minmax(0, 4fr) minmax(70px, 1.4fr) minmax(0, 6fr); align-items: center; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 26px; background: #fff; border: 1px solid var(--panel-border); box-shadow: 0 30px 60px -45px rgba(17, 17, 17, 0.35); }
+    .abs-chips { display: grid; grid-template-rows: repeat(5, 1fr); gap: 0.6rem; height: 100%; }
+    .abs-chips li { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.85rem; border-radius: 14px; font-size: 0.92rem; font-weight: 600; color: var(--text-primary); background: var(--canvas); border: 1px solid var(--panel-border); }
+    .abs-chip-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; color: var(--accent); background: var(--accent-subtle); }
+    .abs-chip-icon svg { width: 17px; height: 17px; }
+    .abs-wires { align-self: stretch; padding-block: 0.5rem; }
+    .abs-wires svg { width: 100%; height: 100%; overflow: visible; }
+    .abs-wires path { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: 0.55; vector-effect: non-scaling-stroke; animation: absFlow 1.6s linear infinite; animation-delay: calc(var(--i) * -0.3s); }
+    @keyframes absFlow { to { stroke-dashoffset: -22; } }
+    .abs-card { position: relative; padding: clamp(1.4rem, 2.6vw, 2rem); border-radius: 20px; color: #fff; background: radial-gradient(ellipse 70% 80% at 100% 0%, rgba(205, 62, 45, 0.4), transparent 70%), var(--text-primary); }
+    .abs-card::before { content: ''; position: absolute; left: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(205, 62, 45, 0.2); }
+    .abs-card-label { display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 0.75rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff8a72; }
+    .abs-card p { margin: 0; font-size: 1.02rem; line-height: 1.7; color: rgba(255, 255, 255, 0.82); }
+    .abs-fields { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+    .abs-fields li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem 0.4rem 0.55rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .abs-fields li::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat; }
+    .abs-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .abs-rule { display: flex; gap: 1rem; align-items: flex-start; padding: 1.3rem 1.4rem; border-radius: 18px; background: #fff; border: 1px solid var(--panel-border); transition: opacity 0.65s var(--ease-out), transform 0.35s var(--ease-out), border-color 0.3s ease; }
+    .abs-rule:hover { border-color: var(--accent-border); }
+    .abs-rule-num { flex-shrink: 0; font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); padding-top: 0.2rem; }
+    .abs-rule p { margin: 0; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.45; color: var(--text-primary); }
+    .abs-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--panel-border); }
+    .abs-foot p { margin: 0; font-size: 1rem; line-height: 1.65; color: var(--text-secondary); }
+    .abs-foot p a { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+    .abs-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.2rem; border-radius: 999px; font-size: 0.92rem; font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-hover)); box-shadow: 0 12px 28px -12px rgba(205, 62, 45, 0.7); transition: transform 0.25s var(--ease-out); }
+    .abs-btn span { transition: transform 0.25s var(--ease-out); }
+    .abs-btn:hover { transform: translateY(-2px); }
+    .abs-btn:hover span { transform: translateX(3px); }
+    .abs-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .abs-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+      .abs-flow { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+      .abs-chips { grid-template-rows: none; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+      .abs-wires { display: none; }
+      .abs-card::before { left: 50%; top: -7px; margin: 0 0 0 -7px; }
+      .abs-rules { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { .abs-wires path { animation: none; } .abs-btn, .abs-btn:hover { transform: none; } }
+    /* Page-only: "What We're Not" as a crossed-out list and a rule callout. */
+    .abn-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    .abn-aside { position: sticky; top: 110px; }
+    .abn-aside .section-header { margin-bottom: 0; }
+    .abn-note { margin: 1.25rem 0 0; max-width: 34ch; padding: 1rem 1.1rem; border-radius: 14px; font-size: 0.98rem; line-height: 1.65; color: var(--text-secondary); background: #fff; border: 1px solid var(--panel-border); }
+    .abn-list { border-top: 1px solid rgba(17, 17, 17, 0.12); }
+    .abn-item { display: flex; align-items: baseline; gap: 1rem; padding: clamp(0.95rem, 1.6vw, 1.25rem) 0; border-bottom: 1px solid rgba(17, 17, 17, 0.12); }
+    .abn-not { flex-shrink: 0; min-width: 2.75rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    /* Strike drawn as an inline background so it follows each wrapped line. */
+    .abn-text { font-family: var(--font-display); font-size: clamp(1.25rem, 2.4vw, 1.85rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--text-primary); transition: color 0.5s ease 0.4s; }
+    .abn-text > span { background: linear-gradient(var(--accent), var(--accent)) 0 58% / 0% 3px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 0.8s var(--ease-out) 0.25s; }
+    .abn-item.in .abn-text { color: rgba(17, 17, 17, 0.45); }
+    .abn-item.in .abn-text > span { background-size: 100% 3px; }
+    .abn-rule { position: relative; margin-top: clamp(1.75rem, 3vw, 2.5rem); padding: 1.6rem 1.75rem 1.7rem; border-radius: 20px; color: #fff;
+      background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(205, 62, 45, 0.38), transparent 70%), var(--text-primary); box-shadow: 0 30px 60px -34px rgba(17, 17, 17, 0.55); }
+    .abn-rule-label { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ff8a72; }
+    .abn-rule-label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(205, 62, 45, 0.25); }
+    .abn-rule p { margin: 0; font-family: var(--font-display); font-size: clamp(1.05rem, 1.7vw, 1.3rem); font-weight: 500; line-height: 1.5; color: #fff; }
+    @media (max-width: 900px) { .abn-layout { grid-template-columns: minmax(0, 1fr); } .abn-aside { position: static; } .abn-note { max-width: none; } }
+    @media (prefers-reduced-motion: reduce) { .abn-text, .abn-text > span { transition: none; } }
+    /* Page-only: "What We Actually Build" as a linked grid, with the Diagnostic as the featured card. */
+    .abb-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; margin-bottom: clamp(2.25rem, 4vw, 3rem); }
+    .abb-head .section-header { margin-bottom: 0; }
+    .abb-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 1.9vw, 1.4rem); font-weight: 500; line-height: 1.45; color: var(--text-primary); }
+    .abb-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(210px, auto); gap: 1rem; }
+    .abb-item--feature { grid-row: span 2; }
+    .abb-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 1.5rem 1.5rem 1.4rem; border-radius: 20px; color: var(--text-primary); background: #fff; border: 1px solid var(--panel-border);
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.3s ease; }
+    .abb-card:hover { transform: translateY(-4px); border-color: var(--accent-border); box-shadow: 0 24px 48px -30px rgba(17, 17, 17, 0.3); }
+    .abb-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .abb-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: var(--accent); background: var(--accent-subtle); border: 1px solid var(--accent-border); transition: background 0.3s ease, color 0.3s ease; }
+    .abb-icon svg { width: 22px; height: 22px; }
+    .abb-card:hover .abb-icon { color: #fff; background: var(--accent); }
+    .abb-card h3 { margin: 1.25rem 0 0.4rem; font-size: 1.2rem; line-height: 1.25; }
+    .abb-card p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); }
+    .abb-arrow { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-top: auto; align-self: flex-end; border-radius: 50%; color: var(--accent); background: var(--accent-subtle); transition: transform 0.25s var(--ease-out), background 0.25s ease, color 0.25s ease; }
+    .abb-arrow svg { width: 14px; height: 14px; }
+    .abb-card:hover .abb-arrow { transform: translateX(3px); color: #fff; background: var(--accent); }
+    .abb-card--feature { color: #fff; border-color: transparent; padding: clamp(1.6rem, 2.6vw, 2.1rem);
+      background: radial-gradient(ellipse 80% 60% at 100% 0%, rgba(205, 62, 45, 0.45), transparent 70%), var(--text-primary); box-shadow: 0 30px 60px -32px rgba(205, 62, 45, 0.55); }
+    .abb-card--feature:hover { border-color: transparent; box-shadow: 0 36px 70px -30px rgba(205, 62, 45, 0.65); }
+    .abb-eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff8a72; }
+    .abb-card--feature h3 { margin: 1rem 0 0.6rem; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
+    .abb-card--feature h3 span { color: var(--accent); }
+    .abb-card--feature p { font-size: 1.02rem; color: rgba(255, 255, 255, 0.76); }
+    .abb-meter { display: grid; gap: 0.55rem; margin: 1.5rem 0; }
+    .abb-meter > span { display: grid; grid-template-columns: 1fr; gap: 0.3rem; font-size: 0.75rem; font-weight: 600; color: rgba(255, 255, 255, 0.6); }
+    .abb-meter b { order: 2; display: block; height: 6px; border-radius: 99px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.55) var(--w), rgba(255, 255, 255, 0.1) var(--w)); }
+    .abb-meter > span.is-flag { color: #ff8a72; }
+    .abb-meter > span.is-flag b { background: linear-gradient(90deg, var(--accent) var(--w), rgba(255, 255, 255, 0.1) var(--w)); }
+    .abb-cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding: 0.45rem 0.45rem 0.45rem 1.1rem; border-radius: 999px; font-size: 0.92rem; font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-hover)); }
+    .abb-cta .abb-arrow { margin: 0; align-self: auto; color: var(--accent); background: #fff; }
+    .abb-card--feature:hover .abb-cta .abb-arrow { color: var(--accent); background: #fff; }
+    @media (max-width: 1100px) { .abb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .abb-item--feature { grid-column: 1 / -1; grid-row: auto; } }
+    @media (max-width: 900px) { .abb-head { grid-template-columns: minmax(0, 1fr); align-items: start; } }
+    @media (max-width: 560px) { .abb-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } .abb-card { padding: 1.25rem 3.75rem 1.3rem 1.25rem; } .abb-card h3 { margin-top: 0.9rem; } .abb-card:not(.abb-card--feature) > .abb-arrow { position: absolute; right: 1.1rem; top: 1.25rem; margin: 0; } .abb-card--feature { padding: 1.4rem; } }
+    @media (prefers-reduced-motion: reduce) { .abb-card, .abb-arrow { transition: none; } .abb-card:hover, .abb-card:hover .abb-arrow { transform: none; } }
+    /* Page-only: "What We Commit To" as a numbered grid of six commitment tiles. */
+    .abc-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; margin-bottom: clamp(2.25rem, 4vw, 3rem); }
+    .abc-head .section-header { margin-bottom: 0; }
+    .abc-aside { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+    .abc-aside p { margin: 0; max-width: 42ch; font-size: 1.02rem; line-height: 1.7; color: var(--text-secondary); }
+    .abc-aside p a { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+    .abc-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.2rem; border-radius: 999px; font-size: 0.92rem; font-weight: 600; color: var(--text-primary); background: #fff; border: 1.5px solid var(--panel-border); transition: border-color 0.25s ease, color 0.25s ease; }
+    .abc-btn span { transition: transform 0.25s var(--ease-out); }
+    .abc-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .abc-btn:hover span { transform: translateX(3px); }
+    .abc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .abc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .abc-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.6rem; min-height: 190px; padding: 1.5rem 1.5rem 1.6rem; border-radius: 20px; background: #fff; border: 1px solid var(--panel-border);
+      transition: opacity 0.65s var(--ease-out), transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.3s ease; }
+    .abc-tile::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease-out); }
+    .abc-tile:hover { transform: translateY(-4px); border-color: var(--accent-border); box-shadow: 0 24px 48px -30px rgba(17, 17, 17, 0.3); }
+    .abc-tile:hover::after { transform: scaleX(1); }
+    .abc-tile-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .abc-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: var(--accent); background: var(--accent-subtle); border: 1px solid var(--accent-border); transition: background 0.3s ease, color 0.3s ease; }
+    .abc-icon svg { width: 22px; height: 22px; }
+    .abc-tile:hover .abc-icon { color: #fff; background: var(--accent); }
+    .abc-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--accent-border); }
+    .abc-tile p { margin: auto 0 0; font-family: var(--font-display); font-size: clamp(1.05rem, 1.5vw, 1.2rem); font-weight: 600; line-height: 1.4; color: var(--text-primary); }
+    @media (max-width: 1024px) { .abc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .abc-head { grid-template-columns: minmax(0, 1fr); align-items: start; } }
+    @media (max-width: 600px) { .abc-grid { grid-template-columns: minmax(0, 1fr); } .abc-tile { min-height: 0; gap: 1.1rem; } }
+    @media (prefers-reduced-motion: reduce) { .abc-tile, .abc-tile::after { transition: none; } .abc-tile:hover { transform: none; } }
+    /* Page-only: "Where We Fit" as a positioning spectrum, two cards and a disclosure strip (dark band kept). */
+    .abf-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; }
+    .abf-head .section-header { margin-bottom: 0; }
+    .abf-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 500; line-height: 1.4; color: #fff; }
+    .abf-spectrum { position: relative; display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: start; margin: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(2rem, 4vw, 2.75rem); }
+    .abf-spectrum::before { content: ''; position: absolute; left: 16.5%; right: 16.5%; top: 11px; height: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.15), var(--accent) 50%, rgba(255, 255, 255, 0.15)); }
+    .abf-stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center; }
+    .abf-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--text-primary); border: 2px solid rgba(255, 255, 255, 0.35); }
+    .abf-stop b { margin-top: 0.55rem; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: rgba(255, 255, 255, 0.7); }
+    .abf-stop small { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+    .abf-stop--us .abf-dot { width: 24px; height: 24px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 7px rgba(205, 62, 45, 0.22), 0 0 30px rgba(205, 62, 45, 0.6); }
+    .abf-stop--us b { padding: 0.55rem 1.2rem; border-radius: 999px; font-size: 1.25rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(205, 62, 45, 0.55); }
+    .abf-stop--us b span { color: var(--accent); }
+    .abf-stop--us small { color: #ff8a72; }
+    .abf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .abf-card { display: flex; flex-direction: column; padding: 1.6rem 1.6rem 1.7rem; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: border-color 0.3s ease, background 0.3s ease; }
+    .abf-card:hover { border-color: rgba(205, 62, 45, 0.45); background: rgba(255, 255, 255, 0.07); }
+    .abf-card h3 { margin: 0 0 0.6rem; font-size: 1.15rem; color: #fff; }
+    .abf-card p { margin: 0; font-size: 1rem; line-height: 1.7; color: rgba(255, 255, 255, 0.74); }
+    .abf-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 1.25rem; }
+    .abf-chips li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem 0.4rem 0.6rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: #fff; background: rgba(205, 62, 45, 0.14); border: 1px solid rgba(205, 62, 45, 0.4); }
+    .abf-chips li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .abf-route { display: flex; align-items: center; gap: 0.6rem; margin-top: auto; padding-top: 1.25rem; }
+    .abf-route span { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .abf-route span.is-accent { background: var(--accent); border-color: var(--accent); }
+    .abf-route i { position: relative; flex: 1; max-width: 120px; height: 2px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 6px, transparent 6px 11px); }
+    .abf-route i::after { content: ''; position: absolute; right: -2px; top: 50%; width: 8px; height: 8px; border: solid rgba(255, 255, 255, 0.7); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+    .abf-disclosure { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; margin-top: 1.25rem; padding: 1.5rem 1.75rem; border-radius: 20px;
+      background: linear-gradient(90deg, rgba(205, 62, 45, 0.22), rgba(205, 62, 45, 0.06)); border: 1px solid rgba(205, 62, 45, 0.35); border-left: 4px solid var(--accent); }
+    .abf-disclosure p { margin: 0; font-size: 1rem; line-height: 1.7; color: rgba(255, 255, 255, 0.78); }
+    .abf-disclosure .abf-disclosure-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.3; color: #fff; }
+    @media (max-width: 900px) {
+      .abf-head, .abf-disclosure { grid-template-columns: minmax(0, 1fr); align-items: start; }
+      .abf-cards { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .abf-spectrum { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; justify-items: start; }
+      .abf-spectrum::before { left: 11px; right: auto; top: 12px; bottom: 12px; width: 2px; height: auto; background: linear-gradient(rgba(255, 255, 255, 0.15), var(--accent) 50%, rgba(255, 255, 255, 0.15)); }
+      .abf-stop { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; text-align: left; }
+      .abf-stop b { margin-top: 0; }
+      .abf-stop small { flex-basis: 100%; padding-left: calc(24px + 0.9rem); }
+    }
+    /* Page-only: "The Problem We Set Out to Fix" as a three-way comparison. */
+    .abp-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; margin-bottom: clamp(2.25rem, 4vw, 3.25rem); }
+    .abp-head .section-header { margin-bottom: 0; }
+    .abp-intro p { margin: 0; font-size: 1.05rem; line-height: 1.75; color: var(--text-secondary); }
+    .abp-intro .abp-stakes { margin-top: 0.85rem; padding-left: 1rem; border-left: 3px solid var(--accent); font-weight: 500; color: var(--text-primary); }
+    .abp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+    .abp-card { position: relative; display: flex; flex-direction: column; padding: 1.75rem 1.6rem 1.8rem; border-radius: 22px; background: #fff; border: 1px solid var(--panel-border);
+      box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04); transition: opacity 0.65s var(--ease-out), transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.3s ease; }
+    .abp-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(17, 17, 17, 0.3); }
+    .abp-card-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.4rem; }
+    .abp-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+    .abp-icon { position: relative; flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; }
+    .abp-icon--x { background: var(--panel); border: 1px solid var(--panel-border); }
+    .abp-icon--x::before, .abp-icon--x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 13px; height: 2px; border-radius: 2px; background: var(--text-secondary); transform: translate(-50%, -50%) rotate(45deg); }
+    .abp-icon--x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+    .abp-icon--ok { background: var(--accent); box-shadow: 0 0 0 5px rgba(205, 62, 45, 0.22); }
+    .abp-icon--ok::after { content: ''; position: absolute; left: 50%; top: 46%; width: 12px; height: 6px; border: solid #fff; border-width: 0 0 2px 2px; transform: translate(-50%, -50%) rotate(-45deg); }
+    .abp-card h3 { margin: 0 0 0.7rem; font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-height: 1.25; letter-spacing: -0.01em; }
+    .abp-card p { margin: 0; font-size: 0.98rem; line-height: 1.7; color: var(--text-secondary); }
+    .abp-card--ok { color: #fff; border-color: transparent; background: radial-gradient(ellipse 80% 70% at 100% 0%, rgba(205, 62, 45, 0.45), transparent 70%), var(--text-primary);
+      box-shadow: 0 30px 60px -30px rgba(205, 62, 45, 0.55); }
+    .abp-card--ok:hover { box-shadow: 0 36px 70px -30px rgba(205, 62, 45, 0.65); }
+    .abp-card--ok .abp-label { color: #ff8a72; }
+    .abp-card--ok h3 { font-size: clamp(1.45rem, 2.2vw, 1.75rem); color: #fff; }
+    .abp-card--ok h3 span { color: var(--accent); }
+    .abp-card--ok p { color: rgba(255, 255, 255, 0.74); }
+    .abp-ticks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 1.35rem; }
+    .abp-ticks li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem 0.4rem 0.55rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .abp-ticks li::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat; }
+    @media (max-width: 900px) {
+      .abp-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+      .abp-cards { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { .abp-card, .abp-card:hover { transition: none; transform: none; } }
+    /* Page-only: "AI-Assisted, Human-Verified" as a dark band with a five-step publishing pipeline. */
+    .about-page main > section.ab-ai { position: relative; overflow: hidden; color: #fff;
+      background: radial-gradient(ellipse 45% 70% at 100% 0%, rgba(205, 62, 45, 0.28), transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 48px 48px, var(--text-primary); }
+    .ab-ai h2 { color: #fff; }
+    .abi-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+    .abi-head .section-header { margin-bottom: 0; }
+    .abi-copy p { margin: 0; font-size: 1.05rem; line-height: 1.8; color: rgba(255, 255, 255, 0.76); }
+    .abi-copy p a { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+    .abi-pipeline { position: relative; padding: 2.75rem clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2rem); border-radius: 24px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); }
+    /* Bracket over steps 2–4 (the human checks). */
+    .abi-bracket { position: absolute; top: 0.95rem; left: calc(20% + 1rem); width: calc(60% - 2rem); padding-top: 0.15rem; text-align: center; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff8a72; }
+    .abi-bracket::before { content: ''; position: absolute; left: 0; right: 0; top: 1.25rem; height: 8px; border: 1.5px solid rgba(205, 62, 45, 0.6); border-bottom: 0; border-radius: 8px 8px 0 0; }
+    .abi-steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; padding-top: 1rem; }
+    .abi-steps::before { content: ''; position: absolute; left: 10%; right: 10%; top: calc(1rem + 27px); height: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 20%, var(--accent) 20% 100%); }
+    .abi-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
+    .abi-node { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: #fff; background: #1c1c1c; border: 1.5px solid var(--accent); box-shadow: 0 0 0 6px #1b1b1b; transition: transform 0.3s var(--ease-out), background 0.3s ease; }
+    .abi-node svg { width: 24px; height: 24px; }
+    .abi-step:hover .abi-node { transform: translateY(-3px); }
+    .abi-step.is-ai .abi-node { color: rgba(255, 255, 255, 0.6); border: 1.5px dashed rgba(255, 255, 255, 0.4); }
+    .abi-step.is-human .abi-node { background: #2b1815; }
+    .abi-step.is-end .abi-node { background: var(--accent); box-shadow: 0 0 0 6px #1b1b1b, 0 0 28px rgba(205, 62, 45, 0.7); }
+    .abi-tag { margin-top: 0.35rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+    .abi-step.is-human .abi-tag, .abi-step.is-end .abi-tag { color: #ff8a72; }
+    .abi-name { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; line-height: 1.3; color: #fff; }
+    .abi-step.is-ai .abi-name { color: rgba(255, 255, 255, 0.7); }
+    @media (max-width: 900px) {
+      .abi-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+      .abi-pipeline { padding-top: 1.5rem; }
+      .abi-bracket { position: static; display: block; width: auto; margin-bottom: 0.5rem; text-align: left; }
+      .abi-bracket::before { display: none; }
+      .abi-steps { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 0.5rem; }
+      .abi-steps::before { left: 27px; right: auto; top: 28px; bottom: 28px; width: 2px; height: auto; background: linear-gradient(rgba(255, 255, 255, 0.2) 0 18%, var(--accent) 18% 100%); }
+      .abi-step { display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 1rem; row-gap: 0.1rem; align-items: center; text-align: left; }
+      .abi-node { grid-row: 1 / 3; }
+      .abi-tag { margin: 0; align-self: end; }
+      .abi-name { align-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) { .abi-node { transition: none; } .abi-step:hover .abi-node { transform: none; } }
+    /* Page-only: "How to Use This Site" as three clickable routes plus a how-we-work strip (dark band kept). */
+    .abu-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(1.5rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(2.25rem, 4vw, 3rem); }
+    .abu-head h2 { margin: 0.9rem 0 0; color: #fff; }
+    .abu-head .cta-row { margin: 0; }
+    .abu-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .abu-card { position: relative; display: flex; flex-direction: column; padding: 1.6rem 1.6rem 1.5rem; border-radius: 22px; background: rgba(17, 17, 17, 0.55); border: 1px solid rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: border-color 0.3s ease, transform 0.35s var(--ease-out), opacity 0.65s var(--ease-out); }
+    .abu-card:hover { border-color: rgba(255, 255, 255, 0.3); transform: translateY(-3px); }
+    .abu-num { font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35); }
+    .ab-closing .abu-q { max-width: none; margin: 1.1rem 0 1.5rem; font-family: var(--font-display); font-size: clamp(1.1rem, 1.6vw, 1.25rem); font-weight: 600; line-height: 1.4; color: #fff; }
+    .abu-label { margin-top: auto; margin-bottom: 0.6rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+    .abu-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .abu-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.95rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); transition: background 0.25s ease, border-color 0.25s ease; }
+    .abu-link svg { width: 13px; height: 13px; transition: transform 0.25s var(--ease-out); }
+    .abu-link:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); }
+    .abu-link:hover svg { transform: translateX(3px); }
+    .abu-link:focus-visible, .abu-pills a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .abu-card--key { background: linear-gradient(160deg, rgba(205, 62, 45, 0.5), rgba(205, 62, 45, 0.18)); border-color: rgba(205, 62, 45, 0.65); box-shadow: 0 30px 60px -34px rgba(205, 62, 45, 0.7); }
+    .abu-card--key:hover { border-color: var(--accent); }
+    .abu-card--key .abu-num { -webkit-text-stroke-color: rgba(255, 255, 255, 0.6); }
+    .abu-card--key .abu-label { color: #ffd2c9; }
+    .abu-link--key { color: var(--accent); background: #fff; border-color: #fff; }
+    .abu-link--key:hover { color: var(--accent); background: #fff; border-color: #fff; }
+    .abu-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem; margin-top: 1.5rem; padding: 1.1rem 1.4rem; border-radius: 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .ab-closing .abu-foot p { max-width: none; margin: 0; font-size: 0.98rem; color: rgba(255, 255, 255, 0.75); }
+    .abu-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .abu-pills a { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.86rem; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); transition: background 0.25s ease; }
+    .abu-pills a:hover { background: rgba(205, 62, 45, 0.25); }
+    @media (max-width: 1024px) { .abu-head { grid-template-columns: minmax(0, 1fr); align-items: start; } .abu-head .cta-row { max-width: 560px; } }
+    @media (max-width: 900px) { .abu-cards { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .abu-card, .abu-link svg { transition: none; } .abu-card:hover { transform: none; } }
+    /* Page-only: "Common Questions" as a split layout, sticky intro + numbered accordion. */
+    .ab-faq-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    .ab-faq-aside { position: sticky; top: 110px; }
+    .ab-faq-aside .section-header { margin-bottom: 0; }
+    .ab-faq-intro { margin-top: 1.1rem; max-width: 40ch; font-size: 1.02rem; line-height: 1.75; color: var(--text-secondary); }
+    .ab-faq-help { position: relative; overflow: hidden; margin-top: 2rem; padding: 1.5rem 1.6rem; border-radius: 18px; color: #fff;
+      background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(205, 62, 45, 0.35), transparent 70%), var(--text-primary); box-shadow: 0 26px 50px -30px rgba(17, 17, 17, 0.55); }
+    .ab-faq-help p { margin: 0; font-size: 0.95rem; line-height: 1.65; color: rgba(255, 255, 255, 0.72); }
+    .ab-faq-help .ab-faq-help-title { margin-bottom: 0.4rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: #fff; }
+    .ab-faq-help-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+    .ab-faq-help-link span { transition: transform 0.25s var(--ease-out); }
+    .ab-faq-help-link:hover span { transform: translateX(4px); }
+    .ab-faq-help-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+    .ab-faq-list { border-top: 1px solid var(--panel-border); }
+    .ab-qa { position: relative; border-bottom: 1px solid var(--panel-border); }
+    .ab-qa::before { content: ''; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--accent); transition: width 0.45s var(--ease-out); }
+    .ab-qa[open]::before { width: 100%; }
+    .ab-qa summary { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; padding: 1.5rem 0; list-style: none; cursor: pointer; }
+    .ab-qa summary::-webkit-details-marker { display: none; }
+    .ab-qa summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+    .ab-qa-num { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-secondary); transition: color 0.25s ease; }
+    .ab-qa h3 { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.35; transition: color 0.25s ease; }
+    .ab-qa summary:hover h3, .ab-qa[open] h3, .ab-qa[open] .ab-qa-num { color: var(--accent); }
+    .ab-qa-icon { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--panel-border); background: #fff; transition: background 0.25s ease, border-color 0.25s ease; }
+    .ab-qa-icon::before, .ab-qa-icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 2px; background: var(--text-primary); transform: translate(-50%, -50%); transition: transform 0.3s var(--ease-out), background 0.25s ease; }
+    .ab-qa-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .ab-qa summary:hover .ab-qa-icon { border-color: var(--accent-border); }
+    .ab-qa[open] .ab-qa-icon { background: var(--accent); border-color: var(--accent); }
+    .ab-qa[open] .ab-qa-icon::before, .ab-qa[open] .ab-qa-icon::after { background: #fff; }
+    .ab-qa[open] .ab-qa-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .ab-qa-body { padding: 0 3.6rem 1.6rem 3.75rem; }
+    .ab-qa-body p { margin: 0; max-width: 62ch; font-size: 1rem; line-height: 1.8; color: var(--text-secondary); }
+    .ab-qa[open] .ab-qa-body { animation: abQaIn 0.35s var(--ease-out); }
+    @keyframes abQaIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 900px) {
+      .ab-faq-layout { grid-template-columns: minmax(0, 1fr); }
+      .ab-faq-aside { position: static; }
+    }
+    @media (max-width: 600px) {
+      .ab-qa summary { grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.85rem; padding: 1.25rem 0; }
+      .ab-qa-body { padding: 0 0 1.35rem 2.85rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ab-qa::before, .ab-qa-icon::before, .ab-qa-icon::after, .ab-faq-help-link span { transition: none; }
+      .ab-qa[open] .ab-qa-body { animation: none; }
+    }
+  </style>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K65WGQGM');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X7GQLWR7PB"></script>
+<script>window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X7GQLWR7PB');</script>
+<style>
+  /* Only the generated-content region is styled here — the site's own
+     linked stylesheet(s) above already style the captured header/footer,
+     and this must never override that (no :root/body-level rules here,
+     unlike the fallback template below). */
+  /* FIX (H1 hidden behind the destination site's own header): the captured
+     headerHtml/navHtml above is rendered as a real sibling element directly
+     before this <main>, and on a real site that header is very often
+     position:fixed/sticky in the SITE'S OWN linked stylesheet — confirmed
+     the exact same failure mode renderPage.js already had to fix for
+     internally-hosted pages (see that file's buildContainerStyle(), which
+     uses this same 7rem value for this same reason). The previous 3rem here
+     was never enough clearance for a real fixed header, so the H1 rendered
+     partly or fully underneath it. readSite/websiteSnapshot don't measure a
+     captured header's actual rendered height (no reliable way to do that
+     from markup alone), so — matching renderPage.js's own already-proven
+     fix — this uses a fixed, generous value in the same 7rem range rather
+     than a detected one; on a site whose header is normal-flow (not fixed),
+     this just reads as extra breathing room, not a bug. */
+  .pseo-generated-content { max-width: 760px; margin: 0 auto; padding: 7rem 1.5rem 4rem; font-size: 1.125rem; line-height: 1.75; font-family: Inter, system-ui, sans-serif; background-color: rgb(250, 250, 249); color: rgb(17, 17, 17); }
+  .pseo-generated-content .pseo-hero { border-left: 3px solid rgb(205, 62, 45); padding-left: 1rem; margin-bottom: 2.5rem; }
+  /* font-weight is explicit on every heading rule below, not left to the
+     browser default — confirmed on a real live page that the destination
+     site's OWN linked stylesheet (Tailwind's Preflight base layer) sets
+     h1-h6 { font-weight: inherit }, which silently strips the default bold
+     weight from every heading in this content region. A class-qualified
+     selector here already wins on specificity over that bare-tag Preflight
+     rule, so declaring the weight explicitly is enough — no !important
+     needed. */
+  .pseo-generated-content .pseo-hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; margin: 0 0 1rem; font-family: "Space Grotesk", system-ui, sans-serif; }
+  /* Paragraph spacing — confirmed missing on a real live page (quickicp.com):
+     the destination site's own stylesheet zeroes paragraph margin entirely
+     (p{margin:0;padding:0}, part of the same Tailwind reset that strips
+     heading bold-weight), so generated paragraphs ran together with no
+     visible gap between them at all. This is the one rule that was missing
+     from this fix the first time — headings/tables were covered, plain <p>
+     spacing wasn't. */
+  .pseo-generated-content p { margin: 0 0 0.85rem; }
+  /* List spacing — confirmed missing entirely (no rule at all previously):
+     the same destination-site reset that zeroes paragraph margin typically
+     also strips list margin/padding, so a generated <ul>/<ol> ran together
+     with no indent and no gap from surrounding paragraphs. */
+  .pseo-generated-content ul,
+  .pseo-generated-content ol { margin: 0 0 0.85rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; }
+  .pseo-generated-content .pseo-section { margin: 2.5rem 0; }
+  .pseo-generated-content .pseo-section h2 { font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid color-mix(in srgb, currentColor 18%, transparent); padding-bottom: 0.4rem; }
+  .pseo-generated-content .pseo-section h3 { font-size: 1.2rem; font-weight: 700; }
+  .pseo-generated-content .pseo-faq { margin-top: 3rem; }
+  .pseo-generated-content .pseo-references { margin-top: 3rem; }
+  /* FAQ + CTA heading font-weight — confirmed missing on a real live page:
+     the earlier heading fix only covered .pseo-section h2/h3, not these two
+     other headings (same "Frequently Asked Questions"/CTA headline text,
+     just living under a different class), so both were still silently
+     stripped of bold weight by the same Preflight h1-h6{font-weight:inherit}
+     reset described above. */
+  .pseo-generated-content .pseo-faq h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .faq-item { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 0.75rem; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
+  .pseo-generated-content .faq-item summary { cursor: pointer; font-weight: 600; }
+  .pseo-generated-content .faq-answer { margin-top: 0.6rem; }
+  .pseo-generated-content .pseo-cta { margin-top: 3rem; padding: 2rem; border-radius: 1rem; background: rgba(205, 62, 45, 0.08); text-align: center; }
+  .pseo-generated-content .pseo-cta h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .pseo-cta-button { display: inline-block; margin-top: 1rem; padding: 0.7rem 1.6rem; border-radius: 999px; background: rgb(205, 62, 45); color: #fff; text-decoration: none; font-weight: 600; cursor: pointer; transition: opacity 0.2s ease; }
+  .pseo-generated-content .pseo-cta-button:hover { opacity: 0.9; }
+  .pseo-generated-content .pseo-resource-cta { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+  .pseo-generated-content .pseo-resource-cta p { margin: 0; }
+  .pseo-generated-content .pseo-resource-cta-button { display: inline-block; padding: 0.3rem 0.85rem; margin: 0 0.15rem; border-radius: 999px; border: 1.5px solid rgb(205, 62, 45); color: rgb(205, 62, 45); font-weight: 600; font-size: 0.9em; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .pseo-generated-content .pseo-resource-cta-button:hover { background-color: rgb(205, 62, 45); color: #fff; }
+  /* Table CSS — confirmed missing entirely before this change. The
+     destination site's own stylesheet (Tailwind Preflight) sets a bare
+     table { border-collapse: collapse } with no visible border/padding of
+     its own, so an AI-written <table> (already correct, semantic
+     <thead>/<tbody>/<th>/<td> markup — contentWriter.js needs no change)
+     rendered completely bare without these rules. */
+  .pseo-generated-content table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+  .pseo-generated-content th,
+  .pseo-generated-content td { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content thead th { background: color-mix(in srgb, currentColor 5%, transparent); font-weight: 700; }
+  /* Form-control reset — confirmed via real computed styles on a live page
+     (a contentWriter.js-generated illustrative calculator uses plain
+     semantic <form>/<fieldset>/<legend>/<input> markup, with no class of its
+     own for either this stylesheet or the destination site's own CSS to
+     target). Neither layer styles these tags at all, so they were rendering
+     with the raw browser default — confirmed on a real page: <fieldset>
+     computed to 'border: 2px groove rgb(240, 240, 240)' (no background —
+     the "light-gray panel" is this default groove border's own two-tone
+     bevel, not a fill color), reading as an unintended boxed panel with no
+     visual relationship to the destination site's own design. 'min-width: 0'
+     isn't decorative — it neutralizes <fieldset>'s own default
+     'min-width: min-content', a well-known browser layout quirk (can cause
+     overflow in a constrained container) unrelated to appearance.
+     'font: inherit' on the form-control tags is the same minimal,
+     non-opinionated normalize every common CSS reset (including the
+     destination site's own Tailwind Preflight) already applies elsewhere —
+     it only stops a control from rendering in the OS-default UI font
+     instead of matching the surrounding generated prose; no new visual
+     language is added anywhere in this block. */
+  .pseo-generated-content fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .pseo-generated-content legend { padding: 0; }
+  .pseo-generated-content input,
+  .pseo-generated-content select,
+  .pseo-generated-content textarea,
+  .pseo-generated-content button { font: inherit; }
+
+  .pseo-generated-content section:not(.pseo-cta) { padding: 0; background: transparent; }
+  .pseo-generated-content .pseo-section { margin: 0; }
+  .pseo-generated-content p { margin: 0 0 1.25rem; max-width: none; color: rgb(17, 17, 17); }
+  .pseo-generated-content ul, .pseo-generated-content ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; color: rgb(17, 17, 17); }
+  .pseo-generated-content li::marker { color: rgb(205, 62, 45); }
+  .pseo-generated-content h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 700; line-height: 1.25; margin: 3rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-family: "Space Grotesk", system-ui, sans-serif; color: rgb(17, 17, 17); }
+  .pseo-generated-content h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 600; line-height: 1.35; margin: 2.25rem 0 0.75rem; font-family: "Space Grotesk", system-ui, sans-serif; color: rgb(17, 17, 17); }
+  .pseo-generated-content h4 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; margin: 1.75rem 0 0.5rem; color: rgb(17, 17, 17); }
+  .pseo-generated-content .pseo-faq h2, .pseo-generated-content .pseo-references h2, .pseo-generated-content .pseo-data-sources h2 { margin-top: 3rem; }
+  .pseo-generated-content .pseo-cta h2 { margin-top: 0; padding-bottom: 0; border-bottom: none; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button) { color: rgb(205, 62, 45); text-decoration: underline; text-underline-offset: 2px; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button):hover { opacity: 0.85; }
+  .pseo-generated-content th, .pseo-generated-content td { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content thead th { background: color-mix(in srgb, currentColor 5%, transparent); color: inherit; }
+  .pseo-generated-content table p { margin: 0; }
+  @media (max-width: 640px) { .pseo-generated-content table { display: block; overflow-x: auto; } }
+  .pseo-generated-content .pseo-references ul { list-style: none; padding-left: 0; margin: 0; }
+  .pseo-generated-content .pseo-references a { font-weight: 500; }
+
+  .pseo-generated-content:has(.pseo-layout) { max-width: 1200px; }
+.pseo-generated-content .pseo-layout-shell{container-type:inline-size;width:100%}
+.pseo-generated-content .pseo-layout{display:grid;gap:2.5rem;align-items:start;max-width:1180px;margin:0 auto}
+.pseo-generated-content .pseo-layout--left{grid-template-columns:240px minmax(0,1fr)}
+.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr) 240px}
+.pseo-generated-content .pseo-layout--right > .pseo-aside{order:2}
+.pseo-generated-content .pseo-main{min-width:0}
+.pseo-generated-content .pseo-aside{position:sticky;top:6rem;display:flex;flex-direction:column;gap:1rem;max-height:calc(100vh - 7.5rem);overflow:auto}
+.pseo-generated-content .pseo-toc-nav{flex:0 1 auto;min-height:0;overflow:auto;border:1px solid color-mix(in srgb, currentColor 18%, transparent);border-radius:10px;padding:1rem 1.1rem;background:transparent;color:inherit}
+.pseo-generated-content .pseo-toc-title{margin:0 0 .6rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:inherit;opacity:.7}
+.pseo-generated-content .pseo-toc-nav ol{margin:0;padding-left:1.1rem;list-style:decimal}
+.pseo-generated-content .pseo-toc-nav li{margin:.35rem 0;font-size:.9rem;line-height:1.4}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a{color:inherit;text-decoration:none}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a:hover{color:rgb(205, 62, 45);text-decoration:underline}
+.pseo-generated-content .pseo-aside-cta{flex:none}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button{display:block;padding:.85rem 1rem;border-radius:10px;background:rgb(205, 62, 45);color:#fff;font-weight:700;font-size:.95rem;line-height:1.35;text-align:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button:hover{filter:brightness(1.08);text-decoration:none}
+.pseo-generated-content .pseo-cta-card,.pseo-generated-content .pseo-cta-interactive{border:1px solid color-mix(in srgb, currentColor 18%, transparent);border-radius:10px;padding:1.1rem 1.2rem;background:color-mix(in srgb, currentColor 5%, transparent);color:inherit}
+.pseo-generated-content .pseo-cta-interactive{margin-top:3rem;padding:2rem}
+.pseo-generated-content .pseo-cta-card-title{margin:0 0 .5rem;font-weight:700;font-size:1.05rem;line-height:1.35}
+.pseo-generated-content .pseo-cta-card-body p{margin:0 0 .6rem;font-size:.92rem;line-height:1.55}
+.pseo-generated-content a.pseo-cta-card-button.pseo-cta-card-button{display:inline-block;margin-top:.75rem;padding:.65rem 1.25rem;border-radius:9999px;background:rgb(205, 62, 45);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.pseo-generated-content .pseo-cta-question{margin:.9rem 0}
+.pseo-generated-content .pseo-cta-q{margin:0 0 .45rem;font-weight:600;font-size:.95rem}
+.pseo-generated-content .pseo-cta-choices{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.pseo-generated-content .pseo-cta-choices.pseo-cta-choices a{display:inline-block;padding:.35rem .8rem;border:1.5px solid rgb(205, 62, 45);border-radius:9999px;color:rgb(205, 62, 45);font-size:.85rem;font-weight:600;text-decoration:none}
+.pseo-generated-content h2[id],.pseo-generated-content h3[id],.pseo-generated-content h4[id]{scroll-margin-top:6rem}
+@container (max-width: 860px){.pseo-generated-content .pseo-layout,.pseo-generated-content .pseo-layout--left,.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr)}.pseo-generated-content .pseo-layout--right > .pseo-aside{order:0}.pseo-generated-content .pseo-aside{position:static;max-height:none}.pseo-generated-content .pseo-aside-cta{display:none}.pseo-generated-content .pseo-toc-nav{overflow:visible}}
+a.pseo-floating-cta.pseo-floating-cta{position:fixed !important;left:1.25rem !important;right:auto !important;bottom:1.25rem !important;top:auto !important;z-index:2147483000 !important;display:inline-block !important;max-width:calc(100vw - 2.5rem);padding:.85rem 1.4rem;border-radius:9999px;background:rgb(205, 62, 45);color:#fff;font-weight:700;font-size:.95rem;line-height:1.3;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem !important}
+@media (max-width: 640px){a.pseo-floating-cta.pseo-floating-cta,a.pseo-floating-cta.pseo-floating-cta--right{left:1rem !important;right:1rem !important;text-align:center}}
+
+</style>
+</head>
+<body class="about-page">
+<nav id="nav">
+
+  <div id="nav-inner">
+    <div id="nav-brand">
+      <a id="nav-logo-link" href="index.html" aria-label="RevXForge — home">
+        <img id="nav-logo" src="assets/motm-logo.png" alt="MOTM Technologies" loading="eager">
+        <span id="nav-wordmark">RevX<span>Forge</span></span>
+      </a>
+      <span id="nav-divider" aria-hidden="true"></span>
+      <span id="nav-parent-tag">A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
+
+    <ul id="nav-links">
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Research
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="research.html" role="menuitem">Research Hub</a></li>
+          <li><a href="benchmarks.html" role="menuitem">Benchmarks</a></li>
+          <li><a href="reports.html" role="menuitem">Reports</a></li>
+          <li><a href="topics.html" role="menuitem">Topics / Resource Hub</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Tools
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="calculators.html" role="menuitem">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html" role="menuitem">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Learn
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="frameworks.html" role="menuitem">Frameworks</a></li>
+          <li><a href="playbooks.html" role="menuitem">Playbooks</a></li>
+          <li><a href="founder-education.html" role="menuitem">Founder Education</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown-wrap">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="about.html" role="menuitem" class="nav-active">About</a></li>
+          <li><a href="methodology.html" role="menuitem">Methodology</a></li>
+          <li><a href="editorial-standards.html" role="menuitem">Editorial Standards</a></li>
+          <li><a href="sources.html" role="menuitem">Sources</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <a id="nav-cta" href="contact.html" data-contact-modal-open="">Run the Diagnostic</a>
+
+    <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
+    <div id="nav-mobile-tag">
+      <img src="assets/motm-logo.png" alt="nav-logo" aria-hidden="true">
+      <span>A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer">MOTM Technologies</a></span>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-research">
+        Research
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-research">
+        <a href="research.html">Research Hub</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="reports.html">Reports</a>
+        <a href="topics.html">Topics / Resource Hub</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-tools">
+        Tools
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-tools">
+        <a href="calculators.html">Calculators &amp; Tools</a>
+        <a href="diagnostic.html">Revenue Engine Diagnostic</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-learn">
+        Learn
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-learn">
+        <a href="frameworks.html">Frameworks</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="founder-education.html">Founder Education</a>
+      </div>
+    </div>
+
+    <div class="nav-mobile-group">
+      <button class="nav-mobile-parent" aria-expanded="false" aria-controls="nav-mobile-company">
+        Company
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.5;transition:transform 0.2s ease;"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div class="nav-mobile-children" id="nav-mobile-company">
+        <a href="about.html" class="nav-active">About</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+
+    <a class="nav-mobile-link" href="contact.html">Contact</a>
+    <a id="nav-mobile-cta" href="contact.html" data-contact-modal-open="">Run the Diagnostic</a>
+  </div>
+
+  
+</nav>
+<main class="pseo-generated-content prose">
+  <div class="pseo-hero">
+    <h1>how to reduce CAC payback period</h1>
+  </div>
+  <div class="pseo-layout-shell"><div class="pseo-layout pseo-layout--left"><aside class="pseo-aside"><nav class="pseo-toc-nav" aria-label="On this page"><p class="pseo-toc-title">On this page</p><ol><li><a href="/pseo-pages/how-to-reduce-cac-payback-period.html#how-to-reduce-cac-payback-period">How to reduce CAC payback period</a></li><li><a href="/pseo-pages/how-to-reduce-cac-payback-period.html#1-calculate-your-cac-payback-period">1. Calculate your CAC payback period</a></li><li><a href="/pseo-pages/how-to-reduce-cac-payback-period.html#worked-example-estimate-payback-for-a-new-customer-cohort">Worked example: estimate payback for a new-customer cohort</a></li><li><a href="/pseo-pages/how-to-reduce-cac-payback-period.html#2-find-the-bottleneck-before-choosing-a-fix">2. Find the bottleneck before choosing a fix</a></li><li><a href="/pseo-pages/how-to-reduce-cac-payback-period.html#3-lower-acquisition-costs-without-weakening-the-funnel">3. Lower acquisition costs without weakening the funnel</a></li><li><a href="/pseo-pages/how-to-reduce-cac-payback-period.html#4-increase-gross-profit-and-recover-costs-sooner">4. Increase gross profit and recover costs sooner</a></li><li><a href="/pseo-pages/how-to-reduce-cac-payback-period.html#5-prioritize-improvements-and-monitor-the-result">5. Prioritize improvements and monitor the result</a></li><li><a href="/pseo-pages/how-to-reduce-cac-payback-period.html#use-benchmarks-carefully">Use benchmarks carefully</a></li></ol></nav><div class="pseo-aside-cta"><a class="pseo-aside-cta-button" href="/contact.html">Want to find your revenue bottleneck?</a></div></aside><div class="pseo-main"><section class="pseo-section">
+<h2 id="how-to-reduce-cac-payback-period">How to reduce CAC payback period</h2>
+<p>To understand how to reduce CAC payback period, start with the economics: lower acquisition costs, increase the monthly gross profit generated by acquired customers, or do both. CAC payback is the estimated time in months needed to recover acquisition costs through customer gross profit.</p>
+<p>Calculate your current payback using consistent cost and gross margin inputs. Then diagnose the constraint, prioritize changes that address it, and check outcomes over time. For example, improving sales conversion rates may reduce the cost of acquiring each customer, while better pricing or delivery efficiency can increase monthly gross profit.</p><figure class="pseo-figure pseo-chart" style="margin:2rem 0;"><div style="font-weight:600;margin:0 0 0.5rem;">Median SaaS CAC payback by annual contract value (months)</div><svg role="img" aria-labelledby="pseo-chart2-title pseo-chart2-desc" viewBox="0 0 640 278" width="100%" style="max-width:640px;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg"><title id="pseo-chart2-title">Median SaaS CAC payback by annual contract value (months)</title><desc id="pseo-chart2-desc">Under $5K: 11; $5K to $10K: 12; $10K to $25K: 18; $25K to $50K: 17; $50K to $100K: 22</desc><text x="0" y="18" font-size="14" fill="#1e293b">Under $5K</text><rect x="0" y="26" width="520" height="18" rx="4" fill="#e2e8f0"/><rect x="0" y="26" width="260" height="18" rx="4" fill="#334155"/><text x="530" y="40" font-size="14" font-weight="600" fill="#1e293b">11</text><text x="0" y="72" font-size="14" fill="#1e293b">$5K to $10K</text><rect x="0" y="80" width="520" height="18" rx="4" fill="#e2e8f0"/><rect x="0" y="80" width="284" height="18" rx="4" fill="#334155"/><text x="530" y="94" font-size="14" font-weight="600" fill="#1e293b">12</text><text x="0" y="126" font-size="14" fill="#1e293b">$10K to $25K</text><rect x="0" y="134" width="520" height="18" rx="4" fill="#e2e8f0"/><rect x="0" y="134" width="425" height="18" rx="4" fill="#334155"/><text x="530" y="148" font-size="14" font-weight="600" fill="#1e293b">18</text><text x="0" y="180" font-size="14" fill="#1e293b">$25K to $50K</text><rect x="0" y="188" width="520" height="18" rx="4" fill="#e2e8f0"/><rect x="0" y="188" width="402" height="18" rx="4" fill="#334155"/><text x="530" y="202" font-size="14" font-weight="600" fill="#1e293b">17</text><text x="0" y="234" font-size="14" fill="#1e293b">$50K to $100K</text><rect x="0" y="242" width="520" height="18" rx="4" fill="#e2e8f0"/><rect x="0" y="242" width="520" height="18" rx="4" fill="#334155"/><text x="530" y="256" font-size="14" font-weight="600" fill="#1e293b">22</text></svg><figcaption style="font-size:0.85em;color:#64748b;margin-top:0.5rem;">Source: <a href="https://www.startupyeti.com/startup/cac-payback-period" target="_blank" rel="noopener noreferrer nofollow">startupyeti.com</a></figcaption><table style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"><caption>Median SaaS CAC payback by annual contract value (months)</caption><thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Under $5K</th><td>11</td></tr><tr><th scope="row">$5K to $10K</th><td>12</td></tr><tr><th scope="row">$10K to $25K</th><td>18</td></tr><tr><th scope="row">$25K to $50K</th><td>17</td></tr><tr><th scope="row">$50K to $100K</th><td>22</td></tr></tbody></table></figure>
+</section>
+<section class="pseo-section">
+<h2 id="1-calculate-your-cac-payback-period">1. Calculate your CAC payback period</h2>
+<p><strong>CAC payback period formula:</strong> acquisition cost for a defined customer cohort divided by that cohort's monthly gross profit. The result is expressed in months.</p>
+
+<p>Monthly gross profit is the cohort's monthly revenue minus the direct costs of serving it. Alternatively, multiply revenue by gross margin, provided the margin reflects the relevant delivery costs.</p>
+
+<p>Define the cohort by new-customer acquisition date and segment. Attribute sales and marketing spending consistently, including spending before acquisition when practical, and document any allocation assumptions. For cost categories, see how to <a href="/pseo-pages/how-to-calculate-fully-loaded-customer-acquisition-cost.html">calculate fully loaded customer acquisition cost</a>.</p>
+
+<p>This formula gives a run-rate estimate of customer acquisition payback, not a record of when costs were actually recovered. If revenue, churn or delivery costs change, track the cohort's gross profit each month until its cumulative total recovers the cohort's B2B customer acquisition cost.</p>
+</section>
+<section class="pseo-section">
+<h2 id="worked-example-estimate-payback-for-a-new-customer-cohort">Worked example: estimate payback for a new-customer cohort</h2>
+<p>This hypothetical example is not company data or a benchmark. Take a new-customer cohort with an attributed acquisition cost, monthly revenue per customer, and a gross margin.</p>
+<ul>
+<li>Multiply the number of customers by monthly revenue per customer to find cohort monthly revenue.</li>
+<li>Multiply that revenue by gross margin to estimate cohort monthly gross profit.</li>
+<li>Divide attributed acquisition cost by monthly gross profit to estimate customer acquisition payback in months.</li>
+</ul>
+<p>The estimate assumes constant revenue and gross margin, with no churn. If acquisition cost falls while cohort revenue and margin stay unchanged, the estimated payback period becomes shorter. Recalculate using the lower cost to see the effect.</p>
+</section>
+<section class="pseo-section">
+<h2 id="2-find-the-bottleneck-before-choosing-a-fix">2. Find the bottleneck before choosing a fix</h2>
+<p>To identify how to reduce CAC payback period, compare cohorts by channel, deal size, sales motion and acquisition period where data permits. Look at acquisition cost, sales conversion rates, revenue and gross margin together, rather than assuming acquisition spend is the only constraint.</p>
+<p>Benchmarkit’s surveyed SaaS median CAC payback fell 11% in 2025 compared with the prior year.<sup class="pseo-stat-ref"><a href="https://www.startupyeti.com/startup/cac-payback-period" target="_blank" rel="noopener noreferrer nofollow" title="CAC Payback Period: Formula, Benchmarks by Contract Size and What's Good">[1]</a></sup> That change provides context, not proof that a particular intervention worked.</p>
+<ul>
+<li>Trace weak economics to expensive acquisition, low stage conversion or excessive discounting.</li>
+<li>Check whether costly delivery, delayed onboarding or early churn is slowing recovery of acquisition costs.</li>
+<li>Before treating a difference as causal, check sample size, attribution, sales-cycle lag and changes in customer mix.</li>
+</ul>
+<p>To narrow the diagnosis, <a href="/pseo-pages/how-to-calculate-b2b-conversion-rates-at-every-sales-funnel-stage.html">calculate conversion rates at each funnel stage</a> and <a href="/pseo-pages/how-to-identify-revenue-bottlenecks-in-b2b-sales.html">identify B2B revenue bottlenecks</a>.</p>
+</section>
+<section class="pseo-section">
+<h2 id="3-lower-acquisition-costs-without-weakening-the-funnel">3. Lower acquisition costs without weakening the funnel</h2>
+<p>Review acquisition spend and fully loaded sales effort by cohort or channel. Before cutting an activity with weak economics, account for conversion lag and customer quality. Recent spend may not yet have produced its full pipeline or wins.</p>
+
+<ul>
+ <li><strong>Fix conversion leakage.</strong> Where the evidence points to a problem, improve qualification or stage handoffs, and investigate barriers to winning. Better sales conversion rates can lower cost per acquired customer if spending and customer quality remain comparable.</li>
+ <li><strong>Reallocate gradually.</strong> Move resources in small steps rather than cutting a channel outright. <a href="/pseo-pages/how-to-test-a-new-acquisition-channel.html">Test a new acquisition channel</a> or change against a documented baseline so you can judge its effect.</li>
+ <li><strong>Watch downstream outcomes.</strong> Track qualified pipeline, wins, and gross margin alongside B2B customer acquisition cost. A lower cost is not an improvement if it comes from losing valuable volume or attracting lower-quality customers.</li>
+</ul>
+</section>
+<section class="pseo-section">
+<h2 id="4-increase-gross-profit-and-recover-costs-sooner">4. Increase gross profit and recover costs sooner</h2>
+<p>Recover acquisition costs sooner by increasing the gross profit a customer cohort generates, not simply by raising list prices. Test changes against customer fit and the risk of losing deals.</p>
+<ul>
+<li><strong>Review pricing and packaging.</strong> Model discounts and packaging changes against realized revenue, gross profit, and win rate. Use the pricing guide to <a href="/pseo-pages/how-to-price-for-a-shorter-sales-cycle.html">review pricing for a shorter sales cycle</a>.</li>
+<li><strong>Improve delivery economics.</strong> Reduce avoidable delivery and support costs without compromising service quality. Include onboarding costs in cumulative cohort gross profit when they are direct costs of serving that cohort.</li>
+<li><strong>Reduce delays.</strong> Where commercial terms permit, shorten the time from contract start to paid use or revenue recognition. Track activation delays and early churn to see whether customers reach value as expected.</li>
+</ul>
+<p>Retention protects future cohort gross profit, but it may not change a static initial-month CAC payback period formula. Use cumulative cohort payback to capture changing revenue and costs, and <a href="/pseo-pages/ltv-vs-cac-ratio-for-b2b-saas.html">compare lifetime value with CAC</a> for a broader view.</p>
+</section>
+<section class="pseo-section">
+<h2 id="5-prioritize-improvements-and-monitor-the-result">5. Prioritize improvements and monitor the result</h2>
+<p>Start by correcting missing acquisition costs or cohort data. Then rank validated bottlenecks by expected impact on CAC payback, confidence in the evidence, implementation effort, and time needed to observe results.</p>
+<p>For the highest-priority test, assign an owner and record:</p>
+<ul>
+<li>The baseline, proposed change, and expected direction of payback.</li>
+<li>A review date and guardrails for conversion, gross margin, and retention.</li>
+</ul>
+<p>Recalculate payback for comparable cohorts and inspect cumulative gross profit as customers mature. Record what changed, then decide whether to expand, revise, or stop the test.</p>
+<p>If the constraint remains unclear, the free <a href="/diagnostic.html">Revenue Engine Diagnostic</a> connects pipeline, conversion, capacity, and economics to help identify the bottleneck.</p>
+</section>
+<section class="pseo-section">
+<h2 id="use-benchmarks-carefully">Use benchmarks carefully</h2>
+<p>Reported SaaS median CAC payback was 18 months in 2024.<sup class="pseo-stat-ref"><a href="https://www.startupyeti.com/startup/cac-payback-period" target="_blank" rel="noopener noreferrer nofollow" title="CAC Payback Period: Formula, Benchmarks by Contract Size and What's Good">[4]</a></sup> A separate figure reports a median of 22 months for a specified annual contract value segment.<sup class="pseo-stat-ref"><a href="https://www.startupyeti.com/startup/cac-payback-period" target="_blank" rel="noopener noreferrer nofollow" title="CAC Payback Period: Formula, Benchmarks by Contract Size and What's Good">[5]</a></sup> The original survey source and period for the segment figure are not supplied, so do not assume it comes from the same population or period as the annual figure.</p><figure class="pseo-figure pseo-chart" style="margin:2rem 0;"><div style="font-weight:600;margin:0 0 0.5rem;">Median SaaS CAC payback by year</div><svg role="img" aria-labelledby="pseo-chart1-title pseo-chart1-desc" viewBox="0 0 640 300" width="100%" style="max-width:640px;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg"><title id="pseo-chart1-title">Median SaaS CAC payback by year</title><desc id="pseo-chart1-desc">2022: 16 months; 2023: 14 months; 2024: 18 months</desc><line x1="16" y1="28.0" x2="616" y2="28.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 4"/><text x="16" y="20.0" font-size="12" fill="#64748b">25 months</text><line x1="16" y1="264.0" x2="616" y2="264.0" stroke="#cbd5e1" stroke-width="1"/><path d="M16.0,113.0 L316.0,131.8 L616.0,94.1" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g><title>2022: 16 months</title><circle cx="16.0" cy="113.0" r="12" fill="transparent"/><circle cx="16.0" cy="113.0" r="4" fill="#334155" stroke="#ffffff" stroke-width="2"/></g><g><title>2023: 14 months</title><circle cx="316.0" cy="131.8" r="12" fill="transparent"/><circle cx="316.0" cy="131.8" r="4" fill="#334155" stroke="#ffffff" stroke-width="2"/></g><g><title>2024: 18 months</title><circle cx="616.0" cy="94.1" r="12" fill="transparent"/><circle cx="616.0" cy="94.1" r="4" fill="#334155" stroke="#ffffff" stroke-width="2"/></g><text x="16.0" y="101.0" font-size="13" font-weight="600" fill="#1e293b" text-anchor="start">16 months</text><text x="616.0" y="82.1" font-size="13" font-weight="600" fill="#1e293b" text-anchor="end">18 months</text><text x="16.0" y="288" font-size="12" fill="#64748b" text-anchor="start">2022</text><text x="316.0" y="288" font-size="12" fill="#64748b" text-anchor="middle">2023</text><text x="616.0" y="288" font-size="12" fill="#64748b" text-anchor="end">2024</text></svg><figcaption style="font-size:0.85em;color:#64748b;margin-top:0.5rem;">Source: <a href="https://www.startupyeti.com/startup/cac-payback-period" target="_blank" rel="noopener noreferrer nofollow">startupyeti.com</a></figcaption><table style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"><caption>Median SaaS CAC payback by year</caption><thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">2022</th><td>16 months</td></tr><tr><th scope="row">2023</th><td>14 months</td></tr><tr><th scope="row">2024</th><td>18 months</td></tr></tbody></table></figure>
+<p>Deal size, sales motion, gross margin treatment and cohort definition can all make comparisons misleading. Use medians as prompts for investigation, not universal targets. Explore <a href="/benchmarks.html">B2B revenue benchmarks</a> and <a href="/pseo-pages/where-do-sales-benchmark-numbers-come-from.html">check where benchmark numbers come from</a> before applying them.</p>
+</section>
+
+    <section class="pseo-faq">
+      <h2>Frequently Asked Questions</h2>
+      
+      <details class="faq-item">
+        <summary><strong>Does annual prepayment shorten CAC payback?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Annual prepayment can shorten cash recovery, but it does not necessarily shorten gross-profit CAC payback. Cash arrives upfront, while revenue and the associated gross profit are generally recognized as the service is delivered, so the stated gross-profit payback formula may not change.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>What if a customer cohort has not recovered its acquisition cost?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">The cohort has not yet achieved observed cumulative payback if its cumulative gross profit has not recovered its acquisition cost. Report the observation window and any forecast separately, and do not present forecast payback as realized payback.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>Should expansion revenue be included in CAC payback?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Yes, expansion revenue can be included in CAC payback when you use a clearly defined cumulative cohort view. Account consistently for the direct costs of that revenue and any incremental acquisition or expansion spending, and disclose your approach when comparing periods.</p></div>
+      </details>
+    </section>
+
+    <section class="pseo-section">
+      <h2>Conclusion</h2>
+      <p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">To reduce CAC payback period, identify which constraint is keeping acquisition costs high or delaying gross profit, then prioritize the fix rather than cutting spend indiscriminately. RevXForge’s free Revenue Engine Diagnostic connects pipeline, conversion, capacity, and economics to help reveal where that constraint lies before a revenue team chooses a response.</p>
+    </section>
+    <section class="pseo-data-sources">
+      <h2>Data sources</h2>
+      <ul class="pseo-source-list" style="list-style:none;padding:0;margin:0;">
+      <li id="pseo-stat-1" style="margin:0 0 0.5rem;line-height:1.5;">[1][4][5] <a href="https://www.startupyeti.com/startup/cac-payback-period" target="_blank" rel="noopener noreferrer nofollow">CAC Payback Period: Formula, Benchmarks by Contract Size and What's Good</a> <span class="pseo-source-meta" style="color:#6b7280;font-size:0.85em;">(startupyeti.com)</span></li>
+      <li id="pseo-stat-2" style="margin:0 0 0.5rem;line-height:1.5;">[2] <a href="https://techcrunch.com/2024/02/06/saas-latam-comparison/" target="_blank" rel="noopener noreferrer nofollow">Why Latin American SaaS startups are different from their US peers</a> <span class="pseo-source-meta" style="color:#6b7280;font-size:0.85em;">(techcrunch.com, 2024-02-06)</span></li>
+      <li id="pseo-stat-3" style="margin:0 0 0.5rem;line-height:1.5;">[3] <a href="https://www.digitalcommerce360.com/2024/07/18/b2b-omnichannel-report-2024-buyers-sellers/" target="_blank" rel="noopener noreferrer nofollow">More B2B buyers use multiple paths to purchase online and offline</a> <span class="pseo-source-meta" style="color:#6b7280;font-size:0.85em;">(digitalcommerce360.com, 2024-07-18)</span></li>
+      </ul>
+    </section>
+    <section class="pseo-related-pages">
+      <h2>Related pages</h2>
+      <ul style="margin:0;padding-left:1.25rem;">
+        <li style="margin:0 0 0.5rem;line-height:1.5;"><a href="/pseo-pages/b2b-saas-cac-payback-period-in-india.html">How Do B2B SaaS Companies in India Calculate and Benchmark CAC Payback?</a></li>
+        <li style="margin:0 0 0.5rem;line-height:1.5;"><a href="/pseo-pages/quick-payback-period-calculator-for-industrial-equipment-dealers.html">Quick payback period calculator for industrial equipment dealers</a></li>
+        <li style="margin:0 0 0.5rem;line-height:1.5;"><a href="/pseo-pages/best-payback-period-calculator-for-warehouse-operators.html">Best payback period calculator for warehouse operators</a></li>
+        <li style="margin:0 0 0.5rem;line-height:1.5;"><a href="/pseo-pages/payback-period-calculator-for-wholesalers.html">Payback period calculator for wholesalers | RevXForge</a></li>
+      </ul>
+    </section>
+
+    <section class="pseo-cta">
+      <h2>Find the constraint behind your CAC payback</h2>
+      <p>Use the free Revenue Engine Diagnostic to connect pipeline, conversion, capacity, and economics before choosing a fix.</p>
+      <a class="pseo-cta-button" href="/contact.html">Learn more</a>
+    </section></div></div></div>
+  
+  
+  
+  
+  
+</main>
+<script>document.querySelectorAll('.pseo-toc-nav a[href*="#"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',location.pathname+location.search+h.slice(h.indexOf('#')));});</script>
+<footer id="footer">
+
+  <div id="footer-inner">
+    <div id="footer-top">
+      <div id="footer-brand">
+        <a id="footer-wordmark" href="index.html">RevX<span>Forge</span></a>
+        <p id="footer-tagline">Evidence-led B2B revenue research — benchmarks, calculators and a practical revenue diagnostic. A brand under <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">MOTM Technologies</a>.</p>
+        <div id="footer-contact">
+          <a class="footer-contact-item" href="mailto:hello@motm.tech">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 3.5h11v7a1 1 0 01-1 1h-9a1 1 0 01-1-1v-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M1.5 3.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            hello@motm.tech
+          </a>
+          <a class="footer-contact-item" href="tel:+918885831688">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 1.5h2l1 3-1.5 1a8 8 0 004 4l1-1.5 3 1v2c0 .55-.45 1-1 1C5.5 12 2 8.5 1.5 2.5c0-.55.45-1 1-1z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            +91 8885831688
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="research.html">Research Hub</a></li>
+          <li><a href="benchmarks.html">Benchmarks</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="topics.html">Topics / Resource Hub</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="calculators.html">Calculators &amp; Tools</a></li>
+          <li><a href="diagnostic.html">Revenue Engine Diagnostic</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="frameworks.html">Frameworks</a></li>
+          <li><a href="playbooks.html">Playbooks</a></li>
+          <li><a href="founder-education.html">Founder Education</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">© <span id="footer-year">2026</span> RevXForge. All rights reserved.</p>
+      <span id="footer-legal">
+        <a href="methodology.html">Methodology</a>
+        <a href="editorial-standards.html">Editorial Standards</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </span>
+    </div>
+  </div>
+
+  
+</footer>
+</body>
+</html>
